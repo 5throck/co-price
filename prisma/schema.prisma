@@ -1,0 +1,83 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model User {
+  id        String    @id @default(cuid())
+  email     String    @unique
+  password  String    // Hashed with bcrypt
+  name      String?
+  projects  Project[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model Project {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  companyName String
+  industry    String   // e.g., 'Fashion', 'ICT', 'Manufacturing'
+  products    Product[]
+  laborItems  LaborItem[]
+  costItems   CostItem[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Product {
+  id                  String   @id @default(cuid())
+  projectId           String
+  project             Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  name                String
+  fixedBOM            Float    @default(0)
+  variableBOM         Float    @default(0)
+  multiplier          Float    @default(3.5)
+  yearlyTargetQty     Int      @default(0)
+  monthlyDistribution String   // Serialized JSON array [12]
+  salesRatio          Float    @default(0)
+  activeYears         String   @default("[1,2,3,4,5]") // Serialized JSON array of years
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+}
+
+model LaborItem {
+  id                 String   @id @default(cuid())
+  projectId          String
+  project            Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  category           String   // 'Sales', 'Mfg', 'Exec'
+  title              String   @default("Staff") // Added title mapping
+  count              Int      @default(1)
+  avgSalary          Float    @default(0)
+  bonusRatio         Float    @default(0)
+  benefitsRatio      Float    @default(0)
+  severanceRatio     Float    @default(0) // Added severance
+  annualIncreaseRate Float    @default(0)
+  headcountByYear    String?  // JSON serialized Record<number, number>
+  salaryByYear       String?  // JSON serialized Record<number, number>
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+}
+
+model CostItem {
+  id                  String   @id @default(cuid())
+  projectId           String
+  project             Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  category            String
+  name                String
+  yearlyAmount        Float    @default(0)
+  amountByYear        String?  // JSON serialized Record<number, number>
+  monthlyDistribution String
+  isVariable          Boolean  @default(false)
+  variableRatio       Float?
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+}

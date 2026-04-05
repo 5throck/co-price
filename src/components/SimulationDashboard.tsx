@@ -1,0 +1,300 @@
+"use client";
+
+import React, { useState, useMemo, useCallback } from "react";
+import { useSession } from "next-auth/react";
+import { useRouter } from "next/navigation";
+import { signOut } from "next-auth/react";
+import { LayoutDashboard, TrendingUp, Users, Receipt, Settings, LogOut, Building2, Languages, Banknote, GitFork, FlaskConical, Factory, CreditCard, GitGraph, Settings2, Package, Layers, ShoppingCart, LayoutGrid } from "lucide-react";
+import { simulate, calculateVDT } from "@/lib/simulation";
+import { SimulationState, CurrencyInfo, MonthlyData, VDTDriver } from "@/lib/types";
+import { useI18n } from "@/lib/i18n/I18nContext";
+import { SUPPORTED_CURRENCIES } from "@/lib/i18n/currency";
+import { getAcmeSampleState } from "@/lib/sampleData";
+import INITIAL_RULES from "@/lib/engine/rules.json";
+import DashboardTab from "./dashboard/DashboardTab";
+import SalesPlanTab from "./dashboard/SalesPlanTab";
+import LaborTab from "./dashboard/LaborTab";
+import ProductionCostTab from "./dashboard/ProductionCostTab";
+import ExpensesTab from "./dashboard/ExpensesTab";
+import SettingsTab from "./dashboard/SettingsTab";
+import ValueDriverTree from "./dashboard/ValueDriverTree";
+import CompanyProfileTab from "./dashboard/CompanyProfileTab";
+import RuleEditorTab from "./dashboard/RuleEditorTab";
+import { BusinessRule } from "@/lib/types";
+import { useEffect } from "react";
+
+const DEFAULT_STATE: SimulationState = {
+  config: {
+    channels: [
+      { id: "d2c", name: "D2C", supplyRate: 0.70, commissionRate: 0.04, mixRatio: 0.30, enabled: true },
+      { id: "dept", name: "Dept. Store", supplyRate: 0.35, commissionRate: 0.30, mixRatio: 0.40, enabled: true },
+      { id: "online", name: "Open Market", supplyRate: 0.48, commissionRate: 0.12, mixRatio: 0.30, enabled: true },
+    ],
+    volumeGrowthMode: "annual_rate",
+    defaultAnnualGrowthRate: 1.0,
+    seasonalityPreset: "fashion",
+    customSeasonality: Array(12).fill(1),
+    simulationPeriodYears: 5,
+  },
+  products: [
+    {
+      id: "p1",
+      name: "Product A",
+      msrp: 100000 / 1400,
+      fixedBOM: [{ id: "fb1", name: "Tooling", amount: 10000000 / 1400 }],
+      variableBOM: [{ id: "vb1", name: "Material", unitCost: 25000 / 1400 }],
+      yearlyTargetQty: 5000,
+      volumeGrowth: { mode: "annual_rate", annualGrowthRate: 1.0 },
+      seasonalityPreset: "fashion",
+      customSeasonality: Array(12).fill(1),
+      useGlobalChannels: true,
+      investment: 50000000 / 1400,
+      depreciationYears: 5,
+      maxCapacity: 20000,
+      minProductionQty: 1000,
+    },
+  ],
+  labor: [],
+  expenses: [],
+  rules: INITIAL_RULES as BusinessRule[],
+  locale: "ko",
+  region: "KR",
+  currency: SUPPORTED_CURRENCIES.find(c => c.code === 'KRW') ?? SUPPORTED_CURRENCIES[0],
+};
+
+type TabId = 
+  | "dashboard" 
+  | "sales_lifecycle" | "sales_allocation" | "sales_pricing" | "sales_matrix"
+  | "cost_production" | "cost_labor" | "cost_expenses"
+  | "vdt" | "settings" | "rules" | "company";
+
+const TABS: { id: TabId; label: string; icon: React.ReactNode; group?: string }[] = [
+  { id: "dashboard", label: "Overview", icon: <LayoutDashboard size={16} /> },
+  
+  { id: "sales_lifecycle", label: "Product Lifecycle Mgmt.", icon: <Package size={16} />, group: "Sales Plan" },
+  { id: "sales_allocation", label: "Sales Channel Allocation", icon: <Layers size={16} />, group: "Sales Plan" },
+  { id: "sales_pricing", label: "Pricing Strategy", icon: <ShoppingCart size={16} />, group: "Sales Plan" },
+  { id: "sales_matrix", label: "Intelligence Matrix", icon: <LayoutGrid size={16} />, group: "Sales Plan" },
+  
+  { id: "cost_production", label: "Production Cost", icon: <Factory size={16} />, group: "Cost Structure" },
+  { id: "cost_labor", label: "Labor Cost", icon: <Users size={16} />, group: "Cost Structure" },
+  { id: "cost_expenses", label: "SG&A Expense", icon: <CreditCard size={16} />, group: "Cost Structure" },
+  
+  { id: "vdt", label: "Biz Analysis", icon: <GitGraph size={16} /> },
+  { id: "rules", label: "Rule Editor", icon: <FlaskConical size={16} />, group: "Configuration" },
+  { id: "company", label: "Company Profile", icon: <Building2 size={16} />, group: "Configuration" },
+  { id: "settings", label: "Global Settings", icon: <Settings size={16} />, group: "Configuration" },
+];
+
+export default function SimulationDashboard() {
+  const { data: session, status } = useSession();
+  const router = useRouter();
+  const { locale, setLocale } = useI18n();
+
+  const [state, setState] = useState<SimulationState>(DEFAULT_STATE);
+  const [activeTab, setActiveTab] = useState<TabId>("dashboard");
+  const [viewMode, setViewMode] = useState<"yearly" | "monthly">("yearly");
+  const [sampleLoaded, setSampleLoaded] = useState(false);
+  const [results, setResults] = useState<MonthlyData[]>([]);
+  const [vdtDrivers, setVdtDrivers] = useState<VDTDriver[]>([]);
+
+  useEffect(() => {
+    let active = true;
+    simulate(state).then(res => {
+      if (active) setResults(res);
+    });
+    return () => { active = false; };
+  }, [state]);
+
+  useEffect(() => {
+    if (activeTab === "vdt" && results.length > 0) {
+      calculateVDT(state).then(res => {
+        setVdtDrivers(res);
+      });
+    }
+  }, [activeTab, state, results]);
+
+  const handleLoadSample = useCallback(() => {
+    const sample = getAcmeSampleState();
+    setState(prev => ({
+      ...prev,
+      ...sample,
+      project: {
+        id: "acme",
+        name: "ACME Fashion Corp",
+        industry: "Fashion / Apparel",
+        createdAt: new Date(),
+      },
+    }));
+    setSampleLoaded(true);
+    setActiveTab("dashboard");
+  }, []);
+
+  const handleDeleteSample = useCallback(() => {
+    setState(DEFAULT_STATE);
+    setSampleLoaded(false);
+  }, []);
+
+  const handleCurrencyChange = useCallback((code: string) => {
+    const c = SUPPORTED_CURRENCIES.find(c => c.code === code);
+    if (c) setState(prev => ({ ...prev, currency: c }));
+  }, []);
+
+  const handleExchangeRateChange = useCallback((rate: number) => {
+    setState(prev => ({
+      ...prev,
+      currency: { ...prev.currency, exchangeRate: rate },
+    }));
+  }, []);
+
+  if (status === "loading") {
+    return (
+      <div className="min-h-screen bg-[#0a0a0b] flex items-center justify-center">
+        <div className="w-8 h-8 border-2 border-blue-500/30 border-t-blue-500 rounded-full animate-spin" />
+      </div>
+    );
+  }
+
+  if (status === "unauthenticated") {
+    router.push("/login");
+    return null;
+  }
+
+  return (
+    <div className="min-h-screen bg-[#0a0a0b] flex">
+      {/* ── Sidebar ────────────────────────────────────── */}
+      <aside className="w-60 shrink-0 border-r border-white/5 flex flex-col">
+        {/* Logo */}
+        <div className="p-5 border-b border-white/5">
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 bg-blue-600 rounded-xl flex items-center justify-center shrink-0">
+              <Building2 size={18} className="text-white" />
+            </div>
+            <div className="min-w-0">
+              <p className="text-xs font-black text-white uppercase tracking-tight truncate">
+                {state.project?.name ?? "AIG Platform"}
+              </p>
+              <p className="text-[10px] text-gray-500 uppercase tracking-widest truncate">
+                {state.project?.industry ?? "Simulation"}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Nav */}
+        <nav className="flex-1 p-3 space-y-1 overflow-y-auto">
+          {TABS.map((tab, idx) => {
+            const showGroup = tab.group && (idx === 0 || TABS[idx - 1].group !== tab.group);
+            return (
+              <React.Fragment key={tab.id}>
+                {showGroup && (
+                  <p className="text-[9px] font-black text-gray-600 uppercase tracking-widest px-3 mt-4 mb-1">
+                    {tab.group}
+                  </p>
+                )}
+                <button
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left transition-all duration-200 text-[10px] font-black uppercase tracking-widest ${
+                    activeTab === tab.id
+                      ? "bg-blue-600/20 text-blue-400 border border-blue-500/30 shadow-[0_0_15px_rgba(59,130,246,0.2)]"
+                      : "text-gray-500 hover:text-gray-300 hover:bg-white/4"
+                  }`}
+                >
+                  <div className={activeTab === tab.id ? "text-blue-400" : "text-gray-600"}>
+                    {tab.icon}
+                  </div>
+                  <span>{tab.label}</span>
+                </button>
+              </React.Fragment>
+            );
+          })}
+        </nav>
+
+        {/* Sample Data Controls */}
+        <div className="p-3 border-t border-white/5 space-y-2">
+          {!sampleLoaded ? (
+            <button
+              onClick={handleLoadSample}
+              className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-[10px] font-black uppercase tracking-wider text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 hover:bg-emerald-500/20 transition-all"
+            >
+              <FlaskConical size={14} />
+              Load ACME Sample
+            </button>
+          ) : (
+            <button
+              onClick={handleDeleteSample}
+              className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-[10px] font-black uppercase tracking-wider text-red-400 bg-red-500/10 border border-red-500/20 hover:bg-red-500/20 transition-all"
+            >
+              <FlaskConical size={14} />
+              Clear Sample Data
+            </button>
+          )}
+        </div>
+
+
+
+        {/* User & Logout */}
+        <div className="p-3 border-t border-white/5">
+          <div className="flex items-center justify-between">
+            <p className="text-[10px] text-gray-500 truncate">{session?.user?.email}</p>
+            <button
+              onClick={() => signOut({ callbackUrl: "/login" })}
+              className="text-gray-600 hover:text-red-400 transition-colors"
+            >
+              <LogOut size={14} />
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      {/* ── Main Content ────────────────────────────────── */}
+      <main className="flex-1 overflow-auto">
+        {activeTab === "dashboard" && (
+          <DashboardTab
+            state={state}
+            results={results}
+            viewMode={viewMode}
+            onViewModeChange={setViewMode}
+          />
+        )}
+        
+        {/* Sales Plan Modules */}
+        {activeTab === "sales_lifecycle" && <SalesPlanTab state={state} onStateChange={setState} subTab="lifecycle" />}
+        {activeTab === "sales_allocation" && <SalesPlanTab state={state} onStateChange={setState} subTab="channels" />}
+        {activeTab === "sales_pricing" && <SalesPlanTab state={state} onStateChange={setState} subTab="pricing" />}
+        {activeTab === "sales_matrix" && <SalesPlanTab state={state} onStateChange={setState} subTab="portfolio" />}
+        
+        {/* Cost Structure Modules */}
+        {activeTab === "cost_production" && <ProductionCostTab state={state} onStateChange={setState} />}
+        {activeTab === "cost_labor" && <LaborTab state={state} onStateChange={setState} />}
+        {activeTab === "cost_expenses" && <ExpensesTab state={state} onStateChange={setState} />}
+        
+        {activeTab === "vdt" && (
+          <ValueDriverTree
+            state={state}
+            results={results}
+            drivers={vdtDrivers}
+          />
+        )}
+        {activeTab === "rules" && (
+          <RuleEditorTab
+            state={state}
+            onUpdateRules={(rules: BusinessRule[]) => setState({ ...state, rules })}
+          />
+        )}
+        {activeTab === "company" && (
+          <CompanyProfileTab
+            state={state}
+            onStateChange={setState}
+          />
+        )}
+        {activeTab === "settings" && (
+          <SettingsTab
+            state={state}
+            onStateChange={setState}
+          />
+        )}
+      </main>
+    </div>
+  );
+}

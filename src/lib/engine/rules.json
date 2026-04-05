@@ -1,0 +1,53 @@
+[
+  {
+    "id": "rule-kr-labor",
+    "name": "Korea Labor Standards",
+    "priority": 10,
+    "conditions": {
+      "all": [
+        { "fact": "region", "operator": "equal", "value": "KR" }
+      ]
+    },
+    "event": {
+      "type": "SET_LABOR_PARAMS",
+      "params": {
+        "benefitsRatio": 9.5,
+        "severanceRatio": 8.5
+      }
+    }
+  },
+  {
+    "id": "rule-us-labor",
+    "name": "US Labor Standards",
+    "priority": 10,
+    "conditions": {
+      "all": [
+        { "fact": "region", "operator": "equal", "value": "US" }
+      ]
+    },
+    "event": {
+      "type": "SET_LABOR_PARAMS",
+      "params": {
+        "benefitsRatio": 7.65,
+        "severanceRatio": 0
+      }
+    }
+  },
+  {
+    "id": "rule-global-labor",
+    "name": "Global Labor Standards",
+    "priority": 5,
+    "conditions": {
+      "all": [
+        { "fact": "region", "operator": "equal", "value": "GLOBAL" }
+      ]
+    },
+    "event": {
+      "type": "SET_LABOR_PARAMS",
+      "params": {
+        "benefitsRatio": 10,
+        "severanceRatio": 5
+      }
+    }
+  }
+]

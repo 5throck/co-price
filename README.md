@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 가격 관리 시뮬레이션 (Pricing Mgmt Simulation)
 
-## Getting Started
+제조 스타트업을 위한 고도화된 가격 관리 및 손익 시뮬레이션 프로그램입니다. 본 프로그램은 사용자가 수립한 전략적 사업계획을 바탕으로 월별 세부 손익을 예측하고, 다양한 채널 및 가격 전략 시나리오를 테스트할 수 있도록 설계되었습니다.
 
-First, run the development server:
+---
 
+## 🚀 주요 기능
+
+### 1. 계층적 전략 계획 (Strategic Planning)
+*   **연간 목표 수립:** 연간 총 수량 및 목표 매출을 입력하면 12개월로 자동 배분됩니다.
+*   **다년 시뮬레이션:** 1~10년의 시뮬레이션 수평선(Horizon)을 지원하여 장기적인 성장을 예측합니다.
+
+### 2. 구조화된 전술 관리 (Tactical Management)
+*   **채널 믹스 최적화:** D2C, 백화점, 오픈마켓 등 유통 채널별 배분 비율 및 수송 물량 관리.
+*   **정밀 인건비 구조:** 급여, 4대 보험, 퇴직금 및 복리후생비를 포함한 인력 운영 비용 시뮬레이션.
+*   **제조 원가 분석:** 고정/변동 BOM, CAPEX 투자 및 감가상각비의 정밀한 계산.
+
+### 3. 실시간 분석 및 시각화 (BI Dashboard)
+*   **인텔리전스 매트릭스:** 제품과 채널이 교차하는 지점의 매출 목표를 시각화하여 포트폴리오를 관리합니다.
+*   **인터랙티브 대시보드:** 매출, 영업이익, 공헌이익률(CM) 등 핵심 지표의 60~120개월 추세 시각화.
+
+---
+
+## 🛠️ 시작하기 (Getting Started)
+
+### 설치 및 실행
 ```bash
+# 의존성 설치
+npm install
+
+# 프리즈마 생성 및 개발 서버 실행
+npx prisma generate
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+브라우저에서 `http://localhost:3000`에 접속하여 시뮬레이션을 시작하세요.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 📄 문서 가이드 (Documentation Guide)
 
-## Learn More
+프로젝트의 상세 설계 및 비즈니스 로직은 `src/docs` 폴더에서 한국어로 확인하실 수 있습니다.
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+*   **[제품 요구사항 정의서 (PRD)](./src/docs/PRD.md):** 제품 비전 및 핵심 기능 정의
+*   **[시스템 아키텍처 설계](./src/docs/ARCHITECTURE.md):** 기술 스택 및 데이터 흐름 정의
+*   **[비즈니스 로직 가이드](./src/docs/BUSINESS_LOGIC.md):** 시뮬레이션 계산식 및 비용 구조 상세 설명
+*   **[기술 요구사항 분석](./src/docs/REQUIREMENTS_ANALYSIS.md):** 세부 기능 구현 요건 분석
+*   **[UI 가이드라인](./src/docs/UI_GUIDELINE.md):** 프리미엄 다크 모드 및 비주얼 표준 정의
+*   **[에이전트 역할 정의](./src/docs/AGENTS_ROLE.md):** 11개 전문가 팀(AIG)의 역할 및 책임
