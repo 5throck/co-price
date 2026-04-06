@@ -78,6 +78,7 @@
 2.  **전술 제어 패널 (Tactical Control Panel):**
     -   **Base:** `glass-base` + 고휘도 보더(White/15).
     -   **오브제:** 입력 그룹(NumericalInput)들이 8px 그리드에 맞춰 그리드 또는 리스트로 배치됨.
+    -   **특수 제어(Segmented Toggle):** 보정 모드(%, $) 전환을 위한 마이크로 버튼 그룹. 활성 상태 시 `brand-purple` 배경과 강한 대비 적용.
     -   **인터랙션:** 마우스 호버 시 보더 광택(Glow) 효과 발생.
 
 3.  **글래스 오버레이 (Simulation Overlay):**
@@ -98,6 +99,7 @@
 
 ### 5.1. 인터랙티브 수치 입력 (Numerical Inputs)
 - **실시간 포맷팅 (Real-time Comma):** 사용자가 입력하는 도중에도 천단위 구분자(`,`)가 즉시 표시되어야 합니다.
+- **통화 인지 입력 (Currency-aware Input):** ₩(KRW)로 입력하되 시스템 내부적(Simulation Engine)으로는 $(USD)로 자동 변환하여 저장하는 '듀얼 레이어' 입력 방식을 지원합니다.
 - **Spin Buttons 제거:** `input[type=number]`의 기본 화살표(스핀 버튼)를 제거하여 여백과 정렬을 확보합니다.
 - **Legibility:** 입력 시 수치가 가려지지 않도록 충분한 패딩(`1rem 1.25rem`)과 적절한 폰트 크기를 유지합니다.
 

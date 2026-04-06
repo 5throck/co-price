@@ -4,13 +4,12 @@ import React, { useState, useMemo, useCallback } from "react";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { signOut } from "next-auth/react";
-import { LayoutDashboard, TrendingUp, Users, Receipt, Settings, LogOut, Building2, Languages, Banknote, GitFork, FlaskConical, Factory, CreditCard, GitGraph, Settings2, Package, Layers, ShoppingCart, LayoutGrid, Landmark, Wallet } from "lucide-react";
+import { LayoutDashboard, TrendingUp, Users, Receipt, Settings, LogOut, Building2, Languages, Banknote, GitFork, FlaskConical, Factory, CreditCard, GitGraph, Settings2, Package, Layers, ShoppingCart, LayoutGrid, Landmark, Wallet, Globe } from "lucide-react";
 import { simulate, calculateVDT } from "@/lib/simulation";
 import { SimulationState, CurrencyInfo, MonthlyData, VDTDriver } from "@/lib/types";
 import { useI18n } from "@/lib/i18n/I18nContext";
 import { SUPPORTED_CURRENCIES } from "@/lib/i18n/currency";
 import { getAcmeSampleState } from "@/lib/sampleData";
-import INITIAL_RULES from "@/lib/engine/rules.json";
 import DashboardTab from "./dashboard/DashboardTab";
 import SalesPlanTab from "./dashboard/SalesPlanTab";
 import LaborTab from "./dashboard/LaborTab";
@@ -19,9 +18,8 @@ import ExpensesTab from "./dashboard/ExpensesTab";
 import SettingsTab from "./dashboard/SettingsTab";
 import ValueDriverTree from "./dashboard/ValueDriverTree";
 import CompanyProfileTab from "./dashboard/CompanyProfileTab";
-import RuleEditorTab from "./dashboard/RuleEditorTab";
 import FinancialReportTab from "./dashboard/FinancialReportTab";
-import { BusinessRule } from "@/lib/types";
+import BEPAnalysisTab from "./dashboard/BEPAnalysisTab";
 import { useEffect } from "react";
 
 const DEFAULT_STATE: SimulationState = {
@@ -42,14 +40,34 @@ const DEFAULT_STATE: SimulationState = {
     seasonalityPreset: "fashion",
     customSeasonality: Array(12).fill(1),
     simulationPeriodYears: 5,
+    capitalStock: 1000000,
+    arDays: 30,
+    inventoryDays: 45,
+    apDays: 30,
+    globalInflationRate: 0.03,
+    defaultBenefitsRatio: 9.5,
+    defaultSeveranceRatio: 8.5,
+    laborScaling: {
+      enabled: true,
+      rules: {
+        Sales: { initialCount: 1, triggerType: 'revenue', triggerThreshold: 500000000 / 1400, leaderSpan: 5, hiringLag: 2 },
+        Mfg: { initialCount: 1, triggerType: 'volume', triggerThreshold: 2000, leaderSpan: 5, hiringLag: 2 },
+        Admin: { initialCount: 1, triggerType: 'fixed', triggerThreshold: 0, leaderSpan: 10, hiringLag: 0 },
+      },
+      salaryMatrix: {
+        Sales: { CEO: 100000000 / 1400, Leader: 60000000 / 1400, Member: 36000000 / 1400 },
+        Mfg: { CEO: 100000000 / 1400, Leader: 55000000 / 1400, Member: 32000000 / 1400 },
+        Admin: { CEO: 100000000 / 1400, Leader: 55000000 / 1400, Member: 34000000 / 1400 },
+      }
+    }
   },
   products: [
     {
       id: "p1",
       name: "Product A",
       msrp: 100000 / 1400,
-      fixedBOM: [{ id: "fb1", name: "Tooling", amount: 10000000 / 1400 }],
-      variableBOM: [{ id: "vb1", name: "Material", unitCost: 25000 / 1400 }],
+      fixedBOM: [{ id: "fb1", name: "Tooling", amount: 10000000 / 1400, costQuadrant: 'directFixed' }],
+      variableBOM: [{ id: "vb1", name: "Material", unitCost: 25000 / 1400, annualIncreaseRate: 0.03, costQuadrant: 'directVariable' }],
       yearlyTargetQty: 5000,
       volumeGrowth: { mode: "annual_rate", annualGrowthRate: 1.0 },
       seasonalityPreset: "fashion",
@@ -58,14 +76,25 @@ const DEFAULT_STATE: SimulationState = {
       investment: 50000000 / 1400,
       depreciationYears: 5,
       maxCapacity: 20000,
-      minProductionQty: 1000,
       launchYear: 1,
       discontinueYear: 5,
     },
   ],
-  labor: [],
+  labor: [
+    {
+      id: "l1",
+      category: "Admin",
+      title: "General Manager",
+      count: 1,
+      baseSalary: 4000000 / 1400,
+      bonusRatio: 10,
+      benefitsRatio: 9.5,
+      severanceRatio: 8.5,
+      annualIncreaseRate: 3,
+      costQuadrant: 'indirectFixed',
+    }
+  ],
   expenses: [],
-  rules: INITIAL_RULES as BusinessRule[],
   locale: "ko",
   region: "KR",
   currency: SUPPORTED_CURRENCIES.find(c => c.code === 'KRW') ?? SUPPORTED_CURRENCIES[0],
@@ -73,15 +102,16 @@ const DEFAULT_STATE: SimulationState = {
 
 type TabId = 
   | "dashboard" 
-  | "sales_lifecycle" | "sales_allocation" | "sales_pricing" | "sales_matrix"
-  | "cost_production" | "cost_labor" | "cost_expenses"
+  | "sales_lifecycle" | "sales_policy" | "sales_allocation" | "sales_pricing" | "sales_matrix"
+  | "cost_production" | "cost_labor" | "cost_expenses" | "cost_bep"
   | "fin_is" | "fin_bs" | "fin_cfs"
-  | "vdt" | "settings" | "rules" | "company";
+  | "vdt" | "settings" | "company";
 
 const TABS: { id: TabId; label: string; icon: React.ReactNode; group?: string }[] = [
   { id: "dashboard", label: "Overview", icon: <LayoutDashboard size={16} /> },
   
   { id: "sales_lifecycle", label: "Product Lifecycle Mgmt.", icon: <Package size={16} />, group: "Sales Plan" },
+  { id: "sales_policy", label: "Sales Channel Policy", icon: <Globe size={16} />, group: "Sales Plan" },
   { id: "sales_allocation", label: "Sales Channel Allocation", icon: <Layers size={16} />, group: "Sales Plan" },
   { id: "sales_pricing", label: "Pricing Strategy", icon: <ShoppingCart size={16} />, group: "Sales Plan" },
   { id: "sales_matrix", label: "Intelligence Matrix", icon: <LayoutGrid size={16} />, group: "Sales Plan" },
@@ -89,13 +119,13 @@ const TABS: { id: TabId; label: string; icon: React.ReactNode; group?: string }[
   { id: "cost_production", label: "Production Cost", icon: <Factory size={16} />, group: "Cost Structure" },
   { id: "cost_labor", label: "Labor Cost", icon: <Users size={16} />, group: "Cost Structure" },
   { id: "cost_expenses", label: "SG&A Expense", icon: <CreditCard size={16} />, group: "Cost Structure" },
+  { id: "cost_bep", label: "BEP Analysis", icon: <TrendingUp size={16} />, group: "Cost Structure" },
 
   { id: "fin_is", label: "Income Statement", icon: <TrendingUp size={16} />, group: "Financial Reports" },
   { id: "fin_bs", label: "Balance Sheet", icon: <Landmark size={16} />, group: "Financial Reports" },
   { id: "fin_cfs", label: "Cash Flow Statement", icon: <Wallet size={16} />, group: "Financial Reports" },
   
   { id: "vdt", label: "Biz Analysis", icon: <GitGraph size={16} /> },
-  { id: "rules", label: "Rule Editor", icon: <FlaskConical size={16} />, group: "Configuration" },
   { id: "company", label: "Company Profile", icon: <Building2 size={16} />, group: "Configuration" },
   { id: "settings", label: "Global Settings", icon: <Settings size={16} />, group: "Configuration" },
 ];
@@ -274,6 +304,7 @@ export default function SimulationDashboard() {
         
         {/* Sales Plan Modules */}
         {activeTab === "sales_lifecycle" && <SalesPlanTab state={state} onStateChange={setState} subTab="lifecycle" />}
+        {activeTab === "sales_policy" && <SalesPlanTab state={state} onStateChange={setState} subTab="policy" />}
         {activeTab === "sales_allocation" && <SalesPlanTab state={state} onStateChange={setState} subTab="channels" />}
         {activeTab === "sales_pricing" && <SalesPlanTab state={state} onStateChange={setState} subTab="pricing" />}
         {activeTab === "sales_matrix" && <SalesPlanTab state={state} onStateChange={setState} subTab="portfolio" />}
@@ -281,6 +312,9 @@ export default function SimulationDashboard() {
         {/* Cost Structure Modules */}
         {activeTab === "cost_production" && <ProductionCostTab state={state} onStateChange={setState} />}
         {activeTab === "cost_labor" && <LaborTab state={state} onStateChange={setState} />}
+        {activeTab === "cost_expenses" && <ExpensesTab state={state} onStateChange={setState} />}
+        {activeTab === "cost_bep" && <BEPAnalysisTab state={state} />}
+        
         {activeTab === "fin_is" && <FinancialReportTab state={state} type="IS" />}
         {activeTab === "fin_bs" && <FinancialReportTab state={state} type="BS" />}
         {activeTab === "fin_cfs" && <FinancialReportTab state={state} type="CFS" />}
@@ -290,12 +324,6 @@ export default function SimulationDashboard() {
             state={state}
             results={results}
             drivers={vdtDrivers}
-          />
-        )}
-        {activeTab === "rules" && (
-          <RuleEditorTab
-            state={state}
-            onUpdateRules={(rules: BusinessRule[]) => setState({ ...state, rules })}
           />
         )}
         {activeTab === "company" && (

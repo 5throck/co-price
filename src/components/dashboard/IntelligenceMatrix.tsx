@@ -6,7 +6,7 @@ import {
 } from "lucide-react";
 import { SimulationState, ProductInfo, ChannelConfig } from "@/lib/types";
 import { formatNumber, formatCurrency } from "@/lib/i18n/currency";
-import { getYearlyQty, getChannelMSRP } from "@/lib/simulation";
+import { getYearlyQty, getChannelSupplyPrice } from "@/lib/simulation";
 import { useI18n } from "@/lib/i18n/I18nContext";
 import { 
   BarChart, Bar, XAxis, YAxis, CartesianGrid, 
@@ -74,8 +74,9 @@ export default function IntelligenceMatrix({ state, activeYear, onYearChange, ye
 
         activeChannels.forEach(ch => {
           const mix = plan.channelMix?.[ch.id] ?? (p.useGlobalChannels ? ch.mixRatio : 0);
-          const msrp = getChannelMSRP(p, ch, yr);
-          const revenue = yearQty * mix * msrp * ch.supplyRate;
+          const supplyPrice = getChannelSupplyPrice(p, ch, yr, state);
+          const channelQty = yearQty * mix;
+          const revenue = channelQty * supplyPrice;
 
           // Map to axes
           const getVal = (dim: Dimension): string => {
@@ -96,7 +97,33 @@ export default function IntelligenceMatrix({ state, activeYear, onYearChange, ye
     });
 
     return { xItems, yItems, data };
-  }, [products, activeChannels, yearsArray, axisX, axisY]);
+  }, [products, activeChannels, yearsArray, axisX, axisY, state]);
+
+  // --- Y축: 현재 선택 연도 기준 채널별 매출 (Pricing Strategy와 1:1 비교용) ---
+  const yearlyChannelRevenue = useMemo(() => {
+    const result: Record<string, { revenue: number; qty: number; supplyPrice: number }> = {};
+    activeChannels.forEach(ch => { result[ch.id] = { revenue: 0, qty: 0, supplyPrice: 0 }; });
+
+    products.forEach(p => {
+      const isActive = activeYear >= p.launchYear && activeYear <= p.discontinueYear;
+      if (!isActive) return;
+      const yearQty = getYearlyQty(p, activeYear);
+      const plan = p.multiYearPlan?.[activeYear] || { channelMix: {}, channelMSRP: {} };
+
+      activeChannels.forEach(ch => {
+        const mix = plan.channelMix?.[ch.id] ?? (p.useGlobalChannels ? ch.mixRatio : 0);
+        const supplyPrice = getChannelSupplyPrice(p, ch, activeYear, state);
+        const channelQty = yearQty * mix;
+        const revenue = channelQty * supplyPrice;
+        result[ch.id].revenue += revenue;
+        result[ch.id].qty += channelQty;
+        result[ch.id].supplyPrice = supplyPrice; // 마지막 제품 기준 (단일 제품일 경우 정확)
+      });
+    });
+
+    return result;
+  }, [products, activeChannels, activeYear, state]);
+
 
   const { xItems, yItems, data } = matrixData;
 
@@ -151,7 +178,76 @@ export default function IntelligenceMatrix({ state, activeYear, onYearChange, ye
         </div>
       </div>
 
-      {/* 2. Visualization (Recharts) */}
+      {/* 2. Pricing Strategy 연동: 연도별 채널 매출 요약 (단일 연도 기준) */}
+      <div className="glass rounded-[2.5rem] border border-purple-500/20 bg-purple-600/5 p-8 space-y-6">
+        <div className="flex items-center justify-between">
+          <div>
+            <p className="text-[10px] font-black text-purple-400 uppercase tracking-widest">
+              📊 Pricing Strategy 연동 — 연도별 채널 매출 검증
+            </p>
+            <p className="text-[8px] text-gray-500 font-bold uppercase tracking-widest mt-1">
+              Pricing Strategy의 Est. Revenue와 동일한 기준 · getChannelSupplyPrice() × channelQty
+            </p>
+          </div>
+          {/* 연도 선택기 */}
+          <div className="flex items-center gap-1.5 p-1.5 bg-white/5 border border-white/10 rounded-full">
+            {yearsArray.map(yr => (
+              <button
+                key={yr}
+                onClick={() => onYearChange(yr)}
+                className={`px-5 py-2 rounded-full text-[9px] font-black uppercase tracking-widest transition-all duration-300 ${
+                  activeYear === yr
+                    ? "bg-purple-600 text-white shadow-lg shadow-purple-600/30"
+                    : "text-gray-500 hover:text-gray-300 hover:bg-white/5"
+                }`}
+              >
+                {t("view_annual")} {yr.toString().padStart(2, '0')}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="grid gap-4" style={{ gridTemplateColumns: `repeat(${activeChannels.length}, 1fr)` }}>
+          {activeChannels.map((ch, idx) => {
+            const chData = yearlyChannelRevenue[ch.id] || { revenue: 0, qty: 0 };
+            const totalRevenue = Object.values(yearlyChannelRevenue).reduce((s, d) => s + d.revenue, 0);
+            const share = totalRevenue > 0 ? (chData.revenue / totalRevenue) * 100 : 0;
+            const borderColors = ["border-blue-500/30", "border-purple-500/30", "border-emerald-500/30", "border-amber-500/30", "border-pink-500/30", "border-cyan-500/30"];
+            const textColors = ["text-blue-400", "text-purple-400", "text-emerald-400", "text-amber-400", "text-pink-400", "text-cyan-400"];
+            const bgColors = ["bg-blue-600/5", "bg-purple-600/5", "bg-emerald-600/5", "bg-amber-600/5", "bg-pink-600/5", "bg-cyan-600/5"];
+            return (
+              <div key={ch.id} className={`rounded-[2rem] border p-6 space-y-3 ${borderColors[idx % borderColors.length]} ${bgColors[idx % bgColors.length]}`}>
+                <p className={`text-[10px] font-black uppercase tracking-widest ${textColors[idx % textColors.length]}`}>{ch.name}</p>
+                <div>
+                  <p className={`text-xl font-black font-mono tracking-tighter ${textColors[idx % textColors.length]}`}>
+                    {formatCurrency(chData.revenue, currency, locale)}
+                  </p>
+                  <p className="text-[8px] text-gray-500 font-bold uppercase tracking-tighter mt-1">
+                    × {formatNumber(Math.round(chData.qty), locale)} units · {share.toFixed(1)}% share
+                  </p>
+                </div>
+                <div className="w-full bg-white/5 h-1.5 rounded-full overflow-hidden">
+                  <div
+                    className={`h-full rounded-full transition-all duration-1000 ${textColors[idx % textColors.length].replace('text-', 'bg-')}`}
+                    style={{ width: `${share}%` }}
+                  />
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        <div className="flex items-center justify-between pt-2 border-t border-white/5">
+          <p className="text-[9px] text-gray-600 font-bold uppercase tracking-widest">
+            {t("view_annual")} {activeYear.toString().padStart(2, '0')} 전체 제품 합산 매출 (공급가 기준)
+          </p>
+          <p className="text-lg font-black text-white font-mono">
+            {formatCurrency(Object.values(yearlyChannelRevenue).reduce((s, d) => s + d.revenue, 0), currency, locale)}
+          </p>
+        </div>
+      </div>
+
+
       <div className="card p-12 bg-black/40 border border-white/5 rounded-[3.5rem] shadow-3xl">
         <div className="flex items-center gap-4 mb-10">
           <BarChart3 className="text-white" size={24} />

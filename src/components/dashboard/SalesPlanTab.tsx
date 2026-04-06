@@ -1,31 +1,19 @@
 "use client";
 import React, { useState, useCallback, useMemo, useEffect } from "react";
-import { PlusCircle, Trash2, Package, TrendingUp, Globe, 
+import { 
+  PlusCircle, Trash2, Package, TrendingUp, Globe, 
   ShoppingCart, LayoutGrid, BarChart3, Settings2, 
   AlertCircle, CheckCircle2, ChevronRight, Copy, Save,
   ArrowRightLeft, Layers, Percent, Hash, Plus, X,
-  Activity, Zap, Banknote, Trash, Info, ShieldAlert
+  Activity, Zap, Banknote, Trash, Info, ShieldAlert,
+  Settings, Building2, AlignLeft, Calendar, ShieldCheck, Thermometer, Target, Clock, Wallet, Calculator
 } from "lucide-react";
 import { SimulationState, ProductInfo, ChannelConfig, MultiYearPlan } from "@/lib/types";
-import { formatNumber, formatCurrency } from "@/lib/i18n/currency";
-import { getYearlyQty, getChannelMSRP } from "@/lib/simulation";
+import { formatNumber, formatCurrency, formatCurrencyShort } from "@/lib/i18n/currency";
+import { getYearlyQty, getChannelMonthlyQty, getChannelMSRP, getChannelSupplyPrice, calculateAnnualUnitCost } from "@/lib/simulation";
 import { useI18n } from "@/lib/i18n/I18nContext";
 import NumericalInput from "@/components/common/NumericalInput";
-/*
-- `[x]` JSON I18N 데이터 마이그레이션
-    - `[x]` src/locales/en.json 생성
-    - `[x]` src/locales/ko.json 생성
-    - `[x]` src/lib/i18n/translations.ts 리팩토링 (JSON 임포트 방식)
-- `[/]` 프리미엄 NumericalInput 컴포넌트 개발
-    - `[x]` 실시간 천단위 구분자(Comma) 마스킹 로직 구현
-    - `[x]` 스핀 버튼 제거 및 모노스페이스 폰트 적용
-    - `[x]` 전역 CSS (globals.css) 업데이트
-- `[/]` UI 컴포넌트 전수 리팩토링 (한글화 및 포맷팅)
-    - `[/]` SalesPlanTab 로컬라이징 및 입력 필드 교체
-    - `[ ]` LaborTab 로컬라이징 및 입력 필드 교체
-    - `[ ]` ExpensesTab 로컬라이징 및 입력 필드 교체
-    - `[ ]` IntelligenceMatrix 및 기타 탭 검수
-*/
+
 import IntelligenceMatrix from "./IntelligenceMatrix";
 
 interface Props { 
@@ -34,7 +22,7 @@ interface Props {
   subTab?: SubTab;
 }
 
-type SubTab = "lifecycle" | "channels" | "pricing" | "portfolio";
+type SubTab = "lifecycle" | "policy" | "channels" | "pricing" | "portfolio";
 type AllocationMode = "top-down" | "bottom-up";
 
 export default function SalesPlanTab({ state, onStateChange, subTab }: Props) {
@@ -71,6 +59,7 @@ export default function SalesPlanTab({ state, onStateChange, subTab }: Props) {
     [config.simulationPeriodYears]
   );
 
+
   const YearSelector = () => (
     <div className="flex items-center gap-2 p-1.5 bg-white/5 border border-white/10 rounded-full w-fit shadow-lg mb-8">
       {yearsArray.map(yr => (
@@ -104,7 +93,6 @@ export default function SalesPlanTab({ state, onStateChange, subTab }: Props) {
         investment: 0,
         depreciationYears: 5,
         maxCapacity: 10000,
-        minProductionQty: 100,
         fixedBOM: [],
         variableBOM: [],
         multiYearPlan: {
@@ -200,53 +188,39 @@ export default function SalesPlanTab({ state, onStateChange, subTab }: Props) {
     updateProduct(productId, patch);
   };
 
-  const saveMSRPChange = (channelId: string, newPrice: number) => {
-     if (!selectedProduct) return;
-     
-     // Calculate Reference Price for current year
-     const baseMSRP = selectedProduct.msrp;
-     const growthRate = selectedProduct.annualPriceGrowthRate || 0;
-     const referencePrice = baseMSRP * Math.pow(1 + growthRate, activeYear - 1);
-     
-     // Calculate corresponding Ratio
-     const newRatio = referencePrice > 0 ? newPrice / referencePrice : 0;
-     
-     const multiYearPlan = { ...(selectedProduct.multiYearPlan || {}) };
-     const currentYearPlan = multiYearPlan[activeYear] || { channelMix: {}, channelMSRP: {}, channelPriceRatio: {} };
-     
-     // Save both for redundancy/clarity (Logic prioritizes MSRP but Ratio keeps it linked to growth)
-     const newRatioMap = { ...(currentYearPlan.channelPriceRatio || {}), [channelId]: newRatio };
-     const newMSRPMap = { ...(currentYearPlan.channelMSRP || {}), [channelId]: newPrice };
-     
-     multiYearPlan[activeYear] = { ...currentYearPlan, channelPriceRatio: newRatioMap, channelMSRP: newMSRPMap };
-     updateProduct(selectedProduct.id, { multiYearPlan });
+  const saveMultiplierChange = (newMult: number) => {
+    if (!selectedProduct) return;
+    const multiYearPlan = { ...(selectedProduct.multiYearPlan || {}) };
+    const currentYearPlan = multiYearPlan[activeYear] || { channelMix: {}, channelMSRP: {}, channelPriceRatio: {}, channelAdjustment: {} };
+    
+    multiYearPlan[activeYear] = { ...currentYearPlan, targetMultiplierOverride: newMult };
+    updateProduct(selectedProduct.id, { multiYearPlan });
   };
 
-  const saveRatioChange = (channelId: string, newRatio: number) => {
+  const saveAdjustmentChange = (channelId: string, newVal: number) => {
     if (!selectedProduct) return;
-    
-    // Calculate Reference Price for current year
-    const baseMSRP = selectedProduct.msrp;
-    const growthRate = selectedProduct.annualPriceGrowthRate || 0;
-    const referencePrice = baseMSRP * Math.pow(1 + growthRate, activeYear - 1);
-    
-    // Calculate corresponding absolute Price
-    const newPrice = referencePrice * newRatio;
-    
     const multiYearPlan = { ...(selectedProduct.multiYearPlan || {}) };
-    const currentYearPlan = multiYearPlan[activeYear] || { channelMix: {}, channelMSRP: {}, channelPriceRatio: {} };
+    const currentYearPlan = multiYearPlan[activeYear] || { channelMix: {} };
     
-    const newRatioMap = { ...(currentYearPlan.channelPriceRatio || {}), [channelId]: newRatio };
-    const newMSRPMap = { ...(currentYearPlan.channelMSRP || {}), [channelId]: newPrice };
+    const channelSupplyAdjustment = { ...(currentYearPlan.channelSupplyAdjustment || {}), [channelId]: newVal };
+    multiYearPlan[activeYear] = { ...currentYearPlan, channelSupplyAdjustment };
+    updateProduct(selectedProduct.id, { multiYearPlan });
+  };
+
+  const saveAdjustmentModeChange = (channelId: string, mode: 'percent' | 'absolute') => {
+    if (!selectedProduct) return;
+    const multiYearPlan = { ...(selectedProduct.multiYearPlan || {}) };
+    const currentYearPlan = multiYearPlan[activeYear] || { channelMix: {} };
     
-    multiYearPlan[activeYear] = { ...currentYearPlan, channelPriceRatio: newRatioMap, channelMSRP: newMSRPMap };
+    const channelSupplyAdjustmentMode = { ...(currentYearPlan.channelSupplyAdjustmentMode || {}), [channelId]: mode };
+    multiYearPlan[activeYear] = { ...currentYearPlan, channelSupplyAdjustmentMode };
     updateProduct(selectedProduct.id, { multiYearPlan });
   };
 
   const saveReferenceOverride = (newRefPrice: number) => {
     if (!selectedProduct) return;
     const multiYearPlan = { ...(selectedProduct.multiYearPlan || {}) };
-    const currentYearPlan = multiYearPlan[activeYear] || { channelMix: {}, channelMSRP: {}, channelPriceRatio: {} };
+    const currentYearPlan = multiYearPlan[activeYear] || { channelMix: {}, channelMSRP: {}, channelPriceRatio: {}, channelAdjustment: {} };
     
     multiYearPlan[activeYear] = { ...currentYearPlan, referencePriceOverride: newRefPrice };
     updateProduct(selectedProduct.id, { multiYearPlan });
@@ -272,6 +246,70 @@ export default function SalesPlanTab({ state, onStateChange, subTab }: Props) {
     });
     onStateChange({ ...state, products: updatedProducts });
   }, [products, state, onStateChange]);
+
+  // --- Global Channel Policy Center (Ported from Settings) ---
+  const updateGlobalConfig = useCallback((patch: Partial<typeof config>) => {
+    onStateChange({ ...state, config: { ...config, ...patch } });
+  }, [state, onStateChange, config]);
+
+  const updateGlobalChannel = (id: string, patch: Partial<ChannelConfig>) => {
+    const channels = config.channels.map(ch => ch.id === id ? { ...ch, ...patch } : ch);
+    updateGlobalConfig({ channels });
+  };
+
+  const addGlobalChannel = () => {
+    const newId = `ch-${Date.now()}`;
+    const newChannel: ChannelConfig = {
+      id: newId,
+      name: "New Channel",
+      supplyRate: 0.5,
+      commissionRate: 0.1,
+      mixRatio: 0,
+      enabled: true
+    };
+    updateGlobalConfig({ channels: [...config.channels, newChannel] });
+  };
+
+  const deleteGlobalChannel = (id: string) => {
+    // 1. Remove from global config
+    const newChannels = config.channels.filter(ch => ch.id !== id);
+    
+    // 2. Cascade delete & re-normalize mix ratio for all products
+    const updatedProducts = products.map(p => {
+      const newPlan = { ...(p.multiYearPlan || {}) };
+      
+      // Iterate through all years in the plan
+      Object.keys(newPlan).forEach(yStr => {
+        const y = parseInt(yStr);
+        const yearPlan = { ...newPlan[y] };
+        if (yearPlan.channelMix && yearPlan.channelMix[id] !== undefined) {
+          const { [id]: removedRatio, ...remainingMix } = yearPlan.channelMix;
+          
+          // Re-normalize remaining channels to sum to 1
+          const remainingSum = Object.values(remainingMix).reduce((s, r) => s + r, 0);
+          const normalizedMix: Record<string, number> = {};
+          
+          if (remainingSum > 0) {
+            Object.entries(remainingMix).forEach(([cid, ratio]) => {
+              normalizedMix[cid] = ratio / remainingSum;
+            });
+          } else {
+            // If No channels left, keep it empty or handle accordingly
+          }
+          
+          newPlan[y] = { ...yearPlan, channelMix: normalizedMix };
+        }
+      });
+      
+      return { ...p, multiYearPlan: newPlan };
+    });
+
+    onStateChange({ 
+      ...state, 
+      config: { ...config, channels: newChannels },
+      products: updatedProducts 
+    });
+  };
 
   const renderProductLifecycle = () => (
     <div className="flex gap-12 h-full animate-fade-in items-start">
@@ -389,16 +427,18 @@ export default function SalesPlanTab({ state, onStateChange, subTab }: Props) {
                </div>
                 <div className="space-y-4">
                   <label className="text-[10px] text-gray-500 font-black uppercase tracking-widest">{t("sales_target_qty")}</label>
-                  <NumericalInput
-                    value={selectedProduct.yearlyTargetQty}
-                    locale={locale}
-                    onChange={(val) => updateProduct(selectedProduct.id, { yearlyTargetQty: val })}
-                    suffix="QTY"
-                    icon={<TrendingUp size={16} />}
-                  />
-                  <div className="flex items-center gap-3 mt-2">
-                    <label className="text-[10px] text-gray-600 font-bold uppercase tracking-widest">{t("view_annual")} {t("fin_yoy")}</label>
-                    <div className="w-24">
+                  <div className="grid grid-cols-5 gap-3 items-center">
+                    <div className="col-span-3">
+                      <NumericalInput
+                        value={selectedProduct.yearlyTargetQty}
+                        locale={locale}
+                        onChange={(val) => updateProduct(selectedProduct.id, { yearlyTargetQty: val })}
+                        suffix="QTY"
+                        icon={<TrendingUp size={16} />}
+                      />
+                    </div>
+                    <div className="col-span-2 space-y-1">
+                      <p className="text-[8px] text-gray-600 font-bold uppercase tracking-tighter">{t("view_annual")} {t("fin_yoy")}</p>
                       <NumericalInput
                         value={(selectedProduct.volumeGrowth?.annualGrowthRate || 0) * 100}
                         locale={locale}
@@ -406,46 +446,13 @@ export default function SalesPlanTab({ state, onStateChange, subTab }: Props) {
                           volumeGrowth: { ...selectedProduct.volumeGrowth, annualGrowthRate: val / 100 } 
                         })}
                         suffix="%"
-                        className="!py-1.5 !text-[10px]"
+                        className="!py-2 !text-[11px]"
                       />
                     </div>
                   </div>
                 </div>
-                <div className="space-y-4">
-                  <label className="text-[10px] text-gray-500 font-black uppercase tracking-widest">{t("sales_msrp")}</label>
-                  <NumericalInput
-                    value={Math.round(selectedProduct.msrp * currency.exchangeRate)}
-                    locale={locale}
-                    onChange={(val) => updateProduct(selectedProduct.id, { msrp: val / currency.exchangeRate })}
-                    icon={<Banknote size={16} />}
-                  />
-                  <div className="flex items-center gap-3 mt-2">
-                    <label className="text-[10px] text-gray-600 font-bold uppercase tracking-widest">{t("view_annual")} {t("fin_yoy")}</label>
-                    <div className="w-24">
-                      <NumericalInput
-                        value={(selectedProduct.annualPriceGrowthRate || 0) * 100}
-                        locale={locale}
-                        onChange={(val) => updateProduct(selectedProduct.id, { annualPriceGrowthRate: val / 100 })}
-                        suffix="%"
-                        className="!py-1.5 !text-[10px]"
-                      />
-                    </div>
-                  </div>
-                </div>
-               <div className="space-y-4">
-                  <label className="text-[10px] text-amber-500/70 font-black uppercase tracking-widest flex items-center gap-1.5"><Zap size={10} /> Min Production Target</label>
-                  <NumericalInput
-                    className="shadow-[0_0_15px_rgba(245,158,11,0.05)]"
-                    value={selectedProduct.minProductionQty || 0}
-                    locale={locale}
-                    onChange={(val) => updateProduct(selectedProduct.id, { minProductionQty: val })}
-                    suffix="MPQ"
-                    icon={<Activity size={16} />}
-                  />
-                  <p className="text-[8px] text-gray-600 font-bold uppercase tracking-tight leading-relaxed">Minimum quantity required for fixed cost absorption efficiency.</p>
-               </div>
             </div>
-             </div>
+          </div>
           ) : (
              <div className="py-32 text-center opacity-20"><Settings2 size={64} className="mx-auto mb-6" /><p className="text-[11px] font-black uppercase tracking-[0.2em]">Select from Active Portfolio</p></div>
           )}
@@ -453,8 +460,108 @@ export default function SalesPlanTab({ state, onStateChange, subTab }: Props) {
     </div>
   );
 
+  const renderSalesChannelPolicy = () => (
+    <div className="space-y-8 animate-fade-in-up pb-32">
+       <div className="flex items-center justify-between">
+          <div>
+             <h3 className="text-2xl font-black text-white uppercase tracking-tight text-gradient">Sales Channel Policy</h3>
+             <p className="text-[10px] text-gray-500 uppercase font-bold tracking-widest mt-1">Master distribution logic & unit economics per channel.</p>
+          </div>
+          <button 
+            onClick={addGlobalChannel}
+            className="px-8 py-4 bg-blue-600 hover:bg-blue-500 text-white rounded-full text-[11px] font-black uppercase tracking-widest flex items-center gap-3 transition-all hover:scale-105 active:scale-95 shadow-2xl shadow-blue-600/30"
+          >
+            <PlusCircle size={18} /> Add Master Channel
+          </button>
+       </div>
+
+       {/* List Header */}
+       <div className="grid grid-cols-12 gap-6 px-10 text-[10px] font-black text-gray-600 uppercase tracking-widest">
+          <div className="col-span-4">Channel Identity</div>
+          <div className="col-span-1 text-center">Status</div>
+          <div className="col-span-3">Supply Rate Strategy</div>
+          <div className="col-span-3">Commission Policy</div>
+          <div className="col-span-1 text-right">Actions</div>
+       </div>
+
+       <div className="space-y-3">
+          {config.channels.map(ch => (
+             <div key={ch.id} className={`grid grid-cols-12 gap-6 items-center glass px-10 py-6 rounded-[2.5rem] border transition-all duration-500 group ${ch.enabled ? "border-white/5 hover:border-blue-500/30 hover:bg-white/6" : "opacity-40 grayscale border-white/5"}`}>
+                <div className="col-span-4 flex items-center gap-5">
+                   <div className={`w-12 h-12 rounded-2xl flex items-center justify-center border transition-all duration-500 ${ch.enabled ? "bg-blue-600/10 border-blue-500/20 text-blue-400 group-hover:scale-110" : "bg-white/5 border-white/10 text-gray-600"}`}>
+                      <Globe size={20} />
+                   </div>
+                   <div className="flex-1 min-w-0">
+                      <input 
+                         className="bg-transparent border-none text-base font-black text-white focus:outline-none w-full"
+                         value={ch.name}
+                         onChange={(e) => updateGlobalChannel(ch.id, { name: e.target.value })}
+                      />
+                      <p className="text-[9px] text-gray-600 font-bold uppercase tracking-tighter mt-1 font-mono">ID: {ch.id}</p>
+                   </div>
+                </div>
+
+                <div className="col-span-1 flex justify-center">
+                   <button 
+                     onClick={() => updateGlobalChannel(ch.id, { enabled: !ch.enabled })}
+                     className={`w-10 h-5 rounded-full relative transition-all duration-500 ${ch.enabled ? "bg-blue-600 shadow-lg shadow-blue-600/20" : "bg-white/10"}`}
+                   >
+                     <div className={`absolute top-1 w-3 h-3 rounded-full bg-white transition-all duration-500 ${ch.enabled ? "right-1" : "left-1"}`} />
+                   </button>
+                </div>
+
+                <div className="col-span-3 space-y-3">
+                   <div className="flex items-center gap-4">
+                      <div className="flex-1">
+                         <NumericalInput 
+                            value={ch.supplyRate * 100} 
+                            locale={locale} 
+                            onChange={v => updateGlobalChannel(ch.id, { supplyRate: v / 100 })}
+                            suffix="%"
+                            className="!py-2.5 !text-sm"
+                         />
+                      </div>
+                      <div className="w-16 h-1.5 bg-white/5 rounded-full overflow-hidden p-0.5 border border-white/5 shrink-0">
+                         <div className="h-full bg-blue-500/40 rounded-full transition-all duration-1000" style={{ width: `${ch.supplyRate * 100}%` }} />
+                      </div>
+                   </div>
+                   <p className="text-[8px] text-gray-600 font-bold uppercase tracking-tighter italic">MSRP reference yield per unit.</p>
+                </div>
+
+                <div className="col-span-3 space-y-3">
+                   <NumericalInput 
+                      value={ch.commissionRate * 100} 
+                      locale={locale} 
+                      onChange={v => updateGlobalChannel(ch.id, { commissionRate: v / 100 })}
+                      suffix="%"
+                      className="!py-2.5 !text-sm"
+                   />
+                   <p className="text-[8px] text-gray-600 font-bold uppercase tracking-tighter italic">Extra fee applied to supply price.</p>
+                </div>
+
+                <div className="col-span-1 flex justify-end">
+                   <button onClick={() => deleteGlobalChannel(ch.id)} className="p-3 text-gray-600 hover:text-red-500 hover:bg-red-500/10 rounded-2xl transition-all opacity-0 group-hover:opacity-100">
+                      <Trash2 size={16} />
+                   </button>
+                </div>
+             </div>
+          ))}
+       </div>
+
+       <div className="glass p-8 rounded-[2.5rem] border border-white/5 bg-blue-600/3 flex items-start gap-6">
+          <div className="w-12 h-12 bg-blue-600/10 rounded-2xl flex items-center justify-center border border-blue-500/20 text-blue-400 shrink-0">
+             <Info size={24} />
+          </div>
+          <div className="space-y-4 text-[11px] text-gray-500 uppercase font-medium leading-relaxed tracking-widest">
+            <p className="border-b border-white/5 pb-3">※ <span className="text-white font-black">Supply Rate:</span> MSRP 대비 제조원본사에 귀속되는 비중입니다. <span className="text-blue-400">Status 스위치</span>를 통해 특정 채널을 시뮬레이션에서 간편하게 제외하거나 포함할 수 있습니다.</p>
+            <p>※ <span className="text-white font-black">Commission:</span> 채널 공급가액 대비 발생하는 추가 비용입니다. 리스트 우측의 바를 통해 채널별 공급가 보존율을 시각적으로 비교 분석할 수 있습니다.</p>
+          </div>
+       </div>
+    </div>
+  );
+
   const renderChannelAllocation = () => (
-    <div className="flex flex-col h-full animate-fade-in">
+    <div className="flex flex-col h-full animate-fade-in space-y-8 pb-32">
       <YearSelector />
       <div className="flex gap-12 h-full items-start">
         <div className="w-[38%] space-y-6">
@@ -475,7 +582,6 @@ export default function SalesPlanTab({ state, onStateChange, subTab }: Props) {
               const totalMix = Object.values(mix).reduce((s, r) => s + r, 0) || (p.useGlobalChannels ? activeChannels.reduce((s, c) => s + c.mixRatio, 0) : 1);
               const yearlyQty = getYearlyQty(p, activeYear);
               const isSelected = selectedProductId === p.id;
-              const belowMin = yearlyQty < (p.minProductionQty || 0);
               
               if (!isActive && !isSelected) return null;
 
@@ -488,7 +594,6 @@ export default function SalesPlanTab({ state, onStateChange, subTab }: Props) {
                     <div className="min-w-0">
                       <div className="flex items-center gap-3">
                         <p className={`text-sm font-black truncate transition-colors ${isSelected ? "text-white" : "text-gray-400"}`}>{p.name}</p>
-                        {belowMin && isActive && <div className="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-500 text-[8px] font-black uppercase tracking-tighter animate-pulse shadow-[0_0_10px_rgba(245,158,11,0.2)]">BELOW MPQ</div>}
                         {!isActive && <div className="px-2 py-0.5 rounded-full bg-gray-500/20 text-gray-400 text-[8px] font-black uppercase tracking-tighter">DISCONTINUED Y{activeYear}</div>}
                       </div>
                       <p className="text-[10px] text-gray-600 font-bold uppercase tracking-widest mt-1">Projected: {isActive ? formatNumber(yearlyQty, locale) : "0"} Units</p>
@@ -547,31 +652,32 @@ export default function SalesPlanTab({ state, onStateChange, subTab }: Props) {
               </div>
               
               <div className="space-y-3">
-                <div className="flex items-center gap-4 px-8 py-3 bg-white/3 rounded-full border border-white/5">
-                  <span className="flex-1 text-[11px] font-black text-gray-600 uppercase tracking-widest">Market Channel</span>
-                  <span className="w-40 text-center text-[11px] font-black text-gray-600 uppercase tracking-widest">{t("qty_unit")}</span>
-                  <span className="w-24 text-right text-[11px] font-black text-gray-600 uppercase tracking-widest">Share (%)</span>
+                <div className="grid grid-cols-12 gap-6 px-10 py-3 bg-white/3 rounded-full border border-white/5">
+                  <span className="col-span-5 text-[11px] font-black text-gray-600 uppercase tracking-widest">Market Channel</span>
+                  <span className="col-span-4 text-center text-[11px] font-black text-gray-600 uppercase tracking-widest">{t("qty_unit")}</span>
+                  <span className="col-span-3 text-right text-[11px] font-black text-gray-600 uppercase tracking-widest">Share (%)</span>
                 </div>
                 <div className="space-y-2 pt-2">
                   {activeChannels.map(ch => (
-                    <div key={ch.id} className="flex items-center gap-5 glass px-8 py-4 rounded-[2.5rem] border border-white/5 hover:border-blue-500/30 transition-all">
-                      <div className="flex-1 overflow-hidden">
+                    <div key={ch.id} className="grid grid-cols-12 gap-6 items-center glass px-10 py-4 rounded-[2.5rem] border border-white/5 hover:border-blue-500/30 transition-all">
+                      <div className="col-span-5 overflow-hidden">
                         <label className="text-[13px] text-gray-200 font-black uppercase tracking-tight truncate">{ch.name}</label>
                       </div>
-                      <div className={`w-40 transition-opacity ${allocationMode === "top-down" ? "opacity-40 pointer-events-none" : ""}`}>
+                      <div className={`col-span-4 transition-opacity ${allocationMode === "top-down" ? "opacity-40 pointer-events-none" : ""}`}>
                         <NumericalInput
                           value={localUnits[ch.id] || 0}
                           locale={locale}
                           onChange={(val) => handleUnitChange(ch.id, val)}
-                          className="!text-center"
+                          className="!text-center !py-3"
                         />
                       </div>
-                      <div className={`w-28 transition-opacity ${allocationMode === "bottom-up" ? "opacity-30 pointer-events-none" : ""}`}>
+                      <div className={`col-span-3 transition-opacity ${allocationMode === "bottom-up" ? "opacity-30 pointer-events-none" : ""}`}>
                         <NumericalInput
                           value={Math.round((localMix[ch.id] || 0) * 100)}
                           locale={locale}
                           onChange={(val) => handleMixChange(ch.id, val / 100)}
                           suffix="%"
+                          className="!py-3"
                         />
                       </div>
                     </div>
@@ -579,11 +685,11 @@ export default function SalesPlanTab({ state, onStateChange, subTab }: Props) {
                 </div>
               </div>
 
-              <div className="pt-10 border-t border-white/5">
+              <div className="pt-10 pb-6 border-t border-white/5">
                 <div className="flex items-center justify-between mb-4 px-4 text-[12px] font-black uppercase tracking-widest">
                   <span className="text-gray-500">Global Strategy Logic Integrity</span>
                   <div className="flex items-center gap-8">
-                    <span className="text-gray-600">{formatNumber(localTotalQty, locale)} Units Total</span>
+                    <span className="text-gray-600 font-mono">{formatNumber(localTotalQty, locale)} Units Total</span>
                     <span className={`${Math.abs(Object.values(localMix).reduce((s, r) => s + r, 0) - 1) > 0.001 ? "text-amber-500" : "text-emerald-500"}`}>
                       {(Object.values(localMix).reduce((s, r) => s + r, 0) * 100).toFixed(0)}% Deployed
                     </span>
@@ -640,7 +746,6 @@ export default function SalesPlanTab({ state, onStateChange, subTab }: Props) {
               const isActive = activeYear >= p.launchYear && activeYear <= p.discontinueYear;
               const plan = getPlan(p, activeYear);
               const isSelected = selectedProductId === p.id;
-              const avgMSRP = activeChannels.length > 0 ? activeChannels.reduce((s, ch) => s + (plan.channelMSRP?.[ch.id] ?? p.msrp), 0) / activeChannels.length : p.msrp;
               
               if (!isActive && !isSelected) return null;
 
@@ -652,7 +757,7 @@ export default function SalesPlanTab({ state, onStateChange, subTab }: Props) {
                     </div>
                     <div className="min-w-0">
                       <p className={`text-sm font-black truncate transition-colors ${isSelected ? "text-white" : "text-gray-400"}`}>{p.name}</p>
-                      <p className="text-[10px] text-gray-600 font-bold uppercase tracking-widest mt-1">{isActive ? "Price Index: " + formatCurrency(avgMSRP, currency, locale) : "Discontinued"}</p>
+                      <p className="text-[10px] text-gray-600 font-bold uppercase tracking-widest mt-1">{isActive ? "Unit Cost Plus Multiplier" : "Discontinued"}</p>
                     </div>
                   </div>
                   <ChevronRight size={14} className={isSelected ? "text-purple-400" : "text-gray-700"} />
@@ -675,104 +780,139 @@ export default function SalesPlanTab({ state, onStateChange, subTab }: Props) {
                 </div>
                 <button 
                   onClick={saveYearlyPlan} 
-                  className={`btn-premium px-12 py-4 !text-[13px] !rounded-full shadow-2xl transition-all duration-300 flex items-center justify-center gap-3 ${Math.abs(Object.values(localMix).reduce((s, r) => s + r, 0) - 1) > 0.001 ? "bg-amber-600/20 text-amber-500 border border-amber-500/30 hover:bg-amber-600/30 shadow-amber-600/10" : "bg-purple-600 hover:bg-purple-500 shadow-purple-600/20"}`}
+                  className={`btn-premium px-12 py-4 !text-[13px] !rounded-full shadow-2xl transition-all duration-300 flex items-center justify-center gap-3 bg-purple-600 hover:bg-purple-500 shadow-purple-600/20`}
                 >
-                  {Math.abs(Object.values(localMix).reduce((s, r) => s + r, 0) - 1) > 0.001 ? <ShieldAlert size={18} /> : <CheckCircle2 size={18} />}
+                  <CheckCircle2 size={18} />
                   {t("btn_save")}
                 </button>
               </div>
-              <div className="p-8 bg-purple-600/5 rounded-[2.5rem] border border-purple-500/20 mb-8 items-center justify-between shadow-2xl relative">
-                <div className="flex justify-between items-center mb-6">
-                  <div className="flex items-center gap-5">
-                    <div className="w-12 h-12 bg-purple-600/20 rounded-2xl flex items-center justify-center border border-purple-500/30 text-purple-400">
-                        <TrendingUp size={22} />
-                    </div>
-                    <div>
-                        <p className="text-[10px] text-purple-400 font-black uppercase tracking-widest leading-none mb-1">{t("price_reference")}</p>
-                        {getPlan(selectedProduct, activeYear).referencePriceOverride !== undefined ? (
-                          <div className="flex items-center gap-2">
-                            <span className="px-2 py-0.5 bg-amber-500/20 text-amber-500 text-[8px] font-black uppercase tracking-tighter rounded-full border border-amber-500/20 animate-pulse">{t("price_manual")}</span>
-                            <button onClick={resetReferencePrice} className="text-[8px] text-gray-500 font-black uppercase tracking-widest hover:text-white transition-colors flex items-center gap-1">
-                              <ArrowRightLeft size={10} /> {t("price_reset")}
-                            </button>
+
+               <div className="p-8 bg-purple-600/5 rounded-[2.5rem] border border-purple-500/20 mb-8 items-center justify-between shadow-2xl relative overflow-hidden">
+                 {/* Unit Cost & Base Price Summary */}
+                 <div className="grid grid-cols-2 gap-12 relative z-10">
+                   <div className="space-y-4">
+                     <p className="text-[10px] text-purple-400 font-black uppercase tracking-widest flex items-center gap-2">
+                       <Zap size={14} /> Estimated Unit Cost (Y{activeYear})
+                     </p>
+                     <p className="text-3xl font-black font-mono text-white tracking-tighter">
+                       {formatCurrency(calculateAnnualUnitCost(selectedProduct, state, activeYear), currency, locale)}
+                     </p>
+                     <p className="text-[9px] text-gray-500 font-bold uppercase tracking-widest">
+                       Includes: BOM, Labor & Allocated Mfg Overhead
+                     </p>
+                   </div>
+                   <div className="space-y-4 border-l border-white/10 pl-12 relative">
+                     <div className="flex items-center justify-between">
+                        <p className="text-[10px] text-amber-500 font-black uppercase tracking-widest flex items-center gap-2">
+                          <Banknote size={14} /> Base MSRP (Profit Target)
+                        </p>
+                        <div className="px-2 py-0.5 bg-emerald-500/10 text-emerald-500 text-[8px] font-black uppercase tracking-tighter rounded-full border border-emerald-500/20">
+                          Multiplier: {(getPlan(selectedProduct, activeYear).targetMultiplierOverride ?? state.config.targetMultiplier ?? 5).toFixed(1)}x
+                        </div>
+                     </div>
+                     <div className="flex items-center gap-4">
+                       <p className="text-3xl font-black font-mono text-amber-400 tracking-tighter">
+                         {formatCurrency(getChannelMSRP(selectedProduct, activeChannels[0] || state.config.channels[0], activeYear, state), currency, locale)}
+                       </p>
+                       <div className="w-24">
+                          <NumericalInput
+                            value={getPlan(selectedProduct, activeYear).targetMultiplierOverride ?? state.config.targetMultiplier ?? 5}
+                            locale={locale}
+                            onChange={(val) => saveMultiplierChange(val)}
+                            suffix="x"
+                            className="!py-1.5 !text-xs !bg-amber-500/5 !border-amber-500/20 !text-amber-400"
+                          />
+                       </div>
+                     </div>
+                     <p className="text-[9px] text-gray-500 font-bold uppercase tracking-widest">
+                       Calculated Base = Unit Cost × Multiplier
+                     </p>
+                   </div>
+                 </div>
+                 
+                 <div className="absolute top-0 right-0 w-64 h-64 bg-purple-600/5 rounded-full blur-3xl -mr-32 -mt-32" />
+               </div>
+
+                <div className="space-y-4">
+                  <div className="grid grid-cols-12 gap-5 px-8 text-[10px] font-black text-gray-600 uppercase tracking-widest">
+                    <div className="col-span-3">{t("view_channel")}</div>
+                    <div className="col-span-2 text-center">Mode</div>
+                    <div className="col-span-2 text-center">Adjustment</div>
+                    <div className="col-span-3 text-right">Supply Price / QTY</div>
+                    <div className="col-span-2 text-right">Est. Revenue</div>
+                  </div>
+                  
+                  {activeChannels.map(ch => {
+                    const plan = getPlan(selectedProduct, activeYear);
+                    const standardSupply = calculateAnnualUnitCost(selectedProduct, state, activeYear) * (state.config.targetMultiplier || 5.0) * (ch.supplyRate || 0.5);
+                    const finalSupply = getChannelSupplyPrice(selectedProduct, ch, activeYear, state);
+                    const adjMode = plan.channelSupplyAdjustmentMode?.[ch.id] || "percent";
+                    const adjustment = plan.channelSupplyAdjustment?.[ch.id] || 0;
+                    
+                    const yearlyQty = getYearlyQty(selectedProduct, activeYear);
+                    const channelMix = (plan.channelMix?.[ch.id] ?? (selectedProduct.useGlobalChannels ? (ch.mixRatio) : (selectedProduct.channels?.find(c => c.id === ch.id)?.mixRatio || 0)));
+                    const channelQty = yearlyQty * channelMix;
+                    const estRevenue = finalSupply * channelQty;
+
+                    const displayAdjustment = adjMode === "percent" ? Math.round(adjustment * 100) : Math.round(adjustment * 1400); // UI is in KRW
+
+                    return (
+                        <div key={ch.id} className="grid grid-cols-12 items-center gap-5 glass p-6 rounded-[2.2rem] border border-white/5 hover:border-purple-500/30 transition-all group">
+                          <div className="col-span-3 overflow-hidden">
+                            <label className="text-[13px] text-gray-300 font-black uppercase tracking-tight truncate block">{ch.name}</label>
+                            <div className="flex items-center gap-2 mt-1">
+                                <p className="text-[8px] text-gray-600 font-bold uppercase">Base Supply: {formatCurrency(standardSupply, currency, locale)}</p>
+                                <span className="text-[8px] text-gray-800">|</span>
+                                <p className="text-[8px] text-gray-600 font-bold uppercase">Rate: {(ch.supplyRate * 100).toFixed(0)}%</p>
+                            </div>
                           </div>
-                        ) : (
-                          <p className="text-[8px] text-gray-500 font-bold uppercase tracking-widest">Grows @ {(selectedProduct.annualPriceGrowthRate || 0) * 100}% Annually</p>
-                        )}
-                    </div>
-                  </div>
-                  <div className="flex flex-col items-end">
-                    <div className="w-56">
-                      <NumericalInput
-                        value={Math.round((getPlan(selectedProduct, activeYear).referencePriceOverride ?? (selectedProduct.msrp * Math.pow(1 + (selectedProduct.annualPriceGrowthRate || 0), activeYear - 1))) * currency.exchangeRate)}
-                        locale={locale}
-                        onChange={(val) => saveReferenceOverride(val / currency.exchangeRate)}
-                        icon={<Zap size={14} className={getPlan(selectedProduct, activeYear).referencePriceOverride !== undefined ? "text-amber-500" : "text-purple-400"} />}
-                        className={`!py-3 !text-xl !font-mono !font-black !tracking-tighter !bg-transparent !border-0 !text-right ${getPlan(selectedProduct, activeYear).referencePriceOverride !== undefined ? "!text-amber-400" : "!text-white"}`}
-                      />
-                    </div>
-                    <p className="text-[10px] text-gray-600 font-bold uppercase tracking-widest mt-0 pr-4">Base Seed: {formatCurrency(selectedProduct.msrp, currency, locale)}</p>
-                  </div>
-                </div>
-                <div className="w-full bg-white/5 h-1 rounded-full overflow-hidden">
-                   <div className={`h-full transition-all duration-1000 ${getPlan(selectedProduct, activeYear).referencePriceOverride !== undefined ? "bg-amber-500 shadow-[0_0_10px_rgba(245,158,11,0.5)]" : "bg-purple-600 shadow-[0_0_10px_rgba(147,51,234,0.5)]"}`} style={{ width: getPlan(selectedProduct, activeYear).referencePriceOverride ? '100%' : `${Math.min(100, Math.pow(1+(selectedProduct.annualPriceGrowthRate || 0), activeYear-1)*20)}%` }} />
-                </div>
-              </div>
+                          
+                          <div className="col-span-2 flex justify-center">
+                            <div className="inline-flex bg-white/5 p-1 rounded-xl border border-white/10">
+                                <button 
+                                  onClick={() => saveAdjustmentModeChange(ch.id, "percent")}
+                                  className={`px-3 py-1 rounded-lg text-[9px] font-black uppercase transition-all ${adjMode === "percent" ? "bg-purple-600 text-white shadow-lg" : "text-gray-500 hover:text-gray-300"}`}
+                                >%</button>
+                                <button 
+                                  onClick={() => saveAdjustmentModeChange(ch.id, "absolute")}
+                                  className={`px-3 py-1 rounded-lg text-[9px] font-black uppercase transition-all ${adjMode === "absolute" ? "bg-purple-600 text-white shadow-lg" : "text-gray-500 hover:text-gray-300"}`}
+                                >$</button>
+                            </div>
+                          </div>
 
-              <div className="space-y-4">
-                <div className="grid grid-cols-12 gap-5 px-8 text-[10px] font-black text-gray-600 uppercase tracking-widest">
-                  <div className="col-span-5">{t("view_channel")}</div>
-                  <div className="col-span-3 text-center">{t("price_ratio")}</div>
-                  <div className="col-span-4 text-right">{t("price_final")}</div>
+                          <div className="col-span-2">
+                            <NumericalInput
+                              value={displayAdjustment}
+                              locale={locale}
+                              onChange={(val) => saveAdjustmentChange(ch.id, adjMode === "percent" ? (val / 100) : (val / 1400))}
+                              suffix={adjMode === "percent" ? "%" : ""}
+                              className={`!py-2 !text-center !text-sm ${adjustment > 0 ? "text-blue-400" : adjustment < 0 ? "text-red-400" : ""}`}
+                            />
+                          </div>
+
+                          <div className="col-span-3">
+                            <div className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-right relative group/price">
+                              <span className="text-sm font-mono font-black text-white">{formatCurrency(finalSupply, currency, locale)}</span>
+                              <div className="flex items-center justify-end gap-1.5 mt-1">
+                                <span className="text-[8px] text-purple-400/70 font-black uppercase tracking-tighter">×</span>
+                                <span className="text-[9px] text-purple-300/80 font-black font-mono">{formatNumber(Math.round(channelQty), locale)}</span>
+                                <span className="text-[8px] text-gray-600 font-bold uppercase tracking-tighter">units</span>
+                              </div>
+                              <div className="absolute -top-2 -right-2 px-1.5 py-0.5 bg-purple-500 text-white text-[7px] font-black rounded-md opacity-0 group-hover/price:opacity-100 transition-opacity">
+                                {(finalSupply / Math.max(calculateAnnualUnitCost(selectedProduct, state, activeYear), 1)).toFixed(2)}x Cost
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="col-span-2">
+                            <div className="w-full bg-purple-500/5 border border-purple-500/10 rounded-xl px-4 py-3 text-right">
+                              <span className="text-sm font-mono font-black text-purple-400 leading-tight block">{formatCurrency(estRevenue, currency, locale)}</span>
+                            </div>
+                          </div>
+                        </div>
+                    );
+                  })}
                 </div>
-                
-                {activeChannels.map(ch => {
-                  const plan = getPlan(selectedProduct, activeYear);
-                  
-                  // Calculate Reference Price for active year (Respect Override)
-                  const baseMSRP = selectedProduct.msrp;
-                  const growthRate = selectedProduct.annualPriceGrowthRate || 0;
-                  const referencePrice = plan.referencePriceOverride ?? (baseMSRP * Math.pow(1 + growthRate, activeYear - 1));
-                  
-                  // Priority: Plan Ratio > Plan MSRP > 1.0 (Default)
-                  let currentRatio = 1.0;
-                  if (plan.channelPriceRatio?.[ch.id] !== undefined) {
-                    currentRatio = plan.channelPriceRatio[ch.id];
-                  } else if (plan.channelMSRP?.[ch.id] !== undefined && referencePrice > 0) {
-                    currentRatio = plan.channelMSRP[ch.id] / referencePrice;
-                  }
-                  
-                  const currentPrice = referencePrice * currentRatio;
-
-                  return (
-                      <div key={ch.id} className="grid grid-cols-12 items-center gap-5 glass p-6 rounded-[2.2rem] border border-white/5 hover:border-purple-500/30 transition-all group">
-                        <div className="col-span-5 overflow-hidden">
-                          <label className="text-[13px] text-gray-300 font-black uppercase tracking-tight truncate block">{ch.name}</label>
-                        </div>
-                        
-                        <div className="col-span-3">
-                          <NumericalInput
-                            value={Math.round(currentRatio * 100)}
-                            locale={locale}
-                            onChange={(val) => saveRatioChange(ch.id, val / 100)}
-                            suffix="%"
-                            className="!py-2 !text-center !text-sm"
-                          />
-                        </div>
-
-                        <div className="col-span-4 pl-2">
-                          <NumericalInput
-                            value={Math.round(currentPrice * currency.exchangeRate)}
-                            locale={locale}
-                            onChange={(val) => saveMSRPChange(ch.id, val / currency.exchangeRate)}
-                            icon={<Banknote size={14} />}
-                            className="!py-2 !text-sm"
-                          />
-                        </div>
-                      </div>
-                  );
-                })}
-              </div>
             </div>
           ) : (
             <div className="text-center py-40 opacity-20"><ShoppingCart size={64} className="mx-auto mb-8" /><p className="text-xs font-black uppercase tracking-[0.4em]">Channel Audit Not Selected</p></div>
@@ -792,11 +932,14 @@ export default function SalesPlanTab({ state, onStateChange, subTab }: Props) {
   );
 
   return (
-    <div className="dashboard-container h-full overflow-auto no-scrollbar pt-12 pb-24">
-      {activeSubTab === "lifecycle" && renderProductLifecycle()}
-      {activeSubTab === "channels" && renderChannelAllocation()}
-      {activeSubTab === "pricing" && renderMonetizationStrategy()}
-      {activeSubTab === "portfolio" && renderIntelligenceMatrix()}
+    <div className="flex flex-col h-full bg-[#0a0a0a]">
+      <div className="flex-1 min-h-0 pt-12 dashboard-container mx-auto">
+        {activeSubTab === "lifecycle" && renderProductLifecycle()}
+        {activeSubTab === "policy" && renderSalesChannelPolicy()}
+        {activeSubTab === "channels" && renderChannelAllocation()}
+        {activeSubTab === "pricing" && renderMonetizationStrategy()}
+        {activeSubTab === "portfolio" && renderIntelligenceMatrix()}
+      </div>
     </div>
   );
 }

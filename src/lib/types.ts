@@ -6,6 +6,7 @@
 
 export type Locale = 'en' | 'ko';
 export type Region = 'KR' | 'US' | 'GLOBAL';
+export type CostQuadrant = 'directVariable' | 'directFixed' | 'indirectVariable' | 'indirectFixed';
 
 export interface CurrencyInfo {
   code: string;
@@ -67,20 +68,23 @@ export const SEASONALITY_PROFILES: Record<SeasonalityPreset, number[]> = {
 export interface FixedBOMItem {
   id: string;
   name: string;
-  amount: number;         // One-time CAPEX (Year 1, Month 1)
+  amount: number;         // Total investment to be depreciated over product.depreciationYears
+  costQuadrant: CostQuadrant; // Professional Classification
 }
 
 export interface VariableBOMItem {
   id: string;
   name: string;
-  unitCost: number;       // Per-unit material cost
+  unitCost: number;       // Per-unit material cost (Y1 base)
+  annualIncreaseRate?: number; // % growth/inflation per year (e.g., 0.03 = +3%/yr)
+  costQuadrant: CostQuadrant; // Professional Classification
 }
 
 // --- Product Definition ---
 export interface ProductInfo {
   id: string;
   name: string;
-  msrp: number;           // Manufacturer's Suggested Retail Price
+  msrp: number;           // Manufacturer's Suggested Retail Price (Manual MSRP - To be phased out/ignored)
   fixedBOM: FixedBOMItem[];
   variableBOM: VariableBOMItem[];
 
@@ -102,6 +106,7 @@ export interface ProductInfo {
     yearlyTargetQty: number; 
     seasonalityPreset: SeasonalityPreset;
     customSeasonality?: number[];
+    priceAdjustment?: Record<string, number>; // New: Channel ID -> Adjustment ratio (e.g. 0.1 for +10% premium)
   }>;
   
   // Advanced Channel Strategy (v2.2)
@@ -115,16 +120,39 @@ export interface ProductInfo {
   investment: number;            // Total CAPEX
   depreciationYears: number;     // Useful life for depreciation
   maxCapacity?: number;          // Total capable production capacity per year
-  minProductionQty?: number;     // Minimum production/sales threshold for efficiency
 }
 
 export interface MultiYearPlan {
   [year: number]: {
     channelMix: Record<string, number>;    // mapping channelId -> ratio (0.0–1.0)
-    channelMSRP: Record<string, number>;   // mapping channelId -> custom MSRP (Absolute)
-    channelPriceRatio?: Record<string, number>; // mapping channelId -> adjustment ratio (Relative to Ref)
-    referencePriceOverride?: number;       // Manual Reference Price for the year
+    channelMSRP: Record<string, number>;   // Legacy: mapping channelId -> custom MSRP (Absolute)
+    channelSupplyAdjustment?: Record<string, number>;      // Supply Price adjustment value
+    channelSupplyAdjustmentMode?: Record<string, 'percent' | 'absolute'>; // Adjustment mode
+    referencePriceOverride?: number;       // Manual Reference Price for the year (Used in Cost-Plus as unit cost override?)
+    targetMultiplierOverride?: number;    // Manual Multiplier for the year
   };
+}
+
+// --- Labor Architecture (v2.5) ---
+export type LaborHierarchy = 'CEO' | 'Leader' | 'Member';
+export type LaborFunction = 'Sales' | 'Mfg' | 'Admin';
+
+export interface LaborScalingRule {
+  initialCount: number;
+  triggerType: 'revenue' | 'volume' | 'fixed';
+  triggerThreshold: number; // e.g. 500,000,000 for Sales or 2,000 for Mfg
+  leaderSpan: number;      // 1 leader per X members
+  hiringLag: number;       // Lag in months (default 2)
+}
+
+export interface LaborScalingConfig {
+  enabled: boolean;
+  rules: {
+    Sales: LaborScalingRule;
+    Mfg: LaborScalingRule;
+    Admin: LaborScalingRule;
+  };
+  salaryMatrix: Record<LaborFunction, Record<LaborHierarchy, number>>; // Annual Salary (Y1 base)
 }
 
 // --- Labor ---
@@ -132,17 +160,16 @@ export interface LaborItem {
   id: string;
   category: 'Sales' | 'Admin' | 'Exec' | 'Mfg';
   title: string;          // Job title
-  count: number;          // Y1 headcount (base)
-  baseSalary: number;     // Monthly base salary (Y1)
-  bonusRatio: number;     // % of annual salary
-  benefitsRatio: number;  // 4대보험 % (typically 9.5%)
-  severanceRatio: number; // 퇴직급여 % (typically 8.5%)
-  annualIncreaseRate: number; // % per year
+  count: number;          // Headcount (Auto-calc or Manual)
+  baseSalary: number;     // Monthly base salary
+  bonusRatio: number;
+  benefitsRatio: number;
+  severanceRatio: number;
+  annualIncreaseRate: number;
   
-  // Year-specific overrides (Y1-Y5)
-  // If set, these values override the auto-calculated values for that year
   headcountByYear?: Record<number, number>; 
   salaryByYear?: Record<number, number>;
+  costQuadrant?: CostQuadrant;
 }
 
 // --- SGA Expense Items ---
@@ -158,6 +185,7 @@ export interface CostItem {
   name: string;
   category: ExpenseCategory;
   isVariable: boolean;
+  costQuadrant?: CostQuadrant; // Professional Classification
   // For variable items
   variableRatio?: number;      // % of revenue
   linkedChannelId?: string;    // For channel_commission, which channel does this apply to
@@ -186,6 +214,14 @@ export interface SimulationConfig {
   apDays: number;                                // Accounts Payable Days (DPO) - default 30-45
   taxRate?: number;                              // Global flat tax fallback (Progressive is default in engine)
   wacc?: number;                                 // Weighted Average Cost of Capital (for NPV/DCF)
+
+  // --- Global Cost Parameters (Replacing Rules) ---
+  globalInflationRate: number;                   // Default annual inflation (e.g. 0.03 = 3%)
+  defaultBenefitsRatio: number;                  // Default 4대보험 % (e.g. 9.5)
+  defaultSeveranceRatio: number;                 // Default 퇴직급여 % (e.g. 8.5)
+
+  // --- Dynamic Labor Config (v2.5) ---
+  laborScaling: LaborScalingConfig;
 }
 
 // --- P&L Monthly Result ---
@@ -203,8 +239,14 @@ export interface MonthlyData {
   cogsLabor: number;             // Mfg labor
   cogsOverhead: number;          // Mfg overhead (Fixed/Variable)
   
-  variableCogs: number;          // Aggregated Variable COGS
-  fixedCogs: number;             // Aggregated Fixed COGS
+  // Professional 4-Quadrant Accumulators
+  directVariable: number; 
+  directFixed: number;
+  indirectVariable: number;
+  indirectFixed: number;
+
+  variableCogs: number;          // Aggregated Variable COGS (Legacy/Fallback)
+  fixedCogs: number;             // Aggregated Fixed COGS (Legacy/Fallback)
 
   // SGA breakdown (20 Standard Items potentially grouped)
   sgaLabor: number;              // Sales/Admin/Exec labor
@@ -242,6 +284,9 @@ export interface MonthlyData {
   cff: number;                   // Financing CF
   netCashFlow: number;
 
+  cumulativeCash: number;
+  cumulativeNetIncome: number;
+  
   // Key metrics
   contributionMargin: number;    // Revenue - Variable Costs
   contributionMarginRatio: number; // %
@@ -249,30 +294,17 @@ export interface MonthlyData {
 
   // Per-channel breakdown
   channelRevenue: Record<string, number>;
+
+  // Headcount breakdown (v2.5)
+  headcount: {
+    Sales: { CEO: number; Leader: number; Member: number; total: number };
+    Mfg: { CEO: number; Leader: number; Member: number; total: number };
+    Admin: { CEO: number; Leader: number; Member: number; total: number };
+    total: number;
+  };
 }
 
-// --- Business Rules (json-rules-engine) ---
-export interface RuleCondition {
-  all?: RuleCondition[];
-  any?: RuleCondition[];
-  fact?: string;
-  operator?: string;
-  value?: any;
-  path?: string;
-}
-
-export interface RuleEvent {
-  type: string;
-  params: Record<string, any>;
-}
-
-export interface BusinessRule {
-  id: string;
-  name: string;
-  priority?: number;
-  conditions: RuleCondition;
-  event: RuleEvent;
-}
+// --- Simulation Result Item ---
 
 // --- Value Driver Tree Sensitivity ---
 export interface VDTDriver {
@@ -300,7 +332,6 @@ export interface SimulationState {
   products: ProductInfo[];
   labor: LaborItem[];
   expenses: CostItem[];
-  rules: BusinessRule[]; // Added Dynamic Rules
   locale: Locale;
   region: Region;
   currency: CurrencyInfo;

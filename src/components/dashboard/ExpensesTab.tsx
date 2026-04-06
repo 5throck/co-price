@@ -1,9 +1,10 @@
 "use client";
 import React, { useState, useCallback } from "react";
 import { PlusCircle, Trash2, CreditCard, PieChart, TrendingUp, DollarSign, FileJson, RotateCcw, AlertCircle, CheckCircle2, ChevronRight, Layers, Minus, Plus } from "lucide-react";
-import { SimulationState, CostItem, ExpenseCategory } from "@/lib/types";
+import { SimulationState, CostItem, ExpenseCategory, CostQuadrant } from "@/lib/types";
 import { formatCurrency, formatNumber, formatPercent } from "@/lib/i18n/currency";
 import { DEFAULT_SGA_ITEMS } from "@/lib/constants/templates";
+import { SGA_COST_PRESETS } from "@/lib/constants/costPresets";
 import { useI18n } from "@/lib/i18n/I18nContext";
 import NumericalInput from "@/components/common/NumericalInput";
 
@@ -33,6 +34,7 @@ export default function ExpensesTab({ state, onStateChange }: Props) {
       monthlyDistribution: Array(12).fill(1),
       monthlyAmounts: [],
       amountByYear: {},
+      costQuadrant: template?.isVariable ? 'indirectVariable' : 'indirectFixed',
     };
     onStateChange({ ...state, expenses: [...expenses, newE] });
   }, [state, expenses, onStateChange, currency.exchangeRate]);
@@ -48,6 +50,7 @@ export default function ExpensesTab({ state, onStateChange }: Props) {
       monthlyDistribution: Array(12).fill(1),
       monthlyAmounts: [],
       amountByYear: {},
+      costQuadrant: t.isVariable ? 'indirectVariable' : 'indirectFixed',
     }));
     onStateChange({ ...state, expenses: [...expenses, ...newItems] });
   }, [state, expenses, onStateChange, currency.exchangeRate]);
@@ -85,6 +88,26 @@ export default function ExpensesTab({ state, onStateChange }: Props) {
           <p className="text-[10px] text-gray-500 uppercase tracking-widest mt-1">Operational Excellence & Fixed/Variable Expense Management</p>
         </div>
         <div className="flex items-center gap-3">
+          <button 
+            onClick={() => {
+              const newItems: CostItem[] = SGA_COST_PRESETS.map((p, i) => ({
+                id: `sp-${Date.now()}-${i}`,
+                name: p.name,
+                category: p.quadrant.includes('Variable') ? 'variable_sga' : 'fixed_sga',
+                isVariable: p.quadrant.includes('Variable'),
+                yearlyAmount: p.quadrant.includes('Variable') ? 0 : 5000000 / currency.exchangeRate,
+                variableRatio: p.quadrant.includes('Variable') ? 0.01 : undefined,
+                monthlyDistribution: Array(12).fill(1),
+                monthlyAmounts: [],
+                amountByYear: {},
+                costQuadrant: p.quadrant as CostQuadrant
+              }));
+              onStateChange({ ...state, expenses: [...expenses, ...newItems] });
+            }} 
+            className="px-6 py-3 rounded-full text-[10px] font-black uppercase tracking-wider text-gray-400 border border-white/10 hover:bg-white/5 transition-all flex items-center gap-2"
+          >
+            <PieChart size={14} /> Load Presets
+          </button>
           <button onClick={loadTemplates} className="px-6 py-3 rounded-full text-[10px] font-black uppercase tracking-wider text-gray-400 border border-white/10 hover:bg-white/5 transition-all flex items-center gap-2">
             <FileJson size={14} /> Templates
           </button>
@@ -142,6 +165,17 @@ export default function ExpensesTab({ state, onStateChange }: Props) {
                     <input className={inp} value={e.name} onChange={evt => updateExpense(e.id, { name: evt.target.value })} />
                     <select className={`${inp} mt-2 text-[10px] font-bold`} value={e.category} onChange={evt => updateExpense(e.id, { category: evt.target.value as any })}>
                       {CATEGORIES.map(c => <option key={c.value} value={c.value}>{c.label}</option>)}
+                    </select>
+                    <p className={`${field} mt-4`}>Cost Quadrant (Accounting)</p>
+                    <select 
+                      className={`${inp} text-[10px] font-bold text-purple-400 capitalize`} 
+                      value={e.costQuadrant || (e.isVariable ? 'indirectVariable' : 'indirectFixed')} 
+                      onChange={evt => updateExpense(e.id, { costQuadrant: evt.target.value as CostQuadrant })}
+                    >
+                      <option value="directVariable">Direct Variable</option>
+                      <option value="directFixed">Direct Fixed</option>
+                      <option value="indirectVariable">Indirect Variable (SGA)</option>
+                      <option value="indirectFixed">Indirect Fixed (SGA)</option>
                     </select>
                   </div>
 

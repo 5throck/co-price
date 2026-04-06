@@ -6,6 +6,8 @@ import { formatCurrency, formatNumber } from "@/lib/i18n/currency";
 import { calculateBEP, getWeightedSupplyPrice, getYearlyQty } from "@/lib/simulation";
 import { useI18n } from "@/lib/i18n/I18nContext";
 import NumericalInput from "@/components/common/NumericalInput";
+import { PRODUCTION_COST_PRESETS } from "@/lib/constants/costPresets";
+import { CostQuadrant } from "@/lib/types";
 
 interface Props { state: SimulationState; onStateChange: (s: SimulationState) => void; }
 
@@ -29,9 +31,7 @@ export default function ProductionCostTab({ state, onStateChange }: Props) {
   };
 
   const field = "text-[10px] font-black uppercase tracking-wider text-gray-500 mb-2";
-  const label = "text-xs font-bold text-gray-400 block mb-2";
-  const input = "w-full bg-white/4 border border-white/8 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-primary/50 transition-all";
-
+  
   const p = products.find(prod => prod.id === activeProductId);
 
   return (
@@ -40,7 +40,7 @@ export default function ProductionCostTab({ state, onStateChange }: Props) {
         <div className="flex items-center justify-between">
           <div>
             <h1 className="text-2xl font-black text-white uppercase tracking-tight text-gradient">{t("nav_production")}</h1>
-            <p className="text-[10px] text-gray-500 uppercase tracking-widest mt-1">CAPEX, Depreciation, and Break-Even Volume Analysis</p>
+            <p className="text-[10px] text-gray-500 uppercase tracking-widest mt-1">CAPEX and BOM Structure Management</p>
           </div>
           <div className="flex bg-white/5 rounded-2xl p-1.5 border border-white/10 w-fit">
             {[1, 2, 3, 4, 5].map(yr => (
@@ -77,12 +77,15 @@ export default function ProductionCostTab({ state, onStateChange }: Props) {
       {p && (
         <div className="space-y-6">
           {(() => {
-            const bepQty = calculateBEP(p, state);
             const annualDepreciation = p.investment / Math.max(p.depreciationYears, 1);
-            const unitVarCost = p.variableBOM.reduce((acc, v) => acc + v.unitCost, 0);
+            const unitVarCost = p.variableBOM.reduce((acc, v) => {
+              const inflationRate = (v.annualIncreaseRate === 0.03 || v.annualIncreaseRate === undefined) ? (state.config.globalInflationRate ?? 0.03) : v.annualIncreaseRate;
+              const inflationFactor = Math.pow(1 + inflationRate, selectedYear - 1);
+              return acc + (v.unitCost * inflationFactor);
+            }, 0);
+            
             const activeChannels = p.useGlobalChannels ? state.config.channels : (p.channels ?? state.config.channels);
-            const weightedSupply = getWeightedSupplyPrice(p.msrp, activeChannels.filter(c => c.enabled));
-
+            
             const totalSalesTarget = activeChannels.reduce((sum, c) => {
               if (p.channelSales?.[c.id]) {
                 const growthFactor = p.volumeGrowth.mode === 'annual_rate' ? Math.pow(1 + (p.volumeGrowth.annualGrowthRate ?? 0), selectedYear - 1) : 1;
@@ -94,14 +97,10 @@ export default function ProductionCostTab({ state, onStateChange }: Props) {
             const maxCap = p.maxCapacity || 0;
             const isOverCap = maxCap > 0 && totalSalesTarget > maxCap;
             const fixedCostTotal = annualDepreciation + p.fixedBOM.reduce((sum, item) => sum + item.amount, 0);
-            
-            const chartDomain = Math.max(bepQty * 1.5, maxCap > 0 ? maxCap : bepQty * 2, totalSalesTarget * 1.2);
-            const xMax = chartDomain || 10000;
-            const yMax = (fixedCostTotal + (unitVarCost * xMax)) * 1.2;
             const totalUnitCost = totalSalesTarget > 0 ? ((fixedCostTotal / totalSalesTarget) + unitVarCost) : 0;
 
             return (
-              <div key={p.id} className="card p-8 space-y-8 border-l-4 border-amber-500/50">
+              <div key={p.id} className="card p-8 space-y-8 border-l-4 border-amber-500/50 animate-slide-up">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-4">
                     <div className="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center">
@@ -118,46 +117,6 @@ export default function ProductionCostTab({ state, onStateChange }: Props) {
                       <span className="text-[10px] font-black uppercase tracking-wider">Warning: Sales Target exceeds Capacity</span>
                     </div>
                   )}
-                </div>
-
-                {/* BEP Visualization Section */}
-                <div className="glass p-8 rounded-2xl border border-white/5 space-y-6">
-                   <div className="flex items-center justify-between">
-                      <h3 className="text-[11px] font-black text-white uppercase tracking-[0.2em] flex items-center gap-3">
-                         <BarChart3 size={16} className="text-amber-400" /> {t("bep_analysis_viz")}
-                      </h3>
-                      <div className="flex gap-6 text-[9px] font-black text-gray-500 uppercase tracking-widest">
-                         <div className="flex items-center gap-2"><div className="w-2 h-2 bg-emerald-500 rounded-full shadow-[0_0_8px_rgba(16,185,129,0.5)]"/> Revenue</div>
-                         <div className="flex items-center gap-2"><div className="w-2 h-2 bg-red-500 rounded-full shadow-[0_0_8px_rgba(239,68,68,0.5)]"/> Total Cost</div>
-                         <div className="flex items-center gap-2"><div className="w-2 h-2 bg-amber-500 rounded-full shadow-[0_0_8px_rgba(245,158,11,0.5)]"/> Fixed Cost</div>
-                      </div>
-                   </div>
-
-                   <div className="w-full h-64 relative border-l border-b border-white/10 mt-6">
-                      <div className="absolute inset-0 flex flex-col justify-between pointer-events-none opacity-5">
-                        {[1,2,3,4,5].map(i => <div key={i} className="w-full border-t border-white" />)}
-                      </div>
-
-                      <svg className="absolute inset-0 w-full h-full overflow-visible pointer-events-none" preserveAspectRatio="none">
-                         <line x1="0" y1={`${100 - (fixedCostTotal / yMax) * 100}%`} x2="100%" y2={`${100 - (fixedCostTotal / yMax) * 100}%`} stroke="#f59e0b" strokeWidth="2" strokeDasharray="4 4" />
-                         <line x1="0" y1={`${100 - (fixedCostTotal / yMax) * 100}%`} x2="100%" y2={`${100 - ((fixedCostTotal + unitVarCost * xMax) / yMax) * 100}%`} stroke="#ef4444" strokeWidth="2" />
-                         <line x1="0" y1="100%" x2="100%" y2={`${100 - ((weightedSupply * xMax) / yMax) * 100}%`} stroke="#10b981" strokeWidth="2" />
-                         {bepQty > 0 && bepQty <= xMax && (
-                           <circle cx={`${(bepQty / xMax) * 100}%`} cy={`${100 - ((weightedSupply * bepQty) / yMax) * 100}%`} r="5" fill="#fff" className="drop-shadow-[0_0_10px_rgba(255,255,255,0.5)]" />
-                         )}
-                         <line x1={`${(totalSalesTarget / xMax) * 100}%`} y1="0" x2={`${(totalSalesTarget / xMax) * 100}%`} y2="100%" stroke="#fff" strokeWidth="1" strokeDasharray="2 4" opacity="0.3" />
-                         {maxCap > 0 && (
-                           <line x1={`${(maxCap / xMax) * 100}%`} y1="0" x2={`${(maxCap / xMax) * 100}%`} y2="100%" stroke="#ef4444" strokeWidth="1" strokeDasharray="2 2" opacity="0.5" />
-                         )}
-                      </svg>
-
-                      <div className="absolute -bottom-8 w-full flex justify-between text-[10px] text-gray-500 font-black font-mono">
-                          <span>0</span>
-                          <span className="absolute transform -translate-x-1/2" style={{ left: `${(bepQty / xMax) * 100}%` }}>BEP: {formatNumber(bepQty, locale)}</span>
-                          <span className="absolute transform -translate-x-1/2 text-white bg-white/5 px-2 py-0.5 rounded border border-white/10" style={{ left: `${(totalSalesTarget / xMax) * 100}%` }}>TGT: {formatNumber(totalSalesTarget, locale)}</span>
-                          <span>{formatNumber(xMax, locale)}</span>
-                      </div>
-                   </div>
                 </div>
 
                 {/* BOM Control Panels */}
@@ -200,53 +159,139 @@ export default function ProductionCostTab({ state, onStateChange }: Props) {
                              <p className="text-base font-black text-amber-400 font-mono">{formatCurrency(annualDepreciation, currency, locale)}/yr</p>
                           </div>
                           
-                          <div className="pt-4 space-y-4">
+                           <div className="pt-4 space-y-4">
                              <div className="flex items-center justify-between border-b border-white/5 pb-2">
-                               <p className="text-[10px] font-black text-gray-500 uppercase tracking-widest">{t("fixed_bom_items")}</p>
-                               <button onClick={() => updateProduct(p.id, { fixedBOM: [...p.fixedBOM, { id: `fb${Date.now()}`, name: t("setup_cost"), amount: 0 }] })} className="text-[10px] font-black text-amber-500 hover:text-amber-400 uppercase tracking-tight transition-all flex items-center gap-1">
-                                 <Plus size={14} /> {t("add_fixed")}
-                               </button>
+                               <div className="flex flex-col">
+                                 <p className="text-[10px] font-black text-gray-500 uppercase tracking-widest">{t("fixed_bom_items")}</p>
+                                 <p className="text-[8px] text-gray-600 uppercase font-black tracking-tighter">Direct Fixed / Indirect Fixed</p>
+                               </div>
+                               <div className="flex gap-2">
+                                 <button 
+                                   onClick={() => {
+                                     const presets = PRODUCTION_COST_PRESETS.filter(p => p.quadrant.includes('Fixed'));
+                                     updateProduct(p.id, { 
+                                       fixedBOM: [
+                                         ...p.fixedBOM, 
+                                         ...presets.map(pre => ({ id: `fb${Date.now()}-${Math.random()}`, name: pre.name, amount: 0, costQuadrant: pre.quadrant }))
+                                       ] 
+                                     });
+                                   }}
+                                   className="text-[9px] font-black text-gray-500 hover:text-white uppercase border border-white/10 px-2 py-1 rounded-lg transition-all"
+                                 >
+                                    Load Presets
+                                 </button>
+                                 <button onClick={() => updateProduct(p.id, { fixedBOM: [...p.fixedBOM, { id: `fb${Date.now()}`, name: "New Fixed Item", amount: 0, costQuadrant: 'directFixed' }] })} className="text-[10px] font-black text-amber-500 hover:text-amber-400 uppercase tracking-tight transition-all flex items-center gap-1">
+                                   <Plus size={14} /> {t("add_fixed")}
+                                 </button>
+                               </div>
                              </div>
                              <div className="space-y-4">
                                {p.fixedBOM.map(fb => (
-                                 <div key={fb.id} className="flex gap-4 items-center">
-                                   <input className={`${input} flex-1`} value={fb.name} onChange={e => updateProduct(p.id, { fixedBOM: p.fixedBOM.map(x => x.id === fb.id ? { ...x, name: e.target.value } : x) })} />
-                                   <NumericalInput
-                                     value={Math.round(fb.amount * currency.exchangeRate)}
-                                     locale={locale}
-                                     onChange={(val) => updateProduct(p.id, { fixedBOM: p.fixedBOM.map(x => x.id === fb.id ? { ...x, amount: val / currency.exchangeRate } : x) })}
-                                     className="w-44"
-                                   />
-                                   <button onClick={() => updateProduct(p.id, { fixedBOM: p.fixedBOM.filter(x => x.id !== fb.id) })} className="shrink-0 w-10 h-10 flex items-center justify-center rounded-xl text-gray-600 hover:text-red-400 hover:bg-red-500/5 transition-all">
-                                      <Trash2 size={16} />
+                                 <div key={fb.id} className="flex gap-3 items-start bg-white/2 p-4 rounded-2xl border border-white/5 group transition-all hover:bg-white/4">
+                                   <div className="flex-1 space-y-3">
+                                      <div className="flex gap-3">
+                                        <input 
+                                          className="flex-1 bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-[11px] text-white focus:outline-none focus:border-amber-500/50 transition-all font-bold" 
+                                          placeholder="Item Name"
+                                          value={fb.name} 
+                                          onChange={e => updateProduct(p.id, { fixedBOM: p.fixedBOM.map(x => x.id === fb.id ? { ...x, name: e.target.value } : x) })} 
+                                        />
+                                        <select 
+                                          className="bg-white/5 border border-white/10 rounded-xl px-2 py-2 text-[9px] text-gray-400 font-black uppercase tracking-tighter focus:outline-none focus:border-amber-500/50"
+                                          value={fb.costQuadrant || 'directFixed'}
+                                          onChange={e => updateProduct(p.id, { fixedBOM: p.fixedBOM.map(x => x.id === fb.id ? { ...x, costQuadrant: e.target.value as CostQuadrant } : x) })}
+                                        >
+                                          <option value="directFixed">Direct Fixed</option>
+                                          <option value="indirectFixed">Indirect Fixed</option>
+                                          <option value="directVariable">Direct Variable (Fixed Amt)</option>
+                                        </select>
+                                      </div>
+                                      <NumericalInput
+                                        value={Math.round(fb.amount * currency.exchangeRate)}
+                                        locale={locale}
+                                        onChange={(val) => updateProduct(p.id, { fixedBOM: p.fixedBOM.map(x => x.id === fb.id ? { ...x, amount: val / currency.exchangeRate } : x) })}
+                                        className="w-full"
+                                      />
+                                   </div>
+                                   <button onClick={() => updateProduct(p.id, { fixedBOM: p.fixedBOM.filter(x => x.id !== fb.id) })} className="shrink-0 w-8 h-8 flex items-center justify-center rounded-lg text-gray-600 hover:text-red-400 opacity-0 group-hover:opacity-100 transition-all">
+                                      <Trash2 size={14} />
                                    </button>
                                  </div>
                                ))}
                              </div>
-                          </div>
+                           </div>
                        </div>
                     </div>
 
                     <div className="space-y-6">
-                       <h3 className="text-[11px] font-black text-primary uppercase tracking-[0.2em] flex items-center gap-3 border-b border-white/5 pb-4">
-                          <ShoppingCart size={16} /> {t("variable_bom")}
-                       </h3>
+                       <div className="flex items-center justify-between border-b border-white/5 pb-4">
+                           <h3 className="text-[11px] font-black text-primary uppercase tracking-[0.2em] flex items-center gap-3">
+                              <ShoppingCart size={16} /> {t("variable_bom")}
+                           </h3>
+                           <button 
+                             onClick={() => {
+                               const presets = PRODUCTION_COST_PRESETS.filter(p => p.quadrant.includes('Variable'));
+                               updateProduct(p.id, { 
+                                 variableBOM: [
+                                   ...p.variableBOM, 
+                                   ...presets.map(pre => ({ id: `vb${Date.now()}-${Math.random()}`, name: pre.name, unitCost: 0, annualIncreaseRate: 0.03, costQuadrant: pre.quadrant }))
+                                 ] 
+                               });
+                             }}
+                             className="text-[9px] font-black text-gray-500 hover:text-primary uppercase border border-dashed border-white/10 px-2 py-1 rounded-lg transition-all"
+                           >
+                               Load Presets
+                           </button>
+                       </div>
                        <div className="space-y-4">
                           {p.variableBOM.map(v => (
-                            <div key={v.id} className="flex gap-4 items-center">
-                              <input className={`${input} flex-1`} value={v.name} onChange={e => updateProduct(p.id, { variableBOM: p.variableBOM.map(x => x.id === v.id ? { ...x, name: e.target.value } : x) })} />
-                              <NumericalInput
-                                value={Math.round(v.unitCost * currency.exchangeRate)}
-                                locale={locale}
-                                onChange={(val) => updateProduct(p.id, { variableBOM: p.variableBOM.map(x => x.id === v.id ? { ...x, unitCost: val / currency.exchangeRate } : x) })}
-                                className="w-44"
-                              />
-                              <button onClick={() => updateProduct(p.id, { variableBOM: p.variableBOM.filter(x => x.id !== v.id) })} className="shrink-0 w-10 h-10 flex items-center justify-center rounded-xl text-gray-600 hover:text-red-400 hover:bg-red-500/5 transition-all">
-                                 <Trash2 size={16} />
+                            <div key={v.id} className="flex gap-3 items-start bg-white/2 p-4 rounded-2xl border border-white/5 group transition-all hover:bg-white/4">
+                              <div className="flex-1 space-y-3">
+                                 <div className="flex gap-3">
+                                   <input 
+                                     className="flex-1 bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-[11px] text-white focus:outline-none focus:border-primary/50 transition-all font-bold" 
+                                     placeholder="Substance Name"
+                                     value={v.name} 
+                                     onChange={e => updateProduct(p.id, { variableBOM: p.variableBOM.map(x => x.id === v.id ? { ...x, name: e.target.value } : x) })} 
+                                   />
+                                   <select 
+                                     className="bg-white/5 border border-white/10 rounded-xl px-2 py-2 text-[9px] text-gray-400 font-black uppercase tracking-tighter focus:outline-none focus:border-primary/50"
+                                     value={v.costQuadrant || 'directVariable'}
+                                     onChange={e => updateProduct(p.id, { variableBOM: p.variableBOM.map(x => x.id === v.id ? { ...x, costQuadrant: e.target.value as CostQuadrant } : x) })}
+                                   >
+                                     <option value="directVariable">Direct Variable</option>
+                                     <option value="indirectVariable">Indirect Variable</option>
+                                     <option value="directFixed">Direct Fixed (Unit Cost)</option>
+                                   </select>
+                                 </div>
+                                 <div className="grid grid-cols-2 gap-3 mt-2">
+                                   <div>
+                                     <p className="text-[9px] text-gray-500 font-bold mb-1 uppercase">Base Unit Cost</p>
+                                     <NumericalInput
+                                       value={Math.round(v.unitCost * currency.exchangeRate)}
+                                       locale={locale}
+                                       onChange={(val) => updateProduct(p.id, { variableBOM: p.variableBOM.map(x => x.id === v.id ? { ...x, unitCost: val / currency.exchangeRate } : x) })}
+                                       className="w-full"
+                                     />
+                                   </div>
+                                   <div>
+                                     <p className="text-[9px] text-gray-500 font-bold mb-1 uppercase">Inflation % / yr</p>
+                                     <NumericalInput
+                                       value={(v.annualIncreaseRate ?? 0) * 100}
+                                       locale={locale}
+                                       onChange={(val) => updateProduct(p.id, { variableBOM: p.variableBOM.map(x => x.id === v.id ? { ...x, annualIncreaseRate: val / 100 } : x) })}
+                                       className="w-full"
+                                       suffix="%"
+                                     />
+                                   </div>
+                                 </div>
+                              </div>
+                              <button onClick={() => updateProduct(p.id, { variableBOM: p.variableBOM.filter(x => x.id !== v.id) })} className="shrink-0 w-8 h-8 flex items-center justify-center rounded-lg text-gray-600 hover:text-red-400 opacity-0 group-hover:opacity-100 transition-all">
+                                 <Trash2 size={14} />
                               </button>
                             </div>
                           ))}
-                          <button onClick={() => updateProduct(p.id, { variableBOM: [...p.variableBOM, { id: `vb${Date.now()}`, name: t("new_material"), unitCost: 0 }] })} className="w-full h-12 rounded-xl border border-dashed border-white/10 text-[10px] font-black text-gray-500 uppercase tracking-widest hover:border-primary/50 hover:text-primary transition-all flex items-center justify-center gap-2">
+                          <button onClick={() => updateProduct(p.id, { variableBOM: [...p.variableBOM, { id: `vb${Date.now()}`, name: "New Substance", unitCost: 0, annualIncreaseRate: 0.03, costQuadrant: 'directVariable' }] })} className="w-full h-12 rounded-xl border border-dashed border-white/10 text-[10px] font-black text-gray-500 uppercase tracking-widest hover:border-primary/50 hover:text-primary transition-all flex items-center justify-center gap-2">
                              <Plus size={14} /> {t("add_item")}
                           </button>
                        </div>

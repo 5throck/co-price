@@ -36,10 +36,16 @@
 
 ### 3.2. 시뮬레이션 흐름 (Simulation Flow)
 1.  **상태 관리:** 글로벌 `SimulationState`(제품, 인건비, 비용 등)가 React `useState`를 통해 관리됩니다.
-2.  **PLM 필터링 (Lifecycle Audit):** 엔진 실행 전, 각 연도별 제품의 활성 상태(`activeYears`)를 검증합니다.
-3.  **엔진:** `src/lib/simulation.ts`의 `simulate(state)` 함수가 활성 제품의 매출/변동비를 계산하고, 비활성 제품의 경우 고정비(감가상각)만 추출하여 장기 프로젝션을 수행합니다.
-4.  **시각화:** 메모이제이션된 시뮬레이션 결과가 `Chart.js`로 전달되어 시각화되며, `SimulationDashboard`의 표 형식으로 표시됩니다.
-5.  **영속성:** 프로젝트 메타데이터 및 시뮬레이션 설정은 API 라우트(`/api/projects`)를 통해 SQLite DB에 저장됩니다.
+2.  **PLM 필터링 (Lifecycle Audit):** 엔진 실행 전, 각 연도별 제품의 활성 상태(`launchYear`, `discontinueYear`)를 검증합니다.
+3.  **가격 엔진 (Cost-Plus & Supply Strategy):** 
+    - **단위 원가(Unit Cost):** BOM, 감가상각, 제조 인건비/경비를 물량 비중에 따라 안분하여 산출합니다.
+    - **MSRP:** 단위 원가에 전략적 배수(Multiplier)를 적용하여 자동 산출합니다.
+    - **공급가격(Supply Price):** MSRP에 채널별 공급가율(Supply Rate)을 적용한 후, 전략적 보정(비율 또는 금액)을 거쳐 최종 확정합니다.
+4.  **시뮬레이션 루프:** `src/lib/simulation.ts`의 `simulate(state)` 함수가 매월/매년 데이터 프로젝션을 수행합니다.
+    - **매출(Revenue):** 채널별 최종 공급가격 × 배정 물량의 합계로 산정합니다.
+    - **수수료(Commission):** 최종 공급가격 기준 채널 수수료율을 적용하여 산출합니다.
+    - **고정비:** 투자 자산의 감가상각 및 관리 인건비를 기간별로 반영합니다.
+5.  **시각화 및 영속성:** 메모이제이션된 결과가 `Chart.js` 및 `SimulationDashboard`에 표시되며, API 라우트(`/api/projects`)를 통해 SQLite DB에 저장됩니다.
 
 ---
 

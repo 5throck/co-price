@@ -6,8 +6,7 @@
 // Exchange Rate (KRW/USD): 1,400.0
 // ============================================================
 
-import { SimulationState, ChannelConfig, ProductInfo, LaborItem, CostItem, BusinessRule } from './types';
-import INITIAL_RULES from './engine/rules.json';
+import { SimulationState, ChannelConfig, ProductInfo, LaborItem, CostItem, SimulationConfig } from './types';
 
 const KRW_USD = 1400;
 
@@ -44,21 +43,18 @@ export const ACME_PRODUCTS: ProductInfo[] = [
     name: 'Classic Tee',
     msrp: 125000 / KRW_USD,
     fixedBOM: [
-      { id: 'fb-a1', name: 'Pattern & Cutting Dies', amount: 2000000 / KRW_USD },
+      { id: 'fb-a1', name: 'Pattern & Cutting Dies', amount: 2000000 / KRW_USD, costQuadrant: 'directFixed' },
     ],
     variableBOM: [
-      { id: 'vb-a1', name: 'Fabric', unitCost: 38000 / KRW_USD },
-      { id: 'vb-a2', name: 'Trim & Label', unitCost: 5000 / KRW_USD },
-      { id: 'vb-a3', name: 'Packaging', unitCost: 2500 / KRW_USD },
-      { id: 'vb-a4', name: 'QC & Logistics (Unit)', unitCost: 17000 / KRW_USD },
+      { id: 'vb-a1', name: 'Fabric', unitCost: 38000 / KRW_USD, annualIncreaseRate: 0.03, costQuadrant: 'directVariable' },
+      { id: 'vb-a2', name: 'Trim & Label', unitCost: 5000 / KRW_USD, annualIncreaseRate: 0.02, costQuadrant: 'directVariable' },
+      { id: 'vb-b3', name: 'Packaging', unitCost: 2500 / KRW_USD, annualIncreaseRate: 0.01, costQuadrant: 'indirectVariable' },
+      { id: 'vb-a4', name: 'QC & Logistics (Unit)', unitCost: 17000 / KRW_USD, annualIncreaseRate: 0.04, costQuadrant: 'directVariable' },
     ],
     yearlyTargetQty: 1600,
-    volumeGrowth: {
-      mode: 'annual_rate',
-      annualGrowthRate: 0.8,
-    },
+    volumeGrowth: { mode: 'annual_rate', annualGrowthRate: 0.8 },
     seasonalityPreset: 'fashion',
-    customSeasonality: [1,1,1,1,1,1,1,1,1,1,1,1],
+    customSeasonality: Array(12).fill(1),
     useGlobalChannels: true,
     investment: 50000000 / KRW_USD,
     depreciationYears: 5,
@@ -71,21 +67,18 @@ export const ACME_PRODUCTS: ProductInfo[] = [
     name: 'Premium Hoodie',
     msrp: 116000 / KRW_USD,
     fixedBOM: [
-      { id: 'fb-b1', name: 'Mold & Sample Cost', amount: 1500000 / KRW_USD },
+      { id: 'fb-b1', name: 'Mold & Sample Cost', amount: 1500000 / KRW_USD, costQuadrant: 'directFixed' },
     ],
     variableBOM: [
-      { id: 'vb-b1', name: 'Fabric (Fleece)', unitCost: 42000 / KRW_USD },
-      { id: 'vb-b2', name: 'Trim & Zipper', unitCost: 6000 / KRW_USD },
-      { id: 'vb-b3', name: 'Packaging', unitCost: 3000 / KRW_USD },
-      { id: 'vb-b4', name: 'QC & Logistics (Unit)', unitCost: 7000 / KRW_USD },
+      { id: 'vb-b1', name: 'Fabric (Fleece)', unitCost: 42000 / KRW_USD, annualIncreaseRate: 0.03, costQuadrant: 'directVariable' },
+      { id: 'vb-b2', name: 'Trim & Zipper', unitCost: 6000 / KRW_USD, annualIncreaseRate: 0.02, costQuadrant: 'directVariable' },
+      { id: 'vb-b3', name: 'Packaging', unitCost: 3000 / KRW_USD, annualIncreaseRate: 0.01, costQuadrant: 'indirectVariable' },
+      { id: 'vb-b4', name: 'QC & Logistics (Unit)', unitCost: 7000 / KRW_USD, annualIncreaseRate: 0.04, costQuadrant: 'directVariable' },
     ],
     yearlyTargetQty: 2383,
-    volumeGrowth: {
-      mode: 'annual_rate',
-      annualGrowthRate: 0.6,
-    },
+    volumeGrowth: { mode: 'annual_rate', annualGrowthRate: 0.6 },
     seasonalityPreset: 'fashion',
-    customSeasonality: [1,1,1,1,1,1,1,1,1,1,1,1],
+    customSeasonality: Array(12).fill(1),
     useGlobalChannels: true,
     investment: 30000000 / KRW_USD,
     depreciationYears: 5,
@@ -98,21 +91,18 @@ export const ACME_PRODUCTS: ProductInfo[] = [
     name: 'Cargo Pants',
     msrp: 109000 / KRW_USD,
     fixedBOM: [
-      { id: 'fb-c1', name: 'Pattern Tools', amount: 1000000 / KRW_USD },
+      { id: 'fb-c1', name: 'Pattern Tools', amount: 1000000 / KRW_USD, costQuadrant: 'directFixed' },
     ],
     variableBOM: [
-      { id: 'vb-c1', name: 'Denim Fabric', unitCost: 36000 / KRW_USD },
-      { id: 'vb-c2', name: 'Hardware (Zippers/Buttons)', unitCost: 8000 / KRW_USD },
-      { id: 'vb-c3', name: 'Packaging', unitCost: 2500 / KRW_USD },
-      { id: 'vb-c4', name: 'QC & Logistics (Unit)', unitCost: 8000 / KRW_USD },
+      { id: 'vb-c1', name: 'Denim Fabric', unitCost: 36000 / KRW_USD, annualIncreaseRate: 0.03, costQuadrant: 'directVariable' },
+      { id: 'vb-c2', name: 'Hardware (Zippers/Buttons)', unitCost: 8000 / KRW_USD, annualIncreaseRate: 0.02, costQuadrant: 'directVariable' },
+      { id: 'vb-c3', name: 'Packaging', unitCost: 2500 / KRW_USD, annualIncreaseRate: 0.01, costQuadrant: 'indirectVariable' },
+      { id: 'vb-c4', name: 'QC & Logistics (Unit)', unitCost: 8000 / KRW_USD, annualIncreaseRate: 0.04, costQuadrant: 'directVariable' },
     ],
     yearlyTargetQty: 3974,
-    volumeGrowth: {
-      mode: 'annual_rate',
-      annualGrowthRate: 0.5,
-    },
+    volumeGrowth: { mode: 'annual_rate', annualGrowthRate: 0.5 },
     seasonalityPreset: 'fashion',
-    customSeasonality: [1,1,1,1,1,1,1,1,1,1,1,1],
+    customSeasonality: Array(12).fill(1),
     useGlobalChannels: true,
     investment: 20000000 / KRW_USD,
     depreciationYears: 5,
@@ -134,6 +124,7 @@ export const ACME_LABOR: LaborItem[] = [
     severanceRatio: 8.5,
     annualIncreaseRate: 3,
     headcountByYear: { 1: 1, 2: 2, 3: 2, 4: 2, 5: 3 },
+    costQuadrant: 'indirectFixed',
   },
   {
     id: 'labor-sales',
@@ -146,6 +137,7 @@ export const ACME_LABOR: LaborItem[] = [
     severanceRatio: 8.5,
     annualIncreaseRate: 3,
     headcountByYear: { 1: 4, 2: 7, 3: 12, 4: 15, 5: 20 },
+    costQuadrant: 'indirectFixed',
   },
   {
     id: 'labor-admin',
@@ -158,6 +150,7 @@ export const ACME_LABOR: LaborItem[] = [
     severanceRatio: 8.5,
     annualIncreaseRate: 3,
     headcountByYear: { 1: 1, 2: 2, 3: 3, 4: 4, 5: 5 },
+    costQuadrant: 'indirectFixed',
   },
 ];
 
@@ -168,8 +161,9 @@ export const ACME_EXPENSES: CostItem[] = [
     category: 'channel_commission',
     isVariable: true,
     linkedChannelId: 'dept',
-    monthlyDistribution: [1,1,1,1,1,1,1,1,1,1,1,1],
+    monthlyDistribution: Array(12).fill(1),
     monthlyAmounts: [],
+    costQuadrant: 'directVariable',
   },
   {
     id: 'exp-comm-online',
@@ -177,8 +171,9 @@ export const ACME_EXPENSES: CostItem[] = [
     category: 'channel_commission',
     isVariable: true,
     linkedChannelId: 'online',
-    monthlyDistribution: [1,1,1,1,1,1,1,1,1,1,1,1],
+    monthlyDistribution: Array(12).fill(1),
     monthlyAmounts: [],
+    costQuadrant: 'directVariable',
   },
   {
     id: 'exp-comm-d2c',
@@ -186,8 +181,9 @@ export const ACME_EXPENSES: CostItem[] = [
     category: 'channel_commission',
     isVariable: true,
     linkedChannelId: 'd2c',
-    monthlyDistribution: [1,1,1,1,1,1,1,1,1,1,1,1],
+    monthlyDistribution: Array(12).fill(1),
     monthlyAmounts: [],
+    costQuadrant: 'directVariable',
   },
   {
     id: 'exp-delivery',
@@ -195,8 +191,9 @@ export const ACME_EXPENSES: CostItem[] = [
     category: 'variable_sga',
     isVariable: true,
     variableRatio: 0.5,
-    monthlyDistribution: [1,1,1,1,1,1,1,1,1,1,1,1],
+    monthlyDistribution: Array(12).fill(1),
     monthlyAmounts: [],
+    costQuadrant: 'indirectVariable',
   },
   {
     id: 'exp-entertainment',
@@ -204,8 +201,9 @@ export const ACME_EXPENSES: CostItem[] = [
     category: 'variable_sga',
     isVariable: true,
     variableRatio: 0.5,
-    monthlyDistribution: [1,1,1,1,1,1,1,1,1,1,1,1],
+    monthlyDistribution: Array(12).fill(1),
     monthlyAmounts: [],
+    costQuadrant: 'indirectVariable',
   },
   {
     id: 'exp-rent',
@@ -213,8 +211,9 @@ export const ACME_EXPENSES: CostItem[] = [
     category: 'fixed_sga',
     isVariable: false,
     yearlyAmount: 28800000 / KRW_USD,
-    monthlyDistribution: [1,1,1,1,1,1,1,1,1,1,1,1],
+    monthlyDistribution: Array(12).fill(1),
     monthlyAmounts: [],
+    costQuadrant: 'indirectFixed',
   },
   {
     id: 'exp-advertising',
@@ -222,8 +221,9 @@ export const ACME_EXPENSES: CostItem[] = [
     category: 'advertising',
     isVariable: false,
     yearlyAmount: 36000000 / KRW_USD,
-    monthlyDistribution: [1,1,1,1,1,1,1,1,1,1,1,1],
+    monthlyDistribution: Array(12).fill(1),
     monthlyAmounts: [],
+    costQuadrant: 'indirectFixed',
   },
   {
     id: 'exp-telecom',
@@ -231,8 +231,9 @@ export const ACME_EXPENSES: CostItem[] = [
     category: 'fixed_sga',
     isVariable: false,
     yearlyAmount: 3840000 / KRW_USD,
-    monthlyDistribution: [1,1,1,1,1,1,1,1,1,1,1,1],
+    monthlyDistribution: Array(12).fill(1),
     monthlyAmounts: [],
+    costQuadrant: 'indirectFixed',
   },
   {
     id: 'exp-vehicle',
@@ -240,8 +241,9 @@ export const ACME_EXPENSES: CostItem[] = [
     category: 'fixed_sga',
     isVariable: false,
     yearlyAmount: 28800000 / KRW_USD,
-    monthlyDistribution: [1,1,1,1,1,1,1,1,1,1,1,1],
+    monthlyDistribution: Array(12).fill(1),
     monthlyAmounts: [],
+    costQuadrant: 'indirectFixed',
   },
   {
     id: 'exp-education',
@@ -249,8 +251,9 @@ export const ACME_EXPENSES: CostItem[] = [
     category: 'fixed_sga',
     isVariable: false,
     yearlyAmount: 2880000 / KRW_USD,
-    monthlyDistribution: [1,1,1,1,1,1,1,1,1,1,1,1],
+    monthlyDistribution: Array(12).fill(1),
     monthlyAmounts: [],
+    costQuadrant: 'indirectFixed',
   },
   {
     id: 'exp-misc',
@@ -258,22 +261,40 @@ export const ACME_EXPENSES: CostItem[] = [
     category: 'fixed_sga',
     isVariable: false,
     yearlyAmount: 1920000 / KRW_USD,
-    monthlyDistribution: [1,1,1,1,1,1,1,1,1,1,1,1],
+    monthlyDistribution: Array(12).fill(1),
     monthlyAmounts: [],
+    costQuadrant: 'indirectFixed',
   },
 ];
 
-export const ACME_SIMULATION_CONFIG = {
+export const ACME_SIMULATION_CONFIG: SimulationConfig = {
   channels: ACME_SAMPLE_CHANNELS,
   volumeGrowthMode: 'annual_rate' as const,
   defaultAnnualGrowthRate: 0.5, 
   seasonalityPreset: 'fashion' as const,
-  customSeasonality: [1,1,1,1,1,1,1,1,1,1,1,1],
+  customSeasonality: Array(12).fill(1),
   simulationPeriodYears: 5,
+  targetMultiplier: 5.0,
   capitalStock: 1000000,
   arDays: 30,
   inventoryDays: 45,
   apDays: 30,
+  globalInflationRate: 0.03,
+  defaultBenefitsRatio: 9.5,
+  defaultSeveranceRatio: 8.5,
+  laborScaling: {
+    enabled: true,
+    rules: {
+      Sales: { initialCount: 1, triggerType: 'revenue', triggerThreshold: 500000000 / KRW_USD, leaderSpan: 5, hiringLag: 2 },
+      Mfg: { initialCount: 1, triggerType: 'volume', triggerThreshold: 2000, leaderSpan: 5, hiringLag: 2 },
+      Admin: { initialCount: 1, triggerType: 'fixed', triggerThreshold: 0, leaderSpan: 10, hiringLag: 0 },
+    },
+    salaryMatrix: {
+      Sales: { CEO: 100000000 / KRW_USD, Leader: 60000000 / KRW_USD, Member: 36000000 / KRW_USD },
+      Mfg: { CEO: 100000000 / KRW_USD, Leader: 55000000 / KRW_USD, Member: 32000000 / KRW_USD },
+      Admin: { CEO: 100000000 / KRW_USD, Leader: 55000000 / KRW_USD, Member: 34000000 / KRW_USD },
+    }
+  }
 };
 
 export function getAcmeSampleState(): Omit<SimulationState, 'project' | 'locale' | 'currency'> {
@@ -282,7 +303,6 @@ export function getAcmeSampleState(): Omit<SimulationState, 'project' | 'locale'
     products: ACME_PRODUCTS,
     labor: ACME_LABOR,
     expenses: ACME_EXPENSES,
-    rules: INITIAL_RULES as BusinessRule[],
     region: 'KR',
   };
 }
