@@ -109,11 +109,31 @@ export function getChannelMonthlyQty(
 }
 
 export function getChannelMSRP(product: ProductInfo, channel: ChannelConfig, year: number): number {
-  if (product.multiYearPlan?.[year]?.channelMSRP) {
-    const override = product.multiYearPlan[year].channelMSRP[channel.id];
+  const baseMSRP = product.msrp;
+  
+  // 1. Calculate Reference Price (Priority: Manual Override > Seed based auto-expansion)
+  let referencePrice = baseMSRP;
+  const plan = product.multiYearPlan?.[year];
+  
+  if (plan?.referencePriceOverride !== undefined) {
+    referencePrice = plan.referencePriceOverride;
+  } else if (product.annualPriceGrowthRate) {
+    referencePrice = baseMSRP * Math.pow(1 + product.annualPriceGrowthRate, year - 1);
+  }
+
+  // 2. Check for Absolute Override (Highest Priority for specific channel)
+  if (plan?.channelMSRP) {
+    const override = plan.channelMSRP[channel.id];
     if (override !== undefined) return override;
   }
-  return product.msrp;
+
+  // 3. Check for Adjustment Ratio (Relative to the determined Reference Price)
+  if (plan?.channelPriceRatio) {
+    const ratio = plan.channelPriceRatio[channel.id];
+    if (ratio !== undefined) return referencePrice * ratio;
+  }
+  
+  return referencePrice;
 }
 
 export function getWeightedSupplyPrice(msrp: number, channels: ChannelConfig[]): number {
@@ -217,13 +237,60 @@ export async function getMonthlyLaborCost(
 }
 
 // ----------------------------------------------------------------
+// Fiscal & Tax Helpers (Legal Standards)
+// ----------------------------------------------------------------
+
+/**
+ * Calculates Corporate Income Tax based on KR Legal Brackets (2024-2026)
+ * @param ebt Earnings Before Tax (Annualized or Monthly-based annual projection)
+ */
+export function calculateTaxKR(ebt: number): number {
+  if (ebt <= 0) return 0;
+  
+  // Annual brackets (KRW)
+  // 1. Up to 200M: 9%
+  // 2. 200M to 20B: 19%
+  // 3. 20B to 300B: 21%
+  // 4. Above 300B: 24%
+  // Note: Values in simulation are in USD. We multiply by 1400 for bracket check.
+  const krwEbt = ebt * 1400;
+  let annualTax = 0;
+
+  if (krwEbt <= 200000000) {
+    annualTax = krwEbt * 0.09;
+  } else if (krwEbt <= 20000000000) {
+    annualTax = (200000000 * 0.09) + (krwEbt - 200000000) * 0.19;
+  } else if (krwEbt <= 300000000000) {
+    annualTax = (200000000 * 0.09) + (19800000000 * 0.19) + (krwEbt - 20000000000) * 0.21;
+  } else {
+    annualTax = (200000000 * 0.09) + (19800000000 * 0.19) + (280000000000 * 0.21) + (krwEbt - 300000000000) * 0.24;
+  }
+
+  // Add 10% Local Income Tax
+  annualTax = annualTax * 1.1;
+
+  return (annualTax / 1400); // Back to USD
+}
+
+// ----------------------------------------------------------------
 // Main Simulation Function
 // ----------------------------------------------------------------
 
 export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
-  const { products, labor, expenses, config, rules, region } = state;
+  const { products, labor, expenses, config, rules } = state;
+  const region = state.region || 'GLOBAL'; // Ensure region is never undefined
   const results: MonthlyData[] = [];
   const years = config.simulationPeriodYears || 5;
+
+  // --- Initial Balance Sheet State ---
+  let cumulativeCash = config.capitalStock || 0;
+  let cumulativeNetIncome = 0;
+  let cumulativeCapex = products.reduce((acc, p) => acc + p.investment, 0);
+  let cumulativeDepreciation = 0;
+  
+  let prevAR = 0;
+  let prevInventory = 0;
+  let prevAP = 0;
 
   // Pre-calculate labor costs for each year to avoid await in month loop
   const yearsArray = Array.from({ length: years }, (_, i) => i + 1);
@@ -252,8 +319,8 @@ export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
       let totalQty = 0;
       const channelRevenue: Record<string, number> = {};
 
-      products.forEach((p) => {
-        const isActive = !p.activeYears || p.activeYears.includes(year);
+      for (const p of products) {
+        const isActive = year >= p.launchYear && year <= p.discontinueYear;
         const activeChannels = p.useGlobalChannels ? config.channels : (p.channels ?? config.channels);
         const effectiveChannels = activeChannels.filter(c => c.enabled);
 
@@ -264,12 +331,43 @@ export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
         }
 
         if (isActive) {
-          effectiveChannels.forEach(c => {
+          const totalQtyForProduct = getYearlyQty(p, year);
+          
+          for (const c of effectiveChannels) {
             const qty = getChannelMonthlyQty(p, c, year, monthIdx);
             const msrp = getChannelMSRP(p, c, year);
             
-            const rev = qty * msrp * c.supplyRate;
-            const msrpRev = qty * msrp;
+            // --- 1.1 Dynamic Rule Evaluation ---
+              const factContext = {
+                fact: 'revenue_calc',
+                region, // Added missing region fact
+                productName: p.name,
+                channelName: c.name,
+                total_quantity: totalQtyForProduct,
+              channel_mix: (p.multiYearPlan?.[year]?.channelMix?.[c.id]) ?? c.mixRatio,
+              quantity: qty,
+              msrp: msrp,
+              supply_rate: c.supplyRate,
+              year,
+              month: monthIdx + 1
+            };
+
+            const ruleParams = await runRules(state.rules, factContext);
+            
+            // --- 1.2 Valuation Logic ---
+            let msrpRev: number;
+            if (ruleParams.marketFormula) {
+              msrpRev = Evaluator.run(ruleParams.marketFormula, factContext);
+            } else {
+              msrpRev = qty * msrp;
+            }
+
+            let rev: number;
+            if (ruleParams.revenueFormula) {
+              rev = Evaluator.run(ruleParams.revenueFormula, factContext);
+            } else {
+              rev = qty * msrp * c.supplyRate;
+            }
             
             totalRevenue += rev;
             totalMsrpRevenue += msrpRev;
@@ -278,11 +376,11 @@ export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
 
             const varBom = p.variableBOM.reduce((acc, vb) => acc + vb.unitCost, 0) * qty;
             totalCogsMaterialVariable += varBom;
-          });
+          }
         }
 
         totalCogsMaterialFixed += monthlyFixedBom;
-      });
+      }
 
       // ---- 2. SGA Calculation ----
       let sgaFixed = 0;
@@ -290,12 +388,28 @@ export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
       let sgaChannelCommission = 0;
       let sgaMfgOverhead = 0;
 
-      expenses.forEach(ex => {
+      for (const ex of expenses) {
+        // --- 2.1 Dynamic Rule Evaluation for Expenses ---
+        const exContext = {
+          fact: 'expense_calc',
+          region,
+          category: ex.category || 'fixed_sga',
+          name: ex.name,
+          variableRatio: ex.variableRatio,
+          isVariable: ex.isVariable,
+          year,
+          month: monthIdx + 1,
+          totalRevenue
+        };
+        const exParams = await runRules(rules, exContext);
+        
+        const effectiveVariableRatio = exParams.variableRatio !== undefined ? exParams.variableRatio : (ex.variableRatio || 0);
+
         if (ex.category === 'channel_commission') {
            const rev = channelRevenue[ex.linkedChannelId || ''] || 0;
-           sgaChannelCommission += rev * (ex.variableRatio || 0);
+           sgaChannelCommission += rev * effectiveVariableRatio;
         } else if (ex.isVariable) {
-           sgaVariable += totalRevenue * (ex.variableRatio || 0);
+           sgaVariable += totalRevenue * effectiveVariableRatio;
         } else {
            // Manual Year Override for Fixed Cost
            const yearlyAmount = ex.amountByYear?.[year] ?? (ex.yearlyAmount || 0);
@@ -304,14 +418,64 @@ export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
            if (ex.category === 'mfg_overhead') sgaMfgOverhead += monthly;
            else sgaFixed += monthly;
         }
-      });
+      }
 
       // ---- 3. Aggregate P&L ----
-      const totalCost = totalCogsMaterialFixed + totalCogsMaterialVariable + laborYear.cogsLabor + sgaMfgOverhead +
-                        laborYear.sgaLabor + sgaFixed + sgaVariable + sgaChannelCommission;
+      const totalCogs = totalCogsMaterialFixed + totalCogsMaterialVariable + laborYear.cogsLabor + sgaMfgOverhead;
+      const totalSga = laborYear.sgaLabor + sgaFixed + sgaVariable + sgaChannelCommission;
+      const totalCost = totalCogs + totalSga;
       
-      const grossProfit = totalRevenue - (totalCogsMaterialFixed + totalCogsMaterialVariable + laborYear.cogsLabor + sgaMfgOverhead);
-      const operatingProfit = totalRevenue - totalCost;
+      const variableCogs = totalCogsMaterialVariable;
+      const fixedCogs = totalCogsMaterialFixed + laborYear.cogsLabor + sgaMfgOverhead;
+
+      const grossProfit = totalRevenue - totalCogs;
+      const ebitda = totalRevenue - (totalCogsMaterialVariable + laborYear.cogsLabor + sgaMfgOverhead + totalSga);
+      const operatingProfit = totalRevenue - totalCost; // EBIT
+      
+      // Basic Tax Logic (Projected Annual EBT)
+      const taxExpense = operatingProfit > 0 ? calculateTaxKR(operatingProfit * 12) / 12 : 0;
+      const netIncome = operatingProfit - taxExpense;
+
+      // ---- 4. Working Capital & Balance Sheet ----
+      const arDays = config.arDays || 30;
+      const invDays = config.inventoryDays || 45;
+      const apDays = config.apDays || 30;
+
+      const currentAR = (totalRevenue * arDays) / 30;
+      const currentInventory = (totalCogs * invDays) / 30;
+      const currentAP = (totalCost * apDays) / 30;
+
+      const deltaAR = currentAR - prevAR;
+      const deltaInv = currentInventory - prevInventory;
+      const deltaAP = currentAP - prevAP;
+      
+      const changeInWC = deltaAR + deltaInv - deltaAP;
+      
+      // Capex & Depr updates
+      let monthlyCapex = 0;
+      if (year === 1 && monthIdx === 0) monthlyCapex = cumulativeCapex;
+      
+      const monthlyDepr = totalCogsMaterialFixed;
+      cumulativeDepreciation += monthlyDepr;
+      
+      // Cash Flow Steps
+      const cfo = netIncome + monthlyDepr - changeInWC;
+      const cfi = -monthlyCapex;
+      const cff = 0; // Financing not modeled yet
+      const netCashFlow = cfo + cfi + cff;
+
+      cumulativeCash += netCashFlow;
+      cumulativeNetIncome += netIncome;
+      
+      // BS Snapshot
+      const netFixedAssets = cumulativeCapex - cumulativeDepreciation;
+      const totalAssets = cumulativeCash + currentAR + currentInventory + netFixedAssets;
+      const totalEquity = (config.capitalStock || 0) + cumulativeNetIncome;
+      
+      // Update prev values for next month
+      prevAR = currentAR;
+      prevInventory = currentInventory;
+      prevAP = currentAP;
 
       results.push({
         month: monthNumber,
@@ -324,18 +488,43 @@ export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
         cogsMaterialVariable: totalCogsMaterialVariable,
         cogsLabor: laborYear.cogsLabor,
         cogsOverhead: sgaMfgOverhead,
+        variableCogs,
+        fixedCogs,
         sgaLabor: laborYear.sgaLabor,
         sgaFixed,
         sgaVariable,
         sgaChannelCommission,
         totalCost,
+        ebitda,
         grossProfit,
         operatingProfit,
+        taxExpense,
+        netIncome,
         margin: totalRevenue > 0 ? (operatingProfit / totalRevenue) : 0,
         grossMargin: totalRevenue > 0 ? (grossProfit / totalRevenue) : 0,
+        netMargin: totalRevenue > 0 ? (netIncome / totalRevenue) : 0,
+        
+        // BS
+        cash: cumulativeCash,
+        accountsReceivable: currentAR,
+        inventory: currentInventory,
+        netFixedAssets,
+        accountsPayable: currentAP,
+        totalAssets,
+        totalLiabilities: currentAP,
+        capitalStock: config.capitalStock || 0,
+        retainedEarnings: cumulativeNetIncome,
+        totalEquity,
+
+        // CF
+        cfo,
+        cfi,
+        cff,
+        netCashFlow,
+
         contributionMargin: totalRevenue - (totalCogsMaterialVariable + sgaVariable + sgaChannelCommission),
         contributionMarginRatio: totalRevenue > 0 ? (totalRevenue - (totalCogsMaterialVariable + sgaVariable + sgaChannelCommission)) / totalRevenue : 0,
-        roas: 0, // Placeholder for ad calculation
+        roas: 0,
         channelRevenue
       });
     }

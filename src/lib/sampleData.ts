@@ -63,6 +63,8 @@ export const ACME_PRODUCTS: ProductInfo[] = [
     investment: 50000000 / KRW_USD,
     depreciationYears: 5,
     maxCapacity: 20000,
+    launchYear: 1,
+    discontinueYear: 5,
   },
   {
     id: 'acme-product-b',
@@ -88,6 +90,8 @@ export const ACME_PRODUCTS: ProductInfo[] = [
     investment: 30000000 / KRW_USD,
     depreciationYears: 5,
     maxCapacity: 15000,
+    launchYear: 1,
+    discontinueYear: 5,
   },
   {
     id: 'acme-product-c',
@@ -113,6 +117,8 @@ export const ACME_PRODUCTS: ProductInfo[] = [
     investment: 20000000 / KRW_USD,
     depreciationYears: 5,
     maxCapacity: 30000,
+    launchYear: 1,
+    discontinueYear: 5,
   },
 ];
 
@@ -264,6 +270,10 @@ export const ACME_SIMULATION_CONFIG = {
   seasonalityPreset: 'fashion' as const,
   customSeasonality: [1,1,1,1,1,1,1,1,1,1,1,1],
   simulationPeriodYears: 5,
+  capitalStock: 1000000,
+  arDays: 30,
+  inventoryDays: 45,
+  apDays: 30,
 };
 
 export function getAcmeSampleState(): Omit<SimulationState, 'project' | 'locale' | 'currency'> {

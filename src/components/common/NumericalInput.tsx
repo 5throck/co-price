@@ -1,0 +1,101 @@
+"use client";
+
+import React, { useState, useEffect, useCallback } from 'react';
+import { formatNumber, parseLocaleNumber } from '@/lib/i18n/currency';
+import { Locale } from '@/lib/i18n/I18nContext';
+
+interface NumericalInputProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'onChange'> {
+  value: number;
+  locale: Locale;
+  onChange: (value: number) => void;
+  decimals?: number;
+  suffix?: string;
+  icon?: React.ReactNode;
+}
+
+/**
+ * A premium numerical input component that handles real-time comma formatting
+ * based on the user's locale. It uses 'text' type to avoid browser spin buttons
+ * and provides a refined financial tool experience.
+ */
+export default function NumericalInput({
+  value,
+  locale,
+  onChange,
+  decimals = 0,
+  suffix,
+  icon,
+  className = "",
+  ...props
+}: NumericalInputProps) {
+  const [displayValue, setDisplayValue] = useState("");
+  const [isFocused, setIsFocused] = useState(false);
+
+  // Sync display value when external value changes (unless focused)
+  useEffect(() => {
+    if (!isFocused) {
+      setDisplayValue(formatNumber(value, locale, decimals));
+    }
+  }, [value, locale, decimals, isFocused]);
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const raw = e.target.value;
+    
+    // Allow only numbers, commas, periods, and minus sign
+    if (/[^0-9,.\-]/.test(raw) && raw !== "") return;
+
+    // Update display immediately for better typing experience
+    setDisplayValue(raw);
+
+    // Parse and notify parent
+    const parsed = parseLocaleNumber(raw, locale);
+    if (!isNaN(parsed)) {
+      onChange(parsed);
+    }
+  };
+
+  const handleBlur = () => {
+    setIsFocused(false);
+    // Format on blur to ensure clean state
+    setDisplayValue(formatNumber(value, locale, decimals));
+  };
+
+  const handleFocus = (e: React.FocusEvent<HTMLInputElement>) => {
+    setIsFocused(true);
+    // Select all text on focus for quick overwrite
+    e.target.select();
+  };
+
+  return (
+    <div className={`relative flex items-center w-full group ${className}`}>
+      {icon && (
+        <div className="absolute left-4 text-gray-500 group-focus-within:text-blue-500 transition-colors">
+          {icon}
+        </div>
+      )}
+      <input
+        {...props}
+        type="text"
+        inputMode="decimal"
+        value={displayValue}
+        onChange={handleChange}
+        onFocus={handleFocus}
+        onBlur={handleBlur}
+        className={`
+          w-full bg-white/5 border border-white/10 rounded-xl py-3 px-4
+          text-white font-mono text-sm tracking-tight
+          focus:outline-none focus:border-blue-500/50 focus:bg-blue-500/5
+          transition-all duration-300
+          ${icon ? 'pl-11' : ''}
+          ${suffix ? 'pr-12' : ''}
+          placeholder:text-white/10
+        `}
+      />
+      {suffix && (
+        <span className="absolute right-4 text-[10px] font-black uppercase tracking-widest text-gray-600 pointer-events-none">
+          {suffix}
+        </span>
+      )}
+    </div>
+  );
+}

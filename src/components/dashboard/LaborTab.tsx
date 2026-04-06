@@ -1,10 +1,12 @@
 "use client";
 import React, { useState, useCallback } from "react";
-import { PlusCircle, Trash2, Users, TrendingUp, RotateCcw, AlertCircle, CheckCircle2, ChevronRight, FileJson } from "lucide-react";
+import { PlusCircle, Trash2, Users, TrendingUp, RotateCcw, AlertCircle, CheckCircle2, ChevronRight, FileJson, Minus, Plus } from "lucide-react";
 import { SimulationState, LaborItem } from "@/lib/types";
 import { formatCurrency, formatNumber, formatPercent } from "@/lib/i18n/currency";
 import { calculateLaborCostSync } from "@/lib/simulation";
 import { INITIAL_LABOR_TEMPLATES } from "@/lib/constants/templates";
+import { useI18n } from "@/lib/i18n/I18nContext";
+import NumericalInput from "@/components/common/NumericalInput";
 
 interface Props { state: SimulationState; onStateChange: (s: SimulationState) => void; }
 
@@ -12,6 +14,7 @@ const CATEGORIES: LaborItem["category"][] = ["Sales", "Admin", "Exec", "Mfg"];
 
 export default function LaborTab({ state, onStateChange }: Props) {
   const { currency, locale, labor } = state;
+  const { t } = useI18n();
   const [selectedYear, setSelectedYear] = useState(1);
 
   const addLabor = useCallback((template?: typeof INITIAL_LABOR_TEMPLATES[0]) => {
@@ -68,9 +71,8 @@ export default function LaborTab({ state, onStateChange }: Props) {
     updateLabor(id, { headcountByYear: nextHeadcount, salaryByYear: nextSalary });
   };
 
-  const field = "text-[10px] font-black uppercase tracking-wider text-gray-500 mb-1";
-  const inp = "w-full bg-white/4 border border-white/8 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-blue-500/50 transition-all";
-  const num = "w-full bg-white/4 border border-white/8 rounded-lg px-3 py-2 text-sm text-white text-right focus:outline-none focus:border-blue-500/50 transition-all";
+  const field = "text-[10px] font-black uppercase tracking-wider text-gray-500 mb-2";
+  const inp = "w-full bg-white/4 border border-white/8 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-blue-500/50 transition-all";
 
   // Year summaries
   const yearSummaries = Array.from({ length: state.config.simulationPeriodYears || 5 }, (_, i) => i + 1).map(yr => {
@@ -85,20 +87,20 @@ export default function LaborTab({ state, onStateChange }: Props) {
   });
 
   return (
-    <div className="p-6 space-y-8 animate-fade-in">
+    <div className="dashboard-container h-full overflow-auto no-scrollbar pt-12 pb-24 space-y-8 animate-fade-in">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-black text-white uppercase tracking-tight text-gradient">Labor Cost & Org Structure</h1>
+          <h1 className="text-2xl font-black text-white uppercase tracking-tight text-gradient">{t("nav_labor")}</h1>
           <p className="text-[10px] text-gray-500 uppercase tracking-widest mt-1">
             Hybrid Calculation Engine: Multi-Year HC & Salary Optimization
           </p>
         </div>
         <div className="flex items-center gap-3">
-          <button onClick={loadTemplates} className="px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-wider text-gray-400 border border-white/10 hover:bg-white/5 transition-all flex items-center gap-2">
-            <FileJson size={14} /> Load Templates
+          <button onClick={loadTemplates} className="px-6 py-3 rounded-full text-[10px] font-black uppercase tracking-wider text-gray-400 border border-white/10 hover:bg-white/5 transition-all flex items-center gap-2">
+            <FileJson size={14} /> Templates
           </button>
           <button onClick={() => addLabor()} className="btn-premium">
-            <PlusCircle size={16} /> Add Custom Role
+            <PlusCircle size={16} /> Add Role
           </button>
         </div>
       </div>
@@ -109,14 +111,14 @@ export default function LaborTab({ state, onStateChange }: Props) {
           <button 
             key={ys.yr} 
             onClick={() => setSelectedYear(ys.yr)} 
-            className={`min-w-[120px] px-6 py-3 rounded-xl transition-all relative ${
+            className={`min-w-[140px] px-8 py-4 rounded-2xl transition-all relative ${
               selectedYear === ys.yr 
                 ? "bg-blue-600 text-white shadow-[0_0_20px_rgba(37,99,235,0.4)]" 
                 : "text-gray-500 hover:bg-white/5 hover:text-gray-300"
             }`}
           >
-            <div className="text-[9px] font-black uppercase tracking-widest opacity-60 mb-1">Year {ys.yr}</div>
-            <div className="text-sm font-black">{formatCurrency(ys.total, currency, locale)}</div>
+            <div className="text-[9px] font-black uppercase tracking-widest opacity-60 mb-1">{t("view_annual")} {ys.yr}</div>
+            <div className="text-sm font-black font-mono">{formatCurrency(ys.total, currency, locale)}</div>
             {selectedYear === ys.yr && (
                <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-white shadow-[0_0_10px_#fff]" />
             )}
@@ -125,16 +127,16 @@ export default function LaborTab({ state, onStateChange }: Props) {
       </div>
 
       {/* Overview Cards for Selected Year */}
-      <div className="grid grid-cols-4 gap-4 animate-slide-up">
+      <div className="grid grid-cols-4 gap-6 animate-slide-up">
         {[
-          { label: `Year ${selectedYear} Total HC`, value: `${yearSummaries[selectedYear-1].headcount} People`, color: "border-blue-500/30 bg-blue-500/5 text-blue-400" },
+          { label: `${t("view_annual")} ${selectedYear} Total HC`, value: `${yearSummaries[selectedYear-1].headcount} P`, color: "border-blue-500/30 bg-blue-500/5 text-blue-400" },
           { label: "SGA Labor (Annual)", value: formatCurrency(yearSummaries[selectedYear-1].sgaLabor, currency, locale), color: "border-purple-500/30 bg-purple-500/5 text-purple-400" },
           { label: "Mfg Labor (Annual)", value: formatCurrency(yearSummaries[selectedYear-1].mfgLabor, currency, locale), color: "border-amber-500/30 bg-amber-500/5 text-amber-400" },
           { label: "Avg. Cost / HC", value: formatCurrency(yearSummaries[selectedYear-1].total / (yearSummaries[selectedYear-1].headcount || 1), currency, locale), color: "border-emerald-500/30 bg-emerald-500/5 text-emerald-400" },
         ].map(k => (
-          <div key={k.label} className={`rounded-2xl p-5 border ${k.color}`}>
-            <p className="text-[10px] font-black uppercase tracking-widest opacity-60 mb-2">{k.label}</p>
-            <p className="text-2xl font-black">{k.value}</p>
+          <div key={k.label} className={`card p-8 border ${k.color}`}>
+            <p className="text-[10px] font-black uppercase tracking-widest opacity-60 mb-3">{k.label}</p>
+            <p className="text-2xl font-black font-mono tracking-tighter">{k.value}</p>
           </div>
         ))}
       </div>
@@ -151,7 +153,6 @@ export default function LaborTab({ state, onStateChange }: Props) {
           const isManualHC = l.headcountByYear?.[selectedYear] !== undefined;
           const isManualSalary = l.salaryByYear?.[selectedYear] !== undefined;
           const isMfg = l.category === "Mfg";
-          const themeColor = isMfg ? "amber" : "blue";
           
           // Auto-calc values for reference
           const autoIncreaseFactor = Math.pow(1 + l.annualIncreaseRate / 100, selectedYear - 1);
@@ -182,27 +183,27 @@ export default function LaborTab({ state, onStateChange }: Props) {
                     
                     <div className="grid grid-cols-2 gap-4">
                       <div>
-                        <div className="flex items-center justify-between mb-1">
+                        <div className="flex items-center justify-between mb-2 px-1">
                            <p className={field}>Headcount</p>
                            {isManualHC && <AlertCircle size={10} className="text-blue-400 animate-pulse" />}
                         </div>
-                        <input 
-                          type="number" 
-                          className={`${num} ${isManualHC ? "border-blue-500/50 bg-blue-500/10" : ""}`}
+                        <NumericalInput
                           value={l.headcountByYear?.[selectedYear] ?? l.count}
-                          onChange={e => updateLabor(l.id, { headcountByYear: { ...l.headcountByYear, [selectedYear]: +e.target.value } })}
+                          locale={locale}
+                          onChange={(val) => updateLabor(l.id, { headcountByYear: { ...l.headcountByYear, [selectedYear]: val } })}
+                          className={isManualHC ? "shadow-[0_0_15px_rgba(59,130,246,0.15)]" : ""}
                         />
                       </div>
                       <div>
-                        <div className="flex items-center justify-between mb-1">
+                        <div className="flex items-center justify-between mb-2 px-1">
                            <p className={field}>Annual Base + Bonus</p>
                            {isManualSalary && <AlertCircle size={10} className="text-blue-400 animate-pulse" />}
                         </div>
-                        <input 
-                          type="number" 
-                          className={`${num} ${isManualSalary ? "border-blue-500/50 bg-blue-500/10" : ""}`}
+                        <NumericalInput
                           value={Math.round((l.salaryByYear?.[selectedYear] ?? (autoSalaryAnnual / currency.exchangeRate)) * currency.exchangeRate)}
-                          onChange={e => updateLabor(l.id, { salaryByYear: { ...l.salaryByYear, [selectedYear]: +e.target.value / currency.exchangeRate } })}
+                          locale={locale}
+                          onChange={(val) => updateLabor(l.id, { salaryByYear: { ...l.salaryByYear, [selectedYear]: val / currency.exchangeRate } })}
+                          className={isManualSalary ? "shadow-[0_0_15px_rgba(59,130,246,0.15)]" : ""}
                         />
                       </div>
                     </div>
@@ -218,34 +219,24 @@ export default function LaborTab({ state, onStateChange }: Props) {
                   </div>
 
                   {/* Static Logic Parameters (Always applied) */}
-                  <div className="col-span-4 grid grid-cols-2 gap-x-6 gap-y-4">
-                     <div>
-                        <p className={field}>Benefits %</p>
-                        <div className="flex items-center gap-1">
-                          <input type="number" step="0.1" className={num} value={l.benefitsRatio} onChange={e => updateLabor(l.id, { benefitsRatio: +e.target.value })} />
-                          <span className="text-gray-600 text-xs text-bold">%</span>
-                        </div>
-                     </div>
-                     <div>
-                        <p className={field}>Severance %</p>
-                        <div className="flex items-center gap-1">
-                          <input type="number" step="0.1" className={num} value={l.severanceRatio} onChange={e => updateLabor(l.id, { severanceRatio: +e.target.value })} />
-                          <span className="text-gray-600 text-xs text-bold">%</span>
-                        </div>
-                     </div>
-                     <div>
-                       <p className={field}>Y1 Base Base Salary</p>
-                       <input type="number" className={num} value={Math.round(l.baseSalary * currency.exchangeRate)} onChange={e => updateLabor(l.id, { baseSalary: +e.target.value / currency.exchangeRate })} />
-                     </div>
-                     <div>
-                        <p className={field}>Annual Growth Rate %</p>
-                        <div className="flex items-center gap-1">
-                          <TrendingUp size={12} className="text-emerald-500/50" />
-                          <input type="number" step="0.1" className={num} value={l.annualIncreaseRate} onChange={e => updateLabor(l.id, { annualIncreaseRate: +e.target.value })} />
-                          <span className="text-gray-600 text-xs text-bold">%</span>
-                        </div>
-                     </div>
-                  </div>
+                   <div className="col-span-4 grid grid-cols-2 gap-x-8 gap-y-6">
+                      <div>
+                         <p className={field}>Benefits %</p>
+                         <NumericalInput value={l.benefitsRatio} locale={locale} onChange={v => updateLabor(l.id, { benefitsRatio: v })} suffix="%" />
+                      </div>
+                      <div>
+                         <p className={field}>Severance %</p>
+                         <NumericalInput value={l.severanceRatio} locale={locale} onChange={v => updateLabor(l.id, { severanceRatio: v })} suffix="%" />
+                      </div>
+                      <div>
+                        <p className={field}>Y1 Base Base Salary</p>
+                        <NumericalInput value={Math.round(l.baseSalary * currency.exchangeRate)} locale={locale} onChange={v => updateLabor(l.id, { baseSalary: v / currency.exchangeRate })} icon={<RotateCcw size={14} />} />
+                      </div>
+                      <div>
+                         <p className={field}>Annual Growth Rate %</p>
+                         <NumericalInput value={l.annualIncreaseRate} locale={locale} onChange={v => updateLabor(l.id, { annualIncreaseRate: v })} suffix="%" icon={<TrendingUp size={14} />} />
+                      </div>
+                   </div>
 
                   {/* Actions */}
                   <div className="col-span-1 flex flex-col items-center justify-center gap-4 border-l border-white/5 pl-4">

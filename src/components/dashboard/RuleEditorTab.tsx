@@ -11,7 +11,11 @@ import {
   FileJson,
   FlaskConical,
   AlertCircle,
-  HelpCircle
+  HelpCircle,
+  Users,
+  TrendingUp,
+  CreditCard,
+  Layers
 } from "lucide-react";
 import { SimulationState, BusinessRule, RuleCondition, RuleEvent } from "@/lib/types";
 
@@ -35,7 +39,13 @@ const FACTS = [
   { value: "region", label: "Region (KR/US/GLOBAL)" },
   { value: "category", label: "Category (Mfg/Sales/Admin/Exec)" },
   { value: "title", label: "Job Title" },
-  { value: "baseSalary", label: "Base Salary" },
+  { value: "productName", label: "Product Name" },
+  { value: "channelName", label: "Channel Name" },
+  { value: "total_quantity", label: "Total Product Qty" },
+  { value: "channel_mix", label: "Channel Allocation Ratio" },
+  { value: "quantity", label: "Channel Quantity" },
+  { value: "msrp", label: "MSRP (Market Price)" },
+  { value: "supply_rate", label: "Supply Price Rate" },
 ];
 
 export default function RuleEditorTab({ state, onUpdateRules }: Props) {
@@ -75,30 +85,52 @@ export default function RuleEditorTab({ state, onUpdateRules }: Props) {
             <Plus size={16} />
           </button>
         </div>
-        <div className="flex-1 overflow-y-auto p-2 space-y-1">
-          {state.rules.map(rule => (
-            <div
-              key={rule.id}
-              onClick={() => setSelectedRuleId(rule.id)}
-              className={`w-full text-left p-3 rounded-xl transition-all group relative cursor-pointer ${
-                selectedRuleId === rule.id 
-                ? "bg-blue-600/20 border border-blue-500/30 text-white" 
-                : "hover:bg-white/5 text-gray-500 hover:text-gray-300 border border-transparent"
-              }`}
-            >
-              <div className="flex items-center gap-2">
-                <FileJson size={14} className={selectedRuleId === rule.id ? "text-blue-400" : "text-gray-600"} />
-                <span className="text-xs font-bold truncate">{rule.name}</span>
+        <div className="flex-1 overflow-y-auto p-2 space-y-4">
+          {[
+            { id: 'labor', name: 'Labor Rules', icon: <Users size={12} />, types: ['SET_LABOR_PARAMS'] },
+            { id: 'sales', name: 'Sales & Revenue', icon: <TrendingUp size={12} />, types: ['SET_REVENUE_FORMULA', 'SET_PARAMS'] },
+            { id: 'expenses', name: 'Expense & SGA', icon: <CreditCard size={12} />, types: ['SET_EXPENSE_RATIO'] },
+            { id: 'other', name: 'Other Logic', icon: <Layers size={12} />, types: [] }
+          ].map(category => {
+            const categoryRules = state.rules.filter(r => 
+              category.id === 'other' 
+                ? !['SET_LABOR_PARAMS', 'SET_REVENUE_FORMULA', 'SET_PARAMS', 'SET_EXPENSE_RATIO'].includes(r.event.type)
+                : category.types.includes(r.event.type)
+            );
+            
+            if (categoryRules.length === 0 && category.id === 'other') return null;
+
+            return (
+              <div key={category.id} className="space-y-1">
+                <div className="px-3 py-2 flex items-center gap-2 opacity-40">
+                  {category.icon}
+                  <span className="text-[9px] font-black uppercase tracking-[0.2em]">{category.name}</span>
+                </div>
+                {categoryRules.map(rule => (
+                  <div
+                    key={rule.id}
+                    onClick={() => setSelectedRuleId(rule.id)}
+                    className={`w-full text-left p-3 rounded-xl transition-all group relative cursor-pointer border ${
+                      selectedRuleId === rule.id 
+                      ? "bg-blue-600/20 border-blue-500/30 text-white" 
+                      : "hover:bg-white/5 text-gray-500 hover:text-gray-300 border-transparent"
+                    }`}
+                  >
+                    <div className="flex items-center gap-2">
+                      <FileJson size={14} className={selectedRuleId === rule.id ? "text-blue-400" : "text-gray-600"} />
+                      <span className="text-xs font-bold truncate">{rule.name}</span>
+                    </div>
+                    <button 
+                      onClick={(e) => { e.stopPropagation(); removeRule(rule.id); }}
+                      className="absolute right-2 top-1/2 -translate-y-1/2 p-1 opacity-0 group-hover:opacity-100 hover:text-red-400 transition-opacity"
+                    >
+                      <Trash2 size={12} />
+                    </button>
+                  </div>
+                ))}
               </div>
-              <p className="text-[9px] mt-1 opacity-50 font-mono">{rule.id}</p>
-              <button 
-                onClick={(e) => { e.stopPropagation(); removeRule(rule.id); }}
-                className="absolute right-2 top-2 p-1 opacity-0 group-hover:opacity-100 hover:text-red-400 transition-opacity"
-              >
-                <Trash2 size={12} />
-              </button>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
 
@@ -191,6 +223,31 @@ export default function RuleEditorTab({ state, onUpdateRules }: Props) {
                   </div>
                 </div>
               </div>
+            </div>
+
+            {/* Formula Context Guide */}
+            <div className="bg-blue-600/5 border border-blue-500/20 rounded-2xl p-6 space-y-4">
+               <h4 className="text-[11px] font-black text-blue-400 uppercase tracking-widest flex items-center gap-2">
+                 <HelpCircle size={14} /> Formula Matrix Guide
+               </h4>
+               <div className="grid grid-cols-2 gap-8">
+                  <div className="space-y-2">
+                    <p className="text-[10px] font-black text-gray-500 uppercase tracking-widest">Available Variables</p>
+                    <div className="flex flex-wrap gap-2">
+                       {['total_quantity', 'channel_mix', 'quantity', 'msrp', 'supply_rate'].map(v => (
+                         <code key={v} className="bg-white/5 px-2 py-1 rounded text-[9px] text-blue-300 font-mono">{v}</code>
+                       ))}
+                    </div>
+                  </div>
+                  <div className="space-y-2">
+                    <p className="text-[10px] font-black text-gray-500 uppercase tracking-widest">Example Formula Events</p>
+                    <ul className="text-[10px] text-gray-400 space-y-1 list-disc pl-4 font-medium">
+                       <li>Event: <span className="text-white font-bold">SET_PARAMS</span></li>
+                       <li>Params: <span className="text-purple-400 font-mono">{"{ \"marketFormula\": \"quantity * msrp\" }"}</span></li>
+                       <li>Params: <span className="text-purple-400 font-mono">{"{ \"revenueFormula\": \"quantity * (msrp * supply_rate)\" }"}</span></li>
+                    </ul>
+                  </div>
+               </div>
             </div>
 
             {/* Credits Section */}

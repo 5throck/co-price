@@ -1,8 +1,9 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&display=swap');
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Roboto+Mono:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 
 /* =====================================================
-   AIG Platform — Premium Design System
+   AIG Platform — Premium Design System v5.0
    Vendor: Global Strategy & Localization Agent (11th)
    ===================================================== */
 
@@ -36,7 +37,25 @@
     color: var(--text);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    font-family: 'Outfit', 'Inter', system-ui, -apple-system, sans-serif;
+    font-family: 'Pretendard', 'Inter', system-ui, -apple-system, sans-serif;
+    font-size: 14px; /* Base for tablet/small desktop */
+  }
+
+  @media (min-width: 1920px) {
+    html, body {
+      font-size: 15px; /* Upscale density for 24-inch standard */
+    }
+  }
+
+  /* --- Hide Number Spinners --- */
+  input::-webkit-outer-spin-button,
+  input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type=number] {
+    -moz-appearance: textfield;
+    appearance: textfield;
   }
 
   a {
@@ -161,6 +180,16 @@
     border-color: rgba(59, 130, 246, 0.35);
     transform: translateY(-6px) scale(1.01);
     box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.6);
+  }
+
+  /* --- Layout Containers --- */
+  .dashboard-container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 1840px; /* Optimized for 1920px canvas with professional margins */
+    padding-left: 2rem;
+    padding-right: 2rem;
   }
 }
 

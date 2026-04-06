@@ -4,7 +4,7 @@ import React, { useState, useMemo, useCallback } from "react";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { signOut } from "next-auth/react";
-import { LayoutDashboard, TrendingUp, Users, Receipt, Settings, LogOut, Building2, Languages, Banknote, GitFork, FlaskConical, Factory, CreditCard, GitGraph, Settings2, Package, Layers, ShoppingCart, LayoutGrid } from "lucide-react";
+import { LayoutDashboard, TrendingUp, Users, Receipt, Settings, LogOut, Building2, Languages, Banknote, GitFork, FlaskConical, Factory, CreditCard, GitGraph, Settings2, Package, Layers, ShoppingCart, LayoutGrid, Landmark, Wallet } from "lucide-react";
 import { simulate, calculateVDT } from "@/lib/simulation";
 import { SimulationState, CurrencyInfo, MonthlyData, VDTDriver } from "@/lib/types";
 import { useI18n } from "@/lib/i18n/I18nContext";
@@ -20,10 +20,17 @@ import SettingsTab from "./dashboard/SettingsTab";
 import ValueDriverTree from "./dashboard/ValueDriverTree";
 import CompanyProfileTab from "./dashboard/CompanyProfileTab";
 import RuleEditorTab from "./dashboard/RuleEditorTab";
+import FinancialReportTab from "./dashboard/FinancialReportTab";
 import { BusinessRule } from "@/lib/types";
 import { useEffect } from "react";
 
 const DEFAULT_STATE: SimulationState = {
+  project: {
+    id: "p_init",
+    name: "AIG Global Corp",
+    industry: "fashion",
+    createdAt: new Date(),
+  },
   config: {
     channels: [
       { id: "d2c", name: "D2C", supplyRate: 0.70, commissionRate: 0.04, mixRatio: 0.30, enabled: true },
@@ -52,6 +59,8 @@ const DEFAULT_STATE: SimulationState = {
       depreciationYears: 5,
       maxCapacity: 20000,
       minProductionQty: 1000,
+      launchYear: 1,
+      discontinueYear: 5,
     },
   ],
   labor: [],
@@ -66,6 +75,7 @@ type TabId =
   | "dashboard" 
   | "sales_lifecycle" | "sales_allocation" | "sales_pricing" | "sales_matrix"
   | "cost_production" | "cost_labor" | "cost_expenses"
+  | "fin_is" | "fin_bs" | "fin_cfs"
   | "vdt" | "settings" | "rules" | "company";
 
 const TABS: { id: TabId; label: string; icon: React.ReactNode; group?: string }[] = [
@@ -79,6 +89,10 @@ const TABS: { id: TabId; label: string; icon: React.ReactNode; group?: string }[
   { id: "cost_production", label: "Production Cost", icon: <Factory size={16} />, group: "Cost Structure" },
   { id: "cost_labor", label: "Labor Cost", icon: <Users size={16} />, group: "Cost Structure" },
   { id: "cost_expenses", label: "SG&A Expense", icon: <CreditCard size={16} />, group: "Cost Structure" },
+
+  { id: "fin_is", label: "Income Statement", icon: <TrendingUp size={16} />, group: "Financial Reports" },
+  { id: "fin_bs", label: "Balance Sheet", icon: <Landmark size={16} />, group: "Financial Reports" },
+  { id: "fin_cfs", label: "Cash Flow Statement", icon: <Wallet size={16} />, group: "Financial Reports" },
   
   { id: "vdt", label: "Biz Analysis", icon: <GitGraph size={16} /> },
   { id: "rules", label: "Rule Editor", icon: <FlaskConical size={16} />, group: "Configuration" },
@@ -267,7 +281,9 @@ export default function SimulationDashboard() {
         {/* Cost Structure Modules */}
         {activeTab === "cost_production" && <ProductionCostTab state={state} onStateChange={setState} />}
         {activeTab === "cost_labor" && <LaborTab state={state} onStateChange={setState} />}
-        {activeTab === "cost_expenses" && <ExpensesTab state={state} onStateChange={setState} />}
+        {activeTab === "fin_is" && <FinancialReportTab state={state} type="IS" />}
+        {activeTab === "fin_bs" && <FinancialReportTab state={state} type="BS" />}
+        {activeTab === "fin_cfs" && <FinancialReportTab state={state} type="CFS" />}
         
         {activeTab === "vdt" && (
           <ValueDriverTree

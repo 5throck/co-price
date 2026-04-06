@@ -87,6 +87,7 @@ export interface ProductInfo {
   // Volume
   yearlyTargetQty: number;       // Y1 total (base)
   volumeGrowth: VolumeGrowthConfig;
+  annualPriceGrowthRate?: number; // % growth/decline per year for MSRP (e.g. 0.05 = +5%/yr)
 
   // Seasonality (Product-level override; fallback if channelSales not used)
   seasonalityPreset: SeasonalityPreset;
@@ -107,7 +108,8 @@ export interface ProductInfo {
   multiYearPlan?: MultiYearPlan;
 
   // Lifecycle & Status (PLM)
-  activeYears?: number[];        // 연도별 활성화 상태 ([1, 2, 3, 4, 5])
+  launchYear: number;            // Year product enters the market (1-10)
+  discontinueYear: number;       // Year product exits the market (1-10)
 
   // Investment & Production Cost (CAPEX)
   investment: number;            // Total CAPEX
@@ -119,7 +121,9 @@ export interface ProductInfo {
 export interface MultiYearPlan {
   [year: number]: {
     channelMix: Record<string, number>;    // mapping channelId -> ratio (0.0–1.0)
-    channelMSRP: Record<string, number>;   // mapping channelId -> custom MSRP
+    channelMSRP: Record<string, number>;   // mapping channelId -> custom MSRP (Absolute)
+    channelPriceRatio?: Record<string, number>; // mapping channelId -> adjustment ratio (Relative to Ref)
+    referencePriceOverride?: number;       // Manual Reference Price for the year
   };
 }
 
@@ -172,6 +176,16 @@ export interface SimulationConfig {
   seasonalityPreset: SeasonalityPreset;
   customSeasonality: number[];                   // Global custom seasonality weights
   simulationPeriodYears: number;                 // Planning horizon (Default: 5)
+  targetMultiplier?: number;                     // Strategic pricing target (e.g., 5.0x for Luxury)
+  strategyLock?: boolean;                        // If true, certain calculated fields are protected
+  
+  // --- New Expert Financial Config ---
+  capitalStock: number;                          // Starting Paid-in Capital (Base Currency)
+  arDays: number;                                // Accounts Receivable Days (DSO) - default 30-45
+  inventoryDays: number;                         // Inventory Days (DIO) - default 30-60
+  apDays: number;                                // Accounts Payable Days (DPO) - default 30-45
+  taxRate?: number;                              // Global flat tax fallback (Progressive is default in engine)
+  wacc?: number;                                 // Weighted Average Cost of Capital (for NPV/DCF)
 }
 
 // --- P&L Monthly Result ---
@@ -184,12 +198,15 @@ export interface MonthlyData {
   msrpRevenue: number;           // Gross MSRP value (before channel discounts)
 
   // COGS breakdown
-  cogsMaterialFixed: number;     // Fixed BOM CAPEX
+  cogsMaterialFixed: number;     // Fixed BOM CAPEX / Depreciation
   cogsMaterialVariable: number;  // Variable BOM × qty
   cogsLabor: number;             // Mfg labor
-  cogsOverhead: number;          // Mfg overhead
+  cogsOverhead: number;          // Mfg overhead (Fixed/Variable)
+  
+  variableCogs: number;          // Aggregated Variable COGS
+  fixedCogs: number;             // Aggregated Fixed COGS
 
-  // SGA breakdown
+  // SGA breakdown (20 Standard Items potentially grouped)
   sgaLabor: number;              // Sales/Admin/Exec labor
   sgaFixed: number;              // Fixed SGA expenses
   sgaVariable: number;           // Variable SGA (excl. channel commission)
@@ -197,17 +214,40 @@ export interface MonthlyData {
 
   // P&L
   totalCost: number;
+  ebitda: number;
   grossProfit: number;           // Revenue - COGS
-  operatingProfit: number;       // Revenue - Total Cost
+  operatingProfit: number;       // EBIT (Revenue - Total Cost)
+  taxExpense: number;            // Progressive Tax Charge
+  netIncome: number;             // OP - Tax
+  
   margin: number;                // OP / Revenue %
   grossMargin: number;           // GP / Revenue %
+  netMargin: number;             // NI / Revenue %
+
+  // Balance Sheet (Monthly Snapshot)
+  cash: number;
+  accountsReceivable: number;
+  inventory: number;
+  netFixedAssets: number;
+  accountsPayable: number;
+  totalAssets: number;
+  totalLiabilities: number;
+  capitalStock: number;
+  retainedEarnings: number;
+  totalEquity: number;
+
+  // Cash Flow (Monthly Delta)
+  cfo: number;                   // Operating CF
+  cfi: number;                   // Investing CF
+  cff: number;                   // Financing CF
+  netCashFlow: number;
 
   // Key metrics
   contributionMargin: number;    // Revenue - Variable Costs
   contributionMarginRatio: number; // %
   roas: number;                  // Revenue / Advertising Spend × 100
 
-  // Per-channel breakdown (for drilldown)
+  // Per-channel breakdown
   channelRevenue: Record<string, number>;
 }
 
@@ -264,4 +304,16 @@ export interface SimulationState {
   locale: Locale;
   region: Region;
   currency: CurrencyInfo;
+}
+
+// --- Financial Reports (DB Cache) ---
+export type FinancialType = 'IS' | 'BS' | 'CFS';
+
+export interface FinancialReport {
+  id: string;
+  projectId: string;
+  year: number;
+  type: FinancialType;
+  data: any; // Serialized result for that year
+  updatedAt: Date;
 }

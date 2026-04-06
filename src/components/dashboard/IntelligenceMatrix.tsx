@@ -7,6 +7,7 @@ import {
 import { SimulationState, ProductInfo, ChannelConfig } from "@/lib/types";
 import { formatNumber, formatCurrency } from "@/lib/i18n/currency";
 import { getYearlyQty, getChannelMSRP } from "@/lib/simulation";
+import { useI18n } from "@/lib/i18n/I18nContext";
 import { 
   BarChart, Bar, XAxis, YAxis, CartesianGrid, 
   Tooltip as RechartsTooltip, Legend, ResponsiveContainer 
@@ -24,6 +25,7 @@ type TabType = "prod_chan" | "chan_year" | "prod_year";
 
 export default function IntelligenceMatrix({ state, activeYear, onYearChange, yearsArray }: Props) {
   const { products, config, currency, locale } = state;
+  const { t } = useI18n();
   const activeChannels = useMemo(() => config.channels.filter(c => c.enabled), [config.channels]);
 
   const [activeTab, setActiveTab] = useState<TabType>("prod_chan");
@@ -44,7 +46,7 @@ export default function IntelligenceMatrix({ state, activeYear, onYearChange, ye
   const matrixData = useMemo(() => {
     const getItems = (dim: Dimension) => {
       if (dim === "product") return products.map(p => ({ id: p.id, label: p.name }));
-      if (dim === "year") return yearsArray.map(y => ({ id: y.toString(), label: `Y${y.toString().padStart(2,'0')}` }));
+      if (dim === "year") return yearsArray.map(y => ({ id: y.toString(), label: `${t("view_annual")} ${y.toString().padStart(2,'0')}` }));
       if (dim === "channel") return activeChannels.map(c => ({ id: c.id, label: c.name }));
       return [];
     };
@@ -64,7 +66,7 @@ export default function IntelligenceMatrix({ state, activeYear, onYearChange, ye
     // Calculate all permutations and aggregate
     products.forEach(p => {
       yearsArray.forEach(yr => {
-        const isActive = p.activeYears?.includes(yr) ?? true;
+        const isActive = yr >= p.launchYear && yr <= p.discontinueYear;
         if (!isActive) return;
 
         const yearQty = getYearlyQty(p, yr);
@@ -119,33 +121,33 @@ export default function IntelligenceMatrix({ state, activeYear, onYearChange, ye
   return (
     <div className="space-y-12 animate-fade-in">
       {/* 1. Tab Selection Header */}
-      <div className="flex items-center justify-between p-2 bg-white/5 rounded-full border border-white/10 backdrop-blur-xl">
+      <div className="flex items-center justify-between p-2.5 bg-white/5 rounded-3xl border border-white/10 backdrop-blur-2xl">
         <div className="flex items-center gap-2">
           <button 
             onClick={() => setActiveTab("prod_chan")}
-            className={`px-8 py-4 rounded-full text-[11px] font-black uppercase flex items-center gap-3 transition-all duration-300 ${activeTab === "prod_chan" ? "bg-blue-600 text-white shadow-lg shadow-blue-600/30" : "text-gray-500 hover:text-gray-300 hover:bg-white/5"}`}
+            className={`px-8 py-4 rounded-2xl text-[11px] font-black uppercase flex items-center gap-3 transition-all duration-300 ${activeTab === "prod_chan" ? "bg-blue-600 text-white shadow-[0_0_20px_rgba(37,99,235,0.35)]" : "text-gray-500 hover:text-gray-300 hover:bg-white/5"}`}
           >
-            <Package size={16} /> Product × Channel
+            <Package size={16} /> {t("view_product")} × {t("view_channel")}
           </button>
           
           <button 
             onClick={() => setActiveTab("chan_year")}
-            className={`px-8 py-4 rounded-full text-[11px] font-black uppercase flex items-center gap-3 transition-all duration-300 ${activeTab === "chan_year" ? "bg-purple-600 text-white shadow-lg shadow-purple-600/30" : "text-gray-500 hover:text-gray-300 hover:bg-white/5"}`}
+            className={`px-8 py-4 rounded-2xl text-[11px] font-black uppercase flex items-center gap-3 transition-all duration-300 ${activeTab === "chan_year" ? "bg-purple-600 text-white shadow-[0_0_20px_rgba(147,51,234,0.35)]" : "text-gray-500 hover:text-gray-300 hover:bg-white/5"}`}
           >
-            <Globe size={16} /> Channel × Year
+            <Globe size={16} /> {t("view_channel")} × {t("view_annual")}
           </button>
-
+ 
           <button 
             onClick={() => setActiveTab("prod_year")}
-            className={`px-8 py-4 rounded-full text-[11px] font-black uppercase flex items-center gap-3 transition-all duration-300 ${activeTab === "prod_year" ? "bg-emerald-600 text-white shadow-lg shadow-emerald-600/30" : "text-gray-500 hover:text-gray-300 hover:bg-white/5"}`}
+            className={`px-8 py-4 rounded-2xl text-[11px] font-black uppercase flex items-center gap-3 transition-all duration-300 ${activeTab === "prod_year" ? "bg-emerald-600 text-white shadow-[0_0_20px_rgba(5,150,105,0.35)]" : "text-gray-500 hover:text-gray-300 hover:bg-white/5"}`}
           >
-            <Calendar size={16} /> Product × Year
+            <Calendar size={16} /> {t("view_product")} × {t("view_annual")}
           </button>
         </div>
         
         <div className="pr-8 text-right">
-           <h2 className="text-xl font-black text-white uppercase tracking-tight">Intelligence Matrix v3</h2>
-           <p className="text-[9px] text-gray-500 font-black uppercase tracking-widest mt-1">Cross-Dimensional Revenue Analysis</p>
+           <h2 className="text-xl font-black text-white uppercase tracking-tight text-gradient">Intelligence Matrix</h2>
+           <p className="text-[9px] text-gray-500 font-black uppercase tracking-widest mt-1">Cross-Dimensional Revenue Analysis Engine</p>
         </div>
       </div>
 
@@ -192,23 +194,23 @@ export default function IntelligenceMatrix({ state, activeYear, onYearChange, ye
       </div>
 
       {/* 3. Detailed Data Table */}
-      <div className="overflow-x-auto rounded-[3.5rem] border border-white/10 bg-black/60 shadow-3xl">
+      <div className="overflow-x-auto card rounded-[2.5rem] border border-white/10 bg-black/60 shadow-3xl">
         <table className="w-full border-collapse">
           <thead>
             <tr className="bg-white/5">
-              <th className="p-10 text-left border-b border-white/5 min-w-[200px]">
+              <th className="p-8 text-left border-b border-white/10 min-w-[200px]">
                 <div className="flex items-center gap-3">
                    <TableIcon size={16} className="text-gray-500" />
-                   <p className="text-[12px] font-black text-gray-500 uppercase tracking-widest">{axisY} \ {axisX}</p>
+                   <p className="text-[12px] font-black text-gray-500 uppercase tracking-widest leading-none">{t(`view_${axisY}`)} \ {t(`view_${axisX}`)}</p>
                 </div>
               </th>
               {xItems.map(x => (
-                <th key={x.id} className="p-10 text-right border-b border-white/5 border-r border-white/5 last:border-r-0">
-                  <p className="text-[11px] font-black text-white uppercase tracking-widest">{x.label}</p>
+                <th key={x.id} className="p-8 text-right border-b border-white/10 border-r border-white/5 last:border-r-0">
+                  <p className="text-[11px] font-black text-white uppercase tracking-[0.15em]">{x.label}</p>
                 </th>
               ))}
-              <th className="p-10 text-right border-b border-white/5 bg-blue-600/10 min-w-[180px]">
-                <p className="text-[11px] font-black text-blue-400 uppercase tracking-widest">Total</p>
+              <th className="p-8 text-right border-b border-blue-500/20 bg-blue-600/5 min-w-[180px]">
+                <p className="text-[11px] font-black text-blue-400 uppercase tracking-widest">Total Revenue</p>
               </th>
             </tr>
           </thead>
@@ -216,17 +218,17 @@ export default function IntelligenceMatrix({ state, activeYear, onYearChange, ye
             {yItems.map(y => {
               const rowSum = Object.values(data[y.id]).reduce((s, v) => s + v, 0);
               return (
-                <tr key={y.id} className="hover:bg-white/5 transition-all duration-500 border-b border-white/5 last:border-b-0">
-                  <td className="p-10">
-                     <p className="text-sm font-black text-white uppercase tracking-tight">{y.label}</p>
+                <tr key={y.id} className="hover:bg-white/[0.03] group transition-all duration-300 border-b border-white/5 last:border-b-0">
+                  <td className="p-8">
+                     <p className="text-sm font-black text-white uppercase tracking-tight group-hover:text-blue-400 transition-colors">{y.label}</p>
                   </td>
                   {xItems.map(x => (
-                    <td key={x.id} className="p-10 text-right border-r border-white/5 last:border-r-0">
-                      <p className="text-sm font-black text-gray-300 font-inter">{formatCurrency(data[y.id][x.id], currency, locale)}</p>
+                    <td key={x.id} className="p-8 text-right border-r border-white/5 last:border-r-0 font-mono">
+                      <p className="text-sm font-black text-gray-300">{formatCurrency(data[y.id][x.id], currency, locale)}</p>
                     </td>
                   ))}
-                  <td className="p-10 text-right bg-blue-600/5">
-                     <p className="text-lg font-black text-blue-400 font-inter">{formatCurrency(rowSum, currency, locale)}</p>
+                  <td className="p-8 text-right bg-blue-600/[0.02] font-mono">
+                     <p className="text-lg font-black text-blue-400">{formatCurrency(rowSum, currency, locale)}</p>
                   </td>
                 </tr>
               );
@@ -234,17 +236,17 @@ export default function IntelligenceMatrix({ state, activeYear, onYearChange, ye
           </tbody>
           <tfoot>
             <tr className="bg-white/5">
-               <td className="p-10"><p className="text-[11px] font-black text-gray-500 uppercase tracking-widest">Grand Total</p></td>
+               <td className="p-8"><p className="text-[11px] font-black text-gray-500 uppercase tracking-widest leading-none">Grand Total</p></td>
                {xItems.map(x => {
                  const colSum = yItems.reduce((s, y) => s + data[y.id][x.id], 0);
                  return (
-                   <td key={x.id} className="p-10 text-right border-r border-white/5 last:border-r-0">
-                      <p className="text-[14px] font-black text-white font-inter">{formatCurrency(colSum, currency, locale)}</p>
+                   <td key={x.id} className="p-8 text-right border-r border-white/5 last:border-r-0 font-mono">
+                      <p className="text-[14px] font-black text-white">{formatCurrency(colSum, currency, locale)}</p>
                    </td>
                  );
                })}
-               <td className="p-10 text-right bg-blue-600/20">
-                  <p className="text-xl font-black text-white font-inter">
+               <td className="p-8 text-right bg-blue-600/10 font-mono">
+                  <p className="text-xl font-black text-white tracking-tighter">
                     {formatCurrency(Object.values(data).reduce((acc, row) => acc + Object.values(row).reduce((s, v) => s + v, 0), 0), currency, locale)}
                   </p>
                </td>

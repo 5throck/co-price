@@ -5,6 +5,7 @@ import { Chart as ChartJS, CategoryScale, LinearScale, PointElement, LineElement
 import { TrendingUp, TrendingDown, Activity, Target, Percent, Zap } from "lucide-react";
 import { SimulationState, MonthlyData } from "@/lib/types";
 import { formatCurrencyShort, formatPercent, formatNumber } from "@/lib/i18n/currency";
+import { useI18n } from "@/lib/i18n/I18nContext";
 
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend, Filler);
 
@@ -21,6 +22,7 @@ function sumYear(data: MonthlyData[], year: number, key: keyof MonthlyData): num
 
 export default function DashboardTab({ state, results, viewMode, onViewModeChange }: Props) {
   const { currency, locale } = state;
+  const { t } = useI18n();
   const fmt = (v: number) => formatCurrencyShort(v, currency, locale);
   const fmtPct = (v: number) => formatPercent(v, locale);
 
@@ -42,13 +44,13 @@ export default function DashboardTab({ state, results, viewMode, onViewModeChang
     cm: m.contributionMargin, qty: m.qty, roas: m.roas, label: `${m.monthName} Y${m.year}`,
   }));
 
-  const chartLabels = viewMode === "yearly" ? ["Year 1", "Year 2", "Year 3", "Year 4", "Year 5"] : results.map(m => `${m.monthName} Y${m.year}`);
+  const chartLabels = viewMode === "yearly" ? [1, 2, 3, 4, 5].map(yr => `${t("view_annual")} ${yr}`) : results.map(m => `${m.monthName} Y${m.year}`);
 
   const chartData = {
     labels: chartLabels,
     datasets: [
-      { label: "Revenue", data: (viewMode === "yearly" ? yearSummaries : results).map(d => (viewMode === "yearly" ? (d as typeof yearSummaries[0]).revenue : (d as MonthlyData).revenue) * currency.exchangeRate), borderColor: "#3b82f6", backgroundColor: "rgba(59,130,246,0.08)", fill: true, tension: 0.4, pointRadius: 3, borderWidth: 2 },
-      { label: "Operating Profit", data: (viewMode === "yearly" ? yearSummaries : results).map(d => (viewMode === "yearly" ? (d as typeof yearSummaries[0]).opProfit : (d as MonthlyData).operatingProfit) * currency.exchangeRate), borderColor: "#10b981", backgroundColor: "rgba(16,185,129,0.06)", fill: true, tension: 0.4, pointRadius: 3, borderWidth: 2 },
+      { label: t("table_revenue"), data: (viewMode === "yearly" ? yearSummaries : results).map(d => (viewMode === "yearly" ? (d as typeof yearSummaries[0]).revenue : (d as MonthlyData).revenue) * currency.exchangeRate), borderColor: "#3b82f6", backgroundColor: "rgba(59,130,246,0.08)", fill: true, tension: 0.4, pointRadius: 3, borderWidth: 2 },
+      { label: t("table_op"), data: (viewMode === "yearly" ? yearSummaries : results).map(d => (viewMode === "yearly" ? (d as typeof yearSummaries[0]).opProfit : (d as MonthlyData).operatingProfit) * currency.exchangeRate), borderColor: "#10b981", backgroundColor: "rgba(16,185,129,0.06)", fill: true, tension: 0.4, pointRadius: 3, borderWidth: 2 },
     ],
   };
 
@@ -67,10 +69,10 @@ export default function DashboardTab({ state, results, viewMode, onViewModeChang
   const cmRatio = y1.revenue > 0 ? (y1.cm / y1.revenue) * 100 : 0;
 
   const kpis = [
-    { label: "Y1 Target Revenue", value: fmt(y1.revenue), sub: `${formatNumber(y1.qty, locale)} units`, icon: <Target size={18} />, color: "blue" },
-    { label: "Gross Margin", value: fmtPct(grossMargin), sub: `GP: ${fmt(y1.grossProfit)}`, icon: <TrendingUp size={18} />, color: grossMargin > 20 ? "emerald" : "amber" },
-    { label: "OP Margin", value: fmtPct(opMargin), sub: `OP: ${fmt(y1.opProfit)}`, icon: <Activity size={18} />, color: opMargin > 5 ? "emerald" : "red" },
-    { label: "CM Ratio (Y1)", value: fmtPct(cmRatio), sub: `CM: ${fmt(y1.cm)}`, icon: <Percent size={18} />, color: "purple" },
+    { label: `${t("view_annual")} 1 ${t("table_revenue")}`, value: fmt(y1.revenue), sub: `${formatNumber(y1.qty, locale)} units`, icon: <Target size={18} />, color: "blue" },
+    { label: t("view_gross_margin"), value: fmtPct(grossMargin), sub: `GP: ${fmt(y1.grossProfit)}`, icon: <TrendingUp size={18} />, color: grossMargin > 20 ? "emerald" : "amber" },
+    { label: t("view_op_margin"), value: fmtPct(opMargin), sub: `OP: ${fmt(y1.opProfit)}`, icon: <Activity size={18} />, color: opMargin > 5 ? "emerald" : "red" },
+    { label: t("view_cm_ratio"), value: fmtPct(cmRatio), sub: `CM: ${fmt(y1.cm)}`, icon: <Percent size={18} />, color: "purple" },
     { label: "ROAS (Y1)", value: `${formatNumber(y1.roas, locale, 0)}%`, sub: "Return on Ad Spend", icon: <Zap size={18} />, color: "sky" },
   ];
 
@@ -84,25 +86,25 @@ export default function DashboardTab({ state, results, viewMode, onViewModeChang
   };
 
   return (
-    <div className="p-6 space-y-6">
+    <div className="dashboard-container h-full overflow-auto no-scrollbar pt-12 pb-24 space-y-6">
       {/* Header */}
       <div className="flex items-center justify-between animate-fade-in">
         <div>
-          <h1 className="text-2xl font-black text-white uppercase tracking-tight text-gradient">Performance Analytics</h1>
+          <h1 className="text-2xl font-black text-white uppercase tracking-tight text-gradient">{t("nav_dashboard")}</h1>
           <p className="text-[10px] text-gray-500 uppercase tracking-widest mt-1">AIG Expert Insight Engine Active</p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex bg-white/5 rounded-2xl p-1.5 border border-white/10 w-fit">
           {(["yearly", "monthly"] as const).map(m => (
             <button 
               key={m} 
               onClick={() => onViewModeChange(m)} 
-              className={`px-4 py-2 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all duration-300 ${
+              className={`px-8 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all duration-300 ${
                 viewMode === m 
-                  ? "bg-primary text-white shadow-[0_0_20px_rgba(59,130,246,0.3)] border border-primary/50" 
-                  : "text-gray-500 bg-white/4 hover:text-gray-300 border border-transparent hover:border-white/10"
+                  ? "bg-blue-600 text-white shadow-[0_0_20px_rgba(37,99,235,0.4)]" 
+                  : "text-gray-500 hover:text-gray-300"
               }`}
             >
-              {m}
+              {t(`view_${m}`)}
             </button>
           ))}
         </div>
@@ -111,27 +113,27 @@ export default function DashboardTab({ state, results, viewMode, onViewModeChang
 
 
       {/* Year Cards */}
-      <div className="grid grid-cols-5 gap-4 animate-slide-up overflow-x-auto pb-2" style={{ animationDelay: '0.5s' }}>
+      <div className="grid grid-cols-5 gap-6 animate-slide-up overflow-x-auto pb-4 custom-scrollbar" style={{ animationDelay: '0.5s' }}>
         {yearSummaries.map(ys => (
-          <div key={ys.year} className="card relative overflow-hidden group">
-            <div className="absolute top-0 right-0 p-4 opacity-5 pointer-events-none group-hover:opacity-10 transition-opacity">
-              <TrendingUp size={80} />
+          <div key={ys.year} className="card p-8 relative overflow-hidden group border-l-4 border-l-blue-500/50">
+            <div className="absolute top-0 right-0 p-4 opacity-[0.03] pointer-events-none group-hover:opacity-10 transition-opacity">
+              <TrendingUp size={120} />
             </div>
-            <div className="flex items-center justify-between mb-6">
-              <span className="text-[10px] font-black text-gray-500 uppercase tracking-widest">Year {ys.year} Revenue Target</span>
-              <span className="pricing-badge">Projected</span>
+            <div className="flex items-center justify-between mb-8">
+              <span className="text-[10px] font-black text-gray-500 uppercase tracking-[0.2em]">{t("view_annual")} {ys.year} {t("revenue_target")}</span>
+              <span className="px-2 py-0.5 bg-blue-500/10 border border-blue-500/20 rounded text-[8px] font-black text-blue-400 uppercase tracking-widest">Projected</span>
             </div>
-            <p className="text-3xl font-black text-white mb-2 text-gradient">{fmt(ys.revenue)}</p>
-            <p className="text-[10px] text-gray-500 font-bold tracking-widest uppercase mb-6">Est. {formatNumber(ys.qty, locale)} units</p>
-            <div className="space-y-3 pt-4 border-t border-white/5">
+            <p className="text-3xl font-black text-white mb-2 font-mono tracking-tighter">{fmt(ys.revenue)}</p>
+            <p className="text-[10px] text-gray-500 font-black tracking-[0.1em] uppercase mb-8">Est. {formatNumber(ys.qty, locale)} UNITS</p>
+            <div className="space-y-4 pt-6 border-t border-white/5">
               {[
-                { label: "Gross Margin", value: ys.revenue > 0 ? (ys.grossProfit / ys.revenue) * 100 : 0, positive: true },
-                { label: "OP Margin", value: ys.revenue > 0 ? (ys.opProfit / ys.revenue) * 100 : 0, positive: ys.opProfit > 0 },
-                { label: "CM Ratio", value: ys.revenue > 0 ? (ys.cm / ys.revenue) * 100 : 0, positive: true },
+                { label: t("view_gross_margin"), value: ys.revenue > 0 ? (ys.grossProfit / ys.revenue) * 100 : 0, positive: true },
+                { label: t("view_op_margin"), value: ys.revenue > 0 ? (ys.opProfit / ys.revenue) * 100 : 0, positive: ys.opProfit > 0 },
+                { label: t("view_cm_ratio"), value: ys.revenue > 0 ? (ys.cm / ys.revenue) * 100 : 0, positive: true },
               ].map(row => (
                 <div key={row.label} className="flex justify-between items-center">
-                  <span className="text-[10px] text-gray-500 font-black uppercase tracking-widest">{row.label}</span>
-                  <span className={`text-sm font-black ${row.positive ? "text-emerald-400" : "text-red-400"}`}>{fmtPct(row.value)}</span>
+                  <span className="text-[10px] text-gray-400 font-black uppercase tracking-widest">{row.label}</span>
+                  <span className={`text-[13px] font-black font-mono ${row.positive ? "text-emerald-400" : "text-red-400"}`}>{fmtPct(row.value)}</span>
                 </div>
               ))}
             </div>

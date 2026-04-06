@@ -34,19 +34,36 @@
     }
   },
   {
-    "id": "rule-global-labor",
-    "name": "Global Labor Standards",
+    "id": "rule-revenue-default",
+    "name": "Standard Net Revenue Logic",
     "priority": 5,
     "conditions": {
       "all": [
-        { "fact": "region", "operator": "equal", "value": "GLOBAL" }
+        { "fact": "year", "operator": "greaterThanInclusive", "value": 1 }
       ]
     },
     "event": {
-      "type": "SET_LABOR_PARAMS",
+      "type": "SET_REVENUE_FORMULA",
       "params": {
-        "benefitsRatio": 10,
-        "severanceRatio": 5
+        "revenueFormula": "quantity * msrp * supply_rate",
+        "marketFormula": "quantity * msrp"
+      }
+    }
+  },
+  {
+    "id": "rule-sga-marketing-scaled",
+    "name": "Scaling Marketing Efficiency",
+    "priority": 15,
+    "conditions": {
+      "all": [
+        { "fact": "year", "operator": "greaterThanInclusive", "value": 3 }
+      ]
+    },
+    "event": {
+      "type": "SET_EXPENSE_RATIO",
+      "params": {
+        "category": "advertising",
+        "variableRatio": 0.08
       }
     }
   }

@@ -29,6 +29,7 @@ model Project {
   products    Product[]
   laborItems  LaborItem[]
   costItems   CostItem[]
+  financialStatements FinancialStatement[]
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 }
@@ -44,9 +45,23 @@ model Product {
   yearlyTargetQty     Int      @default(0)
   monthlyDistribution String   // Serialized JSON array [12]
   salesRatio          Float    @default(0)
-  activeYears         String   @default("[1,2,3,4,5]") // Serialized JSON array of years
+  launchYear          Int      @default(1)
+  discontinueYear     Int      @default(5)
   createdAt           DateTime @default(now())
   updatedAt           DateTime @updatedAt
+}
+
+model FinancialStatement {
+  id        String   @id @default(cuid())
+  projectId String
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  year      Int
+  type      String   // 'IS', 'BS', 'CFS'
+  data      String   // Serialized JSON
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([projectId, year, type])
 }
 
 model LaborItem {

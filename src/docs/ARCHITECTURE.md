@@ -9,6 +9,7 @@
 
 ### 컴포넌트 레이어링 (Component Layering)
 *   **프레젠테이션 레이어:** 바닐라 CSS(Vanilla CSS) 및 Lucide 아이콘을 사용하는 Next.js 서버 및 클라이언트 컴포넌트.
+*   **I18N 및 포맷팅 레이어:** `Intl` API 기반의 다국어 지원 및 로케일 맞춤형 수치/통화 포맷팅 엔진.
 *   **비즈니스 로직 레이어:** 전문화된 `simulation.ts` 엔진 및 표준 TypeScript 타입 정의.
 *   **데이터 액세스 레이어:** 로컬 SQLite 데이터베이스에 연결하여 빠르고 파일 기반의 데이터 영속성을 제공하는 Prisma 7 ORM.
 *   **보안 레이어:** 세션 관리를 위한 NextAuth.js 및 비밀번호 해싱을 위한 bcryptjs.
@@ -58,7 +59,8 @@
 
 ## 6. 디렉토리 구조 (Directory Structure)
 *   `src/app`: App Router 페이지 및 API 라우트.
-*   `src/components`: 재사용 가능한 UI 컴포넌트 (인증, 대시보드, 온보딩 등).
-*   `src/lib`: 핵심 비즈니스 로직(`simulation.ts`), 데이터베이스(`prisma.ts`), 타입 정의(`types.ts`).
+*   `src/components`: 재사용 가능한 UI 컴포넌트 (NumericalInput, SimulationDashboard 등).
+*   `src/lib`: 핵심 비즈니스 로직 및 I18N 컨텍스트.
+*   `src/locales`: 언어별 번역 데이터 (en.json, ko.json).
 *   `src/docs`: 프로젝트 문서 (PRD, 아키텍처, 로직, 역할 등).
 *   `prisma`: 데이터베이스 스키마 및 마이그레이션 설정.

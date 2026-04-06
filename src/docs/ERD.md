@@ -55,13 +55,24 @@
 | `targetQty` | Int | | 초기 1년차 목표 판매 수량 |
 | `investment` | Float | | 초기 런칭 투자 비용 (CAPEX) |
 | `deprecYears`| Int | | 감가상각 연수 |
-| `activeYears`| String | | JSON Array 형국의 활성 연도 (예: "[1,2,3]") |
+| `launchYear` | Int | Default: 1 | 출시 연도 |
+| `discontinueYear`| Int | Default: 5 | 단종 연도 |
 
 ---
 
 ### 1.3. Cost Operations (세부 원가 및 분류 계정)
 
 비용 구조를 고정비, 변동비, 그리고 인건비로 정밀 타격하여 관리할 수 있는 계정 테이블입니다.
+
+#### `FinancialStatement` (재무 시뮬레이션 결과 스냅샷)
+연도별 시뮬레이션 결과를 영속적으로 관리합니다.
+| Column | Type | Constraints | Description |
+| :--- | :--- | :--- | :--- |
+| `id` | String | PK, UUID | 레코드 식별자 |
+| `projectId` | String | FK (Project.id) | 귀속 프로젝트 |
+| `year` | Int | | 해당 시뮬레이션 연도 |
+| `type` | String | enum: IS, BS, CFS | 재무제표 종류 |
+| `data` | String | JSON | 세부 재무 데이터 (Serialized) |
 
 #### `Expense` (판관비 및 일반 비용 계정)
 | Column | Type | Constraints | Description |
@@ -147,8 +158,18 @@ erDiagram
         string name
         float msrp
         float investment
-        string activeYears
+        int launchYear
+        int discontinueYear
     }
+    
+    FINANCIAL_STATEMENT {
+        string id PK
+        int year
+        string type
+        string data
+    }
+
+    PROJECT ||--o{ FINANCIAL_STATEMENT : "generates"
     
     EXPENSE {
         string id PK

@@ -9,7 +9,7 @@ export class Evaluator {
    * Evaluates a formula string with the given variables.
    * Example: "base * 0.095" with { base: 100 } returns 9.5
    */
-  evaluate(formula: string, variables: Record<string, number>): number {
+  evaluate(formula: string, variables: Record<string, any>): number {
     try {
       // Use mathjs evaluate which is safer and supports robust expressions.
       const result = evaluate(formula, variables);
@@ -23,7 +23,7 @@ export class Evaluator {
   /**
    * Static utility to quickly evaluate a formula.
    */
-  static run(formula: string, variables: Record<string, number>): number {
+  static run(formula: string, variables: Record<string, any>): number {
     const evaluator = new Evaluator();
     return evaluator.evaluate(formula, variables);
   }

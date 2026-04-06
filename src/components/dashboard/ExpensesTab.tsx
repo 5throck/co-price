@@ -1,9 +1,11 @@
 "use client";
 import React, { useState, useCallback } from "react";
-import { PlusCircle, Trash2, CreditCard, PieChart, TrendingUp, DollarSign, FileJson, RotateCcw, AlertCircle, CheckCircle2, ChevronRight, Layers } from "lucide-react";
+import { PlusCircle, Trash2, CreditCard, PieChart, TrendingUp, DollarSign, FileJson, RotateCcw, AlertCircle, CheckCircle2, ChevronRight, Layers, Minus, Plus } from "lucide-react";
 import { SimulationState, CostItem, ExpenseCategory } from "@/lib/types";
 import { formatCurrency, formatNumber, formatPercent } from "@/lib/i18n/currency";
 import { DEFAULT_SGA_ITEMS } from "@/lib/constants/templates";
+import { useI18n } from "@/lib/i18n/I18nContext";
+import NumericalInput from "@/components/common/NumericalInput";
 
 interface Props { state: SimulationState; onStateChange: (s: SimulationState) => void; }
 
@@ -17,6 +19,7 @@ const CATEGORIES: { value: ExpenseCategory; label: string }[] = [
 
 export default function ExpensesTab({ state, onStateChange }: Props) {
   const { currency, locale, expenses } = state;
+  const { t } = useI18n();
   const [selectedYear, setSelectedYear] = useState(1);
 
   const addExpense = useCallback((template?: typeof DEFAULT_SGA_ITEMS[0]) => {
@@ -65,9 +68,8 @@ export default function ExpensesTab({ state, onStateChange }: Props) {
     updateExpense(id, { amountByYear: nextOverrides });
   };
 
-  const field = "text-[10px] font-black uppercase tracking-wider text-gray-500 mb-1";
-  const inp = "w-full bg-white/4 border border-white/8 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-purple-500/50 transition-all";
-  const num = "w-full bg-white/4 border border-white/8 rounded-lg px-3 py-2 text-sm text-white text-right focus:outline-none focus:border-purple-500/50 transition-all";
+  const field = "text-[10px] font-black uppercase tracking-wider text-gray-500 mb-2";
+  const inp = "w-full bg-white/4 border border-white/8 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-purple-500/50 transition-all";
 
   // Year Summaries
   const yearSummaries = Array.from({ length: state.config.simulationPeriodYears || 5 }, (_, i) => i + 1).map(yr => {
@@ -76,18 +78,18 @@ export default function ExpensesTab({ state, onStateChange }: Props) {
   });
 
   return (
-    <div className="p-6 space-y-8 animate-fade-in">
+    <div className="dashboard-container h-full overflow-auto no-scrollbar pt-12 pb-24 space-y-8 animate-fade-in">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-black text-white uppercase tracking-tight text-gradient">SG&A Cost Center</h1>
+          <h1 className="text-2xl font-black text-white uppercase tracking-tight text-gradient">{t("nav_expenses")}</h1>
           <p className="text-[10px] text-gray-500 uppercase tracking-widest mt-1">Operational Excellence & Fixed/Variable Expense Management</p>
         </div>
         <div className="flex items-center gap-3">
-          <button onClick={loadTemplates} className="px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-wider text-gray-400 border border-white/10 hover:bg-white/5 transition-all flex items-center gap-2">
-            <FileJson size={14} /> Load Standard Template
+          <button onClick={loadTemplates} className="px-6 py-3 rounded-full text-[10px] font-black uppercase tracking-wider text-gray-400 border border-white/10 hover:bg-white/5 transition-all flex items-center gap-2">
+            <FileJson size={14} /> Templates
           </button>
-          <button onClick={() => addExpense()} className="btn-premium">
-            <PlusCircle size={16} /> Add SG&A Item
+          <button onClick={() => addExpense()} className="btn-premium !bg-purple-600 !shadow-purple-600/20 hover:!bg-purple-500">
+            <PlusCircle size={16} /> Add Item
           </button>
         </div>
       </div>
@@ -98,14 +100,14 @@ export default function ExpensesTab({ state, onStateChange }: Props) {
           <button 
             key={ys.yr} 
             onClick={() => setSelectedYear(ys.yr)} 
-            className={`min-w-[120px] px-6 py-3 rounded-xl transition-all relative ${
+            className={`min-w-[140px] px-8 py-4 rounded-2xl transition-all relative ${
               selectedYear === ys.yr 
                 ? "bg-purple-600 text-white shadow-[0_0_20px_rgba(147,51,234,0.4)]" 
                 : "text-gray-500 hover:bg-white/5 hover:text-gray-300"
             }`}
           >
-            <div className="text-[9px] font-black uppercase tracking-widest opacity-60 mb-1">Year {ys.yr}</div>
-            <div className="text-sm font-black">{formatCurrency(ys.totalFixed, currency, locale)}</div>
+            <div className="text-[9px] font-black uppercase tracking-widest opacity-60 mb-1">{t("view_annual")} {ys.yr}</div>
+            <div className="text-sm font-black font-mono">{formatCurrency(ys.totalFixed, currency, locale)}</div>
             {selectedYear === ys.yr && (
                <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-white shadow-[0_0_10px_#fff]" />
             )}
@@ -149,13 +151,15 @@ export default function ExpensesTab({ state, onStateChange }: Props) {
                     
                     <div className="space-y-4">
                       {e.isVariable ? (
-                        <div className="flex gap-4">
+                        <div className="flex gap-6">
                           <div className="flex-1">
                             <p className={field}>Variable Ratio (%)</p>
-                            <div className="flex items-center gap-1">
-                              <input type="number" step="0.1" className={num} value={(e.variableRatio ?? 0) * 100} onChange={evt => updateExpense(e.id, { variableRatio: +evt.target.value / 100 })} />
-                              <span className="text-gray-600 text-xs text-bold">%</span>
-                            </div>
+                            <NumericalInput
+                              value={(e.variableRatio ?? 0) * 100}
+                              locale={locale}
+                              onChange={(val) => updateExpense(e.id, { variableRatio: val / 100 })}
+                              suffix="%"
+                            />
                           </div>
                           {e.category === 'channel_commission' && (
                              <div className="flex-1">
@@ -169,21 +173,21 @@ export default function ExpensesTab({ state, onStateChange }: Props) {
                         </div>
                       ) : (
                         <div>
-                          <div className="flex items-center justify-between mb-1">
-                            <p className={field}>Year {selectedYear} Amount</p>
+                          <div className="flex items-center justify-between mb-2 px-1">
+                            <p className={field}>{t("view_annual")} {selectedYear} Amount</p>
                             {isManual && <AlertCircle size={10} className="text-purple-400 animate-pulse" />}
                           </div>
-                          <div className="flex items-center gap-3">
-                             <input 
-                               type="number" 
-                               className={`${num} ${isManual ? "border-purple-500/50 bg-purple-500/10" : ""}`}
-                               value={Math.round(displayValue * currency.exchangeRate)} 
-                               onChange={evt => updateExpense(e.id, { amountByYear: { ...e.amountByYear, [selectedYear]: +evt.target.value / currency.exchangeRate } })} 
+                          <div className="flex items-center gap-4">
+                             <NumericalInput
+                               value={Math.round(displayValue * currency.exchangeRate)}
+                               locale={locale}
+                               onChange={(val) => updateExpense(e.id, { amountByYear: { ...e.amountByYear, [selectedYear]: val / currency.exchangeRate } })}
+                               className={isManual ? "shadow-[0_0_15px_rgba(147,51,234,0.15)]" : ""}
                              />
                              {isManual && (
                                <button 
                                  onClick={() => resetYearOverride(e.id, selectedYear)}
-                                 className="shrink-0 p-2 rounded-lg text-purple-400 hover:bg-purple-500/10 border border-purple-500/20"
+                                 className="shrink-0 w-12 h-12 flex items-center justify-center rounded-xl text-purple-400 hover:bg-purple-500/10 border border-purple-500/20"
                                  title="Reset to Y1 Default"
                                >
                                  <RotateCcw size={14} />

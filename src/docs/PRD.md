@@ -12,15 +12,18 @@
 *   **프레임워크:** Node.js 20+ 환경 기반의 Next.js 15 (App Router). Strict null checks가 적용된 TypeScript.
 *   **데이터베이스 설계 (ERD):**
     *   **DB 엔진:** SQLite & Prisma ORM.
-    *   **테이블 관계:** `User` (id, email/passwd, name) 와 `Project` (id, companyName, industry, userId, data) 간의 1:N 관계 규명.
+    *   **테이블 관계:** `User`, `Project`, `Product`, `FinancialStatement` 간의 관계 규명.
     *   **Data 필드:** 시뮬레이션 상태(State) 값은 `Project` 내에 JSON 문자열 구조로 직렬화하여 영속성 유지.
+    *   **Financials:** 연도별 집계된 재무 데이터는 `FinancialStatement` 모델을 통해 별도 캐싱 및 관리.
 *   **보안 및 인증 (Auth):** `NextAuth.js` 구현. 비밀번호는 `bcryptjs`로 암호화 보관.
 *   **글로벌 대응 (I18N):** 기준 지역(Region) 환경에 따라 동적인 레이블 표시. 예: KR일 때는 '4대보험/퇴직금', 타 지역일 때는 'Social Insurance / Severance'.
 
 ### 1.3. UI/UX 디자인 시스템 원칙
 *   **심미성:** HSL 컬러 토큰 기반의 프리미엄 다크 모드(Premium Dark Mode) 인터페이스.
 *   **표현력:** 카드 리스트 및 네비게이션, 인풋 필드에 글래스모피즘(`backdrop-filter: blur()`) 효과 구성.
-*   **숫자/금액 시각화:** 화폐/수량 표시 필드는 1,000 단위 콤마 등 I18N Region 포맷 세팅을 자동 준수하여 가독성 강화. (예: 1000원 -> 1,000원)
+*   **숫자/금액 시각화:** 화폐/수량 표시 필드는 1,000 단위 콤마 등 I18N Region 포맷 세팅을 자동 준수하여 가독성 강화. 입출력 시 실시간 포맷팅 지원.
+*   **전역 I18N (Internationalization):** 모든 사용자 인터페이스는 한국어를 기본으로 하되, 영문 및 타 언어로의 즉각적인 전환이 가능한 구조를 유지함.
+*   **Universal Design:** 고대비 텍스트, 접근성 레이블, 시각적 계층 구조의 명확화를 통해 모든 사용자가 직관적으로 조작 가능한 인터페이스 구축.
 
 ---
 
@@ -35,13 +38,14 @@
 ### 2.2. Sales Plan (판매 계획)
 연도별 전략 및 채널 배분을 수행하는 본부.
 1.  **Product Lifecycle Mgmt. (PLM):**
-    *   사용자가 지정한 연도만 체크(활성화)할 수 있도록 연도별 Pill 타입 옵션 나열.
-    *   체크 해제된 연도에는 생산/판매가 발생하지 않는 단종(Discontinued) 상태 부여.
+    *   제품의 출시 연도(Launch Year)와 단종 연도(Discontinue Year)를 범위로 설정하는 슬라이더 UI 제공.
+    *   설정된 범위 외의 연도에는 생산 및 판매가 발생하지 않는 '비활성' 상태 부여.
     *   초기 투자비(CAPEX)에 대한 감가상각액은 제품 단종 후에도 전체 손익에 반영됨.
 2.  **Sales Channel Allocation:**
     *   채널별(D2C, 백화점, 오픈마켓 등) 판매 비중 및 계절성 지수 분배.
 3.  **Pricing Strategy:**
     *   MSRP 및 원가 배수(Multiplier) 연동 가격 전략 수립.
+    *   **산업별 벤치마킹 (Benchmarking):** 패션, FMCG, 테크, 제조 등 산업군별 표준 원가 배수 가이드라인 및 전문 팁 제공.
 4.  **Intelligence Matrix:**
     *   제품, 년도, 채널 등 주요 변수 간 교차 분석(차트 및 테이블).
 
@@ -53,6 +57,14 @@
     *   제조(COGS)와 판관(SGA) 직군 분리 관리 및 하이브리드 입력(자동 인상 vs 수동 Override).
 3.  **SG&A Expense:**
     *   표준 템플릿(Excel 기반 20여종) 원클릭 로드 및 연도별 항목 오버라이드 지원.
+
+### 2.4. Financial Reports (재무제표 분석)
+*   **역할:** 시뮬레이션 결과를 연도별(YoY) 재무제표 형식으로 요약하여 시각화 및 영속성 관리.
+*   **세부 리포트:**
+    1.  **Income Statement (손익계산서):** 매출, COGS, GP, SG&A, 영업이익 및 이익률 추이 분석.
+    2.  **Balance Sheet (재무상태표 - 간이):** 기말 현금 잔액, 순고정자산(CAPEX-감가상각), 자산 총계 및 자본/이익잉여금 매칭.
+    3.  **Cash Flow Statement (현금흐름표 - 간이):** 영업이익, 감가상각 가산, CAPEX 차감을 통한 연도별 순현금흐름 및 누계 현금 포지션 추적.
+*   **영속성:** `FinancialStatement` DB 테이블을 통해 프로젝트별 시뮬레이션 결과(Snapshot) 저장 및 조회.
 
 ### 2.4. Biz Analysis
 1.  **Value Driver Tree (VDT):**
