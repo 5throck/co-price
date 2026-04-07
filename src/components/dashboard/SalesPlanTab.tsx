@@ -8,7 +8,7 @@ import {
   Activity, Zap, Banknote, Trash, Info, ShieldAlert,
   Settings, Building2, AlignLeft, Calendar, ShieldCheck, Thermometer, Target, Clock, Wallet, Calculator
 } from "lucide-react";
-import { SimulationState, ProductInfo, ChannelConfig, MultiYearPlan } from "@/lib/types";
+import { SimulationState, ProductInfo, ChannelConfig, MultiYearPlan, MonthlyData } from "@/lib/types";
 import { formatNumber, formatCurrency, formatCurrencyShort } from "@/lib/i18n/currency";
 import { getYearlyQty, getChannelMonthlyQty, getChannelMSRP, getChannelSupplyPrice, calculateAnnualUnitCost } from "@/lib/simulation";
 import { useI18n } from "@/lib/i18n/I18nContext";
@@ -20,16 +20,18 @@ interface Props {
   state: SimulationState; 
   onStateChange: (s: SimulationState) => void; 
   subTab?: SubTab;
+  results: MonthlyData[];
 }
 
 type SubTab = "lifecycle" | "policy" | "channels" | "pricing" | "portfolio";
 type AllocationMode = "top-down" | "bottom-up";
 
-export default function SalesPlanTab({ state, onStateChange, subTab }: Props) {
+export default function SalesPlanTab({ state, onStateChange, subTab, results }: Props) {
   const { currency, locale, products, config } = state;
   const { t } = useI18n();
   const [activeSubTab, setActiveSubTab] = useState<SubTab>(subTab || "lifecycle");
   const [activeYear, setActiveYear] = useState<number>(1);
+  const [selectedMatrixYears, setSelectedMatrixYears] = useState<number[]>([1]);
   const [selectedProductId, setSelectedProductId] = useState<string | null>(products[0]?.id || null);
   const [allocationMode, setAllocationMode] = useState<AllocationMode>("top-down");
   const [showValidationAlert, setShowValidationAlert] = useState(false);
@@ -134,6 +136,27 @@ export default function SalesPlanTab({ state, onStateChange, subTab }: Props) {
     }
   }, [selectedProductId, activeYear, activeChannels]);
 
+  // --- Auto-Save Allocation Sync ---
+  useEffect(() => {
+    if (!selectedProduct) return;
+    
+    const currentSum = Object.values(localMix).reduce((s, r) => s + r, 0);
+    const isValid = Math.abs(currentSum - 1) <= 0.001;
+    
+    if (isValid) {
+      const plan = getPlan(selectedProduct, activeYear);
+      // Only update if the local mix is actually DIFFERENT from what's in the global state
+      const isDifferent = JSON.stringify(plan.channelMix) !== JSON.stringify(localMix);
+      
+      if (isDifferent) {
+        const multiYearPlan = { ...(selectedProduct.multiYearPlan || {}) };
+        const currentYearData = multiYearPlan[activeYear] || { channelMix: {}, channelMSRP: {}, channelPriceRatio: {} };
+        multiYearPlan[activeYear] = { ...currentYearData, channelMix: localMix };
+        updateProduct(selectedProduct.id, { multiYearPlan });
+      }
+    }
+  }, [localMix, selectedProduct, activeYear, updateProduct]);
+
   const handleMixChange = (channelId: string, ratio: number) => {
     const clampedRatio = Math.max(0, Math.min(1, ratio));
     const newMix = { ...localMix, [channelId]: clampedRatio };
@@ -145,11 +168,17 @@ export default function SalesPlanTab({ state, onStateChange, subTab }: Props) {
   const handleTotalQtyChange = (total: number) => {
     const validTotal = Math.max(0, total);
     setLocalTotalQty(validTotal);
+    
     const newUnits: Record<string, number> = {};
     activeChannels.forEach(c => {
       newUnits[c.id] = Math.round(validTotal * (localMix[c.id] || 0));
     });
     setLocalUnits(newUnits);
+
+    // AUTO-SAVE: If Year 1, update the base product quantity immediately
+    if (activeYear === 1 && selectedProduct) {
+      updateProduct(selectedProduct.id, { yearlyTargetQty: validTotal });
+    }
   };
 
   const handleUnitChange = (channelId: string, units: number) => {
@@ -619,13 +648,6 @@ export default function SalesPlanTab({ state, onStateChange, subTab }: Props) {
                       <p className="text-[10px] text-gray-500 font-bold uppercase tracking-widest mt-1">Strategic Architecture • {t("view_annual")} {activeYear}</p>
                   </div>
                 </div>
-                <button 
-                  onClick={saveYearlyPlan} 
-                  className={`btn-premium px-12 py-4 !text-[13px] !rounded-full shadow-2xl transition-all duration-300 flex items-center justify-center gap-3 ${Math.abs(Object.values(localMix).reduce((s, r) => s + r, 0) - 1) > 0.001 ? "bg-amber-600/20 text-amber-500 border border-amber-500/30 hover:bg-amber-600/30 shadow-amber-600/10" : "bg-blue-600 hover:bg-blue-500 shadow-blue-600/20"}`}
-                >
-                  {Math.abs(Object.values(localMix).reduce((s, r) => s + r, 0) - 1) > 0.001 ? <ShieldAlert size={18} /> : <CheckCircle2 size={18} />}
-                  {t("btn_save")}
-                </button>
               </div>
 
               <div className="grid grid-cols-2 gap-8 items-end">
@@ -778,13 +800,6 @@ export default function SalesPlanTab({ state, onStateChange, subTab }: Props) {
                       <p className="text-[10px] text-gray-500 font-bold uppercase tracking-widest mt-1">Revenue Optimization Architecture • {t("view_annual")} {activeYear}</p>
                   </div>
                 </div>
-                <button 
-                  onClick={saveYearlyPlan} 
-                  className={`btn-premium px-12 py-4 !text-[13px] !rounded-full shadow-2xl transition-all duration-300 flex items-center justify-center gap-3 bg-purple-600 hover:bg-purple-500 shadow-purple-600/20`}
-                >
-                  <CheckCircle2 size={18} />
-                  {t("btn_save")}
-                </button>
               </div>
 
                <div className="p-8 bg-purple-600/5 rounded-[2.5rem] border border-purple-500/20 mb-8 items-center justify-between shadow-2xl relative overflow-hidden">
@@ -925,9 +940,10 @@ export default function SalesPlanTab({ state, onStateChange, subTab }: Props) {
   const renderIntelligenceMatrix = () => (
     <IntelligenceMatrix 
       state={state} 
-      activeYear={activeYear} 
-      onYearChange={setActiveYear} 
       yearsArray={yearsArray}
+      selectedYears={selectedMatrixYears}
+      onYearsChange={setSelectedMatrixYears}
+      results={results}
     />
   );
 

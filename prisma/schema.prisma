@@ -30,6 +30,7 @@ model Project {
   laborItems  LaborItem[]
   costItems   CostItem[]
   financialStatements FinancialStatement[]
+  stateData   String?  // JSON serialized SimulationState
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 }

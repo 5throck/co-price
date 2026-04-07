@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useMemo, useCallback } from "react";
+import React, { useState, useMemo, useCallback, useRef } from "react";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { signOut } from "next-auth/react";
@@ -21,6 +21,7 @@ import CompanyProfileTab from "./dashboard/CompanyProfileTab";
 import FinancialReportTab from "./dashboard/FinancialReportTab";
 import BEPAnalysisTab from "./dashboard/BEPAnalysisTab";
 import { useEffect } from "react";
+import { getProjectStateAction, saveProjectStateAction } from "@/app/actions/project";
 
 const DEFAULT_STATE: SimulationState = {
   project: {
@@ -141,6 +142,49 @@ export default function SimulationDashboard() {
   const [sampleLoaded, setSampleLoaded] = useState(false);
   const [results, setResults] = useState<MonthlyData[]>([]);
   const [vdtDrivers, setVdtDrivers] = useState<VDTDriver[]>([]);
+  const [saveStatus, setSaveStatus] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle');
+  
+  const lastSavedStateRef = useRef<string>("");
+
+  // 1. Initial Load: Fetch state from DB if we have a real project ID
+  useEffect(() => {
+    const projectId = state.project?.id;
+    if (projectId && !projectId.startsWith('p_init') && !projectId.startsWith('acme')) {
+      getProjectStateAction(projectId, DEFAULT_STATE).then((savedState: SimulationState) => {
+         setState(savedState);
+         lastSavedStateRef.current = JSON.stringify(savedState);
+      });
+    }
+  }, []); // Only on mount
+
+  // 2. Auto-Save: Debounced effect when state changes
+  useEffect(() => {
+    const projectId = state.project?.id;
+    if (!projectId || projectId.startsWith('p_init') || projectId.startsWith('acme')) {
+      return;
+    }
+
+    const stateStr = JSON.stringify(state);
+    if (stateStr === lastSavedStateRef.current) {
+      return;
+    }
+
+    setSaveStatus('saving');
+    const timer = setTimeout(async () => {
+      const res = await saveProjectStateAction(projectId, state);
+      if (res.success) {
+        setSaveStatus('saved');
+        lastSavedStateRef.current = stateStr;
+        // Reset to idle after a few seconds
+        setTimeout(() => setSaveStatus('idle'), 3000);
+      } else {
+        setSaveStatus('error');
+        console.error("Auto-save failed:", res.error);
+      }
+    }, 2000); // 2 second debounce
+
+    return () => clearTimeout(timer);
+  }, [state]);
 
   useEffect(() => {
     let active = true;
@@ -223,6 +267,20 @@ export default function SimulationDashboard() {
               </p>
             </div>
           </div>
+          
+          {/* Save Status Indicator */}
+          <div className="mt-4 flex items-center gap-2 px-1">
+            <div className={`w-1.5 h-1.5 rounded-full ${
+                saveStatus === 'saving' ? "bg-amber-400 animate-pulse" : 
+                saveStatus === 'saved' ? "bg-emerald-400" : 
+                saveStatus === 'error' ? "bg-red-400" : "bg-gray-700"
+            }`} />
+            <span className="text-[8px] font-black uppercase tracking-widest text-gray-500">
+                {saveStatus === 'saving' ? "Syncing..." : 
+                 saveStatus === 'saved' ? "All Changes Saved" : 
+                 saveStatus === 'error' ? "Sync Error" : "Persistence Active"}
+            </span>
+          </div>
         </div>
 
         {/* Nav */}
@@ -303,11 +361,11 @@ export default function SimulationDashboard() {
         )}
         
         {/* Sales Plan Modules */}
-        {activeTab === "sales_lifecycle" && <SalesPlanTab state={state} onStateChange={setState} subTab="lifecycle" />}
-        {activeTab === "sales_policy" && <SalesPlanTab state={state} onStateChange={setState} subTab="policy" />}
-        {activeTab === "sales_allocation" && <SalesPlanTab state={state} onStateChange={setState} subTab="channels" />}
-        {activeTab === "sales_pricing" && <SalesPlanTab state={state} onStateChange={setState} subTab="pricing" />}
-        {activeTab === "sales_matrix" && <SalesPlanTab state={state} onStateChange={setState} subTab="portfolio" />}
+        {activeTab === "sales_lifecycle" && <SalesPlanTab state={state} onStateChange={setState} subTab="lifecycle" results={results} />}
+        {activeTab === "sales_policy" && <SalesPlanTab state={state} onStateChange={setState} subTab="policy" results={results} />}
+        {activeTab === "sales_allocation" && <SalesPlanTab state={state} onStateChange={setState} subTab="channels" results={results} />}
+        {activeTab === "sales_pricing" && <SalesPlanTab state={state} onStateChange={setState} subTab="pricing" results={results} />}
+        {activeTab === "sales_matrix" && <SalesPlanTab state={state} onStateChange={setState} subTab="portfolio" results={results} />}
         
         {/* Cost Structure Modules */}
         {activeTab === "cost_production" && <ProductionCostTab state={state} onStateChange={setState} />}

@@ -42,7 +42,7 @@
     - **MSRP:** 단위 원가에 전략적 배수(Multiplier)를 적용하여 자동 산출합니다.
     - **공급가격(Supply Price):** MSRP에 채널별 공급가율(Supply Rate)을 적용한 후, 전략적 보정(비율 또는 금액)을 거쳐 최종 확정합니다.
 4.  **시뮬레이션 루프:** `src/lib/simulation.ts`의 `simulate(state)` 함수가 매월/매년 데이터 프로젝션을 수행합니다.
-    - **매출(Revenue):** 채널별 최종 공급가격 × 배정 물량의 합계로 산정합니다.
+    - **매출(Revenue) (CRITICAL):** 모든 모듈에서 **`getChannelSupplyPrice() × channelQty`** 공식을 단일 Source of Truth로 사용합니다. `getChannelMSRP() × supplyRate` 직접 산정은 허용되지 않습니다.
     - **수수료(Commission):** 최종 공급가격 기준 채널 수수료율을 적용하여 산출합니다.
     - **고정비:** 투자 자산의 감가상각 및 관리 인건비를 기간별로 반영합니다.
 5.  **시각화 및 영속성:** 메모이제이션된 결과가 `Chart.js` 및 `SimulationDashboard`에 표시되며, API 라우트(`/api/projects`)를 통해 SQLite DB에 저장됩니다.

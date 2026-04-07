@@ -99,7 +99,7 @@
 ## 3. 핵심 비즈니스 로직 및 계산 규칙 구체화
 
 ### 3.1. 수익 및 매출 성과 (Revenue & KPIs)
-*   **채널별 매출액 공식:** 최종 확정된 **공급가격(Supply Price) × 판매 수량**.
+*   **채널별 매출액 공식 (CRITICAL):** 모든 모듈에서 매출은 반드시 **`getChannelSupplyPrice() × channelQty`** 공식을 단일 Source of Truth로 사용합니다. `getChannelMSRP() × supplyRate` 방식의 직접 계산은 허용되지 않습니다.
 *   **수수료 산정 공식:** **채널별 매출액(Supply Price 기반) × 채널 수수료율**.
 *   **공헌 이익 (Contribution Margin, CM):** 매출액 - 변동비(BOM, 수수료).
 *   **영업 이익 (Operating Profit, OP):** CM - 모든 고정 원가(감가상각, 고정 인건비, 고정 SGA).
@@ -133,7 +133,7 @@
 ## 3. 핵심 비즈니스 로직 및 계산 규칙 구체화
 
 ### 3.1. 수익 및 매출 성과 (Revenue & KPIs)
-*   **채널별 매출액 공식:** **개별 채널의 최종 공급가격(Supply Price) × 해당 채널의 예측 판매 수량(Quantity)**.
+*   **채널별 매출액 공식 (CRITICAL):** 모든 모듈(Pricing, Matrix, Financial Report 등)에서 매출은 반드시 **`getChannelSupplyPrice() × channelQty`** 공식을 단일 Source of Truth로 사용합니다.
 *   **공헌 이익 (Contribution Margin, CM):** 총 매출액에서 제품과 직결된 단위별 변동비(BOM)와 **공급가 기준 채널 수수료** 등의 변동 판관비를 차감한 지표. 이 여력분으로 고정비를 충당해야 하므로 가장 강력한 수익성 측정 기준.
 *   **영업 이익 (Operating Profit, OP):** 위 CM에서 모든 Fixed 원가(초기 CAPEX 감가상각, 고정 인건비 전체, 고정성 임대료 및 SGA 일체)를 감산한 기업의 궁극적인 장부상 수익.
 *   **손익분기점 (BEP) 수량 예측 분석:** 연간 및 월간 총 발생 고정비용을 계산된 단위당 평균 마진액으로 나누어 BEP 달성에 필요한 최소 활성 상품 판매량을 산출.

@@ -5,7 +5,7 @@
 // ============================================================
 
 import {
-  SimulationState, MonthlyData, ProductInfo, LaborItem, CostItem,
+  SimulationState, SimulationConfig, MonthlyData, ProductInfo, LaborItem, CostItem,
   ChannelConfig, VolumeGrowthConfig, SEASONALITY_PROFILES, SeasonalityPreset,
   Region, VDTDriver
 } from './types';
@@ -255,7 +255,7 @@ export function calculateLaborCostSync(labor: LaborItem, year: number, state: Si
 export async function getMonthlyLaborCost(
   labor: LaborItem, 
   year: number, 
-  config: any
+  config: SimulationConfig
 ): Promise<number> {
   let benefitsRatio = (labor.benefitsRatio === 9.5 || !labor.benefitsRatio) ? (config.defaultBenefitsRatio ?? 9.5) : labor.benefitsRatio;
   let severanceRatio = (labor.severanceRatio === 8.5 || !labor.severanceRatio) ? (config.defaultSeveranceRatio ?? 8.5) : labor.severanceRatio;
@@ -335,14 +335,20 @@ export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
       // A. DYNAMIC LABOR CALCULATION (v2.5)
       const yrInflation = Math.pow(1 + config.globalInflationRate, year - 1);
       const scaling = config.laborScaling;
-      const functions: ('Sales' | 'Mfg' | 'Admin')[] = ['Sales', 'Mfg', 'Admin'];
-      const headcountData: any = { total: 0 };
+      const functions: Array<'Sales' | 'Mfg' | 'Admin'> = ['Sales', 'Mfg', 'Admin'];
+      const headcountData: MonthlyData['headcount'] = { 
+        Sales: { CEO: 0, Leader: 0, Member: 0, total: 0 },
+        Mfg: { CEO: 0, Leader: 0, Member: 0, total: 0 },
+        Admin: { CEO: 0, Leader: 0, Member: 0, total: 0 },
+        total: 0 
+      };
 
       // Initialize costs for this month
       let directVariable = 0;
       let directFixed = 0;
       let indirectVariable = 0;
       let indirectFixed = 0;
+      let totalAdvertisingSpend = 0;
       // sgaLabor tracks ONLY Sales + Admin labor (separate from indirectFixed which accumulates all indirect costs)
       let sgaLaborCost = 0;
 
@@ -414,6 +420,9 @@ export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
       let totalMsrpRevenue = 0;
       let totalQty = 0;
       const channelRevenue: Record<string, number> = {};
+      const productRevenue: Record<string, number> = {};
+      // Record<ProductId, Record<ChannelId, Revenue>>
+      const productChannelRevenue: Record<string, Record<string, number>> = {};
       
       let totalCogsMaterialFixed = 0;
       let totalCogsMaterialVariable = 0;
@@ -456,6 +465,9 @@ export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
             totalMsrpRevenue += msrpRev;
             totalQty += qty;
             channelRevenue[c.id] = (channelRevenue[c.id] || 0) + rev;
+            productRevenue[p.id] = (productRevenue[p.id] || 0) + rev;
+            if (!productChannelRevenue[p.id]) productChannelRevenue[p.id] = {};
+            productChannelRevenue[p.id][c.id] = (productChannelRevenue[p.id][c.id] || 0) + rev;
 
             p.variableBOM.forEach(vb => {
               const quad = vb.costQuadrant || 'directVariable';
@@ -499,6 +511,8 @@ export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
            const yearlyAmount = ex.amountByYear?.[year] ?? (ex.yearlyAmount || 0);
            const monthly = yearlyAmount * (ex.monthlyDistribution[monthIdx] / 12);
            sgaFixed += monthly;
+           if (ex.category === 'advertising') totalAdvertisingSpend += monthly;
+
            const quad = ex.costQuadrant || 'indirectFixed';
            if (quad === 'directVariable') directVariable += monthly;
            else if (quad === 'directFixed') directFixed += monthly;
@@ -572,7 +586,10 @@ export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
         cfo, cfi, cff, netCashFlow, cumulativeCash, cumulativeNetIncome,
         contributionMargin: totalRevenue - (directVariable + indirectVariable),
         contributionMarginRatio: totalRevenue > 0 ? (totalRevenue - (directVariable + indirectVariable)) / totalRevenue : 0,
-        roas: 0, channelRevenue,
+        roas: totalAdvertisingSpend > 0 ? (totalRevenue / totalAdvertisingSpend) * 100 : 0, 
+        channelRevenue,
+        productRevenue,
+        productChannelRevenue,
         headcount: headcountData
       });
     }

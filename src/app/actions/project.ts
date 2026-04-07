@@ -1,0 +1,77 @@
+'use server';
+
+import { prisma } from '@/lib/prisma';
+import { SimulationState } from '@/lib/types';
+import { recalculateAndSaveFinancialsAction } from './financials';
+
+/**
+ * Fetches the project state from the database.
+ * If data doesn't exist, it returns the provided default state.
+ */
+export async function getProjectStateAction(projectId: string, defaultState: SimulationState): Promise<SimulationState> {
+  if (!projectId || projectId.startsWith('p_init') || projectId.startsWith('acme')) {
+    return defaultState;
+  }
+
+  try {
+    const project = await prisma.project.findUnique({
+      where: { id: projectId },
+      select: { stateData: true, companyName: true, industry: true }
+    });
+
+    if (project && project.stateData) {
+      const savedState = JSON.parse(project.stateData) as SimulationState;
+      // Merge with defaultState to ensure new fields in SimulationState interface (from code updates) are present
+      return {
+        ...defaultState,
+        ...savedState,
+        project: {
+          ...defaultState.project,
+          ...savedState.project,
+          id: projectId,
+          name: project.companyName,
+          industry: project.industry,
+          createdAt: savedState.project?.createdAt ? new Date(savedState.project.createdAt) : new Date()
+        }
+      };
+    }
+  } catch (error) {
+    console.error('Failed to fetch project state:', error);
+  }
+
+  return defaultState;
+}
+
+/**
+ * Saves the entire simulation state to the database as a JSON blob.
+ * Also triggers a background recalculation of financial reports.
+ */
+export async function saveProjectStateAction(projectId: string, state: SimulationState) {
+  if (!projectId || projectId.startsWith('p_init') || projectId.startsWith('acme')) {
+    return { success: false, message: 'Transient project ID. Save ignored.' };
+  }
+
+  try {
+    const serializedState = JSON.stringify(state);
+
+    await prisma.project.update({
+      where: { id: projectId },
+      data: { 
+        stateData: serializedState,
+        companyName: state.project?.name || "Untitled Project",
+        industry: state.project?.industry || "Simulation"
+      }
+    });
+
+    // Recalculate financial reports to keep them in sync with the new state inputs
+    // We don't necessarily need to wait for this to finish to return success to the UI
+    recalculateAndSaveFinancialsAction(projectId, state).catch(e => {
+        console.error('Background financial sync failed:', e);
+    });
+
+    return { success: true };
+  } catch (error) {
+    console.error('Failed to save project state:', error);
+    return { success: false, error: String(error) };
+  }
+}

@@ -294,6 +294,8 @@ export interface MonthlyData {
 
   // Per-channel breakdown
   channelRevenue: Record<string, number>;
+  productRevenue: Record<string, number>;
+  productChannelRevenue: Record<string, Record<string, number>>; // productId -> channelId -> revenue
 
   // Headcount breakdown (v2.5)
   headcount: {
