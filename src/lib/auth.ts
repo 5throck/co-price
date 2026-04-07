@@ -1,11 +1,15 @@
 import { NextAuthOptions } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
+import GoogleProvider from "next-auth/providers/google";
 import { prisma } from "@/lib/prisma";
 import bcrypt from "bcryptjs";
 
-
 export const authOptions: NextAuthOptions = {
   providers: [
+    GoogleProvider({
+      clientId: process.env.GOOGLE_CLIENT_ID || "PLACEHOLDER",
+      clientSecret: process.env.GOOGLE_CLIENT_SECRET || "PLACEHOLDER",
+    }),
     CredentialsProvider({
       name: "Credentials",
       credentials: {
@@ -21,7 +25,7 @@ export const authOptions: NextAuthOptions = {
           where: { email: credentials.email },
         });
 
-        if (!user) {
+        if (!user || !user.password) {
           return null;
         }
 
@@ -34,10 +38,17 @@ export const authOptions: NextAuthOptions = {
           return null;
         }
 
+        if (user.status !== "APPROVED") {
+          return null;
+        }
+
         return {
           id: user.id,
           email: user.email,
           name: user.name,
+          role: user.role,
+          status: user.status,
+          mustChangePassword: user.mustChangePassword,
         };
       },
     }),
@@ -46,15 +57,64 @@ export const authOptions: NextAuthOptions = {
     strategy: "jwt",
   },
   callbacks: {
-    async jwt({ token, user }) {
+    async signIn({ user, account }) {
+      if (account?.provider === "google") {
+        if (!user.email) return false;
+        
+        const existingUser = await prisma.user.findUnique({
+          where: { email: user.email },
+        });
+
+        if (!existingUser) {
+          await prisma.user.create({
+            data: {
+              email: user.email,
+              name: user.name,
+              image: user.image,
+              role: "USER",
+              status: "PENDING",
+            },
+          });
+          return true; // New users go to pending (redirect handled by middleware)
+        }
+
+        if (existingUser.status !== "APPROVED") {
+          return false; // Block disabled or pending users from entering
+        }
+      }
+      return true;
+    },
+    async jwt({ token, user, trigger, session }) {
       if (user) {
         token.id = user.id;
+        // The cast to any is needed because next-auth User type is basic
+        token.role = (user as any).role;
+        token.status = (user as any).status;
+        token.mustChangePassword = (user as any).mustChangePassword;
       }
+
+      // If user logs in with SSO, we need to fetch their role/status from DB since it wasn't in the initial 'user' object from SSO
+      if (!token.role || !token.status) {
+        const dbUser = await prisma.user.findUnique({
+          where: { email: token.email! },
+          select: { id: true, role: true, status: true, mustChangePassword: true }
+        });
+        if (dbUser) {
+          token.id = dbUser.id;
+          token.role = dbUser.role;
+          token.status = dbUser.status;
+          token.mustChangePassword = dbUser.mustChangePassword;
+        }
+      }
+
       return token;
     },
     async session({ session, token }) {
       if (token && session.user) {
         (session.user as any).id = token.id;
+        (session.user as any).role = token.role;
+        (session.user as any).status = token.status;
+        (session.user as any).mustChangePassword = token.mustChangePassword;
       }
       return session;
     },

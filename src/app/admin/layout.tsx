@@ -1,0 +1,88 @@
+"use client";
+
+import React from "react";
+import { useSession, signOut } from "next-auth/react";
+import { LayoutDashboard, Users, LogOut, ShieldCheck, Activity, ChevronRight } from "lucide-react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+const ADMIN_NAV = [
+  { id: "overview", label: "System Overview", icon: <LayoutDashboard size={18} />, href: "/admin/dashboard" },
+  { id: "users", label: "User Directory", icon: <Users size={18} />, href: "/admin/users" },
+];
+
+export default function AdminLayout({ children }: { children: React.ReactNode }) {
+  const { data: session } = useSession();
+  const pathname = usePathname();
+
+  return (
+    <div className="min-h-screen bg-[#050506] flex text-sans selection:bg-blue-500/30">
+      {/* ── Admin Sidebar ────────────────────────────────── */}
+      <aside className="w-72 shrink-0 border-r border-white/5 flex flex-col bg-[#080809]/50 backdrop-blur-3xl sticky top-0 h-screen">
+        {/* Branding */}
+        <div className="p-8 border-b border-white/5">
+          <div className="flex items-center gap-4 group">
+            <div className="w-12 h-12 bg-blue-600 rounded-2xl flex items-center justify-center shadow-[0_0_20px_rgba(59,130,246,0.3)] transition-transform group-hover:scale-105 duration-500">
+              <ShieldCheck size={24} className="text-white" />
+            </div>
+            <div>
+              <p className="text-xs font-black text-white uppercase tracking-tighter">AIG Command</p>
+              <p className="text-[10px] font-black text-blue-500/60 uppercase tracking-[0.3em]">Root Authority</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Navigation */}
+        <nav className="flex-1 p-6 space-y-2">
+          <p className="text-[9px] font-black text-gray-700 uppercase tracking-[0.4em] mb-6 px-2">Management Protocol</p>
+          {ADMIN_NAV.map((item) => {
+            const isActive = pathname === item.href;
+            return (
+              <Link
+                key={item.id}
+                href={item.href}
+                className={`w-full flex items-center justify-between px-4 py-4 rounded-2xl transition-all duration-300 group ${
+                  isActive 
+                    ? "bg-blue-600/10 border border-blue-500/20 text-blue-400 shadow-[0_0_20px_rgba(59,130,246,0.05)]" 
+                    : "text-gray-500 hover:text-gray-300 hover:bg-white/4 border border-transparent"
+                }`}
+              >
+                <div className="flex items-center gap-4">
+                  <div className={`${isActive ? "text-blue-400" : "text-gray-600 group-hover:text-gray-400"} transition-colors`}>
+                    {item.icon}
+                  </div>
+                  <span className="text-[11px] font-black uppercase tracking-widest">{item.label}</span>
+                </div>
+                {isActive && <ChevronRight size={14} className="text-blue-500/40" />}
+              </Link>
+            );
+          })}
+        </nav>
+
+        {/* User Status Footer */}
+        <div className="p-6 border-t border-white/5 space-y-6">
+          <div className="flex items-center gap-4 px-2">
+             <div className="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.5)]" />
+             <div>
+                <p className="text-[10px] font-black text-white uppercase tracking-tight truncate max-w-[160px]">{session?.user?.email}</p>
+                <p className="text-[8px] font-bold text-gray-600 uppercase tracking-widest">Active Session</p>
+             </div>
+          </div>
+          
+          <button
+            onClick={() => signOut({ callbackUrl: "/login" })}
+            className="w-full flex items-center gap-4 px-4 py-4 rounded-2xl text-[10px] font-black uppercase tracking-widest text-red-500 bg-red-500/5 border border-red-500/10 hover:bg-red-500/10 transition-all duration-300"
+          >
+            <LogOut size={16} />
+            Termination Signal
+          </button>
+        </div>
+      </aside>
+
+      {/* ── Main Canvas ─────────────────────────────────── */}
+      <main className="flex-1 overflow-auto bg-[radial-gradient(circle_at_top_right,_rgba(59,130,246,0.03),_transparent)]">
+        {children}
+      </main>
+    </div>
+  );
+}

@@ -4,7 +4,8 @@ import React, { useState, useMemo, useCallback, useRef } from "react";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { signOut } from "next-auth/react";
-import { LayoutDashboard, TrendingUp, Users, Receipt, Settings, LogOut, Building2, Languages, Banknote, GitFork, FlaskConical, Factory, CreditCard, GitGraph, Settings2, Package, Layers, ShoppingCart, LayoutGrid, Landmark, Wallet, Globe, BookOpen } from "lucide-react";
+import { LayoutDashboard, TrendingUp, Users, Receipt, Settings, LogOut, Building2, Languages, Banknote, GitFork, FlaskConical, Factory, CreditCard, GitGraph, Settings2, Package, Layers, ShoppingCart, LayoutGrid, Landmark, Wallet, Globe, BookOpen, ShieldCheck } from "lucide-react";
+import Link from "next/link";
 import { simulate, calculateVDT } from "@/lib/simulation";
 import { SimulationState, CurrencyInfo, MonthlyData, VDTDriver } from "@/lib/types";
 import { useI18n } from "@/lib/i18n/I18nContext";
@@ -24,84 +25,11 @@ import GlossaryTab from "./dashboard/GlossaryTab";
 import BEPAnalysisTab from "./dashboard/BEPAnalysisTab";
 import { useEffect } from "react";
 import { getProjectStateAction, saveProjectStateAction } from "@/app/actions/project";
+import { DEFAULT_STATE } from "@/lib/constants";
+import { exportToExcel, exportToPDF } from "@/lib/export";
+import { Download, FileDown, Table } from "lucide-react";
+import { useTransition } from "react";
 
-const DEFAULT_STATE: SimulationState = {
-  project: {
-    id: "p_init",
-    name: "AIG Global Corp",
-    industry: "fashion",
-    createdAt: new Date(),
-  },
-  config: {
-    channels: [
-      { id: "d2c", name: "D2C", supplyRate: 0.70, commissionRate: 0.04, mixRatio: 0.30, enabled: true },
-      { id: "dept", name: "Dept. Store", supplyRate: 0.35, commissionRate: 0.30, mixRatio: 0.40, enabled: true },
-      { id: "online", name: "Open Market", supplyRate: 0.48, commissionRate: 0.12, mixRatio: 0.30, enabled: true },
-    ],
-    volumeGrowthMode: "annual_rate",
-    defaultAnnualGrowthRate: 1.0,
-    seasonalityPreset: "fashion",
-    customSeasonality: Array(12).fill(1),
-    simulationPeriodYears: 5,
-    capitalStock: 1000000,
-    arDays: 30,
-    inventoryDays: 45,
-    apDays: 30,
-    globalInflationRate: 0.03,
-    defaultBenefitsRatio: 9.5,
-    defaultSeveranceRatio: 8.5,
-    laborScaling: {
-      enabled: true,
-      rules: {
-        Sales: { initialCount: 1, triggerType: 'revenue', triggerThreshold: 500000000 / 1400, leaderSpan: 5, hiringLag: 2 },
-        Mfg: { initialCount: 1, triggerType: 'volume', triggerThreshold: 2000, leaderSpan: 5, hiringLag: 2 },
-        Admin: { initialCount: 1, triggerType: 'fixed', triggerThreshold: 0, leaderSpan: 10, hiringLag: 0 },
-      },
-      salaryMatrix: {
-        Sales: { CEO: 100000000 / 1400, Leader: 60000000 / 1400, Member: 36000000 / 1400 },
-        Mfg: { CEO: 100000000 / 1400, Leader: 55000000 / 1400, Member: 32000000 / 1400 },
-        Admin: { CEO: 100000000 / 1400, Leader: 55000000 / 1400, Member: 34000000 / 1400 },
-      }
-    }
-  },
-  products: [
-    {
-      id: "p1",
-      name: "Product A",
-      msrp: 100000 / 1400,
-      fixedBOM: [{ id: "fb1", name: "Tooling", costQuadrant: 'directFixed', investmentAmount: 50000000 / 1400, totalProductionCapacity: 100000, depreciationYears: 5 }],
-      variableBOM: [{ id: "vb1", name: "Material", unitCost: 25000 / 1400, annualIncreaseRate: 0.03, costQuadrant: 'directVariable' }],
-      yearlyTargetQty: 5000,
-      volumeGrowth: { mode: "annual_rate", annualGrowthRate: 1.0 },
-      seasonalityPreset: "fashion",
-      customSeasonality: Array(12).fill(1),
-      useGlobalChannels: true,
-      investment: 50000000 / 1400,
-      depreciationYears: 5,
-      maxCapacity: 20000,
-      launchYear: 1,
-      discontinueYear: 5,
-    },
-  ],
-  labor: [
-    {
-      id: "l1",
-      category: "Admin",
-      title: "General Manager",
-      count: 1,
-      baseSalary: 4000000 / 1400,
-      bonusRatio: 10,
-      benefitsRatio: 9.5,
-      severanceRatio: 8.5,
-      annualIncreaseRate: 3,
-      costQuadrant: 'indirectFixed',
-    }
-  ],
-  expenses: [],
-  locale: "ko",
-  region: "KR",
-  currency: SUPPORTED_CURRENCIES.find(c => c.code === 'KRW') ?? SUPPORTED_CURRENCIES[0],
-};
 
 type TabId = 
   | "dashboard" 
@@ -134,7 +62,7 @@ const TABS: { id: TabId; labelKey: string; icon: React.ReactNode; groupKey?: str
   { id: "glossary", labelKey: "nav_glossary", icon: <BookOpen size={16} />, groupKey: "nav_configuration" },
 ];
 
-export default function SimulationDashboard() {
+export default function SimulationDashboard({ initialProjectId }: { initialProjectId?: string }) {
   const { data: session, status } = useSession();
   const router = useRouter();
   const { locale, setLocale, t } = useI18n();
@@ -151,14 +79,14 @@ export default function SimulationDashboard() {
 
   // 1. Initial Load: Fetch state from DB if we have a real project ID
   useEffect(() => {
-    const projectId = state.project?.id;
+    const projectId = initialProjectId || state.project?.id;
     if (projectId && !projectId.startsWith('p_init') && !projectId.startsWith('acme')) {
       getProjectStateAction(projectId, DEFAULT_STATE).then((savedState: SimulationState) => {
          setState(savedState);
          lastSavedStateRef.current = JSON.stringify(savedState);
       });
     }
-  }, []); // Only on mount
+  }, [initialProjectId]); // Reload if prop changes
 
   // 2. Auto-Save: Debounced effect when state changes
   useEffect(() => {
@@ -246,10 +174,19 @@ export default function SimulationDashboard() {
     );
   }
 
-  if (status === "unauthenticated") {
-    router.push("/login");
-    return null;
-  }
+    if (status === "unauthenticated") {
+      router.push("/login");
+      return null;
+    }
+
+    const handleExportExcel = () => {
+        exportToExcel(state, results);
+    };
+
+    const handleExportPDF = async () => {
+        // Attempt to export the main view
+        await exportToPDF("main-viewport", `AIG_Report_${state.project?.name}`);
+    };
 
   return (
     <div className="min-h-screen bg-[#0a0a0b] flex">
@@ -339,9 +276,27 @@ export default function SimulationDashboard() {
 
 
         {/* User & Logout */}
-        <div className="p-3 border-t border-white/5">
-          <div className="flex items-center justify-between">
-            <p className="text-[10px] text-gray-500 truncate">{session?.user?.email}</p>
+        <div className="p-3 border-t border-white/5 space-y-3">
+          <Link 
+            href="/companies"
+            className="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest text-blue-400 bg-blue-600/10 border border-blue-500/20 hover:bg-blue-600/20 transition-all"
+          >
+            <GitFork size={14} />
+            Switch Project
+          </Link>
+          
+          {(session?.user as any)?.role === "ADMIN" && (
+            <Link 
+              href="/admin/dashboard"
+              className="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest text-red-400 bg-red-600/10 border border-red-500/20 hover:bg-red-600/20 transition-all"
+            >
+              <ShieldCheck size={14} />
+              Admin Center
+            </Link>
+          )}
+
+          <div className="flex items-center justify-between px-1">
+            <p className="text-[10px] text-gray-500 truncate max-w-[120px]">{session?.user?.email}</p>
             <button
               onClick={() => signOut({ callbackUrl: "/login" })}
               className="text-gray-600 hover:text-red-400 transition-colors"
@@ -353,7 +308,34 @@ export default function SimulationDashboard() {
       </aside>
 
       {/* ── Main Content ────────────────────────────────── */}
-      <main className="flex-1 overflow-auto">
+      <main className="flex-1 overflow-auto flex flex-col">
+        {/* Universal Header for Global Actions */}
+        <header className="h-14 shrink-0 border-b border-white/5 px-6 flex items-center justify-between bg-[#0a0a0b]/80 backdrop-blur-md sticky top-0 z-50">
+           <div className="flex items-center gap-4">
+              <h2 className="text-[10px] font-black uppercase tracking-[0.4em] text-gray-500">
+                {state.project?.name || "Initializing..."} // <span className="text-blue-500">{state.project?.industry}</span>
+              </h2>
+           </div>
+           
+           <div className="flex items-center gap-3">
+              <button 
+                onClick={handleExportExcel}
+                className="flex items-center gap-2 px-4 py-2 rounded-xl text-[9px] font-black uppercase tracking-widest text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 hover:bg-emerald-500/20 transition-all"
+              >
+                 <Table size={14} />
+                 Excel
+              </button>
+              <button 
+                onClick={handleExportPDF}
+                className="flex items-center gap-2 px-4 py-2 rounded-xl text-[9px] font-black uppercase tracking-widest text-purple-400 bg-purple-500/10 border border-purple-500/20 hover:bg-purple-500/20 transition-all"
+              >
+                 <FileDown size={14} />
+                 PDF
+              </button>
+           </div>
+        </header>
+
+        <div id="main-viewport" className="flex-1">
         {activeTab === "dashboard" && (
           <DashboardTab
             state={state}
@@ -400,6 +382,7 @@ export default function SimulationDashboard() {
           />
         )}
         {activeTab === "glossary" && <GlossaryTab />}
+        </div>
       </main>
     </div>
   );

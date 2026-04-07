@@ -8,19 +8,40 @@ export default withAuth(
     const pathname = req.nextUrl.pathname;
     const isAuthPage = pathname.startsWith("/login") || pathname.startsWith("/register");
 
-    // If already authenticated and trying to access auth pages → redirect to dashboard
-    if (isAuthPage && isAuth) {
+    const isAdmin = token?.role === "ADMIN";
+
+    // 1. Unauthenticated users can only access /login, /register, and SSO entry points
+    if (!isAuth) {
+      if (isAuthPage || pathname.startsWith("/api/auth")) {
+        return NextResponse.next();
+      }
+      return NextResponse.redirect(new URL("/login", req.url));
+    }
+
+    // 2. Already authenticated users shouldn't see auth pages
+    if (isAuthPage) {
       return NextResponse.redirect(new URL("/", req.url));
     }
 
-    // Allow all auth-related pages and API routes
-    if (isAuthPage) {
-      return NextResponse.next();
+    // 3. Security: Mandatory Password Change
+    if (token?.mustChangePassword && pathname !== "/admin/change-password" && !pathname.startsWith("/api")) {
+      return NextResponse.redirect(new URL("/admin/change-password", req.url));
     }
 
-    // Protect all other routes
-    if (!isAuth) {
-      return NextResponse.redirect(new URL("/login", req.url));
+    // 4. Role-Based Navigation Guard
+    const userOnlyPaths = ["/onboarding", "/companies", "/projects"];
+    if (isAdmin && userOnlyPaths.some(p => pathname.startsWith(p))) {
+      return NextResponse.redirect(new URL("/admin/dashboard", req.url));
+    }
+
+    // 5. Protected Role Routes: /admin is for Admins only
+    if (pathname.startsWith("/admin") && !isAdmin) {
+      return NextResponse.redirect(new URL("/", req.url));
+    }
+
+    // 6. Project Access: Only for approved users (except admins)
+    if (!isAdmin && token?.status !== "APPROVED" && pathname !== "/pending" && !pathname.startsWith("/api")) {
+      return NextResponse.redirect(new URL("/pending", req.url));
     }
 
     return NextResponse.next();

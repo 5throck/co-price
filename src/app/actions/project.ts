@@ -3,6 +3,8 @@
 import { prisma } from '@/lib/prisma';
 import { SimulationState } from '@/lib/types';
 import { recalculateAndSaveFinancialsAction } from './financials';
+import { getServerSession } from 'next-auth';
+import { authOptions } from '@/lib/auth';
 
 /**
  * Fetches the project state from the database.
@@ -16,7 +18,7 @@ export async function getProjectStateAction(projectId: string, defaultState: Sim
   try {
     const project = await prisma.project.findUnique({
       where: { id: projectId },
-      select: { stateData: true, companyName: true, industry: true }
+      select: { stateData: true, name: true, industry: true }
     });
 
     if (project && project.stateData) {
@@ -29,7 +31,7 @@ export async function getProjectStateAction(projectId: string, defaultState: Sim
           ...defaultState.project,
           ...savedState.project,
           id: projectId,
-          name: project.companyName,
+          name: project.name,
           industry: project.industry,
           createdAt: savedState.project?.createdAt ? new Date(savedState.project.createdAt) : new Date()
         }
@@ -52,13 +54,31 @@ export async function saveProjectStateAction(projectId: string, state: Simulatio
   }
 
   try {
+    const session = await getServerSession(authOptions);
+    const userId = (session?.user as any)?.id;
+    if (!userId) {
+      return { success: false, message: 'Unauthorized' };
+    }
+
+    // Verify project belongs to user through company chain
+    const project = await prisma.project.findFirst({
+        where: { 
+            id: projectId,
+            company: { userId }
+        }
+    });
+
+    if (!project) {
+        return { success: false, message: 'Project not found or unauthorized' };
+    }
+
     const serializedState = JSON.stringify(state);
 
     await prisma.project.update({
       where: { id: projectId },
       data: { 
         stateData: serializedState,
-        companyName: state.project?.name || "Untitled Project",
+        name: state.project?.name || "Untitled Project",
         industry: state.project?.industry || "Simulation"
       }
     });

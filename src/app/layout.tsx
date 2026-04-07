@@ -18,6 +18,8 @@ export const metadata: Metadata = {
   description: "Advanced Pricing Management & Profit Simulation for Manufacturing Startups",
 };
 
+import GlobalHeader from "@/components/GlobalHeader";
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -26,7 +28,10 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
       <body>
-        <Providers>{children}</Providers>
+        <Providers>
+          <GlobalHeader />
+          {children}
+        </Providers>
       </body>
     </html>
   );

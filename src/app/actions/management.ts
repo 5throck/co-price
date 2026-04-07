@@ -1,0 +1,129 @@
+'use server';
+
+import { prisma } from '@/lib/prisma';
+import { getServerSession } from 'next-auth';
+import { authOptions } from '@/lib/auth';
+import { revalidatePath } from 'next/cache';
+import { SimulationState } from '@/lib/types';
+
+async function getUserId() {
+  const session = await getServerSession(authOptions);
+  const userId = (session?.user as any)?.id;
+  if (!userId) throw new Error('Unauthorized');
+  return userId;
+}
+
+// --- Company Actions ---
+
+export async function createCompanyAction(name: string) {
+  const userId = await getUserId();
+  
+  const company = await prisma.company.create({
+    data: {
+      userId,
+      name,
+    }
+  });
+
+  revalidatePath('/companies');
+  return { success: true, company };
+}
+
+export async function getCompaniesAction() {
+  const userId = await getUserId();
+  return prisma.company.findMany({
+    where: { userId },
+    include: {
+      _count: {
+        select: { projects: true }
+      }
+    },
+    orderBy: { updatedAt: 'desc' }
+  });
+}
+
+// --- Project Actions ---
+
+export async function createProjectAction(companyId: string, name: string, industry: string, initialState: SimulationState) {
+  const userId = await getUserId();
+  
+  // Verify company ownership
+  const company = await prisma.company.findUnique({
+    where: { id: companyId, userId }
+  });
+  
+  if (!company) throw new Error('Company not found or unauthorized');
+
+  const project = await prisma.project.create({
+    data: {
+      companyId,
+      name,
+      industry,
+      stateData: JSON.stringify({
+        ...initialState,
+        project: {
+          id: 'temp', // Will be replaced after creation if needed, but DB generates CUID
+          name,
+          industry,
+          createdAt: new Date()
+        }
+      })
+    }
+  });
+
+  // Update stateData with the actual generated project ID
+  const finalState = {
+     ...initialState,
+     project: {
+       id: project.id,
+       name,
+       industry,
+       createdAt: project.createdAt
+     }
+  };
+
+  await prisma.project.update({
+    where: { id: project.id },
+    data: { stateData: JSON.stringify(finalState) }
+  });
+
+  revalidatePath(`/companies/${companyId}/projects`);
+  return { success: true, project };
+}
+
+export async function getProjectsAction(companyId: string) {
+  const userId = await getUserId();
+  
+  // Verify company ownership
+  const company = await prisma.company.findUnique({
+    where: { id: companyId, userId }
+  });
+  
+  if (!company) throw new Error('Company not found or unauthorized');
+
+  return prisma.project.findMany({
+    where: { companyId },
+    orderBy: { updatedAt: 'desc' }
+  });
+}
+
+export async function deleteProjectAction(projectId: string) {
+    const userId = await getUserId();
+    
+    // Verify ownership through company
+    const project = await prisma.project.findFirst({
+        where: { 
+            id: projectId,
+            company: { userId }
+        }
+    });
+
+    if (!project) throw new Error('Project not found or unauthorized');
+
+    await prisma.project.delete({
+        where: { id: projectId }
+    });
+
+    revalidatePath(`/companies/${project.companyId}/projects`);
+    return { success: true };
+}

@@ -1,6 +1,6 @@
 "use client";
 import React, { useCallback } from "react";
-import { Building2, AlignLeft, Calendar, Building, Info, CheckCircle2, Target, BarChart3, Clock, Wallet, Calculator } from "lucide-react";
+import { Building2, AlignLeft, Calendar, Building, Info, CheckCircle2, Target, BarChart3, Clock, Wallet, Calculator, ShieldCheck } from "lucide-react";
 import { SimulationState } from "@/lib/types";
 import { INDUSTRY_BENCHMARKS } from "@/lib/constants/benchmarks";
 import { useI18n } from "@/lib/i18n/I18nContext";
@@ -58,25 +58,18 @@ export default function CompanyProfileTab({ state, onStateChange }: Props) {
               </div>
               <div className="space-y-2">
                 <p className={field}><AlignLeft size={12} className="inline mr-2 opacity-50" /> Industry Sector</p>
-                <div className="relative">
-                  <select 
-                    className={sel}
-                    value={project?.industry || 'fashion'}
-                    onChange={e => {
-                       const ind = e.target.value;
-                       const bench = INDUSTRY_BENCHMARKS[ind] || INDUSTRY_BENCHMARKS.fashion;
-                       onStateChange({ 
-                        ...state, 
-                        project: { ...project!, industry: ind },
-                        config: { ...config, targetMultiplier: bench.defaultMultiplier }
-                      });
-                    }}
-                  >
-                    {Object.values(INDUSTRY_BENCHMARKS).map(b => (
-                      <option key={b.id} value={b.id} className="bg-[#0a0a0b] text-white">{b.name}</option>
-                    ))}
-                  </select>
-                  <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none opacity-40 text-[10px]">▼</div>
+                <div className="relative group">
+                   <div className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-gray-400 flex items-center justify-between cursor-not-allowed">
+                      <span className="font-black uppercase tracking-widest text-[11px]">{selectedBenchmark.name}</span>
+                      <ShieldCheck size={14} className="text-blue-500/50" />
+                   </div>
+                   {/* Tooltip for explaining immutability */}
+                   <div className="absolute top-full left-0 mt-2 p-3 bg-[#0a0a0b] border border-blue-500/30 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity z-50 pointer-events-none w-64 shadow-2xl">
+                      <p className="text-[9px] font-black uppercase tracking-widest text-blue-400 mb-1">Context Protection</p>
+                      <p className="text-[8px] text-gray-500 font-medium leading-relaxed uppercase tracking-wider">
+                         To ensure simulation integrity, industrial sectors are locked after initialization. Please create a new project to switch industries.
+                      </p>
+                   </div>
                 </div>
               </div>
               
