@@ -4,7 +4,7 @@ import React, { useState, useMemo, useCallback, useRef } from "react";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { signOut } from "next-auth/react";
-import { LayoutDashboard, TrendingUp, Users, Receipt, Settings, LogOut, Building2, Languages, Banknote, GitFork, FlaskConical, Factory, CreditCard, GitGraph, Settings2, Package, Layers, ShoppingCart, LayoutGrid, Landmark, Wallet, Globe } from "lucide-react";
+import { LayoutDashboard, TrendingUp, Users, Receipt, Settings, LogOut, Building2, Languages, Banknote, GitFork, FlaskConical, Factory, CreditCard, GitGraph, Settings2, Package, Layers, ShoppingCart, LayoutGrid, Landmark, Wallet, Globe, BookOpen } from "lucide-react";
 import { simulate, calculateVDT } from "@/lib/simulation";
 import { SimulationState, CurrencyInfo, MonthlyData, VDTDriver } from "@/lib/types";
 import { useI18n } from "@/lib/i18n/I18nContext";
@@ -19,6 +19,8 @@ import SettingsTab from "./dashboard/SettingsTab";
 import ValueDriverTree from "./dashboard/ValueDriverTree";
 import CompanyProfileTab from "./dashboard/CompanyProfileTab";
 import FinancialReportTab from "./dashboard/FinancialReportTab";
+import PriceMatrixTab from "./dashboard/IntelligenceMatrix";
+import GlossaryTab from "./dashboard/GlossaryTab";
 import BEPAnalysisTab from "./dashboard/BEPAnalysisTab";
 import { useEffect } from "react";
 import { getProjectStateAction, saveProjectStateAction } from "@/app/actions/project";
@@ -67,7 +69,7 @@ const DEFAULT_STATE: SimulationState = {
       id: "p1",
       name: "Product A",
       msrp: 100000 / 1400,
-      fixedBOM: [{ id: "fb1", name: "Tooling", amount: 10000000 / 1400, costQuadrant: 'directFixed' }],
+      fixedBOM: [{ id: "fb1", name: "Tooling", costQuadrant: 'directFixed', investmentAmount: 50000000 / 1400, totalProductionCapacity: 100000, depreciationYears: 5 }],
       variableBOM: [{ id: "vb1", name: "Material", unitCost: 25000 / 1400, annualIncreaseRate: 0.03, costQuadrant: 'directVariable' }],
       yearlyTargetQty: 5000,
       volumeGrowth: { mode: "annual_rate", annualGrowthRate: 1.0 },
@@ -106,35 +108,36 @@ type TabId =
   | "sales_lifecycle" | "sales_policy" | "sales_allocation" | "sales_pricing" | "sales_matrix"
   | "cost_production" | "cost_labor" | "cost_expenses" | "cost_bep"
   | "fin_is" | "fin_bs" | "fin_cfs"
-  | "vdt" | "settings" | "company";
+  | "vdt" | "settings" | "company" | "glossary";
 
-const TABS: { id: TabId; label: string; icon: React.ReactNode; group?: string }[] = [
-  { id: "dashboard", label: "Overview", icon: <LayoutDashboard size={16} /> },
+const TABS: { id: TabId; labelKey: string; icon: React.ReactNode; groupKey?: string }[] = [
+  { id: "dashboard", labelKey: "nav_dashboard", icon: <LayoutDashboard size={16} /> },
   
-  { id: "sales_lifecycle", label: "Product Lifecycle Mgmt.", icon: <Package size={16} />, group: "Sales Plan" },
-  { id: "sales_policy", label: "Sales Channel Policy", icon: <Globe size={16} />, group: "Sales Plan" },
-  { id: "sales_allocation", label: "Sales Channel Allocation", icon: <Layers size={16} />, group: "Sales Plan" },
-  { id: "sales_pricing", label: "Pricing Strategy", icon: <ShoppingCart size={16} />, group: "Sales Plan" },
-  { id: "sales_matrix", label: "Intelligence Matrix", icon: <LayoutGrid size={16} />, group: "Sales Plan" },
+  { id: "sales_lifecycle", labelKey: "nav_sales_lifecycle", icon: <Package size={16} />, groupKey: "nav_sales_plan" },
+  { id: "sales_policy", labelKey: "nav_sales_policy", icon: <Globe size={16} />, groupKey: "nav_sales_plan" },
+  { id: "sales_allocation", labelKey: "nav_sales_allocation", icon: <Layers size={16} />, groupKey: "nav_sales_plan" },
+  { id: "sales_pricing", labelKey: "nav_sales_pricing", icon: <ShoppingCart size={16} />, groupKey: "nav_sales_plan" },
+  { id: "sales_matrix", labelKey: "nav_sales_matrix", icon: <LayoutGrid size={16} />, groupKey: "nav_sales_plan" },
   
-  { id: "cost_production", label: "Production Cost", icon: <Factory size={16} />, group: "Cost Structure" },
-  { id: "cost_labor", label: "Labor Cost", icon: <Users size={16} />, group: "Cost Structure" },
-  { id: "cost_expenses", label: "SG&A Expense", icon: <CreditCard size={16} />, group: "Cost Structure" },
-  { id: "cost_bep", label: "BEP Analysis", icon: <TrendingUp size={16} />, group: "Cost Structure" },
+  { id: "cost_labor", labelKey: "nav_cost_labor", icon: <Users size={16} />, groupKey: "nav_cost_structure" },
+  { id: "cost_production", labelKey: "nav_cost_production", icon: <Factory size={16} />, groupKey: "nav_cost_structure" },
+  { id: "cost_expenses", labelKey: "nav_cost_expenses", icon: <CreditCard size={16} />, groupKey: "nav_cost_structure" },
+  { id: "cost_bep", labelKey: "nav_cost_bep", icon: <TrendingUp size={16} />, groupKey: "nav_cost_structure" },
 
-  { id: "fin_is", label: "Income Statement", icon: <TrendingUp size={16} />, group: "Financial Reports" },
-  { id: "fin_bs", label: "Balance Sheet", icon: <Landmark size={16} />, group: "Financial Reports" },
-  { id: "fin_cfs", label: "Cash Flow Statement", icon: <Wallet size={16} />, group: "Financial Reports" },
+  { id: "fin_is", labelKey: "nav_fin_is", icon: <TrendingUp size={16} />, groupKey: "nav_financial_reports" },
+  { id: "fin_bs", labelKey: "nav_fin_bs", icon: <Landmark size={16} />, groupKey: "nav_financial_reports" },
+  { id: "fin_cfs", labelKey: "nav_fin_cfs", icon: <Wallet size={16} />, groupKey: "nav_financial_reports" },
   
-  { id: "vdt", label: "Biz Analysis", icon: <GitGraph size={16} /> },
-  { id: "company", label: "Company Profile", icon: <Building2 size={16} />, group: "Configuration" },
-  { id: "settings", label: "Global Settings", icon: <Settings size={16} />, group: "Configuration" },
+  { id: "vdt", labelKey: "nav_vdt", icon: <GitGraph size={16} /> },
+  { id: "company", labelKey: "nav_company", icon: <Building2 size={16} />, groupKey: "nav_configuration" },
+  { id: "settings", labelKey: "nav_settings", icon: <Settings size={16} />, groupKey: "nav_configuration" },
+  { id: "glossary", labelKey: "nav_glossary", icon: <BookOpen size={16} />, groupKey: "nav_configuration" },
 ];
 
 export default function SimulationDashboard() {
   const { data: session, status } = useSession();
   const router = useRouter();
-  const { locale, setLocale } = useI18n();
+  const { locale, setLocale, t } = useI18n();
 
   const [state, setState] = useState<SimulationState>(DEFAULT_STATE);
   const [activeTab, setActiveTab] = useState<TabId>("dashboard");
@@ -276,9 +279,9 @@ export default function SimulationDashboard() {
                 saveStatus === 'error' ? "bg-red-400" : "bg-gray-700"
             }`} />
             <span className="text-[8px] font-black uppercase tracking-widest text-gray-500">
-                {saveStatus === 'saving' ? "Syncing..." : 
-                 saveStatus === 'saved' ? "All Changes Saved" : 
-                 saveStatus === 'error' ? "Sync Error" : "Persistence Active"}
+                {saveStatus === 'saving' ? t("sync_saving") : 
+                 saveStatus === 'saved' ? t("sync_saved") : 
+                 saveStatus === 'error' ? t("sync_error") : t("sync_active")}
             </span>
           </div>
         </div>
@@ -286,12 +289,12 @@ export default function SimulationDashboard() {
         {/* Nav */}
         <nav className="flex-1 p-3 space-y-1 overflow-y-auto">
           {TABS.map((tab, idx) => {
-            const showGroup = tab.group && (idx === 0 || TABS[idx - 1].group !== tab.group);
+            const showGroup = tab.groupKey && (idx === 0 || TABS[idx - 1].groupKey !== tab.groupKey);
             return (
               <React.Fragment key={tab.id}>
                 {showGroup && (
                   <p className="text-[9px] font-black text-gray-600 uppercase tracking-widest px-3 mt-4 mb-1">
-                    {tab.group}
+                    {t(tab.groupKey!)}
                   </p>
                 )}
                 <button
@@ -305,7 +308,7 @@ export default function SimulationDashboard() {
                   <div className={activeTab === tab.id ? "text-blue-400" : "text-gray-600"}>
                     {tab.icon}
                   </div>
-                  <span>{tab.label}</span>
+                  <span>{t(tab.labelKey)}</span>
                 </button>
               </React.Fragment>
             );
@@ -320,7 +323,7 @@ export default function SimulationDashboard() {
               className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-[10px] font-black uppercase tracking-wider text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 hover:bg-emerald-500/20 transition-all"
             >
               <FlaskConical size={14} />
-              Load ACME Sample
+              {t("btn_load_sample")}
             </button>
           ) : (
             <button
@@ -328,7 +331,7 @@ export default function SimulationDashboard() {
               className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-[10px] font-black uppercase tracking-wider text-red-400 bg-red-500/10 border border-red-500/20 hover:bg-red-500/20 transition-all"
             >
               <FlaskConical size={14} />
-              Clear Sample Data
+              {t("btn_clear_sample")}
             </button>
           )}
         </div>
@@ -368,8 +371,8 @@ export default function SimulationDashboard() {
         {activeTab === "sales_matrix" && <SalesPlanTab state={state} onStateChange={setState} subTab="portfolio" results={results} />}
         
         {/* Cost Structure Modules */}
+        {activeTab === "cost_labor" && <LaborTab state={state} onStateChange={setState} results={results} />}
         {activeTab === "cost_production" && <ProductionCostTab state={state} onStateChange={setState} />}
-        {activeTab === "cost_labor" && <LaborTab state={state} onStateChange={setState} />}
         {activeTab === "cost_expenses" && <ExpensesTab state={state} onStateChange={setState} />}
         {activeTab === "cost_bep" && <BEPAnalysisTab state={state} />}
         
@@ -396,6 +399,7 @@ export default function SimulationDashboard() {
             onStateChange={setState}
           />
         )}
+        {activeTab === "glossary" && <GlossaryTab />}
       </main>
     </div>
   );

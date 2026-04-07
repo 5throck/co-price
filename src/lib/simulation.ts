@@ -7,7 +7,7 @@
 import {
   SimulationState, SimulationConfig, MonthlyData, ProductInfo, LaborItem, CostItem,
   ChannelConfig, VolumeGrowthConfig, SEASONALITY_PROFILES, SeasonalityPreset,
-  Region, VDTDriver
+  Region, VDTDriver, LaborScalingRule
 } from './types';
 
 const MONTH_NAMES = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -119,8 +119,14 @@ export function calculateAnnualUnitCost(product: ProductInfo, state: SimulationS
   }, 0);
 
   // 2. Fixed Cost Allocation (Depreciation + Mfg Labor + Mfg Overhead)
-  const annualDepreciation = product.investment / Math.max(product.depreciationYears, 1);
-  
+  // FixedBOM 항목별 감가상각 기준 단위원가 (D4: 감가상각 기준)
+  const annualFixedBOMDepreciation = product.fixedBOM.reduce((acc, fb) =>
+    acc + (fb.investmentAmount ?? 0) / Math.max(fb.depreciationYears, 1), 0);
+  // 하위호환 fallback: fixedBOM 없는 구 데이터
+  const annualDepreciation = product.fixedBOM.length > 0
+    ? annualFixedBOMDepreciation
+    : (product.investment ?? 0) / Math.max(product.depreciationYears, 1);
+
   // Manufacturing Labor Allocation (By Qty share among all products in that year)
   const totalQtyAllProducts = products.reduce((sum, p) => sum + getYearlyQty(p, year), 0);
   const qtyShare = totalQtyAllProducts > 0 ? yearlyQty / totalQtyAllProducts : 1;
@@ -128,7 +134,7 @@ export function calculateAnnualUnitCost(product: ProductInfo, state: SimulationS
   const totalAnnualMfgLabor = labor
     .filter(l => l.category === 'Mfg')
     .reduce((sum, l) => sum + calculateLaborCostSync(l, year, state) * 12, 0);
-    
+
   const allocatedMfgLabor = totalAnnualMfgLabor * qtyShare;
 
   // Manufacturing Overhead Allocation (Fixed expenses categorized as 'mfg_overhead')
@@ -138,7 +144,7 @@ export function calculateAnnualUnitCost(product: ProductInfo, state: SimulationS
        const yearlyAmount = ex.amountByYear?.[year] ?? (ex.yearlyAmount || 0);
        return sum + yearlyAmount;
     }, 0);
-    
+
   const allocatedMfgOverhead = totalAnnualMfgOverhead * qtyShare;
 
   // 3. Aggregate Unit Cost
@@ -212,7 +218,10 @@ export function calculateBEP(product: ProductInfo, state: SimulationState): numb
   const weightedSupply = getWeightedSupplyPrice(msrp, effectiveChannels);
 
   const unitVarCost = product.variableBOM.reduce((acc, v) => acc + v.unitCost, 0);
-  const annualDepreciation = product.investment / Math.max(product.depreciationYears, 1);
+  // FixedBOM 항목별 감가상각 합산 (하위호환 fallback 포함)
+  const annualDepreciation = product.fixedBOM.length > 0
+    ? product.fixedBOM.reduce((acc, fb) => acc + (fb.investmentAmount ?? 0) / Math.max(fb.depreciationYears, 1), 0)
+    : (product.investment ?? 0) / Math.max(product.depreciationYears, 1);
 
   // Include fixed SGA expenses (non-variable, non-commission) in the BEP fixed cost base.
   // These are real cash obligations the business must cover before reaching break-even.
@@ -257,18 +266,18 @@ export async function getMonthlyLaborCost(
   year: number, 
   config: SimulationConfig
 ): Promise<number> {
-  let benefitsRatio = (labor.benefitsRatio === 9.5 || !labor.benefitsRatio) ? (config.defaultBenefitsRatio ?? 9.5) : labor.benefitsRatio;
-  let severanceRatio = (labor.severanceRatio === 8.5 || !labor.severanceRatio) ? (config.defaultSeveranceRatio ?? 8.5) : labor.severanceRatio;
+  const benefitsRatio = (labor.benefitsRatio === 9.5 || !labor.benefitsRatio) ? (config.defaultBenefitsRatio ?? 9.5) : labor.benefitsRatio;
+  const severanceRatio = (labor.severanceRatio === 8.5 || !labor.severanceRatio) ? (config.defaultSeveranceRatio ?? 8.5) : labor.severanceRatio;
   const headcount = labor.headcountByYear?.[year] ?? labor.count;
 
   let monthlyGross: number;
   if (labor.salaryByYear?.[year]) {
-    monthlyGross = labor.salaryByYear[year] / 12;
+    monthlyGross = labor.salaryByYear[year];
   } else {
-    const increaseFactor = Math.pow(1 + labor.annualIncreaseRate / 100, year - 1);
-    const baseSalary = labor.baseSalary * increaseFactor;
-    const annualBase = baseSalary * 12;
-    const annualBonus = annualBase * (labor.bonusRatio / 100);
+    const increaseFactor = Math.pow(1 + (labor.annualIncreaseRate || 0) / 100, year - 1);
+    const currentBaseMonthly = (labor.baseSalary || 0) * increaseFactor;
+    const annualBase = currentBaseMonthly * 12;
+    const annualBonus = annualBase * ((labor.bonusRatio || 0) / 100);
     const annualGross = annualBase + annualBonus;
     monthlyGross = annualGross / 12;
   }
@@ -312,7 +321,12 @@ export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
 
   let cumulativeCash = config.capitalStock || 0;
   let cumulativeNetIncome = 0;
-  let cumulativeCapex = products.reduce((acc, p) => acc + p.investment, 0);
+  // cumulativeCapex: FixedBOMItem 수준으로 계산 (D1)
+  const cumulativeCapex = products.reduce((acc, p) => {
+    const fromBOM = p.fixedBOM.reduce((s, fb) => s + (fb.investmentAmount ?? 0), 0);
+    // 하위호환 fallback: fixedBOM 없는 구 데이터는 product.investment 사용
+    return acc + (fromBOM > 0 ? fromBOM : (p.investment ?? 0));
+  }, 0);
   let cumulativeDepreciation = 0;
   
   let prevAR = 0;
@@ -351,6 +365,8 @@ export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
       let totalAdvertisingSpend = 0;
       // sgaLabor tracks ONLY Sales + Admin labor (separate from indirectFixed which accumulates all indirect costs)
       let sgaLaborCost = 0;
+      // Mfg 인건비 월 합계 별도 추적 (제품별 배부용 D3)
+      let totalMfgLaborThisMonth = 0;
 
       functions.forEach(fn => {
         const rule = scaling.rules[fn];
@@ -394,6 +410,7 @@ export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
 
           if (fn === 'Mfg') {
             directVariable += totalCost;
+            totalMfgLaborThisMonth += totalCost; // Mfg 인건비 별도 누적 (D3)
           } else {
             indirectFixed += totalCost;
             sgaLaborCost += totalCost; // Sales + Admin labor tracked separately
@@ -405,7 +422,10 @@ export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
       for (const l of labor) {
          const cost = calculateLaborCostSync(l, year, state) / 12;
          const quad = l.costQuadrant || (l.category === 'Mfg' ? 'directVariable' : 'indirectFixed');
-         if (quad === 'directVariable') directVariable += cost;
+         if (quad === 'directVariable') {
+           directVariable += cost;
+           if (l.category === 'Mfg') totalMfgLaborThisMonth += cost; // Mfg 스태틱 인건비도 누적
+         }
          else if (quad === 'directFixed') directFixed += cost;
          else if (quad === 'indirectVariable') indirectVariable += cost;
          else {
@@ -423,47 +443,61 @@ export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
       const productRevenue: Record<string, number> = {};
       // Record<ProductId, Record<ChannelId, Revenue>>
       const productChannelRevenue: Record<string, Record<string, number>> = {};
-      
+
       let totalCogsMaterialFixed = 0;
       let totalCogsMaterialVariable = 0;
+
+      // 판매수량 비례 Mfg 인건비 배부를 위한 사전 계산 (D3)
+      const totalMonthlyQtyAllProducts = products
+        .filter(p => year >= p.launchYear && year <= p.discontinueYear)
+        .reduce((sum, p) => {
+          const chs = (p.useGlobalChannels ? config.channels : (p.channels ?? config.channels)).filter(c => c.enabled);
+          return sum + chs.reduce((s, c) => s + getChannelMonthlyQty(p, c, year, monthIdx), 0);
+        }, 0);
+      const productMfgLaborAllocated: Record<string, number> = {};
 
       for (const p of products) {
         const isActive = year >= p.launchYear && year <= p.discontinueYear;
         const activeChannels = p.useGlobalChannels ? config.channels : (p.channels ?? config.channels);
         const effectiveChannels = activeChannels.filter(c => c.enabled);
 
-        const isDepreciationActive = year <= (p.depreciationYears || 5);
-        const monthlyDepreciation = p.investment / (Math.max(p.depreciationYears, 1) * 12);
-
-        if (year === 1 && monthIdx === 0) {
-          p.fixedBOM.forEach(fb => {
-             const quad = fb.costQuadrant || 'directFixed';
-             const amount = fb.amount;
-             if (quad === 'directVariable') directVariable += amount;
-             else if (quad === 'directFixed') directFixed += amount;
-             else if (quad === 'indirectVariable') indirectVariable += amount;
-             else indirectFixed += amount;
-             totalCogsMaterialFixed += amount;
-          });
+        // FixedBOM 항목별 감가상각 (매월 균등, D1/D4)
+        for (const fb of p.fixedBOM) {
+          const isDeprActive = year <= (fb.depreciationYears || 5);
+          if (isDeprActive) {
+            const monthlyDepr = (fb.investmentAmount ?? 0) / (Math.max(fb.depreciationYears, 1) * 12);
+            const quad = fb.costQuadrant || 'directFixed';
+            if (quad === 'directVariable') directVariable += monthlyDepr;
+            else if (quad === 'directFixed') directFixed += monthlyDepr;
+            else if (quad === 'indirectVariable') indirectVariable += monthlyDepr;
+            else indirectFixed += monthlyDepr;
+            totalCogsMaterialFixed += monthlyDepr;
+          }
         }
-        
-        if (isDepreciationActive) {
-          directFixed += monthlyDepreciation;
-          totalCogsMaterialFixed += monthlyDepreciation;
+        // 하위호환 fallback: fixedBOM 없는 구 데이터 (product.investment 기반 감가상각)
+        if (p.fixedBOM.length === 0 && (p.investment ?? 0) > 0) {
+          const isDeprActive = year <= (p.depreciationYears || 5);
+          if (isDeprActive) {
+            const monthlyDepr = (p.investment ?? 0) / (Math.max(p.depreciationYears, 1) * 12);
+            directFixed += monthlyDepr;
+            totalCogsMaterialFixed += monthlyDepr;
+          }
         }
 
         if (isActive) {
+          let productMonthlyQty = 0;
           for (const c of effectiveChannels) {
             const qty = getChannelMonthlyQty(p, c, year, monthIdx);
             const msrp = getChannelMSRP(p, c, year, state);
             const supplyPrice = getChannelSupplyPrice(p, c, year, state);
-            
+
             const msrpRev = qty * msrp;
             const rev = qty * supplyPrice;
-            
+
             totalRevenue += rev;
             totalMsrpRevenue += msrpRev;
             totalQty += qty;
+            productMonthlyQty += qty;
             channelRevenue[c.id] = (channelRevenue[c.id] || 0) + rev;
             productRevenue[p.id] = (productRevenue[p.id] || 0) + rev;
             if (!productChannelRevenue[p.id]) productChannelRevenue[p.id] = {};
@@ -481,45 +515,85 @@ export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
               totalCogsMaterialVariable += cost;
             });
           }
+          // 판매수량 비례 Mfg 인건비 배부 (D3)
+          productMfgLaborAllocated[p.id] = totalMonthlyQtyAllProducts > 0
+            ? totalMfgLaborThisMonth * (productMonthlyQty / totalMonthlyQtyAllProducts)
+            : 0;
         }
       }
 
       let sgaFixed = 0;
       let sgaVariable = 0;
       let sgaChannelCommission = 0;
+      const channelAdvertisingSpend: Record<string, number> = {};
 
       for (const ex of expenses) {
-        const effectiveVariableRatio = ex.variableRatio || 0;
-        if (ex.category === 'channel_commission') {
-           const rev = channelRevenue[ex.linkedChannelId || ''] || 0;
-           const comm = rev * effectiveVariableRatio;
-           sgaChannelCommission += comm;
-           const quad = ex.costQuadrant || 'directVariable';
-           if (quad === 'directVariable') directVariable += comm;
-           else if (quad === 'directFixed') directFixed += comm;
-           else if (quad === 'indirectVariable') indirectVariable += comm;
-           else indirectFixed += comm;
-        } else if (ex.isVariable) {
-           const varCost = totalRevenue * effectiveVariableRatio;
-           sgaVariable += varCost;
-           const quad = ex.costQuadrant || 'indirectVariable';
-           if (quad === 'directVariable') directVariable += varCost;
-           else if (quad === 'directFixed') directFixed += varCost;
-           else if (quad === 'indirectVariable') indirectVariable += varCost;
-           else indirectFixed += varCost;
-        } else {
-           const yearlyAmount = ex.amountByYear?.[year] ?? (ex.yearlyAmount || 0);
-           const monthly = yearlyAmount * (ex.monthlyDistribution[monthIdx] / 12);
-           sgaFixed += monthly;
-           if (ex.category === 'advertising') totalAdvertisingSpend += monthly;
+        let monthlyCost = 0;
+        const method = ex.calcMethod || (ex.isVariable ? 'revenue_ratio' : 'direct_input');
 
-           const quad = ex.costQuadrant || 'indirectFixed';
-           if (quad === 'directVariable') directVariable += monthly;
-           else if (quad === 'directFixed') directFixed += monthly;
-           else if (quad === 'indirectVariable') indirectVariable += monthly;
-           else indirectFixed += monthly;
+        if (method === 'revenue_ratio') {
+          // 매출액 연동 (다중 채널 또는 전체 매출)
+          let targetRevenue = totalRevenue;
+          if (ex.linkedChannelIds && ex.linkedChannelIds.length > 0 && !ex.linkedChannelIds.includes('all')) {
+            targetRevenue = ex.linkedChannelIds.reduce((sum, id) => sum + (channelRevenue[id] || 0), 0);
+          }
+          monthlyCost = targetRevenue * ((ex.variableRatio || 0) / 100);
+          if (ex.category === 'channel_commission') sgaChannelCommission += monthlyCost;
+          else sgaVariable += monthlyCost;
+        } 
+        else if (method === 'per_person') {
+          // 인원수 배부 (부서/직급 필터링)
+          let filteredCount = 0;
+          const functions = ex.headcountFilter?.functions || ['Sales', 'Mfg', 'Admin'];
+          const hierarchies = ex.headcountFilter?.hierarchies || ['CEO', 'Leader', 'Member'];
+
+          functions.forEach(fn => {
+            hierarchies.forEach(h => {
+              filteredCount += headcountData[fn][h as keyof typeof headcountData['Sales']] || 0;
+            });
+          });
+          monthlyCost = (ex.perPersonAmount || 0) * filteredCount;
+          sgaFixed += monthlyCost;
+        } 
+        else {
+          // 직접 입력 (인플레이션 연동 옵션 포함)
+          const baseYearly = ex.amountByYear?.[year] ?? (ex.yearlyAmount || 0);
+          const inflationFactor = ex.useInflation ? Math.pow(1 + config.globalInflationRate, year - 1) : 1;
+          // 월별 배분 로직 제거 (사용자 요청: Monthly Weight Distribution 로직 제거) -> 균등 배분 (1/12)
+          monthlyCost = (baseYearly * inflationFactor) / 12;
+          sgaFixed += monthlyCost;
         }
+
+        // 카테고리별 누적 (광고비 채널 매칭 포함)
+        if (ex.category === 'advertising') {
+          totalAdvertisingSpend += monthlyCost;
+          if (ex.linkedChannelIds && ex.linkedChannelIds.length > 0) {
+            // 다중 채널 광고비의 경우, 해당 채널들에 균등 배분하여 ROAS 분석용으로 사용
+            const validChannels = ex.linkedChannelIds.filter(id => id !== 'all');
+            if (validChannels.length > 0) {
+              validChannels.forEach(id => {
+                channelAdvertisingSpend[id] = (channelAdvertisingSpend[id] || 0) + (monthlyCost / validChannels.length);
+              });
+            }
+          }
+        }
+
+        // 4분위 비용 누적
+        const quad = ex.costQuadrant || (ex.isVariable ? 'indirectVariable' : 'indirectFixed');
+        if (quad === 'directVariable') directVariable += monthlyCost;
+        else if (quad === 'directFixed') directFixed += monthlyCost;
+        else if (quad === 'indirectVariable') indirectVariable += monthlyCost;
+        else indirectFixed += monthlyCost;
       }
+
+      // 채널별 ROAS 계산
+      const channelRoas: Record<string, number> = {};
+      Object.keys(channelRevenue).forEach(chid => {
+        const adSpend = channelAdvertisingSpend[chid] || 0;
+        if (adSpend > 0) {
+          channelRoas[chid] = (channelRevenue[chid] / adSpend) * 100;
+        }
+      });
 
       const totalCost = directVariable + directFixed + indirectVariable + indirectFixed;
       // Gross Profit = Revenue - COGS (Material Fixed + Material Variable + Direct Labor/overhead)
@@ -545,7 +619,7 @@ export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
       const deltaAP = currentAP - prevAP;
       const changeInWC = deltaAR + deltaInv - deltaAP;
       
-      let monthlyCapex = (year === 1 && monthIdx === 0) ? cumulativeCapex : 0;
+      const monthlyCapex = (year === 1 && monthIdx === 0) ? cumulativeCapex : 0;
       const monthlyDepr = totalCogsMaterialFixed;
       cumulativeDepreciation += monthlyDepr;
       
@@ -590,7 +664,9 @@ export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
         channelRevenue,
         productRevenue,
         productChannelRevenue,
-        headcount: headcountData
+        productMfgLaborAllocated,
+        headcount: headcountData,
+        channelRoas
       });
     }
   }

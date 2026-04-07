@@ -1,0 +1,82 @@
+{
+  "msrp": {
+    "term": "MSRP",
+    "translation": "권장소비자가격",
+    "definition": {
+      "en": "Manufacturer's Suggested Retail Price. The base price at which the manufacturer suggests a retailer sell the product.",
+      "ko": "제조사 권장 소비자가격. 제조사가 소매업체에 제안하는 제품의 기본 판매 가격입니다."
+    }
+  },
+  "bom": {
+    "term": "BOM",
+    "translation": "원자재 명세서",
+    "definition": {
+      "en": "Bill of Materials. A comprehensive list of raw materials, components, and assemblies needed to manufacture a product.",
+      "ko": "원자재 명세서. 제품을 제조하는 데 필요한 모든 원자재, 부품 및 조립품의 목록입니다."
+    }
+  },
+  "fixed_cost": {
+    "term": "Fixed Cost",
+    "translation": "고정비",
+    "definition": {
+      "en": "Costs that remain constant regardless of the production volume (e.g., mold costs, machinery investment).",
+      "ko": "생산 수량에 관계없이 일정하게 발생하는 비용 (예: 금형비, 설비 투자비 등)입니다."
+    }
+  },
+  "variable_cost": {
+    "term": "Variable Cost",
+    "translation": "변동비",
+    "definition": {
+      "en": "Costs that vary directly with the level of production (e.g., raw materials, packaging).",
+      "ko": "생산 수량에 비례하여 변동하는 비용 (예: 원자재, 부자재, 포장비 등)입니다."
+    }
+  },
+  "unit_std_cost": {
+    "term": "Unit Standard Cost",
+    "translation": "단위 표준 원가",
+    "definition": {
+      "en": "The allocated fixed investment cost per unit based on the total production capacity.",
+      "ko": "총 생산 가능 수량(Capacity)을 기준으로 배부된 단위당 고정 투자 비용입니다."
+    }
+  },
+  "cm": {
+    "term": "Contribution Margin",
+    "translation": "공헌이익",
+    "definition": {
+      "en": "The amount remaining from sales revenue after deducting all variable costs.",
+      "ko": "매출액에서 변동비를 차감한 후 남은 금액으로, 고정비를 회수하고 이익을 창출하는 데 기여하는 이익입니다."
+    }
+  },
+  "gross_margin": {
+    "term": "Gross Margin",
+    "translation": "매출총이익",
+    "definition": {
+      "en": "Total sales revenue minus the cost of goods sold (COGS).",
+      "ko": "총 매출액에서 매출원가를 차감한 이익입니다."
+    }
+  },
+  "op": {
+    "term": "Operating Profit",
+    "translation": "영업이익",
+    "definition": {
+      "en": "Profit earned from core business operations after deducting operating expenses like SG&A.",
+      "ko": "매출총이익에서 판매비와 관리비를 차감한, 기업의 본래 영업 활동을 통해 얻은 이익입니다."
+    }
+  },
+  "bep": {
+    "term": "BEP",
+    "translation": "손익분기점",
+    "definition": {
+      "en": "Break-Even Point. The point at which total revenue equals total costs, resulting in zero profit or loss.",
+      "ko": "손익분기점. 총 매출과 총 비용이 일치하여 이익도 손실도 발생하지 않는 지점입니다."
+    }
+  },
+  "roas": {
+    "term": "ROAS",
+    "translation": "광고비 대비 매출액",
+    "definition": {
+      "en": "Return on Ad Spend. A marketing metric that measures the amount of revenue a business earns for each dollar spent on advertising.",
+      "ko": "광고비 대비 매출액. 집행한 광고비 대비 얼마나 많은 매출을 올렸는지 측정하는 마케팅 지표입니다."
+    }
+  }
+}

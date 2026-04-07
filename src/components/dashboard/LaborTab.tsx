@@ -1,28 +1,32 @@
 "use client";
 import React, { useMemo } from "react";
 import { Users, TrendingUp, DollarSign, Zap, Clock, ShieldCheck, BarChart3, Briefcase, Factory, UserCheck, Plus, Settings2, Sparkles, LayoutGrid } from "lucide-react";
-import { SimulationState, LaborHierarchy, LaborFunction, CostQuadrant } from "@/lib/types";
+import { SimulationState, LaborHierarchy, LaborFunction, CostQuadrant, MonthlyData } from "@/lib/types";
 import { formatCurrency, formatNumber } from "@/lib/i18n/currency";
 import { useI18n } from "@/lib/i18n/I18nContext";
 import NumericalInput from "@/components/common/NumericalInput";
-import { simulate } from "@/lib/simulation";
 
-interface Props { state: SimulationState; onStateChange: (s: SimulationState) => void; }
+interface Props {
+  state: SimulationState;
+  onStateChange: (s: SimulationState) => void;
+  results: MonthlyData[];
+}
 
 const HIERARCHIES: LaborHierarchy[] = ['CEO', 'Leader', 'Member'];
 const FUNCTIONS: LaborFunction[] = ['Sales', 'Mfg', 'Admin'];
 
-export default function LaborTab({ state, onStateChange }: Props) {
+export default function LaborTab({ state, onStateChange, results }: Props) {
   const { currency, locale, config } = state;
   const { t } = useI18n();
   const scaling = config.laborScaling;
 
-  // Run a quick sync simulation to get headcount projections
-  const projection = useMemo(() => {
-    // In a real app, we might use a pre-calculated result from a context or parent
-    // For now, we'll assume the state has the simulation results cached or we run a lightweight version
-    return []; 
-  }, [state]);
+  const [selectedYear, setSelectedYear] = React.useState(1);
+
+  // results props로부터 선택 연도 월별 데이터 추출 (D5)
+  const selectedYearResults = useMemo(
+    () => results.filter(r => r.year === selectedYear),
+    [results, selectedYear]
+  );
 
   const updateRule = (fn: LaborFunction, patch: any) => {
     onStateChange({
@@ -61,6 +65,22 @@ export default function LaborTab({ state, onStateChange }: Props) {
 
   return (
     <div className="dashboard-container h-full overflow-auto no-scrollbar pt-12 pb-32 space-y-10 animate-fade-in">
+
+      {/* ── P&L 자동 반영 안내 배너 ────────────────────────────── */}
+      <div className="flex items-start gap-4 bg-blue-500/5 border border-blue-500/20 rounded-2xl p-5">
+        <div className="shrink-0 mt-0.5 p-1.5 bg-blue-500/10 rounded-lg text-blue-400">
+          <ShieldCheck size={16} />
+        </div>
+        <div>
+          <p className="text-[10px] font-black uppercase tracking-widest text-blue-400 mb-1.5">
+            ✅ {t("labor_pnl_integration_title")}
+          </p>
+          <p className="text-[11px] text-gray-400 leading-relaxed">
+            {t("labor_pnl_integration_desc")}
+          </p>
+        </div>
+      </div>
+
       {/* Header & Stats */}
       <div className="flex items-end justify-between">
         <div>
@@ -70,15 +90,15 @@ export default function LaborTab({ state, onStateChange }: Props) {
             </div>
             <span className="text-[10px] font-black text-blue-500 uppercase tracking-widest">AIG Labor Engine v2.5</span>
           </div>
-          <h1 className="text-3xl font-black text-white uppercase tracking-tighter text-gradient">Dynamic Labor Scaling</h1>
+          <h1 className="text-3xl font-black text-white uppercase tracking-tighter text-gradient">{t("labor_title")}</h1>
           <p className="text-[10px] text-gray-500 uppercase tracking-widest mt-2 flex items-center gap-2">
-            <Clock size={12} /> Auto-scaling based on revenue/volume triggers with 2-month hiring lag
+            <Clock size={12} /> {t("labor_subtitle")}
           </p>
         </div>
 
         <div className="flex gap-4">
           <div className="bg-white/5 border border-white/10 rounded-2xl px-6 py-4 flex flex-col items-center group hover:border-blue-500/30 transition-all">
-            <span className="text-[9px] font-black text-gray-500 uppercase tracking-widest mb-1 group-hover:text-blue-400 transition-colors">Global Inflation</span>
+            <span className="text-[9px] font-black text-gray-500 uppercase tracking-widest mb-1 group-hover:text-blue-400 transition-colors">{t("labor_global_inflation")}</span>
             <span className="text-xl font-black text-white font-mono">{(config.globalInflationRate * 100).toFixed(1)}%</span>
           </div>
         </div>
@@ -98,35 +118,35 @@ export default function LaborTab({ state, onStateChange }: Props) {
             <div key={fn} className={`card p-8 border-l-4 transition-all hover:bg-white/2 ${bgColor}`} style={{ borderLeftColor: isSales ? '#3b82f6' : isMfg ? '#f59e0b' : '#a855f7' }}>
               <div className={cardTitle}>
                 <span className={color}>{icon}</span>
-                {fn} Organization Rule
+                {t("labor_org_rule", { fn })}
               </div>
 
               <div className="space-y-6">
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <p className={fieldLabel}><Users size={12} /> Initial Count</p>
+                    <p className={fieldLabel}><Users size={12} /> {t("labor_initial_count")}</p>
                     <NumericalInput value={rule.initialCount} locale={locale} onChange={v => updateRule(fn, { initialCount: v })} />
                   </div>
                   <div>
-                    <p className={fieldLabel}><Clock size={12} /> Hiring Lag</p>
+                    <p className={fieldLabel}><Clock size={12} /> {t("labor_hiring_lag")}</p>
                     <NumericalInput value={rule.hiringLag} locale={locale} onChange={v => updateRule(fn, { hiringLag: v })} suffix="Mo" />
                   </div>
                 </div>
 
                 <div>
-                  <p className={fieldLabel}><Zap size={12} /> Scaling Trigger Type</p>
+                  <p className={fieldLabel}><Zap size={12} /> {t("labor_trigger_type")}</p>
                   <div className="grid grid-cols-3 gap-2">
-                    {['revenue', 'volume', 'fixed'].map(t => (
+                    {['revenue', 'volume', 'fixed'].map(t_key => (
                       <button 
-                        key={t}
-                        onClick={() => updateRule(fn, { triggerType: t })}
+                        key={t_key}
+                        onClick={() => updateRule(fn, { triggerType: t_key })}
                         className={`py-2 rounded-xl text-[9px] font-black uppercase tracking-widest border transition-all ${
-                          rule.triggerType === t 
+                          rule.triggerType === t_key 
                             ? "bg-blue-600 border-blue-500 text-white shadow-[0_0_15px_rgba(37,99,235,0.3)]" 
                             : "bg-white/5 border-white/10 text-gray-500 hover:bg-white/10"
                         }`}
                       >
-                        {t}
+                        {t(t_key.charAt(0).toUpperCase() + t_key.slice(1) as any) || t_key}
                       </button>
                     ))}
                   </div>
@@ -134,7 +154,7 @@ export default function LaborTab({ state, onStateChange }: Props) {
 
                 {rule.triggerType !== 'fixed' && (
                   <div className="animate-slide-up">
-                    <p className={fieldLabel}><TrendingUp size={12} /> {rule.triggerType === 'revenue' ? "Revenue" : "Volume"} Threshold</p>
+                    <p className={fieldLabel}><TrendingUp size={12} /> {t("labor_threshold", { type: rule.triggerType === 'revenue' ? t("table_revenue") : (rule.triggerType === 'volume' ? t("total_units_sold" as any) : t("qty_unit")) })}</p>
                     <NumericalInput 
                       value={Math.round(rule.triggerThreshold * (rule.triggerType === 'revenue' ? currency.exchangeRate : 1))} 
                       locale={locale} 
@@ -142,16 +162,16 @@ export default function LaborTab({ state, onStateChange }: Props) {
                       suffix={rule.triggerType === 'revenue' ? currency.symbol : "Qty"}
                     />
                     <p className="text-[9px] text-gray-500 mt-2 italic font-medium">
-                      +1 Member per every {rule.triggerType === 'revenue' ? formatCurrency(rule.triggerThreshold, currency, locale) : formatNumber(rule.triggerThreshold, locale)} {rule.triggerType === 'revenue' ? "" : "Units"}
+                      {t("labor_member_per", { val: rule.triggerType === 'revenue' ? formatCurrency(rule.triggerThreshold, currency, locale) : formatNumber(rule.triggerThreshold, locale), unit: rule.triggerType === 'revenue' ? "" : (t("qty_unit")) })}
                     </p>
                   </div>
                 )}
 
                 <div>
-                  <p className={fieldLabel}><LayoutGrid size={12} /> Span of Control (Leader)</p>
+                  <p className={fieldLabel}><LayoutGrid size={12} /> {t("labor_span_control")}</p>
                   <NumericalInput value={rule.leaderSpan} locale={locale} onChange={v => updateRule(fn, { leaderSpan: v })} suffix="HC" />
                   <p className="text-[9px] text-gray-500 mt-2 italic font-medium">
-                    1 Leader per every {rule.leaderSpan} Members
+                    {t("labor_leader_per", { val: rule.leaderSpan })}
                   </p>
                 </div>
               </div>
@@ -172,12 +192,12 @@ export default function LaborTab({ state, onStateChange }: Props) {
               <div className="p-2 bg-emerald-500/10 rounded-xl border border-emerald-500/20 text-emerald-500">
                 <BarChart3 size={20} />
               </div>
-              Annual Salary Matrix (Y1 Base)
+              {t("labor_salary_matrix_title")}
             </h2>
-            <p className="text-[10px] text-gray-500 uppercase tracking-widest mt-1">Inflation will be automatically applied based on global settings</p>
+            <p className="text-[10px] text-gray-500 uppercase tracking-widest mt-1">{t("labor_salary_matrix_desc")}</p>
           </div>
           <div className="flex items-center gap-2 text-[10px] font-black text-emerald-500/80 bg-emerald-500/5 px-4 py-2 rounded-full border border-emerald-500/10">
-            <ShieldCheck size={14} /> HR Policy Verified
+            <ShieldCheck size={14} /> {t("labor_hr_policy_verified")}
           </div>
         </div>
 
@@ -185,7 +205,7 @@ export default function LaborTab({ state, onStateChange }: Props) {
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="bg-white/5">
-                <th className="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-gray-500 border-b border-white/10">Functions / Higharchy</th>
+                <th className="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-gray-500 border-b border-white/10">{t("labor_fn_hierarchy")}</th>
                 {HIERARCHIES.map(h => (
                   <th key={h} className="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-gray-500 border-b border-white/10 text-center">
                     <div className="flex flex-col items-center gap-1">
@@ -207,7 +227,7 @@ export default function LaborTab({ state, onStateChange }: Props) {
                     <td key={h} className="px-8 py-6">
                       {h === 'CEO' && fn !== 'Admin' ? (
                         <div className="text-[10px] font-black uppercase tracking-widest text-gray-500 text-center opacity-50 py-4 bg-white/5 rounded-xl">
-                          Admin Only
+                          {t("labor_admin_only")}
                         </div>
                       ) : (
                         <div className="max-w-[200px] mx-auto scale-95 hover:scale-100 transition-transform">
@@ -225,6 +245,93 @@ export default function LaborTab({ state, onStateChange }: Props) {
               ))}
             </tbody>
           </table>
+        </div>
+      </div>
+
+      {/* ── 월별 인원 & 비용 프리뷰 ──────────────────────────────── */}
+      <div className="card p-8 space-y-6">
+        <div className="flex items-center justify-between">
+          <div>
+            <h2 className="text-lg font-black text-white uppercase tracking-tight flex items-center gap-3">
+              <div className="p-2 bg-blue-500/10 rounded-xl border border-blue-500/20 text-blue-400">
+                <BarChart3 size={18} />
+              </div>
+              {t("labor_projection_title")}
+            </h2>
+            <p className="text-[10px] text-gray-500 uppercase tracking-widest mt-1">
+              {t("labor_projection_desc")}
+            </p>
+          </div>
+          {/* 연도 선택 */}
+          <div className="flex bg-white/5 rounded-xl p-1 border border-white/10">
+            {Array.from({ length: config.simulationPeriodYears || 5 }, (_, i) => i + 1).map(yr => (
+              <button
+                key={yr}
+                onClick={() => setSelectedYear(yr)}
+                className={`px-4 py-1.5 rounded-lg text-[9px] font-black uppercase tracking-widest transition-all ${
+                  selectedYear === yr ? "bg-blue-600 text-white shadow-[0_0_15px_rgba(37,99,235,0.3)]" : "text-gray-500 hover:text-white"
+                }`}
+              >
+                Y{yr}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {selectedYearResults.length === 0 ? (
+          <div className="py-12 text-center text-gray-600 text-xs font-black uppercase tracking-widest">
+            {t("labor_no_data")}
+          </div>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse">
+              <thead>
+                <tr className="bg-white/3 border-b border-white/10">
+                  <th className="px-4 py-3 text-[9px] font-black uppercase tracking-widest text-gray-500">{t("labor_table_month")}</th>
+                  <th className="px-4 py-3 text-[9px] font-black uppercase tracking-widest text-blue-400 text-center" colSpan={2}>{t("labor_table_sales_hc")}</th>
+                  <th className="px-4 py-3 text-[9px] font-black uppercase tracking-widest text-amber-400 text-center" colSpan={2}>{t("labor_table_mfg_hc")}</th>
+                  <th className="px-4 py-3 text-[9px] font-black uppercase tracking-widest text-purple-400 text-center" colSpan={2}>{t("labor_table_admin_hc")}</th>
+                  <th className="px-4 py-3 text-[9px] font-black uppercase tracking-widest text-gray-400 text-right">{t("labor_table_total_hc")}</th>
+                  <th className="px-4 py-3 text-[9px] font-black uppercase tracking-widest text-gray-400 text-right">{t("labor_table_total_labor")}</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-white/5">
+                {selectedYearResults.map(row => {
+                  const totalLaborCost = row.cogsLabor + row.sgaLabor;
+                  const salesHC = row.headcount.Sales.total;
+                  const mfgHC = row.headcount.Mfg.total;
+                  const adminHC = row.headcount.Admin.total;
+                  // 기능별 비용 근사 (headcount 비율 기반)
+                  const salesAdminTotal = row.sgaLabor;
+                  const salesAdminHC = salesHC + adminHC;
+                  const salesCost = salesAdminHC > 0 ? salesAdminTotal * (salesHC / salesAdminHC) : 0;
+                  const adminCost = salesAdminHC > 0 ? salesAdminTotal * (adminHC / salesAdminHC) : 0;
+                  return (
+                    <tr key={row.month} className="hover:bg-white/2 transition-colors">
+                      <td className="px-4 py-3 text-[11px] font-bold text-gray-400">{row.monthName}</td>
+                      <td className="px-4 py-3 text-[11px] text-blue-300 text-center font-mono font-black">{salesHC}</td>
+                      <td className="px-4 py-3 text-[10px] text-blue-400/70 text-right font-mono">{formatCurrency(salesCost, currency, locale)}</td>
+                      <td className="px-4 py-3 text-[11px] text-amber-300 text-center font-mono font-black">{mfgHC}</td>
+                      <td className="px-4 py-3 text-[10px] text-amber-400/70 text-right font-mono">{formatCurrency(row.cogsLabor, currency, locale)}</td>
+                      <td className="px-4 py-3 text-[11px] text-purple-300 text-center font-mono font-black">{adminHC}</td>
+                      <td className="px-4 py-3 text-[10px] text-purple-400/70 text-right font-mono">{formatCurrency(adminCost, currency, locale)}</td>
+                      <td className="px-4 py-3 text-[11px] font-black text-white text-right font-mono">{row.headcount.total}</td>
+                      <td className="px-4 py-3 text-[11px] font-black text-emerald-400 text-right font-mono">{formatCurrency(totalLaborCost, currency, locale)}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        )}
+
+        {/* Tips */}
+        <div className="flex items-start gap-3 bg-white/2 border border-white/5 rounded-xl p-4 text-[10px] text-gray-500 leading-relaxed">
+          <Sparkles size={12} className="text-blue-400 shrink-0 mt-0.5" />
+          <p>
+            <span className="text-blue-400 font-black">{t("labor_tip_title")}</span>
+            {t("labor_tip_desc")}
+          </p>
         </div>
       </div>
 

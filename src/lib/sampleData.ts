@@ -43,7 +43,7 @@ export const ACME_PRODUCTS: ProductInfo[] = [
     name: 'Classic Tee',
     msrp: 125000 / KRW_USD,
     fixedBOM: [
-      { id: 'fb-a1', name: 'Pattern & Cutting Dies', amount: 2000000 / KRW_USD, costQuadrant: 'directFixed' },
+      { id: 'fb-a1', name: 'Pattern & Cutting Dies', costQuadrant: 'directFixed', investmentAmount: 2000000 / KRW_USD, totalProductionCapacity: 50000, depreciationYears: 5 },
     ],
     variableBOM: [
       { id: 'vb-a1', name: 'Fabric', unitCost: 38000 / KRW_USD, annualIncreaseRate: 0.03, costQuadrant: 'directVariable' },
@@ -67,7 +67,7 @@ export const ACME_PRODUCTS: ProductInfo[] = [
     name: 'Premium Hoodie',
     msrp: 116000 / KRW_USD,
     fixedBOM: [
-      { id: 'fb-b1', name: 'Mold & Sample Cost', amount: 1500000 / KRW_USD, costQuadrant: 'directFixed' },
+      { id: 'fb-b1', name: 'Mold & Sample Cost', costQuadrant: 'directFixed', investmentAmount: 1500000 / KRW_USD, totalProductionCapacity: 40000, depreciationYears: 5 },
     ],
     variableBOM: [
       { id: 'vb-b1', name: 'Fabric (Fleece)', unitCost: 42000 / KRW_USD, annualIncreaseRate: 0.03, costQuadrant: 'directVariable' },
@@ -91,7 +91,7 @@ export const ACME_PRODUCTS: ProductInfo[] = [
     name: 'Cargo Pants',
     msrp: 109000 / KRW_USD,
     fixedBOM: [
-      { id: 'fb-c1', name: 'Pattern Tools', amount: 1000000 / KRW_USD, costQuadrant: 'directFixed' },
+      { id: 'fb-c1', name: 'Pattern Tools', costQuadrant: 'directFixed', investmentAmount: 1000000 / KRW_USD, totalProductionCapacity: 60000, depreciationYears: 5 },
     ],
     variableBOM: [
       { id: 'vb-c1', name: 'Denim Fabric', unitCost: 36000 / KRW_USD, annualIncreaseRate: 0.03, costQuadrant: 'directVariable' },
@@ -160,7 +160,7 @@ export const ACME_EXPENSES: CostItem[] = [
     name: 'Department Store Concession Fee',
     category: 'channel_commission',
     isVariable: true,
-    linkedChannelId: 'dept',
+    linkedChannelIds: ['dept'],
     monthlyDistribution: Array(12).fill(1),
     monthlyAmounts: [],
     costQuadrant: 'directVariable',
@@ -170,7 +170,7 @@ export const ACME_EXPENSES: CostItem[] = [
     name: 'Open Market Platform Fee',
     category: 'channel_commission',
     isVariable: true,
-    linkedChannelId: 'online',
+    linkedChannelIds: ['online'],
     monthlyDistribution: Array(12).fill(1),
     monthlyAmounts: [],
     costQuadrant: 'directVariable',
@@ -180,7 +180,7 @@ export const ACME_EXPENSES: CostItem[] = [
     name: 'D2C Payment Processing Fee',
     category: 'channel_commission',
     isVariable: true,
-    linkedChannelId: 'd2c',
+    linkedChannelIds: ['d2c'],
     monthlyDistribution: Array(12).fill(1),
     monthlyAmounts: [],
     costQuadrant: 'directVariable',

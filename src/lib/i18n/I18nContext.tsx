@@ -2,19 +2,30 @@
 
 import React, { createContext, useContext, useState, ReactNode } from "react";
 import { translations } from "./translations";
+import glossaryData from "@/locales/glossary.json";
 
 export type Locale = "en" | "ko";
+
+export interface GlossaryItem {
+  term: string;
+  translation: string;
+  definition: {
+    en: string;
+    ko: string;
+  };
+}
 
 interface I18nContextType {
   locale: Locale;
   setLocale: (locale: Locale) => void;
   t: (key: string, data?: Record<string, any>) => string;
+  glossary: Record<string, GlossaryItem>;
 }
 
 const I18nContext = createContext<I18nContextType | undefined>(undefined);
 
 export function I18nProvider({ children }: { children: ReactNode }) {
-  const [locale, setLocale] = useState<Locale>("en");
+  const [locale, setLocale] = useState<Locale>("ko");
 
   const t = (key: string, data?: Record<string, any>): string => {
     const translationSet = translations[locale];
@@ -31,7 +42,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   };
 
   return (
-    <I18nContext.Provider value={{ locale, setLocale, t }}>
+    <I18nContext.Provider value={{ locale, setLocale, t, glossary: glossaryData as Record<string, GlossaryItem> }}>
       {children}
     </I18nContext.Provider>
   );

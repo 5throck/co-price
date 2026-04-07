@@ -68,8 +68,12 @@ export const SEASONALITY_PROFILES: Record<SeasonalityPreset, number[]> = {
 export interface FixedBOMItem {
   id: string;
   name: string;
-  amount: number;         // Total investment to be depreciated over product.depreciationYears
-  costQuadrant: CostQuadrant; // Professional Classification
+  costQuadrant: CostQuadrant;         // Professional Classification
+  investmentAmount: number;           // 총 투자비 (CAPEX)
+  totalProductionCapacity: number;    // 총 생산가능수량 (생애주기 기준) — UI 표준원가 계산용
+  depreciationYears: number;          // 감가상각년도
+  // Derived (UI only):  unitStandardCost   = investmentAmount / totalProductionCapacity
+  // Derived (P&L):      monthlyDepr        = investmentAmount / (depreciationYears * 12)
 }
 
 export interface VariableBOMItem {
@@ -117,8 +121,10 @@ export interface ProductInfo {
   discontinueYear: number;       // Year product exits the market (1-10)
 
   // Investment & Production Cost (CAPEX)
-  investment: number;            // Total CAPEX
-  depreciationYears: number;     // Useful life for depreciation
+  /** @deprecated FixedBOMItem.investmentAmount 를 사용하세요. 하위호환용으로 유지됩니다. */
+  investment: number;
+  /** @deprecated FixedBOMItem.depreciationYears 를 사용하세요. 하위호환용으로 유지됩니다. */
+  depreciationYears: number;
   maxCapacity?: number;          // Total capable production capacity per year
 }
 
@@ -180,16 +186,30 @@ export type ExpenseCategory =
   | 'advertising'          // Marketing/Advertising (fixed or variable)
   | 'mfg_overhead';        // Manufacturing overhead
 
+export type SgaCalcMethod = 'revenue_ratio' | 'per_person' | 'direct_input';
+
 export interface CostItem {
   id: string;
   name: string;
   category: ExpenseCategory;
   isVariable: boolean;
   costQuadrant?: CostQuadrant; // Professional Classification
-  // For variable items
-  variableRatio?: number;      // % of revenue
-  linkedChannelId?: string;    // For channel_commission, which channel does this apply to
-  // For fixed items
+  isLaborManaged?: boolean;    // true = LaborTab 자동 관리, ExpensesTab에서 read-only
+  
+  // v3.0 New Calc Methods
+  calcMethod?: SgaCalcMethod;
+  perPersonAmount?: number;     // Amount per headcount (Monthly)
+  headcountFilter?: { 
+    functions?: LaborFunction[]; 
+    hierarchies?: LaborHierarchy[] 
+  };
+  useInflation?: boolean;       // For direct_input, link to global inflation
+  
+  // For variable items (calcMethod='revenue_ratio')
+  variableRatio?: number;      // % of revenue (linked to linkedChannelIds or total Revenue)
+  linkedChannelIds?: string[]; // Multiple channels support
+  
+  // For fixed items (calcMethod='direct_input')
   yearlyAmount?: number;       // Base amount (Y1 or default)
   amountByYear?: Record<number, number>; // Manual overrides for specific years (1-5)
   monthlyDistribution: number[]; // 12 monthly weights
@@ -292,6 +312,9 @@ export interface MonthlyData {
   contributionMarginRatio: number; // %
   roas: number;                  // Revenue / Advertising Spend × 100
 
+  // Per-product Mfg labor allocation (v3.0) — productId → 배부 Mfg 인건비
+  productMfgLaborAllocated?: Record<string, number>;
+
   // Per-channel breakdown
   channelRevenue: Record<string, number>;
   productRevenue: Record<string, number>;
@@ -304,6 +327,9 @@ export interface MonthlyData {
     Admin: { CEO: number; Leader: number; Member: number; total: number };
     total: number;
   };
+
+  // v3.0 Adv metrics
+  channelRoas?: Record<string, number>;
 }
 
 // --- Simulation Result Item ---

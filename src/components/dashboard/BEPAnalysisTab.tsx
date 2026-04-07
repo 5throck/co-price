@@ -64,7 +64,10 @@ export default function BEPAnalysisTab({ state }: Props) {
         <div className="space-y-8 animate-slide-up">
            {(() => {
               const bepQty = calculateBEP(p, state);
-              const annualDepreciation = p.investment / Math.max(p.depreciationYears, 1);
+              // FixedBOM 항목별 감가상각 합산 (v3.0, fallback 포함)
+              const annualDepreciation = p.fixedBOM.length > 0
+                ? p.fixedBOM.reduce((acc, fb) => acc + (fb.investmentAmount ?? 0) / Math.max(fb.depreciationYears, 1), 0)
+                : (p.investment ?? 0) / Math.max(p.depreciationYears, 1);
               
               // Inflation applied unit cost for the selected year
               const unitVarCost = p.variableBOM.reduce((acc, v) => {
@@ -87,7 +90,7 @@ export default function BEPAnalysisTab({ state }: Props) {
 
               const yearlyQty = getYearlyQty(p, selectedYear);
               const maxCap = p.maxCapacity || 0;
-              const fixedCostTotal = annualDepreciation + p.fixedBOM.reduce((sum, item) => sum + item.amount, 0);
+              const fixedCostTotal = annualDepreciation; // BOM 항목 감가상각 합산값이 annualDepreciation에 포함됨
               
               const totalRevenue = weightedSupply * yearlyQty;
               const totalVariableCost = unitVarCost * yearlyQty;

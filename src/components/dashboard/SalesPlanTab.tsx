@@ -74,7 +74,7 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
             : "text-gray-500 hover:text-gray-300 hover:bg-white/5"
           }`}
         >
-          {t("view_annual")} 0{yr}
+          {t("view_year")} 0{yr}
         </button>
       ))}
     </div>
@@ -346,7 +346,7 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
         <div className="flex items-center justify-between h-10 mb-2">
            <div>
               <h3 className="text-xs font-black text-white uppercase tracking-[0.3em]">{t("sales_title")}</h3>
-              <p className="text-[9px] text-gray-500 uppercase font-bold tracking-widest mt-1">Lifecycle command & EoL management.</p>
+              <p className="text-[9px] text-gray-500 uppercase font-bold tracking-widest mt-1">{t("sales_lifecycle_desc")}</p>
            </div>
            <button onClick={addProduct} className="flex items-center gap-2 px-6 py-2.5 bg-blue-600 text-white rounded-full text-[10px] font-black uppercase tracking-widest hover:scale-105 transition-all shadow-xl shadow-blue-600/20">
               <Plus size={14} /> {t("sales_add_btn")}
@@ -391,14 +391,14 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
 
             <div className="p-8 bg-blue-600/5 rounded-[2.5rem] border border-blue-500/20 space-y-8">
               <div>
-                 <p className="text-[10px] text-blue-400 font-black uppercase tracking-widest">{state.locale === 'ko' ? '제품 수명 주기 설정 (PLM)' : 'Active Horizon (Simulation Inclusion)'}</p>
-                 <p className="text-[8px] text-gray-500 font-bold uppercase mt-1">{state.locale === 'ko' ? '시장에서 제품이 판매되는 시작 연도와 종료 연도를 지정하십시오.' : 'Specify the market entry and exit years for this product.'}</p>
+                 <p className="text-[10px] text-blue-400 font-black uppercase tracking-widest">{t("sales_lifecycle")}</p>
+                 <p className="text-[8px] text-gray-500 font-bold uppercase mt-1">{t("sales_lifecycle_desc")}</p>
               </div>
               
               <div className="grid grid-cols-2 gap-10">
                 <div className="space-y-3">
                   <div className="flex justify-between items-center px-1">
-                    <label className="text-[10px] text-gray-500 font-black uppercase tracking-widest">{state.locale === 'ko' ? '출시 연도' : 'Launch Year'}</label>
+                    <label className="text-[10px] text-gray-500 font-black uppercase tracking-widest">{t("sales_launch")}</label>
                     <span className="text-xs font-black text-blue-400">Y{selectedProduct.launchYear}</span>
                   </div>
                   <input 
@@ -419,7 +419,7 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
                 </div>
                 <div className="space-y-3">
                   <div className="flex justify-between items-center px-1">
-                    <label className="text-[10px] text-gray-500 font-black uppercase tracking-widest">{state.locale === 'ko' ? '단종 연도' : 'Discontinue Year'}</label>
+                    <label className="text-[10px] text-gray-500 font-black uppercase tracking-widest">{t("sales_discontinue")}</label>
                     <span className="text-xs font-black text-blue-400">Y{selectedProduct.discontinueYear}</span>
                   </div>
                   <input 
@@ -462,7 +462,7 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
                         value={selectedProduct.yearlyTargetQty}
                         locale={locale}
                         onChange={(val) => updateProduct(selectedProduct.id, { yearlyTargetQty: val })}
-                        suffix="QTY"
+                        suffix={t("qty_unit")}
                         icon={<TrendingUp size={16} />}
                       />
                     </div>
@@ -491,26 +491,26 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
 
   const renderSalesChannelPolicy = () => (
     <div className="space-y-8 animate-fade-in-up pb-32">
-       <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between">
           <div>
-             <h3 className="text-2xl font-black text-white uppercase tracking-tight text-gradient">Sales Channel Policy</h3>
-             <p className="text-[10px] text-gray-500 uppercase font-bold tracking-widest mt-1">Master distribution logic & unit economics per channel.</p>
+             <h3 className="text-2xl font-black text-white uppercase tracking-tight text-gradient">{t("sales_channel_policy_title")}</h3>
+             <p className="text-[10px] text-gray-500 uppercase font-bold tracking-widest mt-1">{t("sales_channel_policy_desc")}</p>
           </div>
           <button 
             onClick={addGlobalChannel}
             className="px-8 py-4 bg-blue-600 hover:bg-blue-500 text-white rounded-full text-[11px] font-black uppercase tracking-widest flex items-center gap-3 transition-all hover:scale-105 active:scale-95 shadow-2xl shadow-blue-600/30"
           >
-            <PlusCircle size={18} /> Add Master Channel
+            <PlusCircle size={18} /> {t("sales_add_master_channel")}
           </button>
        </div>
 
        {/* List Header */}
-       <div className="grid grid-cols-12 gap-6 px-10 text-[10px] font-black text-gray-600 uppercase tracking-widest">
-          <div className="col-span-4">Channel Identity</div>
-          <div className="col-span-1 text-center">Status</div>
-          <div className="col-span-3">Supply Rate Strategy</div>
-          <div className="col-span-3">Commission Policy</div>
-          <div className="col-span-1 text-right">Actions</div>
+        <div className="grid grid-cols-12 gap-6 px-10 text-[10px] font-black text-gray-600 uppercase tracking-widest">
+          <div className="col-span-4">{t("sales_channel_identity")}</div>
+          <div className="col-span-1 text-center">{t("sales_status")}</div>
+          <div className="col-span-3">{t("sales_supply_rate_strategy")}</div>
+          <div className="col-span-3">{t("sales_commission_policy")}</div>
+          <div className="col-span-1 text-right">{t("sales_actions")}</div>
        </div>
 
        <div className="space-y-3">
@@ -582,8 +582,8 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
              <Info size={24} />
           </div>
           <div className="space-y-4 text-[11px] text-gray-500 uppercase font-medium leading-relaxed tracking-widest">
-            <p className="border-b border-white/5 pb-3">※ <span className="text-white font-black">Supply Rate:</span> MSRP 대비 제조원본사에 귀속되는 비중입니다. <span className="text-blue-400">Status 스위치</span>를 통해 특정 채널을 시뮬레이션에서 간편하게 제외하거나 포함할 수 있습니다.</p>
-            <p>※ <span className="text-white font-black">Commission:</span> 채널 공급가액 대비 발생하는 추가 비용입니다. 리스트 우측의 바를 통해 채널별 공급가 보존율을 시각적으로 비교 분석할 수 있습니다.</p>
+            <p className="border-b border-white/5 pb-3">{t("sales_supply_rate_info")}</p>
+            <p>{t("sales_commission_info")}</p>
           </div>
        </div>
     </div>
@@ -596,11 +596,11 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
         <div className="w-[38%] space-y-6">
           <div className="flex items-center justify-between h-10 mb-2">
             <div>
-              <h3 className="text-xs font-black text-white uppercase tracking-[0.3em]">Channel Allocation (Year {activeYear})</h3>
-              <p className="text-[9px] text-gray-500 uppercase font-bold tracking-widest mt-1">Multi-channel volume distribution audit.</p>
+              <h3 className="text-xs font-black text-white uppercase tracking-[0.3em]">{t("sales_channel_allocation_title")} ({t("view_year")} {activeYear})</h3>
+              <p className="text-[9px] text-gray-500 uppercase font-bold tracking-widest mt-1">{t("sales_channel_allocation_desc")}</p>
             </div>
             <button onClick={() => activeYear > 1 && copyYearData(activeYear - 1, activeYear)} className="text-[9px] font-black uppercase text-gray-500 hover:text-blue-400 flex items-center gap-2 px-4 py-2 border border-white/10 rounded-2xl transition-all hover:bg-white/5">
-              <Copy size={12} /> Sync Previous Year
+              <Copy size={12} /> {t("sales_sync_prev_year")}
             </button>
           </div>
           <div className="space-y-3">
@@ -652,7 +652,7 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
 
               <div className="grid grid-cols-2 gap-8 items-end">
                 <div className="space-y-3">
-                  <p className="text-[10px] text-gray-500 font-black uppercase tracking-widest">Allocation Protocol</p>
+                  <p className="text-[10px] text-gray-500 font-black uppercase tracking-widest">{t("sales_allocation_protocol")}</p>
                   <div className="flex items-center gap-1.5 p-2 bg-white/5 rounded-[1.8rem] border border-white/10">
                     <button onClick={() => setAllocationMode("top-down")} className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-[1.5rem] text-[11px] font-black uppercase transition-all duration-500 ${allocationMode === "top-down" ? "bg-blue-600 text-white shadow-2xl" : "text-gray-500 hover:text-gray-300"}`}>
                       <Percent size={14} /> Top-Down
@@ -675,9 +675,9 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
               
               <div className="space-y-3">
                 <div className="grid grid-cols-12 gap-6 px-10 py-3 bg-white/3 rounded-full border border-white/5">
-                  <span className="col-span-5 text-[11px] font-black text-gray-600 uppercase tracking-widest">Market Channel</span>
+                  <span className="col-span-5 text-[11px] font-black text-gray-600 uppercase tracking-widest">{t("sales_market_channel")}</span>
                   <span className="col-span-4 text-center text-[11px] font-black text-gray-600 uppercase tracking-widest">{t("qty_unit")}</span>
-                  <span className="col-span-3 text-right text-[11px] font-black text-gray-600 uppercase tracking-widest">Share (%)</span>
+                  <span className="col-span-3 text-right text-[11px] font-black text-gray-600 uppercase tracking-widest">{t("sales_share")}</span>
                 </div>
                 <div className="space-y-2 pt-2">
                   {activeChannels.map(ch => (
@@ -709,11 +709,11 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
 
               <div className="pt-10 pb-6 border-t border-white/5">
                 <div className="flex items-center justify-between mb-4 px-4 text-[12px] font-black uppercase tracking-widest">
-                  <span className="text-gray-500">Global Strategy Logic Integrity</span>
+                  <span className="text-gray-500">{t("sales_strategy_logic_integrity")}</span>
                   <div className="flex items-center gap-8">
-                    <span className="text-gray-600 font-mono">{formatNumber(localTotalQty, locale)} Units Total</span>
+                    <span className="text-gray-600 font-mono">{formatNumber(localTotalQty, locale)} {t("sales_units_total")}</span>
                     <span className={`${Math.abs(Object.values(localMix).reduce((s, r) => s + r, 0) - 1) > 0.001 ? "text-amber-500" : "text-emerald-500"}`}>
-                      {(Object.values(localMix).reduce((s, r) => s + r, 0) * 100).toFixed(0)}% Deployed
+                      {(Object.values(localMix).reduce((s, r) => s + r, 0) * 100).toFixed(0)}% {t("sales_deployed")}
                     </span>
                   </div>
                 </div>
@@ -759,8 +759,8 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
         <div className="w-[38%] space-y-6">
           <div className="flex items-center justify-between h-10 mb-2">
             <div>
-              <h3 className="text-xs font-black text-white uppercase tracking-[0.3em]">Pricing Strategy (Year {activeYear})</h3>
-              <p className="text-[9px] text-gray-500 uppercase font-bold tracking-widest mt-1">Supply-price override audits.</p>
+              <h3 className="text-xs font-black text-white uppercase tracking-[0.3em]">{t("sales_pricing_strategy_title")} ({t("view_year")} {activeYear})</h3>
+              <p className="text-[9px] text-gray-500 uppercase font-bold tracking-widest mt-1">{t("sales_pricing_strategy_desc")}</p>
             </div>
           </div>
           <div className="space-y-3">
@@ -807,19 +807,19 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
                  <div className="grid grid-cols-2 gap-12 relative z-10">
                    <div className="space-y-4">
                      <p className="text-[10px] text-purple-400 font-black uppercase tracking-widest flex items-center gap-2">
-                       <Zap size={14} /> Estimated Unit Cost (Y{activeYear})
+                       <Zap size={14} /> {t("sales_est_unit_cost")} (Y{activeYear})
                      </p>
                      <p className="text-3xl font-black font-mono text-white tracking-tighter">
                        {formatCurrency(calculateAnnualUnitCost(selectedProduct, state, activeYear), currency, locale)}
                      </p>
                      <p className="text-[9px] text-gray-500 font-bold uppercase tracking-widest">
-                       Includes: BOM, Labor & Allocated Mfg Overhead
+                       {t("sales_cost_includes")}
                      </p>
                    </div>
                    <div className="space-y-4 border-l border-white/10 pl-12 relative">
                      <div className="flex items-center justify-between">
                         <p className="text-[10px] text-amber-500 font-black uppercase tracking-widest flex items-center gap-2">
-                          <Banknote size={14} /> Base MSRP (Profit Target)
+                          <Banknote size={14} /> {t("sales_base_msrp_target")}
                         </p>
                         <div className="px-2 py-0.5 bg-emerald-500/10 text-emerald-500 text-[8px] font-black uppercase tracking-tighter rounded-full border border-emerald-500/20">
                           Multiplier: {(getPlan(selectedProduct, activeYear).targetMultiplierOverride ?? state.config.targetMultiplier ?? 5).toFixed(1)}x
@@ -840,7 +840,7 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
                        </div>
                      </div>
                      <p className="text-[9px] text-gray-500 font-bold uppercase tracking-widest">
-                       Calculated Base = Unit Cost × Multiplier
+                       {t("sales_calculated_base")}
                      </p>
                    </div>
                  </div>
@@ -851,10 +851,10 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
                 <div className="space-y-4">
                   <div className="grid grid-cols-12 gap-5 px-8 text-[10px] font-black text-gray-600 uppercase tracking-widest">
                     <div className="col-span-3">{t("view_channel")}</div>
-                    <div className="col-span-2 text-center">Mode</div>
-                    <div className="col-span-2 text-center">Adjustment</div>
-                    <div className="col-span-3 text-right">Supply Price / QTY</div>
-                    <div className="col-span-2 text-right">Est. Revenue</div>
+                    <div className="col-span-2 text-center">{t("sales_mode")}</div>
+                    <div className="col-span-2 text-center">{t("sales_adjustment")}</div>
+                    <div className="col-span-3 text-right">{t("sales_supply_price_qty")}</div>
+                    <div className="col-span-2 text-right">{t("sales_est_revenue")}</div>
                   </div>
                   
                   {activeChannels.map(ch => {

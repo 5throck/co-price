@@ -49,8 +49,8 @@ export default function DashboardTab({ state, results, viewMode, onViewModeChang
   const chartData = {
     labels: chartLabels,
     datasets: [
-      { label: t("table_revenue"), data: (viewMode === "yearly" ? yearSummaries : results).map(d => (viewMode === "yearly" ? (d as typeof yearSummaries[0]).revenue : (d as MonthlyData).revenue) * currency.exchangeRate), borderColor: "#3b82f6", backgroundColor: "rgba(59,130,246,0.08)", fill: true, tension: 0.4, pointRadius: 3, borderWidth: 2 },
-      { label: t("table_op"), data: (viewMode === "yearly" ? yearSummaries : results).map(d => (viewMode === "yearly" ? (d as typeof yearSummaries[0]).opProfit : (d as MonthlyData).operatingProfit) * currency.exchangeRate), borderColor: "#10b981", backgroundColor: "rgba(16,185,129,0.06)", fill: true, tension: 0.4, pointRadius: 3, borderWidth: 2 },
+      { label: t("dash_legend_revenue"), data: (viewMode === "yearly" ? yearSummaries : results).map(d => (viewMode === "yearly" ? (d as typeof yearSummaries[0]).revenue : (d as MonthlyData).revenue) * currency.exchangeRate), borderColor: "#3b82f6", backgroundColor: "rgba(59,130,246,0.08)", fill: true, tension: 0.4, pointRadius: 3, borderWidth: 2 },
+      { label: t("dash_legend_op"), data: (viewMode === "yearly" ? yearSummaries : results).map(d => (viewMode === "yearly" ? (d as typeof yearSummaries[0]).opProfit : (d as MonthlyData).operatingProfit) * currency.exchangeRate), borderColor: "#10b981", backgroundColor: "rgba(16,185,129,0.06)", fill: true, tension: 0.4, pointRadius: 3, borderWidth: 2 },
     ],
   };
 
@@ -69,11 +69,11 @@ export default function DashboardTab({ state, results, viewMode, onViewModeChang
   const cmRatio = y1.revenue > 0 ? (y1.cm / y1.revenue) * 100 : 0;
 
   const kpis = [
-    { label: `${t("view_annual")} 1 ${t("table_revenue")}`, value: fmt(y1.revenue), sub: `${formatNumber(y1.qty, locale)} units`, icon: <Target size={18} />, color: "blue" },
-    { label: t("view_gross_margin"), value: fmtPct(grossMargin), sub: `GP: ${fmt(y1.grossProfit)}`, icon: <TrendingUp size={18} />, color: grossMargin > 20 ? "emerald" : "amber" },
-    { label: t("view_op_margin"), value: fmtPct(opMargin), sub: `OP: ${fmt(y1.opProfit)}`, icon: <Activity size={18} />, color: opMargin > 5 ? "emerald" : "red" },
-    { label: t("view_cm_ratio"), value: fmtPct(cmRatio), sub: `CM: ${fmt(y1.cm)}`, icon: <Percent size={18} />, color: "purple" },
-    { label: "ROAS (Y1)", value: y1.roas > 0 ? `${formatNumber(y1.roas, locale, 0)}%` : "N/A", sub: y1.roas > 0 ? "Return on Ad Spend" : "Ad spend not configured", icon: <Zap size={18} />, color: "sky" },
+    { label: `${t("view_annual")} 1 ${t("table_revenue")}`, value: fmt(y1.revenue), sub: `${formatNumber(y1.qty, locale)} ${t("dash_units")}`, icon: <Target size={18} />, color: "blue" },
+    { label: t("view_gross_margin"), value: fmtPct(grossMargin), sub: `${t("dash_gp_prefix")}${fmt(y1.grossProfit)}`, icon: <TrendingUp size={18} />, color: grossMargin > 20 ? "emerald" : "amber" },
+    { label: t("view_op_margin"), value: fmtPct(opMargin), sub: `${t("dash_op_prefix")}${fmt(y1.opProfit)}`, icon: <Activity size={18} />, color: opMargin > 5 ? "emerald" : "red" },
+    { label: t("view_cm_ratio"), value: fmtPct(cmRatio), sub: `${t("dash_cm_prefix")}${fmt(y1.cm)}`, icon: <Percent size={18} />, color: "purple" },
+    { label: t("dash_roas_y1"), value: y1.roas > 0 ? `${formatNumber(y1.roas, locale, 0)}%` : "N/A", sub: y1.roas > 0 ? t("dash_roas_sub") : t("dash_roas_no_config"), icon: <Zap size={18} />, color: "sky" },
   ];
 
   const colorMap: Record<string, string> = {
@@ -91,7 +91,7 @@ export default function DashboardTab({ state, results, viewMode, onViewModeChang
       <div className="flex items-center justify-between animate-fade-in">
         <div>
           <h1 className="text-2xl font-black text-white uppercase tracking-tight text-gradient">{t("nav_dashboard")}</h1>
-          <p className="text-[10px] text-gray-500 uppercase tracking-widest mt-1">AIG Expert Insight Engine Active</p>
+          <p className="text-[10px] text-gray-500 uppercase tracking-widest mt-1">{t("dash_insight_engine")}</p>
         </div>
         <div className="flex bg-white/5 rounded-2xl p-1.5 border border-white/10 w-fit">
           {(["yearly", "monthly"] as const).map(m => (
@@ -121,10 +121,10 @@ export default function DashboardTab({ state, results, viewMode, onViewModeChang
             </div>
             <div className="flex items-center justify-between mb-8">
               <span className="text-[10px] font-black text-gray-500 uppercase tracking-[0.2em]">{t("view_annual")} {ys.year} {t("revenue_target")}</span>
-              <span className="px-2 py-0.5 bg-blue-500/10 border border-blue-500/20 rounded text-[8px] font-black text-blue-400 uppercase tracking-widest">Projected</span>
+              <span className="px-2 py-0.5 bg-blue-500/10 border border-blue-500/20 rounded text-[8px] font-black text-blue-400 uppercase tracking-widest">{t("dash_projected")}</span>
             </div>
             <p className="text-3xl font-black text-white mb-2 font-mono tracking-tighter">{fmt(ys.revenue)}</p>
-            <p className="text-[10px] text-gray-500 font-black tracking-[0.1em] uppercase mb-8">Est. {formatNumber(ys.qty, locale)} UNITS</p>
+            <p className="text-[10px] text-gray-500 font-black tracking-[0.1em] uppercase mb-8">{t("dash_est_units", { qty: formatNumber(ys.qty, locale) })}</p>
             <div className="space-y-4 pt-6 border-t border-white/5">
               {[
                 { label: t("view_gross_margin"), value: ys.revenue > 0 ? (ys.grossProfit / ys.revenue) * 100 : 0, positive: true },
@@ -144,15 +144,15 @@ export default function DashboardTab({ state, results, viewMode, onViewModeChang
       {/* Chart */}
       <div className="glass card animate-fade-in" style={{ animationDelay: '0.8s' }}>
         <div className="flex items-center justify-between mb-6">
-          <h2 className="text-xs font-black text-white uppercase tracking-widest">5-Year P&L Projection</h2>
+          <h2 className="text-xs font-black text-white uppercase tracking-widest">{t("dash_projection_chart_title")}</h2>
           <div className="flex gap-4">
             <div className="flex items-center gap-2">
               <div className="w-2 h-2 rounded-full bg-primary" />
-              <span className="text-[9px] text-gray-500 font-black uppercase tracking-widest">Revenue</span>
+              <span className="text-[9px] text-gray-500 font-black uppercase tracking-widest">{t("dash_legend_revenue")}</span>
             </div>
             <div className="flex items-center gap-2">
               <div className="w-2 h-2 rounded-full bg-emerald" />
-              <span className="text-[9px] text-gray-500 font-black uppercase tracking-widest">Op. Profit</span>
+              <span className="text-[9px] text-gray-500 font-black uppercase tracking-widest">{t("dash_legend_op")}</span>
             </div>
           </div>
         </div>

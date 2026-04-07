@@ -1,11 +1,11 @@
 "use client";
 import React, { useCallback } from "react";
 import { 
-  Settings, Building2, AlignLeft, Calendar, Languages, Banknote, ShieldCheck, 
-  Thermometer, Target, Clock, Wallet, Calculator, BarChart3, Plus, Trash2, 
-  Settings2, Hash, Percent, ShoppingCart 
+  Settings, Building2, Languages, Banknote, ShieldCheck, 
+  Thermometer, Target, Clock, Wallet, Calculator, BarChart3,
+  Settings2
 } from "lucide-react";
-import { SimulationState, ChannelConfig } from "@/lib/types";
+import { SimulationState } from "@/lib/types";
 import { useI18n } from "@/lib/i18n/I18nContext";
 import { SUPPORTED_CURRENCIES } from "@/lib/i18n/currency";
 import NumericalInput from "@/components/common/NumericalInput";
@@ -16,8 +16,8 @@ interface Props {
 }
 
 export default function SettingsTab({ state, onStateChange }: Props) {
-  const { config, locale: stateLocale, currency, region } = state;
-  const { locale, setLocale } = useI18n();
+  const { config, locale: stateLocale, currency } = state;
+  const { locale, setLocale, t } = useI18n();
 
   const updateConfig = useCallback((patch: Partial<typeof config>) => {
     onStateChange({ ...state, config: { ...config, ...patch } });
@@ -30,8 +30,8 @@ export default function SettingsTab({ state, onStateChange }: Props) {
     <div className="p-6 space-y-6 overflow-y-auto no-scrollbar max-h-full pb-20">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-black text-white uppercase tracking-tight text-gradient">Global Configuration</h1>
-          <p className="text-[10px] text-gray-500 uppercase tracking-widest mt-1">Foundation for simulation logic & distribution architecture</p>
+          <h1 className="text-2xl font-black text-white uppercase tracking-tight text-gradient">{t("settings_title")}</h1>
+          <p className="text-[10px] text-gray-500 uppercase tracking-widest mt-1">{t("settings_subtitle")}</p>
         </div>
         <div className="px-4 py-2 bg-blue-500/10 border border-blue-500/20 rounded-full text-[10px] font-black text-blue-400 uppercase tracking-widest">
           AIG Control Center v2.3
@@ -40,11 +40,11 @@ export default function SettingsTab({ state, onStateChange }: Props) {
 
       <div className="bg-white/3 border border-white/6 rounded-2xl p-6 space-y-6">
         <h2 className="text-xs font-black text-white uppercase tracking-[0.2em] flex items-center gap-3">
-          <Settings size={14} className="text-blue-500" /> General Context
+          <Settings size={14} className="text-blue-500" /> {t("settings_general_context")}
         </h2>
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div className="space-y-4">
-            <p className={field}><Languages size={10} className="inline mr-1" /> Language Context</p>
+            <p className={field}><Languages size={10} className="inline mr-1" /> {t("settings_language_context")}</p>
             <select
               value={locale}
               onChange={e => setLocale(e.target.value as "en" | "ko")}
@@ -55,7 +55,7 @@ export default function SettingsTab({ state, onStateChange }: Props) {
             </select>
           </div>
           <div className="space-y-4">
-            <p className={field}><Building2 size={10} className="inline mr-1" /> Regulatory Region</p>
+            <p className={field}><Building2 size={10} className="inline mr-1" /> {t("settings_regulatory_region")}</p>
             <select
               value={state.region}
               onChange={e => onStateChange({ ...state, region: e.target.value as any })}
@@ -67,7 +67,7 @@ export default function SettingsTab({ state, onStateChange }: Props) {
             </select>
           </div>
           <div className="space-y-4">
-            <p className={field}><Banknote size={10} className="inline mr-1" /> Base Currency</p>
+            <p className={field}><Banknote size={10} className="inline mr-1" /> {t("settings_base_currency")}</p>
             <select
               value={state.currency.code}
               onChange={e => {
@@ -83,7 +83,7 @@ export default function SettingsTab({ state, onStateChange }: Props) {
           </div>
           {state.currency.code !== "USD" && (
             <div className="col-start-3 space-y-4 pt-2">
-              <p className={field}>Manual Rate (1 USD =)</p>
+              <p className={field}>{t("settings_ex_rate")}</p>
               <NumericalInput
                 value={state.currency.exchangeRate}
                 locale={locale}
@@ -101,11 +101,11 @@ export default function SettingsTab({ state, onStateChange }: Props) {
         {/* Strategic Targets */}
         <div className="bg-white/3 border border-white/6 rounded-2xl p-6 space-y-6">
           <h2 className="text-xs font-black text-white uppercase tracking-[0.2em] flex items-center gap-3">
-             <Target size={14} className="text-blue-500" /> Strategic Targets
+             <Target size={14} className="text-blue-500" /> {t("settings_strategic_targets")}
           </h2>
           <div className="grid grid-cols-2 gap-6">
              <div className="space-y-3">
-                <p className={field}><BarChart3 size={12} className="inline mr-2 text-emerald-400" /> Target Multiplier (MSRP)</p>
+                <p className={field}><BarChart3 size={12} className="inline mr-2 text-emerald-400" /> {t("settings_target_multiplier")}</p>
                 <NumericalInput
                   value={config.targetMultiplier || 5.0}
                   locale={locale}
@@ -113,10 +113,10 @@ export default function SettingsTab({ state, onStateChange }: Props) {
                   onChange={(val) => updateConfig({ targetMultiplier: val })}
                   suffix="X"
                 />
-                <p className="text-[9px] text-gray-600 font-bold uppercase leading-relaxed">Default multiplier based on Cost to MSRP.</p>
+                <p className="text-[9px] text-gray-600 font-bold uppercase leading-relaxed">{t("sales_multiplier_hint")}</p>
              </div>
              <div className="space-y-3">
-                <p className={field}><Clock size={12} className="inline mr-2 text-amber-400" /> Simulation Horizon</p>
+                <p className={field}><Clock size={12} className="inline mr-2 text-amber-400" /> {t("settings_sim_horizon")}</p>
                 <div className="flex items-center gap-4 bg-black/20 p-4 rounded-xl border border-white/5 h-[46px]">
                   <input 
                     type="range" min="1" max="10" 
@@ -134,11 +134,11 @@ export default function SettingsTab({ state, onStateChange }: Props) {
         {/* Financial Foundation */}
         <div className="bg-white/3 border border-white/6 rounded-2xl p-6 space-y-6">
           <h2 className="text-xs font-black text-white uppercase tracking-[0.2em] flex items-center gap-3">
-             <Wallet size={14} className="text-blue-500" /> Financial Foundation
+             <Wallet size={14} className="text-blue-500" /> {t("settings_financial_foundation")}
           </h2>
           <div className="grid grid-cols-2 gap-6">
              <div className="space-y-3">
-                <p className={field}><Calculator size={12} className="inline mr-2 text-blue-400" /> Capital Stock</p>
+                <p className={field}><Calculator size={12} className="inline mr-2 text-blue-400" /> {t("settings_capital_stock")}</p>
                 <NumericalInput
                   value={config.capitalStock || 0}
                   locale={locale}
@@ -148,18 +148,18 @@ export default function SettingsTab({ state, onStateChange }: Props) {
                 <p className="text-[9px] text-gray-600 font-bold uppercase leading-relaxed font-mono tracking-tight">Initial Equity Base.</p>
              </div>
              <div className="space-y-4">
-                <p className={field}><Settings2 size={12} className="inline mr-2 text-purple-400" /> Working Capital Days</p>
+                <p className={field}><Settings2 size={12} className="inline mr-2 text-purple-400" /> {t("settings_wc_days")}</p>
                 <div className="grid grid-cols-3 gap-2">
                    <div>
-                      <p className="text-[8px] font-black text-gray-600 uppercase mb-1">AR</p>
+                      <p className="text-[8px] font-black text-gray-600 uppercase mb-1">{t("settings_ar_days")}</p>
                       <NumericalInput value={config.arDays} locale={locale} onChange={v => updateConfig({ arDays: v })} className="!p-1 !text-xs" />
                    </div>
                    <div>
-                      <p className="text-[8px] font-black text-gray-600 uppercase mb-1">Inv</p>
+                      <p className="text-[8px] font-black text-gray-600 uppercase mb-1">{t("settings_inv_days")}</p>
                       <NumericalInput value={config.inventoryDays} locale={locale} onChange={v => updateConfig({ inventoryDays: v })} className="!p-1 !text-xs" />
                    </div>
                    <div>
-                      <p className="text-[8px] font-black text-gray-600 uppercase mb-1">AP</p>
+                      <p className="text-[8px] font-black text-gray-600 uppercase mb-1">{t("settings_ap_days")}</p>
                       <NumericalInput value={config.apDays} locale={locale} onChange={v => updateConfig({ apDays: v })} className="!p-1 !text-xs" />
                    </div>
                 </div>
@@ -171,38 +171,35 @@ export default function SettingsTab({ state, onStateChange }: Props) {
       {/* Cost Assumptions */}
       <div className="bg-white/3 border border-white/6 rounded-2xl p-6 space-y-6">
         <h2 className="text-xs font-black text-white uppercase tracking-[0.2em] flex items-center gap-3">
-          <ShieldCheck size={14} className="text-blue-500" /> Global Cost Assumptions
+          <ShieldCheck size={14} className="text-blue-500" /> {t("settings_global_cost_assumptions")}
         </h2>
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div>
-            <p className={field}><Thermometer size={10} className="inline mr-1" /> Global Inflation (%)</p>
+            <p className={field}><Thermometer size={10} className="inline mr-1" /> {t("settings_global_inflation")}</p>
             <NumericalInput
               value={(config.globalInflationRate ?? 0.03) * 100}
               locale={locale}
               onChange={val => updateConfig({ globalInflationRate: val / 100 })}
               suffix="%"
             />
-            <p className="text-[9px] text-gray-600 font-bold uppercase mt-2 italic px-1">Default annual growth for BOM and generic costs.</p>
           </div>
           <div>
-            <p className={field}>Benefits Ratio (%)</p>
+            <p className={field}>{t("settings_benefits_ratio")}</p>
             <NumericalInput
               value={config.defaultBenefitsRatio ?? 9.5}
               locale={locale}
               onChange={val => updateConfig({ defaultBenefitsRatio: val })}
               suffix="%"
             />
-            <p className="text-[9px] text-gray-600 font-bold uppercase mt-2 italic px-1">Global 4대보험 fallback rate.</p>
           </div>
           <div>
-            <p className={field}>Severance Ratio (%)</p>
+            <p className={field}>{t("settings_severance_ratio")}</p>
             <NumericalInput
               value={config.defaultSeveranceRatio ?? 8.5}
               locale={locale}
               onChange={val => updateConfig({ defaultSeveranceRatio: val })}
               suffix="%"
             />
-            <p className="text-[9px] text-gray-600 font-bold uppercase mt-2 italic px-1">Global 퇴직급여 fallback rate.</p>
           </div>
         </div>
       </div>
