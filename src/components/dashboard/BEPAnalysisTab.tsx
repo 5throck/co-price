@@ -216,9 +216,12 @@ export default function BEPAnalysisTab({ state }: Props) {
                            <AlertTriangle size={12} /> Strategic Insight
                         </h3>
                         <p className="text-[11px] text-gray-400 leading-relaxed font-bold">
-                          {yearlyQty >= bepQty 
-                            ? `현재 시나리오에서 ${p.name}은(는) 손익분기점을 초과하여 수익 구간에 진입해 있습니다. 연간 약 ${formatCurrency(contributionMargin - fixedCostTotal, currency, locale)}의 영업이익이 예상됩니다.`
-                            : `현재 판매 계획으로는 손익분기점 달성이 어렵습니다. BEP 도달을 위해 판매량을 ${formatNumber(bepQty - yearlyQty, locale)}개 더 늘리거나, 변동비를 줄여 공헌 이익을 확대해야 합니다.`
+                          {yearlyQty >= bepQty
+                            ? t("bep_insight_profitable")
+                                .replace("{name}", p.name)
+                                .replace("{profit}", formatCurrency(contributionMargin - fixedCostTotal, currency, locale))
+                            : t("bep_insight_below_bep")
+                                .replace("{gap}", formatNumber(bepQty - yearlyQty, locale))
                           }
                         </p>
                       </div>

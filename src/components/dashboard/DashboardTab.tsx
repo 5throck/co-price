@@ -73,7 +73,7 @@ export default function DashboardTab({ state, results, viewMode, onViewModeChang
     { label: t("view_gross_margin"), value: fmtPct(grossMargin), sub: `GP: ${fmt(y1.grossProfit)}`, icon: <TrendingUp size={18} />, color: grossMargin > 20 ? "emerald" : "amber" },
     { label: t("view_op_margin"), value: fmtPct(opMargin), sub: `OP: ${fmt(y1.opProfit)}`, icon: <Activity size={18} />, color: opMargin > 5 ? "emerald" : "red" },
     { label: t("view_cm_ratio"), value: fmtPct(cmRatio), sub: `CM: ${fmt(y1.cm)}`, icon: <Percent size={18} />, color: "purple" },
-    { label: "ROAS (Y1)", value: `${formatNumber(y1.roas, locale, 0)}%`, sub: "Return on Ad Spend", icon: <Zap size={18} />, color: "sky" },
+    { label: "ROAS (Y1)", value: y1.roas > 0 ? `${formatNumber(y1.roas, locale, 0)}%` : "N/A", sub: y1.roas > 0 ? "Return on Ad Spend" : "Ad spend not configured", icon: <Zap size={18} />, color: "sky" },
   ];
 
   const colorMap: Record<string, string> = {

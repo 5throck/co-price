@@ -104,5 +104,7 @@
   "price_reset": "자동 계산 초기화",
   "alert_invalid_allocation": "채널 할당 오류",
   "alert_sum_must_be_100": "채널 점유율의 합계는 반드시 100%여야 합니다. (현재: {sum}%)",
-  "btn_close": "닫기"
+  "btn_close": "닫기",
+  "bep_insight_profitable": "현재 시나리오에서 {name}은(는) 손익분기점을 초과하여 수익 구간에 진입해 있습니다. 연간 약 {profit}의 영업이익이 예상됩니다.",
+  "bep_insight_below_bep": "현재 판매 계획으로는 손익분기점 달성이 어렵습니다. BEP 도달을 위해 판매량을 {gap}개 더 늘리거나, 변동비를 줄여 공헌 이익을 확대해야 합니다."
 }

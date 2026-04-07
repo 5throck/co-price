@@ -208,14 +208,19 @@ export function calculateBEP(product: ProductInfo, state: SimulationState): numb
   const effectiveChannels = activeChannels.filter(c => c.enabled);
   if (effectiveChannels.length === 0) return 0;
 
-  const unitCost = calculateAnnualUnitCost(product, state, 1);
   const msrp = getChannelMSRP(product, effectiveChannels[0], 1, state);
   const weightedSupply = getWeightedSupplyPrice(msrp, effectiveChannels);
-  
+
   const unitVarCost = product.variableBOM.reduce((acc, v) => acc + v.unitCost, 0);
   const annualDepreciation = product.investment / Math.max(product.depreciationYears, 1);
-  
-  const totalFixed = annualDepreciation; 
+
+  // Include fixed SGA expenses (non-variable, non-commission) in the BEP fixed cost base.
+  // These are real cash obligations the business must cover before reaching break-even.
+  const annualSgaFixed = (state.expenses ?? [])
+    .filter(e => !e.isVariable && e.category !== 'channel_commission')
+    .reduce((sum, e) => sum + (e.amountByYear?.[1] ?? e.yearlyAmount ?? 0), 0);
+
+  const totalFixed = annualDepreciation + annualSgaFixed;
   const marginPerUnit = weightedSupply - unitVarCost;
 
   if (marginPerUnit <= 0) return 0;
@@ -338,11 +343,13 @@ export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
       let directFixed = 0;
       let indirectVariable = 0;
       let indirectFixed = 0;
+      // sgaLabor tracks ONLY Sales + Admin labor (separate from indirectFixed which accumulates all indirect costs)
+      let sgaLaborCost = 0;
 
       functions.forEach(fn => {
         const rule = scaling.rules[fn];
         let memberCount = rule.initialCount;
-        
+
         if (scaling.enabled && rule.triggerType !== 'fixed') {
           const lagTargetMonth = monthNumber - rule.hiringLag;
           if (lagTargetMonth > 0) {
@@ -379,8 +386,12 @@ export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
           const totalMonthlyPerPerson = monthlyGross + benefits + severance;
           const totalCost = totalMonthlyPerPerson * count;
 
-          if (fn === 'Mfg') directVariable += totalCost;
-          else indirectFixed += totalCost;
+          if (fn === 'Mfg') {
+            directVariable += totalCost;
+          } else {
+            indirectFixed += totalCost;
+            sgaLaborCost += totalCost; // Sales + Admin labor tracked separately
+          }
         });
       });
 
@@ -391,7 +402,11 @@ export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
          if (quad === 'directVariable') directVariable += cost;
          else if (quad === 'directFixed') directFixed += cost;
          else if (quad === 'indirectVariable') indirectVariable += cost;
-         else indirectFixed += cost;
+         else {
+           indirectFixed += cost;
+           // Static non-Mfg labor also counts as SGA labor
+           if (l.category !== 'Mfg') sgaLaborCost += cost;
+         }
       }
 
       // B. REVENUE & PRODUCTION CALCULATION
@@ -493,7 +508,11 @@ export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
       }
 
       const totalCost = directVariable + directFixed + indirectVariable + indirectFixed;
-      const grossProfit = totalRevenue - (totalCogsMaterialFixed + totalCogsMaterialVariable + directVariable);
+      // Gross Profit = Revenue - COGS (Material Fixed + Material Variable + Direct Labor/overhead)
+      // directVariable already contains totalCogsMaterialVariable (variable BOM), so we must NOT add it again.
+      // directFixed already contains totalCogsMaterialFixed (depreciation + fixed BOM). Same rule applies.
+      // COGS = directVariable + directFixed (direct production costs only, excluding indirect SGA)
+      const grossProfit = totalRevenue - directVariable - directFixed;
       const operatingProfit = totalRevenue - totalCost;
       const ebitda = operatingProfit + totalCogsMaterialFixed;
       
@@ -540,8 +559,8 @@ export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
         cogsLabor: directVariable,
         cogsOverhead: indirectFixed,
         directVariable, directFixed, indirectVariable, indirectFixed,
-        variableCogs: directVariable, fixedCogs: directFixed + indirectFixed,
-        sgaLabor: indirectFixed,
+        variableCogs: directVariable, fixedCogs: directFixed,
+        sgaLabor: sgaLaborCost,
         sgaFixed, sgaVariable, sgaChannelCommission,
         totalCost, ebitda, grossProfit, operatingProfit, taxExpense, netIncome,
         margin: totalRevenue > 0 ? (operatingProfit / totalRevenue) : 0,

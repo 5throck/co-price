@@ -104,5 +104,7 @@
   "price_reset": "Reset to Auto",
   "alert_invalid_allocation": "Invalid Channel Allocation",
   "alert_sum_must_be_100": "Total share must be exactly 100%. (Current: {sum}%)",
-  "btn_close": "Close"
+  "btn_close": "Close",
+  "bep_insight_profitable": "{name} has crossed the break-even point and is in the profit zone. An annual operating profit of approximately {profit} is projected.",
+  "bep_insight_below_bep": "The current sales plan does not reach break-even. To hit BEP, increase volume by {gap} additional units or reduce variable costs to improve contribution margin."
 }
