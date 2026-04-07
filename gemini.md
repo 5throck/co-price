@@ -1,6 +1,6 @@
 @AGENTS.md
 
-# Gemini AI 컨텍스트: 가격 관리 시뮬레이션 (Pricing Mgmt Simulation)
+# Gemini AI 컨텍스트: 가격 관리 시뮬레이션 (Pricing Mgmt Simulation) v3.0
 
 이 파일은 **가격 관리 시뮬레이션** 프로젝트를 진행하는 AI 에이전트들을 위한 가이드라인입니다. 기술적 탁월함과 비즈니스/마케팅 통찰력을 유지하기 위한 '페르소나'와 '규칙'을 정의합니다.
 
@@ -65,5 +65,5 @@
     *   구현 전 요청 내용을 판별하여 **관련 스킬을 반드시 검색**합니다.
     *   발굴된 스킬에 대해 타당성 검토를 거쳐, 필요하다고 판단될 경우 설치 및 사용하여 구현 효율을 극대화하는 것을 원칙으로 합니다.
 - **클린 루트:** 프로젝트 루트에는 설정 파일만 유지하며, 프로그램 관련 모든 자산은 `src` 디렉토리 하위에 위치해야 합니다.
-- **AIG 가이드:** 새로운 작업을 시작하기 전에 항상 `src/docs/PRD.md` 및 `ARCHITECTURE.md`를 참조하여 전체 맥락을 유지합니다.
-- **현재 도입 스킬:** 프로젝트의 전문적 처리를 위해 `prisma-7`, `sheet-model`, `math-function-plotter-plotly` 스킬이 도입되었습니다. 상세 활용법은 `src/docs/SKILLS.md`를 참조합니다.
+- **AIG 가이드:** 새로운 작업을 시작하기 전에 항상 [`./src/docs/PRD.md`](./src/docs/PRD.md) 및 [`ARCHITECTURE.md`](./src/docs/ARCHITECTURE.md)를 참조하여 전체 맥락을 유지합니다.
+- **현재 도입 스킬:** 프로젝트의 전문적 처리를 위해 `prisma-7`, `sheet-model`, `math-function-plotter-plotly` 스킬이 도입되었습니다. 상세 활용법은 [`./src/docs/SKILLS.md`](./src/docs/SKILLS.md)를 참조합니다.
