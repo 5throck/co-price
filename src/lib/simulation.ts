@@ -114,7 +114,7 @@ export function calculateAnnualUnitCost(product: ProductInfo, state: SimulationS
   // 1. Variable BOM Cost (Base per unit + inflation)
   const unitVarCost = product.variableBOM.reduce((acc, v) => {
     const inflationRate = (v.annualIncreaseRate === 0.03 || v.annualIncreaseRate === undefined) ? (state.config.globalInflationRate ?? 0.03) : v.annualIncreaseRate;
-    const inflationFactor = Math.pow(1 + inflationRate, year - 1);
+    const inflationFactor = Math.pow(1 + (inflationRate || 0), year - 1);
     return acc + (v.unitCost * inflationFactor);
   }, 0);
 
@@ -250,13 +250,13 @@ export function calculateLaborCostSync(labor: LaborItem, year: number, state: Si
   } else {
     const baseSalary = labor.baseSalary * increaseFactor;
     const annualBase = baseSalary * 12;
-    const annualBonus = annualBase * (labor.bonusRatio / 100);
+    const annualBonus = annualBase * (labor.bonusRatio);
     const annualGross = annualBase + annualBonus;
     monthlyGross = annualGross / 12;
   }
 
-  const benefitsMonthly = monthlyGross * (labor.benefitsRatio / 100);
-  const severanceMonthly = monthlyGross * (labor.severanceRatio / 100);
+  const benefitsMonthly = monthlyGross * (labor.benefitsRatio);
+  const severanceMonthly = monthlyGross * (labor.severanceRatio);
 
   return (monthlyGross + benefitsMonthly + severanceMonthly) * headcount;
 }
@@ -266,24 +266,24 @@ export async function getMonthlyLaborCost(
   year: number, 
   config: SimulationConfig
 ): Promise<number> {
-  const benefitsRatio = (labor.benefitsRatio === 9.5 || !labor.benefitsRatio) ? (config.defaultBenefitsRatio ?? 9.5) : labor.benefitsRatio;
-  const severanceRatio = (labor.severanceRatio === 8.5 || !labor.severanceRatio) ? (config.defaultSeveranceRatio ?? 8.5) : labor.severanceRatio;
+  const benefitsRatio = labor.benefitsRatio || config.defaultBenefitsRatio || 0.095;
+  const severanceRatio = labor.severanceRatio || config.defaultSeveranceRatio || 0.085;
   const headcount = labor.headcountByYear?.[year] ?? labor.count;
 
   let monthlyGross: number;
   if (labor.salaryByYear?.[year]) {
     monthlyGross = labor.salaryByYear[year];
   } else {
-    const increaseFactor = Math.pow(1 + (labor.annualIncreaseRate || 0) / 100, year - 1);
+    const increaseFactor = Math.pow(1 + (labor.annualIncreaseRate || 0), year - 1);
     const currentBaseMonthly = (labor.baseSalary || 0) * increaseFactor;
     const annualBase = currentBaseMonthly * 12;
-    const annualBonus = annualBase * ((labor.bonusRatio || 0) / 100);
+    const annualBonus = annualBase * (labor.bonusRatio || 0);
     const annualGross = annualBase + annualBonus;
     monthlyGross = annualGross / 12;
   }
 
-  const benefitsMonthly = monthlyGross * (benefitsRatio / 100);
-  const severanceMonthly = monthlyGross * (severanceRatio / 100);
+  const benefitsMonthly = monthlyGross * (benefitsRatio);
+  const severanceMonthly = monthlyGross * (severanceRatio);
 
   return (monthlyGross + benefitsMonthly + severanceMonthly) * headcount;
 }
@@ -406,9 +406,9 @@ export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
 
           const annualBase = (salaries[h as keyof typeof salaries] || 0) * yrInflation;
           const monthlyBase = annualBase / 12;
-          const monthlyGross = monthlyBase * (1 + 10 / 100); // 10% bonus default
-          const benefits = monthlyGross * (config.defaultBenefitsRatio / 100);
-          const severance = monthlyGross * (config.defaultSeveranceRatio / 100);
+          const monthlyGross = monthlyBase * (1 + 0.1); // 10% bonus default
+          const benefits = monthlyGross * (config.defaultBenefitsRatio || 0.095);
+          const severance = monthlyGross * (config.defaultSeveranceRatio || 0.085);
           const totalMonthlyPerPerson = monthlyGross + benefits + severance;
           const totalCost = totalMonthlyPerPerson * count;
 
@@ -424,7 +424,7 @@ export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
 
       // Static labor fallback (if any)
       for (const l of labor) {
-         const cost = calculateLaborCostSync(l, year, state) / 12;
+         const cost = calculateLaborCostSync(l, year, state); // returns monthly cost already
          const quad = l.costQuadrant || (l.category === 'Mfg' ? 'directVariable' : 'indirectFixed');
          if (quad === 'directVariable') {
            directVariable += cost;
@@ -514,7 +514,7 @@ export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
 
             p.variableBOM.forEach(vb => {
               const quad = vb.costQuadrant || 'directVariable';
-              const inflationRate = (vb.annualIncreaseRate === 0.03 || vb.annualIncreaseRate === undefined) ? (state.config.globalInflationRate ?? 0.03) : vb.annualIncreaseRate;
+              const inflationRate = vb.annualIncreaseRate ?? state.config.globalInflationRate ?? 0.03;
               const inflationFactor = Math.pow(1 + inflationRate, year - 1);
               const cost = vb.unitCost * inflationFactor * qty;
               if (quad === 'directVariable') directVariable += cost;
@@ -543,7 +543,7 @@ export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
           if (ex.linkedChannelIds && ex.linkedChannelIds.length > 0 && !ex.linkedChannelIds.includes('all')) {
             targetRevenue = ex.linkedChannelIds.reduce((sum, id) => sum + (channelRevenue[id] || 0), 0);
           }
-          monthlyCost = targetRevenue * ((ex.variableRatio || 0) / 100);
+          monthlyCost = targetRevenue * (ex.variableRatio || 0);
           // channel_commission is now auto-calculated in the products loop.
           // We ignore any remaining 'channel_commission' categories here to avoid double counting.
           if (ex.category !== 'channel_commission') {

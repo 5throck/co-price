@@ -133,7 +133,11 @@ export default function ProductionCostTab({ state, onStateChange }: Props) {
                     <div className="flex gap-2">
                       <button
                         onClick={() => {
-                          const presets = PRODUCTION_COST_PRESETS.filter(pr => pr.quadrant.includes('Fixed'));
+                          const existingNames = new Set(p.fixedBOM.map(fb => fb.name));
+                          const presets = PRODUCTION_COST_PRESETS.filter(pr => pr.quadrant.includes('Fixed') && !existingNames.has(pr.name));
+                          
+                          if (presets.length === 0) return;
+
                           updateProduct(p.id, {
                             fixedBOM: [
                               ...p.fixedBOM,
@@ -282,7 +286,11 @@ export default function ProductionCostTab({ state, onStateChange }: Props) {
                     </div>
                     <button
                       onClick={() => {
-                        const presets = PRODUCTION_COST_PRESETS.filter(pr => pr.quadrant.includes('Variable'));
+                        const existingNames = new Set(p.variableBOM.map(vb => vb.name));
+                        const presets = PRODUCTION_COST_PRESETS.filter(pr => pr.quadrant.includes('Variable') && !existingNames.has(pr.name));
+                        
+                        if (presets.length === 0) return;
+
                         updateProduct(p.id, {
                           variableBOM: [
                             ...p.variableBOM,
@@ -322,6 +330,8 @@ export default function ProductionCostTab({ state, onStateChange }: Props) {
                                 locale={locale}
                                 onChange={(val) => updateProduct(p.id, { variableBOM: p.variableBOM.map(x => x.id === v.id ? { ...x, annualIncreaseRate: val / 100 } : x) })}
                                 suffix="%"
+                                warningThreshold={50}
+                                warningMessage={t("warning_high_ratio")}
                               />
                             </div>
                           </div>

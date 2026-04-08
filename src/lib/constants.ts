@@ -24,8 +24,8 @@ export const DEFAULT_STATE: SimulationState = {
     inventoryDays: 45,
     apDays: 30,
     globalInflationRate: 0.03,
-    defaultBenefitsRatio: 9.5,
-    defaultSeveranceRatio: 8.5,
+    defaultBenefitsRatio: 0.095,
+    defaultSeveranceRatio: 0.085,
     laborScaling: {
       enabled: true,
       rules: {
@@ -66,10 +66,10 @@ export const DEFAULT_STATE: SimulationState = {
       title: "General Manager",
       count: 1,
       baseSalary: 4000000 / 1400,
-      bonusRatio: 10,
-      benefitsRatio: 9.5,
-      severanceRatio: 8.5,
-      annualIncreaseRate: 3,
+      bonusRatio: 0.10,
+      benefitsRatio: 0.095,
+      severanceRatio: 0.085,
+      annualIncreaseRate: 0.03,
       costQuadrant: 'indirectFixed',
     }
   ],

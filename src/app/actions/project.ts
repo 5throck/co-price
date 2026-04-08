@@ -5,6 +5,7 @@ import { SimulationState } from '@/lib/types';
 import { recalculateAndSaveFinancialsAction } from './financials';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth';
+import { migrateStateFromDb } from '@/lib/utils/stateMigration';
 
 /**
  * Fetches the project state from the database.
@@ -23,17 +24,19 @@ export async function getProjectStateAction(projectId: string, defaultState: Sim
 
     if (project && project.stateData) {
       const savedState = JSON.parse(project.stateData) as SimulationState;
+      // Migrate: normalize percentage fields that may be stored in 0-100 format (pre-standardization)
+      const migratedState = migrateStateFromDb(savedState);
       // Merge with defaultState to ensure new fields in SimulationState interface (from code updates) are present
       return {
         ...defaultState,
-        ...savedState,
+        ...migratedState,
         project: {
           ...defaultState.project,
-          ...savedState.project,
+          ...migratedState.project,
           id: projectId,
           name: project.name,
           industry: project.industry,
-          createdAt: savedState.project?.createdAt ? new Date(savedState.project.createdAt) : new Date()
+          createdAt: migratedState.project?.createdAt ? new Date(migratedState.project.createdAt) : new Date()
         }
       };
     }

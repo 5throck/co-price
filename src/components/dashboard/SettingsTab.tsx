@@ -3,7 +3,7 @@ import React, { useCallback } from "react";
 import { 
   Settings, Building2, Languages, Banknote, ShieldCheck, 
   Thermometer, Target, Clock, Wallet, Calculator, BarChart3,
-  Settings2
+  RefreshCcw, CheckCircle2, Download, Filter, AlertTriangle, Settings2
 } from "lucide-react";
 import { SimulationState } from "@/lib/types";
 import { useI18n } from "@/lib/i18n/I18nContext";
@@ -181,24 +181,30 @@ export default function SettingsTab({ state, onStateChange }: Props) {
               locale={locale}
               onChange={val => updateConfig({ globalInflationRate: val / 100 })}
               suffix="%"
+              warningThreshold={50}
+              warningMessage={t("warning_high_ratio")}
             />
           </div>
           <div>
             <p className={field}>{t("settings_benefits_ratio")}</p>
             <NumericalInput
-              value={config.defaultBenefitsRatio ?? 9.5}
+              value={(config.defaultBenefitsRatio ?? 0.095) * 100}
               locale={locale}
-              onChange={val => updateConfig({ defaultBenefitsRatio: val })}
+              onChange={val => updateConfig({ defaultBenefitsRatio: val / 100 })}
               suffix="%"
+              warningThreshold={50}
+              warningMessage={t("warning_high_ratio")}
             />
           </div>
           <div>
             <p className={field}>{t("settings_severance_ratio")}</p>
             <NumericalInput
-              value={config.defaultSeveranceRatio ?? 8.5}
+              value={(config.defaultSeveranceRatio ?? 0.085) * 100}
               locale={locale}
-              onChange={val => updateConfig({ defaultSeveranceRatio: val })}
+              onChange={val => updateConfig({ defaultSeveranceRatio: val / 100 })}
               suffix="%"
+              warningThreshold={50}
+              warningMessage={t("warning_high_ratio")}
             />
           </div>
         </div>

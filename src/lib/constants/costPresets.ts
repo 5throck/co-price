@@ -35,20 +35,20 @@ export const PRODUCTION_COST_PRESETS: CostPreset[] = [
 ];
 
 export const SGA_COST_PRESETS: CostPreset[] = [
-  // Direct Variable (Sales linked)
-  { name: 'Sales Commission (판매수수료)', quadrant: 'directVariable', defaultCalcMethod: 'revenue_ratio' },
-  { name: 'Delivery Charge (배송비)', quadrant: 'directVariable', defaultCalcMethod: 'revenue_ratio' },
-  
   // Indirect Variable
-  { name: 'Travel Expense (여비교통비)', quadrant: 'indirectVariable', defaultCalcMethod: 'per_person' },
-  { name: 'Entertainment (접대비)', quadrant: 'indirectVariable', defaultCalcMethod: 'revenue_ratio' },
+  { name: 'Bad Debt (대손상각비)', quadrant: 'indirectVariable', defaultCalcMethod: 'revenue_ratio', defaultCategory: 'variable_sga' },
+  { name: 'Delivery Charge (배송비)', quadrant: 'indirectVariable', defaultCalcMethod: 'revenue_ratio', defaultCategory: 'variable_sga' },
+  { name: 'Travel Expense (여비교통비)', quadrant: 'indirectVariable', defaultCalcMethod: 'per_person', defaultCategory: 'variable_sga' },
+  { name: 'Entertainment (접대비)', quadrant: 'indirectVariable', defaultCalcMethod: 'revenue_ratio', defaultCategory: 'variable_sga' },
   
   // Indirect Fixed
-  { name: 'HQ Rent (본사 임차료)', quadrant: 'indirectFixed', defaultCalcMethod: 'direct_input' },
   { name: 'Adv & Marketing (광고선전비)', quadrant: 'indirectFixed', defaultCalcMethod: 'revenue_ratio', defaultCategory: 'advertising' },
-  { name: 'Training (교육훈련비)', quadrant: 'indirectFixed', defaultCalcMethod: 'per_person' },
-  { name: 'Telecom (통신비)', quadrant: 'indirectFixed', defaultCalcMethod: 'direct_input' },
-  { name: 'Vehicle Maint (차량유지비)', quadrant: 'indirectFixed', defaultCalcMethod: 'direct_input' },
-  { name: 'Supplies (사무용품비)', quadrant: 'indirectFixed', defaultCalcMethod: 'direct_input' },
-  { name: 'Professional Fees (지급수수료)', quadrant: 'indirectFixed', defaultCalcMethod: 'revenue_ratio' },
+  { name: 'Welfare (복리후생비)', quadrant: 'indirectFixed', defaultCalcMethod: 'per_person', defaultCategory: 'fixed_sga' },
+  { name: 'HQ Rent (본사 임차료)', quadrant: 'indirectFixed', defaultCalcMethod: 'direct_input', defaultCategory: 'fixed_sga' },
+  { name: 'Training (교육훈련비)', quadrant: 'indirectFixed', defaultCalcMethod: 'per_person', defaultCategory: 'fixed_sga' },
+  { name: 'Telecom (통신비)', quadrant: 'indirectFixed', defaultCalcMethod: 'direct_input', defaultCategory: 'fixed_sga' },
+  { name: 'Vehicle Maint (차량유지비)', quadrant: 'indirectFixed', defaultCalcMethod: 'direct_input', defaultCategory: 'fixed_sga' },
+  { name: 'Supplies (사무용품비)', quadrant: 'indirectFixed', defaultCalcMethod: 'direct_input', defaultCategory: 'fixed_sga' },
+  { name: 'Professional Fees (지급수수료)', quadrant: 'indirectFixed', defaultCalcMethod: 'revenue_ratio', defaultCategory: 'fixed_sga' },
+  { name: 'Taxes & Dues (세금과공과)', quadrant: 'indirectFixed', defaultCalcMethod: 'direct_input', defaultCategory: 'fixed_sga' },
 ];

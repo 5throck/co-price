@@ -18,9 +18,12 @@ export interface CurrencyInfo {
 export interface ChannelConfig {
   id: string;
   name: string;             // "D2C", "Department Store", "Open Market", "Wholesale"
-  supplyRate: number;       // % of MSRP → e.g. 0.70 = 70% of MSRP goes to supplier
-  commissionRate: number;   // Platform/concession fee % of channel revenue
-  mixRatio: number;         // % of total volume sold through this channel (0–1, must sum to 1)
+  /** @range 0-1 decimal — e.g. 70% = 0.70 */
+  supplyRate: number;
+  /** @range 0-1 decimal — e.g. 30% = 0.30 */
+  commissionRate: number;
+  /** @range 0-1 decimal — share of total volume sold via this channel; all channels must sum to 1 */
+  mixRatio: number;
   enabled: boolean;
 }
 
@@ -167,10 +170,14 @@ export interface LaborItem {
   category: 'Sales' | 'Admin' | 'Exec' | 'Mfg';
   title: string;          // Job title
   count: number;          // Headcount (Auto-calc or Manual)
-  baseSalary: number;     // Monthly base salary
+  baseSalary: number;     // Monthly base salary (in base currency)
+  /** @range 0-1 decimal — e.g. 10% bonus = 0.10 */
   bonusRatio: number;
+  /** @range 0-1 decimal — e.g. 9.5% = 0.095 */
   benefitsRatio: number;
+  /** @range 0-1 decimal — e.g. 8.5% = 0.085 */
   severanceRatio: number;
+  /** @range 0-1 decimal — e.g. 3% annual raise = 0.03 */
   annualIncreaseRate: number;
   
   headcountByYear?: Record<number, number>; 
@@ -206,7 +213,8 @@ export interface CostItem {
   useInflation?: boolean;       // For direct_input, link to global inflation
   
   // For variable items (calcMethod='revenue_ratio')
-  variableRatio?: number;      // % of revenue (linked to linkedChannelIds or total Revenue)
+  /** @range 0-1 decimal — e.g. 0.5% of revenue = 0.005 */
+  variableRatio?: number;
   linkedChannelIds?: string[]; // Multiple channels support
   
   // For fixed items (calcMethod='direct_input')
@@ -236,9 +244,12 @@ export interface SimulationConfig {
   wacc?: number;                                 // Weighted Average Cost of Capital (for NPV/DCF)
 
   // --- Global Cost Parameters (Replacing Rules) ---
-  globalInflationRate: number;                   // Default annual inflation (e.g. 0.03 = 3%)
-  defaultBenefitsRatio: number;                  // Default 4대보험 % (e.g. 9.5)
-  defaultSeveranceRatio: number;                 // Default 퇴직급여 % (e.g. 8.5)
+  /** @range 0-1 decimal — e.g. 3% = 0.03 */
+  globalInflationRate: number;
+  /** @range 0-1 decimal — e.g. 9.5% = 0.095 */
+  defaultBenefitsRatio: number;
+  /** @range 0-1 decimal — e.g. 8.5% = 0.085 */
+  defaultSeveranceRatio: number;
 
   // --- Dynamic Labor Config (v2.5) ---
   laborScaling: LaborScalingConfig;

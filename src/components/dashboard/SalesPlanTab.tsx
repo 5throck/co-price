@@ -476,6 +476,8 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
                         })}
                         suffix="%"
                         className="!py-2 !text-[11px]"
+                        warningThreshold={100}
+                        warningMessage={t("warning_high_ratio")}
                       />
                     </div>
                   </div>
@@ -548,6 +550,8 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
                             onChange={v => updateGlobalChannel(ch.id, { supplyRate: v / 100 })}
                             suffix="%"
                             className="!py-2.5 !text-sm"
+                            warningThreshold={100}
+                            warningMessage={t("warning_high_ratio")}
                          />
                       </div>
                       <div className="w-16 h-1.5 bg-white/5 rounded-full overflow-hidden p-0.5 border border-white/5 shrink-0">
@@ -564,6 +568,8 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
                       onChange={v => updateGlobalChannel(ch.id, { commissionRate: v / 100 })}
                       suffix="%"
                       className="!py-2.5 !text-sm"
+                      warningThreshold={80}
+                      warningMessage={t("warning_high_ratio")}
                    />
                    <p className="text-[8px] text-gray-600 font-bold uppercase tracking-tighter italic">Extra fee applied to supply price.</p>
                 </div>
@@ -700,6 +706,8 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
                           onChange={(val) => handleMixChange(ch.id, val / 100)}
                           suffix="%"
                           className="!py-3"
+                          warningThreshold={100}
+                          warningMessage={t("warning_high_ratio")}
                         />
                       </div>
                     </div>

@@ -22,7 +22,6 @@ export default function ExpensesTab({ state, onStateChange }: Props) {
   const { currency, locale, expenses } = state;
   const { t } = useI18n();
   const [selectedYear, setSelectedYear] = useState(1);
-
   const addExpense = useCallback((template?: typeof DEFAULT_SGA_ITEMS[0]) => {
     const newE: CostItem = {
       id: `e${Date.now() + Math.random()}`, 
@@ -31,20 +30,27 @@ export default function ExpensesTab({ state, onStateChange }: Props) {
       isVariable: template?.isVariable || false, 
       calcMethod: template?.isVariable ? 'revenue_ratio' : 'direct_input',
       yearlyAmount: 12000000 / currency.exchangeRate,
-      variableRatio: template?.isVariable ? 0.05 : undefined,
-      perPersonAmount: 0,
+      variableRatio: template?.isVariable ? 0.02 : undefined,
+      perPersonAmount: 120000 / currency.exchangeRate, // Default ~$100/mo
       headcountFilter: { functions: ["Sales", "Admin"], hierarchies: ["Member"] },
       monthlyDistribution: Array(12).fill(1),
       monthlyAmounts: [],
       amountByYear: {},
       costQuadrant: template?.isVariable ? 'indirectVariable' : 'indirectFixed',
+      useInflation: true,
       linkedChannelIds: state.config.channels.filter(c => c.enabled).map(c => c.id)
     };
     onStateChange({ ...state, expenses: [...expenses, newE] });
   }, [state, expenses, onStateChange, currency.exchangeRate, t]);
 
   const loadPresets = useCallback(() => {
-    const newItems: CostItem[] = SGA_COST_PRESETS.map((p, i) => {
+    // Prevent duplicates by checking name
+    const existingNames = new Set(expenses.map(e => e.name));
+    const presetsToAdd = SGA_COST_PRESETS.filter(p => !existingNames.has(p.name));
+    
+    if (presetsToAdd.length === 0) return;
+
+    const newItems: CostItem[] = presetsToAdd.map((p, i) => {
       const calcMethod = p.defaultCalcMethod || (p.quadrant.includes('Variable') ? 'revenue_ratio' : 'direct_input');
       return {
         id: `sp-${Date.now()}-${i}`,
@@ -53,12 +59,13 @@ export default function ExpensesTab({ state, onStateChange }: Props) {
         isVariable: calcMethod === 'revenue_ratio',
         calcMethod,
         yearlyAmount: calcMethod === 'direct_input' ? 12000000 / currency.exchangeRate : 0,
-        variableRatio: calcMethod === 'revenue_ratio' ? 2 : undefined,
-        perPersonAmount: 0,
+        variableRatio: calcMethod === 'revenue_ratio' ? 0.02 : undefined,
+        perPersonAmount: calcMethod === 'per_person' ? 120000 / currency.exchangeRate : 0,
         monthlyDistribution: Array(12).fill(1),
         monthlyAmounts: [],
         amountByYear: {},
         costQuadrant: p.quadrant as CostQuadrant,
+        useInflation: true,
         linkedChannelIds: state.config.channels.filter(c => c.enabled).map(c => c.id)
       };
     });
@@ -360,6 +367,8 @@ export default function ExpensesTab({ state, onStateChange }: Props) {
                              onChange={(val) => updateExpense(e.id, { variableRatio: val / 100 })}
                              suffix="%"
                              className="!text-xl !font-black !py-4"
+                             warningThreshold={50}
+                             warningMessage={t("warning_high_ratio")}
                            />
                            <p className="mt-3 text-[9px] text-gray-600 font-bold italic">※ {t("exp_calc_revenue_ratio")} 적용 중</p>
                         </div>

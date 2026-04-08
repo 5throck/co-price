@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { formatNumber, parseLocaleNumber } from '@/lib/i18n/currency';
 import { Locale } from '@/lib/i18n/I18nContext';
+import { AlertTriangle } from 'lucide-react';
 
 interface NumericalInputProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'onChange'> {
   value: number;
@@ -11,6 +12,8 @@ interface NumericalInputProps extends Omit<React.InputHTMLAttributes<HTMLInputEl
   decimals?: number;
   suffix?: string;
   icon?: React.ReactNode;
+  warningThreshold?: number;
+  warningMessage?: string;
 }
 
 /**
@@ -25,6 +28,8 @@ export default function NumericalInput({
   decimals = 0,
   suffix,
   icon,
+  warningThreshold,
+  warningMessage,
   className = "",
   ...props
 }: NumericalInputProps) {
@@ -96,6 +101,14 @@ export default function NumericalInput({
         <span className="absolute right-4 text-[10px] font-black uppercase tracking-widest text-gray-600 pointer-events-none">
           {suffix}
         </span>
+      )}
+      {warningThreshold !== undefined && value > warningThreshold && (
+        <div className="absolute -top-1 -right-1 group cursor-help z-20">
+          <AlertTriangle size={14} className="text-amber-500 animate-pulse" />
+          <div className="absolute bottom-full right-0 mb-2 w-48 p-2 bg-amber-900/95 border border-amber-500/30 rounded-lg text-[9px] font-bold text-amber-200 hidden group-hover:block transition-all shadow-2xl backdrop-blur-md">
+            {warningMessage || `High value detected: ${value}${suffix || ''}`}
+          </div>
+        </div>
       )}
     </div>
   );
