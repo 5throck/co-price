@@ -88,7 +88,7 @@ export default function NumericalInput({
         onBlur={handleBlur}
         className={`
           w-full bg-white/5 border border-white/10 rounded-xl py-3 px-4
-          text-white font-mono text-sm tracking-tight
+          text-white text-mono-val text-sm tracking-tight
           focus:outline-none focus:border-blue-500/60 focus:bg-blue-500/5
           focus:shadow-[0_0_0_3px_rgba(59,130,246,0.15),0_0_20px_rgba(59,130,246,0.2)]
           transition-all duration-300

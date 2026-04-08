@@ -255,6 +255,12 @@ export interface SimulationConfig {
   laborScaling: LaborScalingConfig;
 }
 
+// --- Validation Helpers (Conceptual) ---
+// These are used by the engine to ensure data integrity during simulation.
+export const isValidSimulationState = (state: SimulationState): boolean => {
+  return !!state.config && !!state.products && !!state.labor && !!state.expenses;
+};
+
 // --- P&L Monthly Result ---
 export interface MonthlyData {
   month: number;

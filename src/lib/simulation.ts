@@ -97,8 +97,11 @@ export function getChannelMonthlyQty(
 
   const profile = preset === 'custom' && custom ? custom : SEASONALITY_PROFILES[preset];
   const totalWeight = profile.reduce((a, b) => a + b, 0);
+  
+  // [SAFETY] Div by zero prevention
+  if (totalWeight <= 0) return 0;
+  
   const monthlyWeight = profile[monthIdx];
-
   return (yearlyQty * mixRatio) * (monthlyWeight / totalWeight);
 }
 
@@ -149,7 +152,7 @@ export function calculateAnnualUnitCost(product: ProductInfo, state: SimulationS
 
   // 3. Aggregate Unit Cost
   const totalFixedCostsForProduct = annualDepreciation + allocatedMfgLabor + allocatedMfgOverhead;
-  const unitFixedCost = totalFixedCostsForProduct / yearlyQty;
+  const unitFixedCost = yearlyQty > 0 ? totalFixedCostsForProduct / yearlyQty : 0;
 
   return unitVarCost + unitFixedCost;
 }
@@ -306,8 +309,9 @@ export function calculateTaxKR(ebt: number, exchangeRate: number = 1400): number
   } else {
     annualTax = (200000000 * 0.09) + (19800000000 * 0.19) + (280000000000 * 0.21) + (krwEbt - 300000000000) * 0.24;
   }
-  annualTax = annualTax * 1.1;
-  return (annualTax / exchangeRate);
+  // [PRECISION] Apply 10% local income tax (지방소득세)
+  const totalAnnualTax = annualTax * 1.1; 
+  return (totalAnnualTax / exchangeRate);
 }
 
 // ----------------------------------------------------------------
@@ -680,6 +684,17 @@ export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
     }
   }
   return results;
+}
+
+/**
+ * Calculates the month index (1-based) where cumulative net income becomes positive.
+ * Returns -1 if it never reaches BEP within the period.
+ */
+export function calculateTimeToBEP(results: MonthlyData[]): number {
+  for (const m of results) {
+    if (m.cumulativeNetIncome > 0) return m.month;
+  }
+  return -1;
 }
 
 export async function calculateVDT(state: SimulationState): Promise<VDTDriver[]> {
