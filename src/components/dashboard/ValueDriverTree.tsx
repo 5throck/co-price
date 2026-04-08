@@ -1,7 +1,7 @@
 "use client";
 import React, { useState, useMemo, useRef, useEffect } from "react";
 import { SimulationState, MonthlyData, VDTDriver } from "@/lib/types";
-import { formatCurrencyShort } from "@/lib/i18n/currency";
+import { formatCurrencyShort, formatNumberShort } from "@/lib/i18n/currency";
 import { GitFork, Maximize2, Minimize2, Plus, Minus, X, Divide, FileSpreadsheet, ChevronRight } from "lucide-react";
 
 interface Props {
@@ -146,7 +146,7 @@ export default function ValueDriverTree({ state, results, drivers, onExportClick
         <div className="flex items-center gap-2">
           {/* Legend */}
           <div className="flex items-center gap-3 px-3 py-1.5 rounded-lg bg-white/3 border border-white/8">
-            <span className="text-[8px] font-black uppercase text-gray-600">Legend</span>
+            <span className="text-[8px] font-black uppercase text-gray-600">LEGEND</span>
             {[['violet','Profit'],['sky','Revenue'],['amber','Cost']].map(([c,l]) => (
               <div key={c} className="flex items-center gap-1">
                 <div className={`w-2 h-2 rounded-sm bg-${c}-500/30 border border-${c}-500/50`} />
@@ -159,7 +159,7 @@ export default function ValueDriverTree({ state, results, drivers, onExportClick
             className="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-[9px] font-black uppercase text-white hover:bg-white/10 transition-all flex items-center gap-1.5"
           >
             {expandAll ? <Minimize2 size={11} /> : <Maximize2 size={11} />}
-            {expandAll ? 'Collapse' : 'Expand'}
+            {expandAll ? 'COLLAPSE' : 'EXPAND'}
           </button>
           {onExportClick && (
             <button
@@ -248,10 +248,8 @@ function TreeNode({
 
   const fmt = (v: number, unit: string) => {
     if (unit === 'units') {
-      if (v >= 10000) return `${(v / 10000).toFixed(1)}만`;
-      return v.toLocaleString();
+      return formatNumberShort(v, locale);
     }
-    if (v >= 100_000_000 && currency?.code === 'KRW') return `₩${(v / 100_000_000).toFixed(1)}억`;
     return formatCurrencyShort(v, currency, locale);
   };
 
@@ -330,7 +328,7 @@ function TreeNode({
             <span className="text-[7px] font-black uppercase tracking-wider text-gray-700">Sens 1%</span>
             <span className="text-[8px] font-black text-gray-500">
               {node.sensitivityDeltaOP >= 0 ? '+' : ''}
-              {formatCurrencyShort(Math.abs(node.sensitivityDeltaOP), { code: 'KRW', symbol: '₩', locale: 'ko-KR' } as SimulationState['currency'], null as unknown as SimulationState['locale'])}
+              {formatCurrencyShort(Math.abs(node.sensitivityDeltaOP), currency, locale)}
               &nbsp;OP
             </span>
           </div>

@@ -1,12 +1,13 @@
 "use client";
 import React, { useMemo } from "react";
-import { Factory, DollarSign, BarChart3, Calculator, ShoppingCart, Trash2, Plus, AlertTriangle, Lightbulb, Lock } from "lucide-react";
+import { Factory, DollarSign, BarChart3, Calculator, ShoppingCart, Trash2, Plus, AlertTriangle, Lightbulb, Lock, ChevronUp, ChevronDown } from "lucide-react";
 import { SimulationState, ProductInfo, FixedBOMItem, CostQuadrant } from "@/lib/types";
 import { formatCurrency, formatNumber } from "@/lib/i18n/currency";
 import { calculateBEP, getWeightedSupplyPrice, getYearlyQty } from "@/lib/simulation";
 import { useI18n } from "@/lib/i18n/I18nContext";
 import NumericalInput from "@/components/common/NumericalInput";
 import { PRODUCTION_COST_PRESETS } from "@/lib/constants/costPresets";
+import { moveItemInArray } from "@/lib/utils/array";
 
 interface Props { state: SimulationState; onStateChange: (s: SimulationState) => void; }
 
@@ -26,6 +27,20 @@ export default function ProductionCostTab({ state, onStateChange }: Props) {
 
   const updateProduct = (id: string, patch: Partial<ProductInfo>) => {
     onStateChange({ ...state, products: products.map(p => p.id === id ? { ...p, ...patch } : p) });
+  };
+
+  const moveFixedBOM = (productId: string, index: number, direction: 'up' | 'down') => {
+    const prod = products.find(p => p.id === productId);
+    if (!prod) return;
+    const nextBOM = moveItemInArray(prod.fixedBOM, index, direction);
+    updateProduct(productId, { fixedBOM: nextBOM });
+  };
+
+  const moveVariableBOM = (productId: string, index: number, direction: 'up' | 'down') => {
+    const prod = products.find(p => p.id === productId);
+    if (!prod) return;
+    const nextBOM = moveItemInArray(prod.variableBOM, index, direction);
+    updateProduct(productId, { variableBOM: nextBOM });
   };
 
   const field = "text-[10px] font-black uppercase tracking-wider text-gray-500 mb-2";
@@ -202,6 +217,22 @@ export default function ProductionCostTab({ state, onStateChange }: Props) {
                             <option value="directFixed">Direct Fixed</option>
                             <option value="indirectFixed">Indirect Fixed</option>
                           </select>
+                          <div className="flex flex-col gap-0.5 opacity-0 group-hover:opacity-100 transition-all">
+                             <button
+                               onClick={() => moveFixedBOM(p.id, p.fixedBOM.findIndex(x => x.id === fb.id), 'up')}
+                               disabled={p.fixedBOM.findIndex(x => x.id === fb.id) === 0}
+                               className="p-1 text-gray-700 hover:text-amber-400 disabled:opacity-30 disabled:hover:text-gray-700"
+                             >
+                                <ChevronUp size={12} />
+                             </button>
+                             <button
+                               onClick={() => moveFixedBOM(p.id, p.fixedBOM.findIndex(x => x.id === fb.id), 'down')}
+                               disabled={p.fixedBOM.findIndex(x => x.id === fb.id) === p.fixedBOM.length - 1}
+                               className="p-1 text-gray-700 hover:text-amber-400 disabled:opacity-30 disabled:hover:text-gray-700"
+                             >
+                                <ChevronDown size={12} />
+                             </button>
+                          </div>
                           <button
                             onClick={() => updateProduct(p.id, { fixedBOM: p.fixedBOM.filter(x => x.id !== fb.id) })}
                             className="text-gray-600 hover:text-red-400"
@@ -242,16 +273,16 @@ export default function ProductionCostTab({ state, onStateChange }: Props) {
                             <p className="text-[9px] font-black uppercase text-amber-500/60 tracking-widest mb-1">{t("cost_unit_std_cost")}</p>
                             <p className="text-sm font-black text-amber-400 font-mono">
                               {(fb.totalProductionCapacity ?? 0) > 0
-                                ? `${formatCurrency((fb.investmentAmount ?? 0) / fb.totalProductionCapacity, currency, locale)} / unit`
-                                : `— (${t("sales_target_qty")} ${t("settings_ap_days") === "매입채무 지급 (AP)" ? "입력 필요" : "Required"})`}
+                                ? `${formatCurrency((fb.investmentAmount ?? 0) / fb.totalProductionCapacity, currency, locale)} / UNIT`
+                                : `— (${t("sales_target_qty")} ${t("input_required")})`}
                             </p>
                           </div>
                           <div className="bg-amber-600/5 p-3 rounded-xl border border-amber-600/10">
                             <p className="text-[9px] font-black uppercase text-amber-500/60 tracking-widest mb-1">{t("cost_annual_depreciation")}</p>
                             <p className="text-sm font-black text-amber-400 font-mono">
                               {(fb.depreciationYears ?? 0) > 0
-                                ? `${formatCurrency((fb.investmentAmount ?? 0) / fb.depreciationYears, currency, locale)} / yr`
-                                : `— (${t("cost_depreciation_years")} ${t("settings_ap_days") === "매입채무 지급 (AP)" ? "입력 필요" : "Required"})`}
+                                ? `${formatCurrency((fb.investmentAmount ?? 0) / fb.depreciationYears, currency, locale)} / YR`
+                                : `— (${t("cost_depreciation_years")} ${t("input_required")})`}
                             </p>
                           </div>
                         </div>
@@ -336,6 +367,22 @@ export default function ProductionCostTab({ state, onStateChange }: Props) {
                             </div>
                           </div>
                         </div>
+                         <div className="flex flex-col gap-0.5 opacity-0 group-hover:opacity-100 transition-all self-center mr-1">
+                             <button
+                               onClick={() => moveVariableBOM(p.id, p.variableBOM.findIndex(x => x.id === v.id), 'up')}
+                               disabled={p.variableBOM.findIndex(x => x.id === v.id) === 0}
+                               className="p-1 text-gray-700 hover:text-blue-400 disabled:opacity-30 disabled:hover:text-gray-700"
+                             >
+                                <ChevronUp size={12} />
+                             </button>
+                             <button
+                               onClick={() => moveVariableBOM(p.id, p.variableBOM.findIndex(x => x.id === v.id), 'down')}
+                               disabled={p.variableBOM.findIndex(x => x.id === v.id) === p.variableBOM.length - 1}
+                               className="p-1 text-gray-700 hover:text-blue-400 disabled:opacity-30 disabled:hover:text-gray-700"
+                             >
+                                <ChevronDown size={12} />
+                             </button>
+                          </div>
                         <button
                           onClick={() => updateProduct(p.id, { variableBOM: p.variableBOM.filter(x => x.id !== v.id) })}
                           className="shrink-0 w-8 h-8 flex items-center justify-center rounded-lg text-gray-600 hover:text-red-400 opacity-0 group-hover:opacity-100 transition-all"

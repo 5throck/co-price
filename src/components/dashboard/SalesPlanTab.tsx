@@ -6,13 +6,15 @@ import {
   AlertCircle, CheckCircle2, ChevronRight, Copy, Save,
   ArrowRightLeft, Layers, Percent, Hash, Plus, X,
   Activity, Zap, Banknote, Trash, Info, ShieldAlert,
-  Settings, Building2, AlignLeft, Calendar, ShieldCheck, Thermometer, Target, Clock, Wallet, Calculator
+  Settings, Building2, AlignLeft, Calendar, ShieldCheck, Thermometer, Target, Clock, Wallet, Calculator,
+  ChevronUp, ChevronDown
 } from "lucide-react";
 import { SimulationState, ProductInfo, ChannelConfig, MultiYearPlan, MonthlyData } from "@/lib/types";
 import { formatNumber, formatCurrency, formatCurrencyShort } from "@/lib/i18n/currency";
 import { getYearlyQty, getChannelMonthlyQty, getChannelMSRP, getChannelSupplyPrice, calculateAnnualUnitCost } from "@/lib/simulation";
 import { useI18n } from "@/lib/i18n/I18nContext";
 import NumericalInput from "@/components/common/NumericalInput";
+import { moveItemInArray } from "@/lib/utils/array";
 
 import IntelligenceMatrix from "./IntelligenceMatrix";
 
@@ -110,6 +112,11 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
   const removeProduct = (id: string) => {
      onStateChange({ ...state, products: products.filter(p => p.id !== id) });
      if (selectedProductId === id) setSelectedProductId(products[0]?.id || null);
+  };
+
+  const moveProduct = (index: number, direction: 'up' | 'down') => {
+    const nextProducts = moveItemInArray(products, index, direction);
+    onStateChange({ ...state, products: nextProducts });
   };
 
   // --- Allocation Logic ---
@@ -299,6 +306,11 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
     updateGlobalConfig({ channels: [...config.channels, newChannel] });
   };
 
+  const moveGlobalChannel = (index: number, direction: 'up' | 'down') => {
+    const nextChannels = moveItemInArray(config.channels, index, direction);
+    updateGlobalConfig({ channels: nextChannels });
+  };
+
   const deleteGlobalChannel = (id: string) => {
     // 1. Remove from global config
     const newChannels = config.channels.filter(ch => ch.id !== id);
@@ -366,7 +378,25 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
                     <p className="text-[10px] text-gray-600 font-bold uppercase tracking-widest mt-1">Ref: {p.id.slice(0, 8)}</p>
                   </div>
                 </div>
-                {isSelected && <Activity size={14} className="text-blue-400 animate-pulse" />}
+                <div className="flex items-center gap-2">
+                   <div className="flex flex-col gap-0.5 opacity-0 group-hover:opacity-100 transition-all">
+                      <button 
+                        onClick={(e) => { e.stopPropagation(); moveProduct(products.findIndex(x => x.id === p.id), 'up'); }}
+                        disabled={products.findIndex(x => x.id === p.id) === 0}
+                        className="p-1 text-gray-700 hover:text-blue-400 disabled:opacity-30 disabled:hover:text-gray-700"
+                      >
+                         <ChevronUp size={12} />
+                      </button>
+                      <button 
+                        onClick={(e) => { e.stopPropagation(); moveProduct(products.findIndex(x => x.id === p.id), 'down'); }}
+                        disabled={products.findIndex(x => x.id === p.id) === products.length - 1}
+                        className="p-1 text-gray-700 hover:text-blue-400 disabled:opacity-30 disabled:hover:text-gray-700"
+                      >
+                         <ChevronDown size={12} />
+                      </button>
+                   </div>
+                   {isSelected && <Activity size={14} className="text-blue-400 animate-pulse" />}
+                </div>
               </div>
             );
           })}
@@ -385,7 +415,7 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
                  </div>
               </div>
               <button onClick={() => removeProduct(selectedProduct.id)} className="btn-secondary px-8 py-3 !text-[11px] !rounded-full opacity-50 hover:opacity-100 transition-all border-red-500/20 text-red-500 hover:bg-red-500/10 flex items-center justify-center">
-                <Trash size={16} className="mr-2" /> {t("nav_logout") === "로그아웃" ? "제품 삭제" : "Delete Product"}
+                <Trash size={16} className="mr-2" /> {t("btn_delete_product")}
               </button>
             </div>
 
@@ -574,11 +604,27 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
                    <p className="text-[8px] text-gray-600 font-bold uppercase tracking-tighter italic">Extra fee applied to supply price.</p>
                 </div>
 
-                <div className="col-span-1 flex justify-end">
-                   <button onClick={() => deleteGlobalChannel(ch.id)} className="p-3 text-gray-600 hover:text-red-500 hover:bg-red-500/10 rounded-2xl transition-all opacity-0 group-hover:opacity-100">
-                      <Trash2 size={16} />
-                   </button>
-                </div>
+                <div className="col-span-1 flex justify-end items-center gap-2">
+                    <div className="flex flex-col gap-0.5 opacity-0 group-hover:opacity-100 transition-all">
+                       <button 
+                         onClick={() => moveGlobalChannel(config.channels.findIndex(x => x.id === ch.id), 'up')}
+                         disabled={config.channels.findIndex(x => x.id === ch.id) === 0}
+                         className="p-1 text-gray-700 hover:text-blue-400 disabled:opacity-30 disabled:hover:text-gray-700"
+                       >
+                          <ChevronUp size={12} />
+                       </button>
+                       <button 
+                         onClick={() => moveGlobalChannel(config.channels.findIndex(x => x.id === ch.id), 'down')}
+                         disabled={config.channels.findIndex(x => x.id === ch.id) === config.channels.length - 1}
+                         className="p-1 text-gray-700 hover:text-blue-400 disabled:opacity-30 disabled:hover:text-gray-700"
+                       >
+                          <ChevronDown size={12} />
+                       </button>
+                    </div>
+                    <button onClick={() => deleteGlobalChannel(ch.id)} className="p-3 text-gray-600 hover:text-red-500 hover:bg-red-500/10 rounded-2xl transition-all opacity-0 group-hover:opacity-100">
+                       <Trash2 size={16} />
+                    </button>
+                 </div>
              </div>
           ))}
        </div>

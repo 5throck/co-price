@@ -4,7 +4,7 @@ import {
   PlusCircle, Trash2, CreditCard, PieChart, TrendingUp, DollarSign, 
   FileJson, RotateCcw, AlertCircle, CheckCircle2, ChevronRight, 
   Layers, Minus, Plus, Lock, Users, Target, Settings, Info,
-  Search, Filter, Activity, BarChart3
+  Search, Filter, Activity, BarChart3, ChevronUp, ChevronDown
 } from "lucide-react";
 import { SimulationState, CostItem, ExpenseCategory, CostQuadrant, SgaCalcMethod, LaborFunction, LaborHierarchy } from "@/lib/types";
 import { formatCurrency, formatNumber, formatPercent } from "@/lib/i18n/currency";
@@ -12,6 +12,7 @@ import { DEFAULT_SGA_ITEMS } from "@/lib/constants/templates";
 import { SGA_COST_PRESETS } from "@/lib/constants/costPresets";
 import { useI18n } from "@/lib/i18n/I18nContext";
 import NumericalInput from "@/components/common/NumericalInput";
+import { moveItemInArray } from "@/lib/utils/array";
 
 interface Props { state: SimulationState; onStateChange: (s: SimulationState) => void; }
 
@@ -78,6 +79,11 @@ export default function ExpensesTab({ state, onStateChange }: Props) {
 
   const removeExpense = useCallback((id: string) => {
     onStateChange({ ...state, expenses: expenses.filter(e => e.id !== id) });
+  }, [state, expenses, onStateChange]);
+
+  const moveExpense = useCallback((index: number, direction: 'up' | 'down') => {
+    const nextExpenses = moveItemInArray(expenses, index, direction);
+    onStateChange({ ...state, expenses: nextExpenses });
   }, [state, expenses, onStateChange]);
 
   const resetYearOverride = (id: string, year: number) => {
@@ -217,9 +223,27 @@ export default function ExpensesTab({ state, onStateChange }: Props) {
                 <div className="w-1/4">
                   <div className="flex items-center justify-between mb-3 px-1">
                     <p className={field}><Settings size={10} /> {t("exp_item_name")}</p>
-                    <button onClick={() => removeExpense(e.id)} className="text-gray-700 hover:text-red-400 transition-all">
-                       <Trash2 size={13} />
-                    </button>
+                    <div className="flex items-center gap-2">
+                       <div className="flex flex-col gap-0.5 opacity-0 group-hover:opacity-100 transition-all mr-1">
+                          <button 
+                            onClick={() => moveExpense(expenses.findIndex(x => x.id === e.id), 'up')}
+                            disabled={expenses.findIndex(x => x.id === e.id) === 0}
+                            className="p-1 text-gray-700 hover:text-purple-400 disabled:opacity-30 disabled:hover:text-gray-700"
+                          >
+                             <ChevronUp size={12} />
+                          </button>
+                          <button 
+                            onClick={() => moveExpense(expenses.findIndex(x => x.id === e.id), 'down')}
+                            disabled={expenses.findIndex(x => x.id === e.id) === expenses.length - 1}
+                            className="p-1 text-gray-700 hover:text-purple-400 disabled:opacity-30 disabled:hover:text-gray-700"
+                          >
+                             <ChevronDown size={12} />
+                          </button>
+                       </div>
+                       <button onClick={() => removeExpense(e.id)} className="text-gray-700 hover:text-red-400 transition-all">
+                          <Trash2 size={13} />
+                       </button>
+                    </div>
                   </div>
                   <input className={inp} value={e.name} onChange={evt => updateExpense(e.id, { name: evt.target.value })} />
                 </div>
@@ -370,7 +394,7 @@ export default function ExpensesTab({ state, onStateChange }: Props) {
                              warningThreshold={50}
                              warningMessage={t("warning_high_ratio")}
                            />
-                           <p className="mt-3 text-[9px] text-gray-600 font-bold italic">※ {t("exp_calc_revenue_ratio")} 적용 중</p>
+                           <p className="mt-3 text-[9px] text-gray-600 font-bold uppercase italic tracking-[0.2em]">※ {t("exp_calc_revenue_ratio")} ACTIVE</p>
                         </div>
                      )}
 

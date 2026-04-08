@@ -80,6 +80,39 @@ export function formatCurrency(
 }
 
 /**
+ * Formats a raw number into a short string with units.
+ * KO: 1.5억, 1,500만  |  EN: 1.5M, 150K
+ */
+export function formatNumberShort(
+  value: number,
+  locale: Locale = 'en'
+): string {
+  const absValue = Math.abs(value);
+  if (locale === 'ko') {
+    if (absValue >= 100_000_000) {
+      return `${formatNumber(value / 100_000_000, 'ko', 1)}억`;
+    }
+    if (absValue >= 10_000) {
+      return `${formatNumber(value / 10_000, 'ko', 1)}만`;
+    }
+    return formatNumber(value, 'ko', 0);
+  }
+
+  // Global Standard (English / other)
+  if (absValue >= 1_000_000_000) {
+    return `${(value / 1_000_000_000).toFixed(1)}B`;
+  }
+  if (absValue >= 1_000_000) {
+    return `${(value / 1_000_000).toFixed(1)}M`;
+  }
+  if (absValue >= 1_000) {
+    return `${(value / 1_000).toFixed(1)}K`;
+  }
+
+  return formatNumber(value, 'en', 0);
+}
+
+/**
  * Formats a value as a short currency string for KPI cards.
  * KO: ₩1.5억, ₩1,500만  |  EN: $1.5M, $150K
  */
@@ -89,29 +122,10 @@ export function formatCurrencyShort(
   locale: Locale = 'en'
 ): string {
   const converted = value * currency.exchangeRate;
-
-  if (locale === 'ko') {
-    if (Math.abs(converted) >= 100_000_000) {
-      return `${currency.symbol}${formatNumber(converted / 100_000_000, 'ko', 1)}억`;
-    }
-    if (Math.abs(converted) >= 10_000) {
-      return `${currency.symbol}${formatNumber(converted / 10_000, 'ko', 1)}만`;
-    }
-    return formatCurrency(value, currency, locale);
-  }
-
-  // English / other
-  if (Math.abs(converted) >= 1_000_000_000) {
-    return `${currency.symbol}${(converted / 1_000_000_000).toFixed(1)}B`;
-  }
-  if (Math.abs(converted) >= 1_000_000) {
-    return `${currency.symbol}${(converted / 1_000_000).toFixed(1)}M`;
-  }
-  if (Math.abs(converted) >= 1_000) {
-    return `${currency.symbol}${(converted / 1_000).toFixed(1)}K`;
-  }
-
-  return formatCurrency(value, currency, locale);
+  const shortVal = formatNumberShort(converted, locale);
+  
+  // Handle prefix vs suffix logic if needed, but for now combine symbol + shortVal
+  return `${currency.symbol}${shortVal}`;
 }
 
 /**

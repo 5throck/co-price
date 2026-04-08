@@ -30,6 +30,12 @@
 - **Monospace (수치 데이터)**: `JetBrains Mono`, `Roboto Mono`, `monospace`
   - 숫자 가독성과 정렬을 위해 **Tabular-nums** 속성을 기본 적용합니다.
 - **Data Label Style**: 10px / Black (900) / Uppercase / Tracking 0.2em / Gray-600
+- **Case Standard (대소문자 표준)**:
+  - **HEADINGS (H1-H4)**: 전역 UPPERCASE 적용 (전문가용 툴의 심미성 강조).
+  - **LABELS (Table Headers, Input Labels)**: 전역 UPPERCASE 적용.
+  - **BUTTONS (Primary Actions)**: 전역 UPPERCASE 적용.
+  - **BODY COPY (Descriptions)**: Sentence case 적용.
+- **Global Numeric Units**: 영문 로케일 시 K(Thousand), M(Million), B(Billion) 단위를 사용하여 정보 집약도 향상.
 
 ---
 

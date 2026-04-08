@@ -4,7 +4,7 @@ import { Line } from "react-chartjs-2";
 import { Chart as ChartJS, CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend, Filler } from "chart.js";
 import { TrendingUp, TrendingDown, Activity, Target, Percent, Zap } from "lucide-react";
 import { SimulationState, MonthlyData } from "@/lib/types";
-import { formatCurrencyShort, formatPercent, formatNumber } from "@/lib/i18n/currency";
+import { formatCurrencyShort, formatPercent, formatNumber, formatNumberShort } from "@/lib/i18n/currency";
 import { useI18n } from "@/lib/i18n/I18nContext";
 
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend, Filler);
@@ -60,7 +60,7 @@ export default function DashboardTab({ state, results, viewMode, onViewModeChang
     plugins: { legend: { labels: { color: "#6b7280", font: { size: 11, weight: 700 as const }, boxWidth: 12 } }, tooltip: { backgroundColor: "#1c1c1d", borderColor: "#3b82f6", borderWidth: 1 } },
     scales: {
       x: { ticks: { color: "#4b5563", font: { size: 10 } }, grid: { color: "rgba(255,255,255,0.03)" } },
-      y: { ticks: { color: "#4b5563", font: { size: 10 }, callback: (v: number | string) => `${currency.symbol}${(typeof v === "number" ? v / 1_000_000 : 0).toFixed(1)}M` }, grid: { color: "rgba(255,255,255,0.03)" } },
+      y: { ticks: { color: "#4b5563", font: { size: 10 }, callback: (v: number | string) => `${currency.symbol}${formatNumberShort(typeof v === 'number' ? v : 0, locale)}` }, grid: { color: "rgba(255,255,255,0.03)" } },
     },
   };
 

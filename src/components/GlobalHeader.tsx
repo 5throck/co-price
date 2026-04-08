@@ -3,9 +3,11 @@
 import { signOut, useSession } from "next-auth/react";
 import { LogOut } from "lucide-react";
 import { useState } from "react";
+import { useI18n } from "@/lib/i18n/I18nContext";
 
 export default function GlobalHeader() {
   const { data: session } = useSession();
+  const { t } = useI18n();
   const [showConfirm, setShowConfirm] = useState(false);
 
   if (!session) return null;
@@ -38,10 +40,10 @@ export default function GlobalHeader() {
           <button
             onClick={() => setShowConfirm(true)}
             className="flex items-center gap-2 text-gray-500 hover:text-red-400 transition-all duration-300 group/btn min-w-[44px] min-h-[44px] justify-center"
-            aria-label="로그아웃"
+            aria-label={t("nav_logout")}
           >
             <span className="hidden md:block text-[9px] font-black uppercase tracking-widest transition-colors duration-300">
-              Logout
+              {t("nav_logout")}
             </span>
             <div className="p-2 bg-white/5 border border-white/10 rounded-xl group-hover/btn:bg-red-500/10 group-hover/btn:border-red-500/20 transition-all">
               <LogOut size={14} className="group-hover/btn:scale-110 transition-transform" />
@@ -68,10 +70,10 @@ export default function GlobalHeader() {
 
             {/* Title & Description */}
             <h2 className="text-[13px] font-black text-white uppercase tracking-widest text-center mb-2">
-              로그아웃 하시겠습니까?
+              {t("logout_confirm_title")}
             </h2>
-            <p className="text-[11px] text-gray-500 text-center tracking-wide mb-6">
-              현재 세션이 종료됩니다.
+            <p className="text-[11px] text-gray-500 text-center tracking-wide mb-6 uppercase leading-relaxed">
+              {t("logout_confirm_desc")}
             </p>
 
             {/* Buttons */}
@@ -80,13 +82,13 @@ export default function GlobalHeader() {
                 onClick={() => setShowConfirm(false)}
                 className="flex-1 py-2.5 text-[10px] font-black uppercase tracking-widest text-gray-400 bg-white/5 border border-white/10 rounded-xl hover:bg-white/10 hover:text-white transition-all duration-200"
               >
-                취소
+                {t("btn_cancel")}
               </button>
               <button
                 onClick={() => signOut({ callbackUrl: "/login" })}
                 className="flex-1 py-2.5 text-[10px] font-black uppercase tracking-widest text-red-400 bg-red-500/10 border border-red-500/20 rounded-xl hover:bg-red-500/20 hover:text-red-300 transition-all duration-200"
               >
-                로그아웃
+                {t("nav_logout")}
               </button>
             </div>
           </div>

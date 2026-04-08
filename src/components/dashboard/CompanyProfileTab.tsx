@@ -36,7 +36,7 @@ export default function CompanyProfileTab({ state, onStateChange }: Props) {
   return (
     <div className="dashboard-container h-full overflow-auto no-scrollbar pt-12 pb-24 space-y-6">
       <div>
-        <h1 className="text-2xl font-black text-white uppercase tracking-tight text-gradient">System Configuration</h1>
+        <h1 className="text-2xl font-black text-white uppercase tracking-tight text-gradient">SYSTEM CONFIGURATION</h1>
         <p className="text-[10px] text-gray-500 uppercase tracking-widest mt-1">Foundational settings & industry strategy guidelines</p>
       </div>
 
@@ -44,7 +44,7 @@ export default function CompanyProfileTab({ state, onStateChange }: Props) {
         <div className="lg:col-span-2 space-y-6">
           <div className="card p-8 space-y-6 backdrop-blur-3xl">
             <h2 className="text-xs font-black text-white/90 uppercase tracking-[0.2em] flex items-center gap-3">
-              <Building className="text-blue-500" size={16} /> Organization Profile
+              <Building className="text-blue-500" size={16} /> ORGANIZATION PROFILE
             </h2>
             <div className="grid grid-cols-2 gap-8">
               <div className="space-y-2">
