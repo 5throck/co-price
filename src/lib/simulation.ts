@@ -367,6 +367,10 @@ export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
       let sgaLaborCost = 0;
       // Mfg 인건비 월 합계 별도 추적 (제품별 배부용 D3)
       let totalMfgLaborThisMonth = 0;
+      // SGA 세부 추적 변수 (products 루프보다 먼저 초기화해야 TDZ 방지)
+      let sgaFixed = 0;
+      let sgaVariable = 0;
+      let sgaChannelCommission = 0;
 
       functions.forEach(fn => {
         const rule = scaling.rules[fn];
@@ -497,7 +501,7 @@ export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
             // [Auto-Commission v3.0] — Calculate commission based on channelRate
             const commission = rev * (c.commissionRate || 0);
             sgaChannelCommission += commission;
-            directVariable += commission; // Commissions are Direct Variable in this engine to affect Gross Profit
+            indirectVariable += commission; // 수수료는 변동 판관비(SG&A) — Gross Profit에 영향 없음
 
             totalRevenue += rev;
             totalMsrpRevenue += msrpRev;
@@ -527,9 +531,6 @@ export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
         }
       }
 
-      let sgaFixed = 0;
-      let sgaVariable = 0;
-      let sgaChannelCommission = 0;
       const channelAdvertisingSpend: Record<string, number> = {};
 
       for (const ex of expenses) {

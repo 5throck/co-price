@@ -11,7 +11,11 @@
       "Bash(git stash:*)",
       "Bash(kill %1)",
       "Bash(curl -s -L -o /dev/null -w \"status: %{http_code}\\\\nfinal_url: %{url_effective}\\\\n\" http://localhost:9981/companies)",
-      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:9981/login)"
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:9981/login)",
+      "Bash(taskkill /PID 2536 /F)",
+      "Bash(taskkill //PID 2536 //F)",
+      "Bash(powershell -Command \"Stop-Process -Id 2536 -Force\")",
+      "Bash(node -e 'const { PrismaClient } = require\\('\\\\''./src/generated/prisma'\\\\''\\); const p = new PrismaClient\\(\\); p.user.findMany\\({select:{email:true,name:true}}\\).then\\(u=>console.log\\(JSON.stringify\\(u\\)\\)\\).finally\\(\\(\\)=>p.$disconnect\\(\\)\\)')"
     ]
   }
 }
