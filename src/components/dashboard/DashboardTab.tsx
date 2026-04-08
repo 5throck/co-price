@@ -29,7 +29,7 @@ export default function DashboardTab({ state, results, viewMode, onViewModeChang
   const yearSummaries = useMemo(() => [1, 2, 3, 4, 5].map(yr => ({
     year: yr,
     revenue: sumYear(results, yr, "revenue"),
-    cogs: sumYear(results, yr, "cogsMaterialVariable") + sumYear(results, yr, "cogsMaterialFixed") + sumYear(results, yr, "cogsLabor") + sumYear(results, yr, "cogsOverhead"),
+    cogs: sumYear(results, yr, "variableCogs") + sumYear(results, yr, "fixedCogs"),
     opProfit: sumYear(results, yr, "operatingProfit"),
     grossProfit: sumYear(results, yr, "grossProfit"),
     sgaTotal: sumYear(results, yr, "sgaLabor") + sumYear(results, yr, "sgaFixed") + sumYear(results, yr, "sgaVariable") + sumYear(results, yr, "sgaChannelCommission"),
@@ -39,8 +39,9 @@ export default function DashboardTab({ state, results, viewMode, onViewModeChang
   })), [results]);
 
   const displayData = viewMode === "yearly" ? yearSummaries : results.map(m => ({
-    year: m.year, revenue: m.revenue, cogs: m.cogsMaterialVariable + m.cogsMaterialFixed + m.cogsLabor + m.cogsOverhead,
-    opProfit: m.operatingProfit, grossProfit: m.grossProfit, sgaTotal: m.sgaLabor + m.sgaFixed + m.sgaVariable + m.sgaChannelCommission,
+    year: m.year, revenue: m.revenue, cogs: m.variableCogs + m.fixedCogs,
+    opProfit: m.operatingProfit, grossProfit: m.grossProfit,
+    sgaTotal: m.sgaLabor + m.sgaFixed + m.sgaVariable + m.sgaChannelCommission,
     cm: m.contributionMargin, qty: m.qty, roas: m.roas, label: `${m.monthName} Y${m.year}`,
   }));
 

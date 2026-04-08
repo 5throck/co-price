@@ -26,9 +26,7 @@ import BEPAnalysisTab from "./dashboard/BEPAnalysisTab";
 import { useEffect } from "react";
 import { getProjectStateAction, saveProjectStateAction } from "@/app/actions/project";
 import { DEFAULT_STATE } from "@/lib/constants";
-import { exportToExcel, exportToPDF } from "@/lib/export";
-import { Download, FileDown, Table } from "lucide-react";
-import { useTransition } from "react";
+import ExportModal from "./ExportModal";
 
 
 type TabId = 
@@ -74,7 +72,8 @@ export default function SimulationDashboard({ initialProjectId }: { initialProje
   const [results, setResults] = useState<MonthlyData[]>([]);
   const [vdtDrivers, setVdtDrivers] = useState<VDTDriver[]>([]);
   const [saveStatus, setSaveStatus] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle');
-  
+  const [exportModalOpen, setExportModalOpen] = useState(false);
+
   const lastSavedStateRef = useRef<string>("");
 
   // 1. Initial Load: Fetch state from DB if we have a real project ID
@@ -179,17 +178,15 @@ export default function SimulationDashboard({ initialProjectId }: { initialProje
       return null;
     }
 
-    const handleExportExcel = () => {
-        exportToExcel(state, results);
-    };
-
-    const handleExportPDF = async () => {
-        // Attempt to export the main view
-        await exportToPDF("main-viewport", `AIG_Report_${state.project?.name}`);
-    };
-
   return (
     <div className="min-h-screen bg-[#0a0a0b] flex">
+      {exportModalOpen && (
+        <ExportModal
+          state={state}
+          results={results}
+          onClose={() => setExportModalOpen(false)}
+        />
+      )}
       {/* ── Sidebar ────────────────────────────────────── */}
       <aside className="w-60 shrink-0 border-r border-white/5 flex flex-col">
         {/* Logo */}
@@ -317,25 +314,10 @@ export default function SimulationDashboard({ initialProjectId }: { initialProje
               </h2>
            </div>
            
-           <div className="flex items-center gap-3">
-              <button 
-                onClick={handleExportExcel}
-                className="flex items-center gap-2 px-4 py-2 rounded-xl text-[9px] font-black uppercase tracking-widest text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 hover:bg-emerald-500/20 transition-all"
-              >
-                 <Table size={14} />
-                 Excel
-              </button>
-              <button 
-                onClick={handleExportPDF}
-                className="flex items-center gap-2 px-4 py-2 rounded-xl text-[9px] font-black uppercase tracking-widest text-purple-400 bg-purple-500/10 border border-purple-500/20 hover:bg-purple-500/20 transition-all"
-              >
-                 <FileDown size={14} />
-                 PDF
-              </button>
-           </div>
+           <div className="flex items-center gap-3" />
         </header>
 
-        <div id="main-viewport" className="flex-1">
+        <div id="main-viewport" className="flex-1 flex flex-col">
         {activeTab === "dashboard" && (
           <DashboardTab
             state={state}
@@ -367,6 +349,7 @@ export default function SimulationDashboard({ initialProjectId }: { initialProje
             state={state}
             results={results}
             drivers={vdtDrivers}
+            onExportClick={() => setExportModalOpen(true)}
           />
         )}
         {activeTab === "company" && (

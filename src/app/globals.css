@@ -182,6 +182,46 @@
     box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.6);
   }
 
+  /* --- Typography Utilities (Design System v5.0) --- */
+  /* Data Label: 10px / Black / Uppercase / 0.2em tracking */
+  .text-label {
+    font-size: 10px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+  }
+
+  /* Caption: 9px / Bold / Uppercase / 0.15em tracking */
+  .text-caption {
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+  }
+
+  /* Section Title: 13px / Black / Uppercase / tight tracking */
+  .text-data-title {
+    font-size: 13px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+  }
+
+  /* Monospace numeric: JetBrains Mono / tabular-nums */
+  .text-mono-val {
+    font-family: 'JetBrains Mono', 'Roboto Mono', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* --- Modal Backdrop --- */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
   /* --- Layout Containers --- */
   .dashboard-container {
     width: 100%;

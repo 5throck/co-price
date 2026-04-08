@@ -344,5 +344,17 @@
   "alert_sum_must_be_100": "Channel sum must be 100%. (Current: {sum}%)",
   "btn_close": "Close",
   "bep_insight_profitable": "In current scenario, {name} is above BEP. Est. OP: {profit}.",
-  "bep_insight_below_bep": "Below BEP. Increase volume by {gap} or reduce variable costs."
+  "bep_insight_below_bep": "Below BEP. Increase volume by {gap} or reduce variable costs.",
+  "export_title": "Export Report",
+  "export_excel_desc": "Professional Excel workbook with 5 sheets. Includes number formatting, column widths, and annual & channel analysis.",
+  "export_excel_btn": "Download Excel",
+  "export_sheet_overview": "Overview",
+  "export_sheet_monthly": "Monthly Projections",
+  "export_sheet_annual": "Annual Summary",
+  "export_sheet_channel": "Channel Analysis",
+  "export_sheet_product": "Product Summary",
+  "export_processing": "Processing...",
+  "export_done": "Downloaded",
+  "export_no_data_warning": "No simulation data available. Configure products and channels before exporting.",
+  "btn_export": "Excel Download"
 }

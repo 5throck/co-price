@@ -292,9 +292,9 @@ export async function getMonthlyLaborCost(
 // Fiscal & Tax Helpers
 // ----------------------------------------------------------------
 
-export function calculateTaxKR(ebt: number): number {
+export function calculateTaxKR(ebt: number, exchangeRate: number = 1400): number {
   if (ebt <= 0) return 0;
-  const krwEbt = ebt * 1400;
+  const krwEbt = ebt * exchangeRate;
   let annualTax = 0;
 
   if (krwEbt <= 200000000) {
@@ -307,7 +307,7 @@ export function calculateTaxKR(ebt: number): number {
     annualTax = (200000000 * 0.09) + (19800000000 * 0.19) + (280000000000 * 0.21) + (krwEbt - 300000000000) * 0.24;
   }
   annualTax = annualTax * 1.1;
-  return (annualTax / 1400);
+  return (annualTax / exchangeRate);
 }
 
 // ----------------------------------------------------------------
@@ -591,7 +591,7 @@ export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
       Object.keys(channelRevenue).forEach(chid => {
         const adSpend = channelAdvertisingSpend[chid] || 0;
         if (adSpend > 0) {
-          channelRoas[chid] = (channelRevenue[chid] / adSpend) * 100;
+          channelRoas[chid] = channelRevenue[chid] / adSpend;
         }
       });
 
@@ -604,7 +604,7 @@ export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
       const operatingProfit = totalRevenue - totalCost;
       const ebitda = operatingProfit + totalCogsMaterialFixed;
       
-      const taxExpense = operatingProfit > 0 ? calculateTaxKR(operatingProfit * 12) / 12 : 0;
+      const taxExpense = operatingProfit > 0 ? calculateTaxKR(operatingProfit * 12, state.currency?.exchangeRate || 1400) / 12 : 0;
       const netIncome = operatingProfit - taxExpense;
 
       const arDays = config.arDays || 30;
@@ -613,7 +613,7 @@ export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
 
       const currentAR = (totalRevenue * arDays) / 30;
       const currentInventory = ((directVariable + directFixed) * invDays) / 30;
-      const currentAP = (totalCost * apDays) / 30;
+      const currentAP = ((directVariable + directFixed) * apDays) / 30;
       const deltaAR = currentAR - prevAR;
       const deltaInv = currentInventory - prevInventory;
       const deltaAP = currentAP - prevAP;
@@ -660,7 +660,7 @@ export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
         cfo, cfi, cff, netCashFlow, cumulativeCash, cumulativeNetIncome,
         contributionMargin: totalRevenue - (directVariable + indirectVariable),
         contributionMarginRatio: totalRevenue > 0 ? (totalRevenue - (directVariable + indirectVariable)) / totalRevenue : 0,
-        roas: totalAdvertisingSpend > 0 ? (totalRevenue / totalAdvertisingSpend) * 100 : 0, 
+        roas: totalAdvertisingSpend > 0 ? totalRevenue / totalAdvertisingSpend : 0,
         channelRevenue,
         productRevenue,
         productChannelRevenue,
@@ -675,51 +675,137 @@ export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
 
 export async function calculateVDT(state: SimulationState): Promise<VDTDriver[]> {
   const baseResults = await simulate(state);
-  const years = state.config.simulationPeriodYears || 5;
+  const maxYear = state.config.simulationPeriodYears || 5;
   const y1 = baseResults.filter(m => m.year === 1);
-  const y5 = baseResults.filter(m => m.year === years);
-  const sum = (arr: MonthlyData[], key: keyof MonthlyData) => arr.reduce((acc, m) => acc + (m[key] as number), 0);
+  const yN = baseResults.filter(m => m.year === maxYear);
+  const sum = (arr: MonthlyData[], key: keyof MonthlyData) =>
+    arr.reduce((acc, m) => acc + ((m[key] as number) || 0), 0);
 
-  const profitY1 = sum(y1, 'operatingProfit');
-  const profitY5 = sum(y5, 'operatingProfit');
-  const gmY1 = sum(y1, 'grossProfit');
-  const gmY5 = sum(y5, 'grossProfit');
-  const revY1 = sum(y1, 'revenue');
-  const revY5 = sum(y5, 'revenue');
-  const vcY1 = sum(y1, 'cogsMaterialVariable') + sum(y1, 'sgaVariable') + sum(y1, 'sgaChannelCommission');
-  const vcY5 = sum(y5, 'cogsMaterialVariable') + sum(y5, 'sgaVariable') + sum(y5, 'sgaChannelCommission');
-  const fcLaborY1 = sum(y1, 'cogsLabor') + sum(y1, 'sgaLabor');
-  const fcLaborY5 = sum(y5, 'cogsLabor') + sum(y5, 'sgaLabor');
-  const fcOverheadY1 = sum(y1, 'cogsOverhead') + sum(y1, 'sgaFixed');
-  const fcOverheadY5 = sum(y5, 'cogsOverhead') + sum(y5, 'sgaFixed');
-  const fcDeprecY1 = sum(y1, 'cogsMaterialFixed');
-  const fcDeprecY5 = sum(y5, 'cogsMaterialFixed');
+  // ── Core P&L ──
+  const opY1 = sum(y1, 'operatingProfit'), opYN = sum(yN, 'operatingProfit');
+  const gmY1 = sum(y1, 'grossProfit'), gmYN = sum(yN, 'grossProfit');
+  const revY1 = sum(y1, 'revenue'), revYN = sum(yN, 'revenue');
+  const qtyY1 = sum(y1, 'qty'), qtyYN = sum(yN, 'qty');
+  const aspY1 = qtyY1 > 0 ? revY1 / qtyY1 : 0;
+  const aspYN = qtyYN > 0 ? revYN / qtyYN : 0;
+
+  // ── Variable Cost breakdown ──
+  const vcMatY1 = sum(y1, 'cogsMaterialVariable'), vcMatYN = sum(yN, 'cogsMaterialVariable');
+  const vcCommY1 = sum(y1, 'sgaChannelCommission'), vcCommYN = sum(yN, 'sgaChannelCommission');
+  const vcSgaY1 = sum(y1, 'sgaVariable'), vcSgaYN = sum(yN, 'sgaVariable');
+  const vcTotalY1 = vcMatY1 + vcCommY1 + vcSgaY1;
+  const vcTotalYN = vcMatYN + vcCommYN + vcSgaYN;
+
+  // ── Fixed Cost breakdown ──
+  const fcLaborMfgY1 = sum(y1, 'cogsLabor'), fcLaborMfgYN = sum(yN, 'cogsLabor');
+  const fcLaborSgaY1 = sum(y1, 'sgaLabor'), fcLaborSgaYN = sum(yN, 'sgaLabor');
+  const fcLaborY1 = fcLaborMfgY1 + fcLaborSgaY1;
+  const fcLaborYN = fcLaborMfgYN + fcLaborSgaYN;
+  const fcOverheadY1 = sum(y1, 'sgaFixed'), fcOverheadYN = sum(yN, 'sgaFixed');
+  const fcDeprecY1 = sum(y1, 'cogsOverhead') + sum(y1, 'cogsMaterialFixed');
+  const fcDeprecYN = sum(yN, 'cogsOverhead') + sum(yN, 'cogsMaterialFixed');
   const fcTotalY1 = fcLaborY1 + fcOverheadY1 + fcDeprecY1;
-  const fcTotalY5 = fcLaborY5 + fcOverheadY5 + fcDeprecY5;
+  const fcTotalYN = fcLaborYN + fcOverheadYN + fcDeprecYN;
 
-  const def = { sensitivityDeltaOP: 0, sensitivityPct: 0, impactLevel: 'medium' as const };
+  // ── Sensitivity helpers ──
+  // sensitivityDeltaOP = change in OP when this driver changes by 1%
+  const cmY1 = revY1 - vcTotalY1; // contribution margin
+  const absOP = Math.abs(opY1) || 1;
+
+  const revSens  = { sensitivityDeltaOP: revY1 * 0.01,   sensitivityPct: (revY1 * 0.01) / absOP * 100 };
+  const aspSens  = { sensitivityDeltaOP: revY1 * 0.01,   sensitivityPct: (revY1 * 0.01) / absOP * 100 };
+  const volSens  = { sensitivityDeltaOP: cmY1 * 0.01,    sensitivityPct: (cmY1 * 0.01) / absOP * 100 };
+  const vcSens   = { sensitivityDeltaOP: -vcTotalY1 * 0.01, sensitivityPct: (vcTotalY1 * 0.01) / absOP * 100 };
+  const fcSens   = { sensitivityDeltaOP: -fcTotalY1 * 0.01, sensitivityPct: (fcTotalY1 * 0.01) / absOP * 100 };
+  const mkSens   = (base: number) => ({ sensitivityDeltaOP: -base * 0.01, sensitivityPct: (base * 0.01) / absOP * 100 });
+  const mkRevS   = (base: number) => ({ sensitivityDeltaOP: base * 0.01,  sensitivityPct: (base * 0.01) / absOP * 100 });
+
+  const impact = (pct: number): 'high' | 'medium' | 'low' =>
+    Math.abs(pct) >= 20 ? 'high' : Math.abs(pct) >= 8 ? 'medium' : 'low';
+
+  // ── Per-channel Volume breakdown ──
+  const channels = (state.config?.channels ?? []).filter(c => c.enabled);
+  const channelChildren: VDTDriver[] = channels.length > 1
+    ? channels.map(ch => {
+        const chRevY1 = y1.reduce((a, m) => a + (m.channelRevenue?.[ch.id] || 0), 0);
+        const chRevYN = yN.reduce((a, m) => a + (m.channelRevenue?.[ch.id] || 0), 0);
+        const s = mkRevS(chRevY1);
+        return {
+          key: `ch_${ch.id}`, label: ch.name,
+          currentValue: chRevY1, targetValue: chRevYN,
+          unit: 'currency', operator: '+' as const,
+          nodeType: 'revenue' as const,
+          ...s, impactLevel: impact(s.sensitivityPct),
+        };
+      })
+    : [];
 
   return [{
-    key: 'profit', label: 'Profit', currentValue: profitY1, targetValue: profitY5, unit: 'currency',
+    key: 'profit', label: 'Operating Profit',
+    currentValue: opY1, targetValue: opYN, unit: 'currency',
+    nodeType: 'profit',
     sensitivityDeltaOP: 0, sensitivityPct: 0, impactLevel: 'high',
     children: [
       {
-        key: 'gross_margin', label: 'Gross Margin', currentValue: gmY1, targetValue: gmY5, unit: 'currency',
-        ...def,
+        key: 'gross_margin', label: 'Gross Margin',
+        currentValue: gmY1, targetValue: gmYN, unit: 'currency',
+        nodeType: 'revenue',
+        sensitivityDeltaOP: 0, sensitivityPct: 0, impactLevel: 'high',
         children: [
-          { key: 'revenue', label: 'Revenue', currentValue: revY1, targetValue: revY5, unit: 'currency', ...def },
-          { key: 'variable_costs', label: 'Variable Cost', currentValue: vcY1, targetValue: vcY5, unit: 'currency', operator: '-', ...def }
-        ]
+          {
+            key: 'revenue', label: 'Revenue',
+            currentValue: revY1, targetValue: revYN, unit: 'currency',
+            nodeType: 'revenue',
+            ...revSens, impactLevel: 'high',
+            children: [
+              {
+                key: 'asp', label: 'Avg Selling Price',
+                currentValue: aspY1, targetValue: aspYN, unit: 'currency',
+                operator: 'x', nodeType: 'revenue',
+                ...aspSens, impactLevel: impact(aspSens.sensitivityPct),
+              },
+              {
+                key: 'volume', label: 'Sales Volume (Units)',
+                currentValue: qtyY1, targetValue: qtyYN, unit: 'units',
+                operator: 'x', nodeType: 'revenue',
+                ...volSens, impactLevel: impact(volSens.sensitivityPct),
+                children: channelChildren.length > 0 ? channelChildren : undefined,
+              },
+            ],
+          },
+          {
+            key: 'variable_costs', label: 'Variable Costs',
+            currentValue: vcTotalY1, targetValue: vcTotalYN, unit: 'currency',
+            operator: '-', nodeType: 'cost',
+            ...vcSens, impactLevel: impact(vcSens.sensitivityPct),
+            children: [
+              { key: 'vc_material', label: 'Material (Variable BOM)', currentValue: vcMatY1, targetValue: vcMatYN, unit: 'currency', nodeType: 'cost' as const, ...mkSens(vcMatY1), impactLevel: impact(mkSens(vcMatY1).sensitivityPct) },
+              { key: 'vc_commission', label: 'Channel Commission',    currentValue: vcCommY1, targetValue: vcCommYN, unit: 'currency', operator: '+' as const, nodeType: 'cost' as const, ...mkSens(vcCommY1), impactLevel: impact(mkSens(vcCommY1).sensitivityPct) },
+              { key: 'vc_sga', label: 'Variable SG&A',               currentValue: vcSgaY1,  targetValue: vcSgaYN,  unit: 'currency', operator: '+' as const, nodeType: 'cost' as const, ...mkSens(vcSgaY1),  impactLevel: impact(mkSens(vcSgaY1).sensitivityPct) },
+            ],
+          },
+        ],
       },
       {
-        key: 'fixed_costs', label: 'Fixed Costs', currentValue: fcTotalY1, targetValue: fcTotalY5, unit: 'currency', operator: '-',
-        ...def,
+        key: 'fixed_costs', label: 'Fixed Costs',
+        currentValue: fcTotalY1, targetValue: fcTotalYN, unit: 'currency',
+        operator: '-', nodeType: 'cost',
+        ...fcSens, impactLevel: impact(fcSens.sensitivityPct),
         children: [
-          { key: 'fc_labor', label: 'Staff (Labor)', currentValue: fcLaborY1, targetValue: fcLaborY5, unit: 'currency', ...def },
-          { key: 'fc_overhead', label: 'Overhead / Rent', currentValue: fcOverheadY1, targetValue: fcOverheadY5, unit: 'currency', operator: '+', ...def },
-          { key: 'fc_deprec', label: 'Depreciation / Plant', currentValue: fcDeprecY1, targetValue: fcDeprecY5, unit: 'currency', operator: '+', ...def }
-        ]
-      }
-    ]
+          {
+            key: 'fc_labor', label: 'Labor Cost',
+            currentValue: fcLaborY1, targetValue: fcLaborYN, unit: 'currency',
+            nodeType: 'cost',
+            ...mkSens(fcLaborY1), impactLevel: impact(mkSens(fcLaborY1).sensitivityPct),
+            children: [
+              { key: 'fc_labor_mfg', label: 'Mfg. Labor',  currentValue: fcLaborMfgY1, targetValue: fcLaborMfgYN, unit: 'currency', nodeType: 'cost' as const, ...mkSens(fcLaborMfgY1), impactLevel: impact(mkSens(fcLaborMfgY1).sensitivityPct) },
+              { key: 'fc_labor_sga', label: 'SG&A Staff',   currentValue: fcLaborSgaY1, targetValue: fcLaborSgaYN, unit: 'currency', operator: '+' as const, nodeType: 'cost' as const, ...mkSens(fcLaborSgaY1), impactLevel: impact(mkSens(fcLaborSgaY1).sensitivityPct) },
+            ],
+          },
+          { key: 'fc_overhead', label: 'Overhead / Rent',      currentValue: fcOverheadY1, targetValue: fcOverheadYN, unit: 'currency', operator: '+' as const, nodeType: 'cost' as const, ...mkSens(fcOverheadY1), impactLevel: impact(mkSens(fcOverheadY1).sensitivityPct) },
+          { key: 'fc_deprec',  label: 'Depreciation & Plant',  currentValue: fcDeprecY1,  targetValue: fcDeprecYN,  unit: 'currency', operator: '+' as const, nodeType: 'cost' as const, ...mkSens(fcDeprecY1),  impactLevel: impact(mkSens(fcDeprecY1).sensitivityPct) },
+        ],
+      },
+    ],
   }];
 }

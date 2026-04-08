@@ -61,6 +61,8 @@ model Product {
   createdAt           DateTime @default(now())
   updatedAt           DateTime @updatedAt
   project             Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId])
 }
 
 model FinancialStatement {
@@ -74,6 +76,7 @@ model FinancialStatement {
   project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
 
   @@unique([projectId, year, type])
+  @@index([projectId, year])
 }
 
 model LaborItem {
@@ -92,6 +95,8 @@ model LaborItem {
   createdAt          DateTime @default(now())
   updatedAt          DateTime @updatedAt
   project            Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId])
 }
 
 model CostItem {
@@ -107,4 +112,6 @@ model CostItem {
   updatedAt           DateTime @updatedAt
   amountByYear        String?
   project             Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId])
 }

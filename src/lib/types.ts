@@ -345,6 +345,7 @@ export interface VDTDriver {
   sensitivityPct: number;      // Sensitivity as % of base OP
   impactLevel: 'high' | 'medium' | 'low';
   operator?: '+' | '-' | 'x' | '/';
+  nodeType?: 'profit' | 'revenue' | 'cost';
   children?: VDTDriver[];
 }
 

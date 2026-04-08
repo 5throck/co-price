@@ -344,5 +344,17 @@
   "alert_sum_must_be_100": "합계는 100%여야 합니다. (현재: {sum}%)",
   "btn_close": "닫기",
   "bep_insight_profitable": "현재 시나리오에서 {name}은(는) BEP를 초과하여 수익 구간에 있습니다. 약 {profit}의 영업이익이 예상됩니다.",
-  "bep_insight_below_bep": "BEP 달성을 위해 판매량을 {gap}개 더 늘리거나 변동비를 절감해야 합니다."
+  "bep_insight_below_bep": "BEP 달성을 위해 판매량을 {gap}개 더 늘리거나 변동비를 절감해야 합니다.",
+  "export_title": "리포트 내보내기",
+  "export_excel_desc": "5개 시트가 포함된 전문 Excel 워크북. 숫자 서식, 열 너비, 연간 및 채널별 분석이 포함됩니다.",
+  "export_excel_btn": "Excel 다운로드",
+  "export_sheet_overview": "개요 (Overview)",
+  "export_sheet_monthly": "월별 프로젝션",
+  "export_sheet_annual": "연간 요약",
+  "export_sheet_channel": "채널 분석",
+  "export_sheet_product": "제품 요약",
+  "export_processing": "처리 중...",
+  "export_done": "다운로드 완료",
+  "export_no_data_warning": "시뮬레이션 데이터가 없습니다. 제품과 채널을 설정한 후 내보내기를 실행하세요.",
+  "btn_export": "Excel 다운로드"
 }

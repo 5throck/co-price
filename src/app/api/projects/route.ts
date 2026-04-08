@@ -11,21 +11,31 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    const { companyName, industry } = await req.json();
+    if ((session.user as any).status !== "APPROVED") {
+      return NextResponse.json({ error: "Account not approved" }, { status: 403 });
+    }
 
-    if (!companyName || !industry) {
+    const userId = (session.user as any).id;
+    const { companyId, name, industry } = await req.json();
+
+    if (!companyId || !name || !industry) {
       return NextResponse.json(
-        { error: "Company name and industry are required" },
+        { error: "companyId, name, and industry are required" },
         { status: 400 }
       );
     }
 
+    // Verify the company belongs to the authenticated user
+    const company = await prisma.company.findFirst({
+      where: { id: companyId, userId },
+    });
+
+    if (!company) {
+      return NextResponse.json({ error: "Company not found" }, { status: 404 });
+    }
+
     const project = await prisma.project.create({
-      data: {
-        companyName: companyName,
-        industry: industry,
-        userId: (session.user as any).id,
-      },
+      data: { companyId, name, industry },
     });
 
     return NextResponse.json(
@@ -34,14 +44,11 @@ export async function POST(req: Request) {
     );
   } catch (error) {
     console.error("Project creation error:", error);
-    return NextResponse.json(
-      { error: "Internal server error" },
-      { status: 500 }
-    );
+    return NextResponse.json({ error: "Internal server error" }, { status: 500 });
   }
 }
 
-export async function GET(req: Request) {
+export async function GET() {
   try {
     const session = await getServerSession(authOptions);
 
@@ -49,17 +56,29 @@ export async function GET(req: Request) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
+    if ((session.user as any).status !== "APPROVED") {
+      return NextResponse.json({ error: "Account not approved" }, { status: 403 });
+    }
+
+    const userId = (session.user as any).id;
+
+    // Access projects through the Company → Project relationship
+    const companies = await prisma.company.findMany({
+      where: { userId },
+      select: { id: true },
+    });
+
+    const companyIds = companies.map((c) => c.id);
+
     const projects = await prisma.project.findMany({
-      where: { userId: (session.user as any).id },
+      where: { companyId: { in: companyIds } },
       include: { products: true },
+      orderBy: { updatedAt: "desc" },
     });
 
     return NextResponse.json(projects);
   } catch (error) {
     console.error("Project fetch error:", error);
-    return NextResponse.json(
-      { error: "Internal server error" },
-      { status: 500 }
-    );
+    return NextResponse.json({ error: "Internal server error" }, { status: 500 });
   }
 }
