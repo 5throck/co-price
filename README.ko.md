@@ -88,7 +88,7 @@ npx prisma migrate dev
 npm run dev
 ```
 
-접속 주소: **http://localhost:3000**
+접속 주소: **http://localhost:9981**
 
 ### 첫 로그인 절차
 1. `/register`에서 계정을 생성합니다
@@ -103,15 +103,16 @@ npm run dev
 ```
 src/
 ├── app/                        # Next.js App Router
-│   ├── (auth)/                 # 로그인, 회원가입 페이지
-│   ├── companies/              # 회사 및 프로젝트 관리
-│   ├── dashboard/              # 메인 시뮬레이션 대시보드
+│   ├── login/                  # 사용자 인증 (로그인)
+│   ├── register/               # 사용자 등록 (회원가입)
+│   ├── companies/              # 회사 및 프로젝트 관리 (중첩 라우트)
 │   ├── admin/                  # 관리자 대시보드
-│   └── actions/                # Server Actions (프로젝트, 재무, 관리)
+│   ├── actions/                # Server Actions (프로젝트, 재무, 관리)
+│   └── page.tsx                # 메인 진입점 / 대시보드 라우터
 ├── components/
 │   ├── SimulationDashboard.tsx # 메인 대시보드 셸 (사이드바 + 탭)
 │   ├── ExportModal.tsx         # 내보내기 다이얼로그 (Excel / PDF)
-│   └── dashboard/              # 13개 탭 컴포넌트
+│   └── dashboard/              # 12개 이상의 특화 탭 컴포넌트
 │       ├── DashboardTab.tsx        # 종합 대시보드
 │       ├── SalesPlanTab.tsx        # 매출 및 가격 계획
 │       ├── LaborTab.tsx            # 인건비 구조
@@ -126,7 +127,7 @@ src/
 │       └── GlossaryTab.tsx         # 용어집
 ├── lib/
 │   ├── simulation.ts           # 핵심 계산 엔진 v2.0 (60개월 프로젝션)
-│   ├── types.ts                # 전역 TypeScript 타입 (Single Source of Truth)
+│   ├── types.ts                # 전역 TypeScript 타입 (SST: Single Source of Truth)
 │   ├── export.ts               # Excel & PDF 내보내기 유틸리티
 │   ├── auth.ts                 # 인증 헬퍼
 │   ├── constants/              # 벤치마크, 프리셋, 템플릿

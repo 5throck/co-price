@@ -494,6 +494,11 @@ export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
             const msrpRev = qty * msrp;
             const rev = qty * supplyPrice;
 
+            // [Auto-Commission v3.0] — Calculate commission based on channelRate
+            const commission = rev * (c.commissionRate || 0);
+            sgaChannelCommission += commission;
+            directVariable += commission; // Commissions are Direct Variable in this engine to affect Gross Profit
+
             totalRevenue += rev;
             totalMsrpRevenue += msrpRev;
             totalQty += qty;
@@ -538,8 +543,11 @@ export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
             targetRevenue = ex.linkedChannelIds.reduce((sum, id) => sum + (channelRevenue[id] || 0), 0);
           }
           monthlyCost = targetRevenue * ((ex.variableRatio || 0) / 100);
-          if (ex.category === 'channel_commission') sgaChannelCommission += monthlyCost;
-          else sgaVariable += monthlyCost;
+          // channel_commission is now auto-calculated in the products loop.
+          // We ignore any remaining 'channel_commission' categories here to avoid double counting.
+          if (ex.category !== 'channel_commission') {
+            sgaVariable += monthlyCost;
+          }
         } 
         else if (method === 'per_person') {
           // 인원수 배부 (부서/직급 필터링)

@@ -7,7 +7,7 @@
 ## 1. 개요 및 기술 스택 (Overview & Tech Stack)
 
 ### 1.1. 서비스 런타임
-*   **프레임워크:** Next.js 15 (App Router, React 19)
+*   **프레임워크:** Next.js 16 (App Router, React 19)
 *   **언어:** TypeScript (Strict 모드)
 *   **데이터베이스:** SQLite 3 (개발 및 소규모 운영 최적화)
 *   **ORM:** Prisma 7 (Rust-free ESM 클라이언트)
@@ -38,10 +38,10 @@
 
 ## 3. 디렉토리 구조 (Directory Structure)
 
-*   `src/app`: App Router 기반 페이지, API 라우트 및 Server Actions.
+*   `src/app`: App Router 기반 페이지 (login, register, companies, page.tsx), API 라우트 및 Server Actions.
 *   `src/components`: 
     *   `dashboard/`: 탭별 메인 컴포넌트 (SalesPlanTab, LaborTab 등).
-    *   `shared/`: 공통 UI 요소 (NumericalInput, Card 등).
+    *   `common/`: 공통 UI 요소 (NumericalInput 등).
 *   `src/lib`:
     *   `simulation.ts`: 핵심 비즈니스 로직 및 계산 엔진.
     *   `types.ts`: 전역 타입 정의 (SST: Single Source of Truth).

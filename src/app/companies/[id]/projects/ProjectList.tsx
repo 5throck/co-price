@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useState, useTransition } from "react";
-import { Plus, Rocket, Trash2, ArrowRight, FlaskConical, Factory, Cpu, ShoppingBag, Briefcase, Zap, ShieldCheck } from "lucide-react";
-import { createProjectAction, deleteProjectAction } from "@/app/actions/management";
+import { Plus, Rocket, Trash2, ArrowRight, FlaskConical, Factory, Cpu, ShoppingBag, Briefcase, Zap, ShieldCheck, Pencil, Check, X } from "lucide-react";
+import { createProjectAction, deleteProjectAction, updateProjectNameAction } from "@/app/actions/management";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
@@ -26,6 +26,9 @@ export default function ProjectList({ companyId, initialProjects, defaultState }
   const [isPending, startTransition] = useTransition();
   const router = useRouter();
 
+  const [renamingId, setRenamingId] = useState<string | null>(null);
+  const [renameName, setRenameName] = useState("");
+
   const handleCreate = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim()) return;
@@ -38,6 +41,32 @@ export default function ProjectList({ companyId, initialProjects, defaultState }
         setName("");
         // Optionally redirect to the new project immediately
         // router.push(`/?projectId=${res.project.id}`);
+      }
+    });
+  };
+
+  const startRename = (e: React.MouseEvent, project: any) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setRenamingId(project.id);
+    setRenameName(project.name);
+  };
+
+  const cancelRename = (e: React.MouseEvent | React.KeyboardEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setRenamingId(null);
+  };
+
+  const saveRename = (e: React.MouseEvent | React.KeyboardEvent, id: string) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (!renameName.trim()) return;
+    startTransition(async () => {
+      const res = await updateProjectNameAction(id, renameName.trim());
+      if (res.success) {
+        setProjects(projects.map(p => p.id === id ? { ...p, name: renameName.trim() } : p));
+        setRenamingId(null);
       }
     });
   };
@@ -70,47 +99,83 @@ export default function ProjectList({ companyId, initialProjects, defaultState }
       </div>
 
       <div className="grid grid-cols-1 gap-4">
-        {projects.map((project) => (
-          <Link 
-            key={project.id}
-            href={`/?projectId=${project.id}`}
-            className="group flex items-center justify-between p-8 bg-white/5 border border-white/10 rounded-[2rem] hover:bg-white/10 hover:border-white/20 transition-all duration-300 backdrop-blur-xl relative overflow-hidden"
+        {projects.map((project) => {
+          const isRenaming = renamingId === project.id;
+          return (
+          <div key={project.id} className="group relative">
+          <Link
+            href={isRenaming ? "#" : `/?projectId=${project.id}`}
+            onClick={isRenaming ? (e) => e.preventDefault() : undefined}
+            className="flex items-center justify-between p-8 bg-white/5 border border-white/10 rounded-[2rem] hover:bg-white/10 hover:border-white/20 transition-all duration-300 backdrop-blur-xl relative overflow-hidden block"
           >
-             {/* Hover Accent Glow */}
              <div className="absolute -bottom-10 -left-10 w-32 h-32 bg-blue-600/10 rounded-full blur-[40px] opacity-0 group-hover:opacity-100 transition-opacity" />
-             
-             <div className="flex items-center gap-8 relative z-10">
-                <div className="w-14 h-14 bg-white/5 rounded-2xl flex items-center justify-center border border-white/10 group-hover:bg-blue-600/20 group-hover:border-blue-500/30 transition-all duration-300">
+
+             <div className="flex items-center gap-8 relative z-10 flex-1 min-w-0">
+                <div className="w-14 h-14 bg-white/5 rounded-2xl flex items-center justify-center border border-white/10 group-hover:bg-blue-600/20 group-hover:border-blue-500/30 transition-all duration-300 shrink-0">
                    {INDUSTRIES.find(i => i.id === project.industry)?.icon || <FlaskConical size={20} />}
                 </div>
-                <div>
-                   <h3 className="text-xl font-black uppercase tracking-tight text-white mb-2 group-hover:text-blue-400 transition-colors">
-                     {project.name}
-                   </h3>
-                   <div className="flex items-center gap-4 text-[9px] font-black uppercase tracking-widest text-gray-600">
-                      <span className="flex items-center gap-2">
-                         <span className="w-1.5 h-1.5 bg-blue-500 rounded-full" />
-                         {project.industry}
-                      </span>
-                      <span className="text-gray-800">|</span>
-                      <span>Created {new Date(project.createdAt).toLocaleDateString()}</span>
-                   </div>
+                <div className="flex-1 min-w-0">
+                   {isRenaming ? (
+                     <div onClick={e => e.preventDefault()} className="flex items-center gap-3">
+                       <input
+                         autoFocus
+                         value={renameName}
+                         onChange={e => setRenameName(e.target.value)}
+                         onKeyDown={e => {
+                           if (e.key === "Enter") saveRename(e, project.id);
+                           if (e.key === "Escape") cancelRename(e);
+                         }}
+                         className="bg-white/10 border border-blue-500/50 rounded-xl px-3 py-2 text-base font-black uppercase tracking-tight text-white outline-none w-64"
+                       />
+                       <button onClick={e => saveRename(e, project.id)} disabled={isPending || !renameName.trim()} className="flex items-center gap-1 px-3 py-2 bg-blue-600 hover:bg-blue-500 disabled:opacity-40 rounded-lg text-[10px] font-black uppercase tracking-wider text-white transition-colors">
+                         <Check size={12} /> 저장
+                       </button>
+                       <button onClick={cancelRename} className="flex items-center gap-1 px-3 py-2 bg-white/10 hover:bg-white/20 rounded-lg text-[10px] font-black uppercase tracking-wider text-gray-400 transition-colors">
+                         <X size={12} /> 취소
+                       </button>
+                     </div>
+                   ) : (
+                     <h3 className="text-xl font-black uppercase tracking-tight text-white mb-2 group-hover:text-blue-400 transition-colors truncate">
+                       {project.name}
+                     </h3>
+                   )}
+                   {!isRenaming && (
+                     <div className="flex items-center gap-4 text-[9px] font-black uppercase tracking-widest text-gray-600">
+                        <span className="flex items-center gap-2">
+                           <span className="w-1.5 h-1.5 bg-blue-500 rounded-full" />
+                           {project.industry}
+                        </span>
+                        <span className="text-gray-800">|</span>
+                        <span>Created {new Date(project.createdAt).toLocaleDateString()}</span>
+                     </div>
+                   )}
                 </div>
              </div>
 
-             <div className="flex items-center gap-4 relative z-10">
-                <button 
-                  onClick={(e) => handleDelete(e, project.id)}
-                  className="p-3 text-gray-700 hover:text-red-500 hover:bg-red-500/10 rounded-xl transition-all opacity-0 group-hover:opacity-100"
-                >
-                   <Trash2 size={16} />
-                </button>
-                <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-blue-600 group-hover:scale-110 transition-all shadow-xl">
-                   <ArrowRight size={18} />
-                </div>
-             </div>
+             {!isRenaming && (
+               <div className="flex items-center gap-4 relative z-10">
+                  <button
+                    onClick={(e) => startRename(e, project)}
+                    className="p-3 text-gray-700 hover:text-blue-400 hover:bg-blue-500/10 rounded-xl transition-all opacity-0 group-hover:opacity-100"
+                    title="프로젝트명 변경"
+                  >
+                     <Pencil size={16} />
+                  </button>
+                  <button
+                    onClick={(e) => handleDelete(e, project.id)}
+                    className="p-3 text-gray-700 hover:text-red-500 hover:bg-red-500/10 rounded-xl transition-all opacity-0 group-hover:opacity-100"
+                  >
+                     <Trash2 size={16} />
+                  </button>
+                  <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-blue-600 group-hover:scale-110 transition-all shadow-xl">
+                     <ArrowRight size={18} />
+                  </div>
+               </div>
+             )}
           </Link>
-        ))}
+          </div>
+          );
+        })}
 
         {projects.length === 0 && (
           <div className="py-20 text-center border-2 border-dashed border-white/5 rounded-[2rem]">

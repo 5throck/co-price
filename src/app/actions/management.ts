@@ -107,6 +107,42 @@ export async function getProjectsAction(companyId: string) {
   });
 }
 
+export async function updateCompanyAction(id: string, name: string) {
+  const userId = await getUserId();
+
+  const company = await prisma.company.findUnique({ where: { id, userId } });
+  if (!company) throw new Error('Company not found or unauthorized');
+
+  const updated = await prisma.company.update({ where: { id }, data: { name } });
+  revalidatePath('/companies');
+  return { success: true, company: updated };
+}
+
+export async function updateProjectNameAction(id: string, name: string) {
+  const userId = await getUserId();
+
+  const project = await prisma.project.findFirst({
+    where: { id, company: { userId } },
+  });
+  if (!project) throw new Error('Project not found or unauthorized');
+
+  // stateData 내부의 project.name도 동기화
+  let stateData = project.stateData as string;
+  try {
+    const parsed = JSON.parse(stateData);
+    parsed.project = { ...parsed.project, name };
+    stateData = JSON.stringify(parsed);
+  } catch {}
+
+  const updated = await prisma.project.update({
+    where: { id },
+    data: { name, stateData },
+  });
+
+  revalidatePath(`/companies/${project.companyId}/projects`);
+  return { success: true, project: updated };
+}
+
 export async function deleteProjectAction(projectId: string) {
     const userId = await getUserId();
     

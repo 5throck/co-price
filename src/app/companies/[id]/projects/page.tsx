@@ -59,7 +59,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
               </p>
            </div>
            <div className="flex items-center gap-2 text-[9px] font-black text-gray-800 uppercase tracking-[0.5em]">
-              AIG v5.0 // CO-NODE-{companyId.slice(0,4).toUpperCase()}
+              AIG v3.0 // CO-NODE-{companyId.slice(0,4).toUpperCase()}
            </div>
         </footer>
       </div>

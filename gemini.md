@@ -24,7 +24,7 @@
 
 ## 🛠️ 기술 스택 및 코딩 표준
 
-- **프레임워크:** Next.js 15 (App Router)
+- **프레임워크:** Next.js 16 (App Router)
 - **언어:** TypeScript (Strict 모드)
 - **스타일링:** Vanilla CSS & CSS Modules (엄격한 글로벌 CSS 관리)
 - **아이콘:** Lucide-react (일관된 아이콘 세트)
@@ -66,4 +66,4 @@
     *   발굴된 스킬에 대해 타당성 검토를 거쳐, 필요하다고 판단될 경우 설치 및 사용하여 구현 효율을 극대화하는 것을 원칙으로 합니다.
 - **클린 루트:** 프로젝트 루트에는 설정 파일만 유지하며, 프로그램 관련 모든 자산은 `src` 디렉토리 하위에 위치해야 합니다.
 - **AIG 가이드:** 새로운 작업을 시작하기 전에 항상 [`./src/docs/PRD.md`](./src/docs/PRD.md) 및 [`ARCHITECTURE.md`](./src/docs/ARCHITECTURE.md)를 참조하여 전체 맥락을 유지합니다.
-- **현재 도입 스킬:** 프로젝트의 전문적 처리를 위해 `prisma-7`, `sheet-model`, `math-function-plotter-plotly` 스킬이 도입되었습니다. 상세 활용법은 [`./src/docs/SKILLS.md`](./src/docs/SKILLS.md)를 참조합니다.
+- **현재 도입 스킬:** 프로젝트의 전문적 처리를 위해 `prisma-7`, `sheet-model`, `math-function-plotter-plotly`, `nextjs-master`, `financial-qa`, `l10n-context` 스킬이 도입되었습니다. 상세 활용법은 [`./src/docs/SKILLS.md`](./src/docs/SKILLS.md)를 참조합니다.

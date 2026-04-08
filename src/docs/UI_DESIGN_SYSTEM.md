@@ -1,4 +1,4 @@
-# UI/UX 디자인 시스템 가이드 (Unified Design System) v5.0
+# UI/UX 디자인 시스템 가이드 (Unified Design System) v3.0
 
 본 문서는 **AIG 플랫폼**의 시각적 일관성과 사용자 경험 품질을 유지하기 위한 디자인 토큰, 컴포넌트 아나토미 및 UX 원칙을 정의합니다.
 

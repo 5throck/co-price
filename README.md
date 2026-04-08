@@ -88,30 +88,24 @@ npx prisma migrate dev
 npm run dev
 ```
 
-Access at: **http://localhost:3000**
+Access at: **http://localhost:9981**
 
 ### First Login
 1. Navigate to `/register` to create an account
 2. An admin must approve new accounts at `/admin/dashboard`
 3. On first login, you will be prompted to change your password
-4. Create a Company and Project, or load the **ACME Fashion Corp** sample data
-
----
-
-## 📂 Project Structure
-
-```
-src/
+4. Create a Company and Project, or load the *src/
 ├── app/                        # Next.js App Router
-│   ├── (auth)/                 # Login, Register pages
-│   ├── companies/              # Company & Project management
-│   ├── dashboard/              # Main simulation dashboard
+│   ├── login/                  # User Authentication (Login)
+│   ├── register/               # User Registration
+│   ├── companies/              # Company & Project management (Nested routes)
 │   ├── admin/                  # Admin management panel
-│   └── actions/                # Server Actions (project, financials, admin)
+│   ├── actions/                # Server Actions (project, financials, admin)
+│   └── page.tsx                # Main Entry / Dashboard Router
 ├── components/
 │   ├── SimulationDashboard.tsx # Main dashboard shell (sidebar + tabs)
 │   ├── ExportModal.tsx         # Export dialog (Excel / PDF)
-│   └── dashboard/              # 13 tab components
+│   └── dashboard/              # 12+ Specialized tab components
 │       ├── DashboardTab.tsx
 │       ├── SalesPlanTab.tsx
 │       ├── LaborTab.tsx

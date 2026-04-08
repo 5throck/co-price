@@ -156,36 +156,6 @@ export const ACME_LABOR: LaborItem[] = [
 
 export const ACME_EXPENSES: CostItem[] = [
   {
-    id: 'exp-comm-dept',
-    name: 'Department Store Concession Fee',
-    category: 'channel_commission',
-    isVariable: true,
-    linkedChannelIds: ['dept'],
-    monthlyDistribution: Array(12).fill(1),
-    monthlyAmounts: [],
-    costQuadrant: 'directVariable',
-  },
-  {
-    id: 'exp-comm-online',
-    name: 'Open Market Platform Fee',
-    category: 'channel_commission',
-    isVariable: true,
-    linkedChannelIds: ['online'],
-    monthlyDistribution: Array(12).fill(1),
-    monthlyAmounts: [],
-    costQuadrant: 'directVariable',
-  },
-  {
-    id: 'exp-comm-d2c',
-    name: 'D2C Payment Processing Fee',
-    category: 'channel_commission',
-    isVariable: true,
-    linkedChannelIds: ['d2c'],
-    monthlyDistribution: Array(12).fill(1),
-    monthlyAmounts: [],
-    costQuadrant: 'directVariable',
-  },
-  {
     id: 'exp-delivery',
     name: 'Delivery & Logistics (Variable)',
     category: 'variable_sga',

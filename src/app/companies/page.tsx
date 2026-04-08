@@ -2,7 +2,8 @@ import React from "react";
 import { getCompaniesAction } from "@/app/actions/management";
 import { redirect } from "next/navigation";
 import Link from "next/link";
-import { Building2, Plus, ArrowUpRight, FolderGit2, BriefcaseBusiness, Globe, ShieldCheck } from "lucide-react";
+import { Plus, ShieldCheck } from "lucide-react";
+import CompanyList from "./CompanyList";
 
 export default async function CompaniesPage() {
   const companies = await getCompaniesAction();
@@ -38,56 +39,7 @@ export default async function CompaniesPage() {
           </Link>
         </header>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {companies.map((company) => (
-            <Link 
-              key={company.id}
-              href={`/companies/${company.id}/projects`}
-              className="group relative bg-white/5 border border-white/10 rounded-[2.5rem] p-10 backdrop-blur-2xl hover:bg-white/10 hover:border-white/20 transition-all duration-500 flex flex-col justify-between h-[340px] shadow-2xl overflow-hidden"
-            >
-               {/* Internal Glow on Hover */}
-               <div className="absolute -top-24 -right-24 w-48 h-48 bg-blue-500/10 rounded-full blur-[60px] opacity-0 group-hover:opacity-100 transition-opacity" />
-               
-               <div className="relative">
-                  <div className="w-14 h-14 bg-white/5 rounded-2xl flex items-center justify-center mb-10 border border-white/10 group-hover:bg-blue-600 group-hover:border-blue-500 transition-all duration-500">
-                     <Building2 size={24} className="text-gray-400 group-hover:text-white" />
-                  </div>
-                  <h3 className="text-2xl font-black uppercase tracking-tight mb-2 group-hover:text-blue-400 transition-colors">
-                    {company.name}
-                  </h3>
-                  <div className="flex items-center gap-3 text-[10px] font-black uppercase tracking-[0.2em] text-gray-600">
-                     <FolderGit2 size={12} />
-                     {company._count.projects} Active Project{(company._count.projects !== 1) ? 's' : ''}
-                  </div>
-               </div>
-
-               <div className="relative flex items-center justify-between border-t border-white/5 pt-8">
-                  <div className="flex items-center gap-2 text-[9px] font-bold text-gray-400 uppercase tracking-widest">
-                     <Globe size={12} />
-                     Global Access
-                  </div>
-                  <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all transform translate-x-4 group-hover:translate-x-0 border border-white/10">
-                     <ArrowUpRight size={16} />
-                  </div>
-               </div>
-            </Link>
-          ))}
-          
-          {/* Add Placeholder Card if few companies */}
-          {companies.length < 3 && (
-            <Link 
-              href="/onboarding"
-              className="flex flex-col items-center justify-center border-2 border-dashed border-white/5 rounded-[2.5rem] h-[340px] hover:border-blue-500/30 hover:bg-blue-500/5 transition-all text-gray-700 hover:text-blue-400 group"
-            >
-               <div className="w-16 h-16 rounded-full border border-current flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-                  <Plus size={32} />
-               </div>
-               <p className="text-[10px] font-black uppercase tracking-[0.5em]">
-                 Expansion Unit
-               </p>
-            </Link>
-          )}
-        </div>
+        <CompanyList companies={companies} />
       </div>
 
       <div className="fixed bottom-10 left-1/2 -translate-x-1/2 text-[10px] font-black uppercase tracking-[0.6em] text-gray-800 opacity-50 mix-blend-difference pointer-events-none">

@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node -e \"console.log\\(require\\('crypto'\\).randomBytes\\(32\\).toString\\('base64'\\)\\)\")",
+      "Bash(npm run:*)",
+      "Read(//c/Users/USER/AppData/Local/Temp/claude/C--git-Pricing-Mgmt-Simulation/8e20f62a-0e2e-4887-ab7a-15f24da64e6d/tasks/**)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:9981)",
+      "Bash(node -e ':*)",
+      "Bash(npx tsc:*)",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(git stash:*)",
+      "Bash(kill %1)",
+      "Bash(curl -s -L -o /dev/null -w \"status: %{http_code}\\\\nfinal_url: %{url_effective}\\\\n\" http://localhost:9981/companies)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:9981/login)"
+    ]
+  }
+}

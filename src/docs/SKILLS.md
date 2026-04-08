@@ -1,4 +1,4 @@
-# 에이전트 스킬 활용 가이드 (Agent Skills) v4.0
+# 에이전트 스킬 활용 가이드 (Agent Skills) v3.0
 
 본 문서는 **AIG 에이전트**들이 프로젝트 수행 중 사용하는 전문 스킬셋의 정의와 활용 가이드라인을 제공합니다.
 
@@ -67,6 +67,31 @@
     - PR(Pull Request) 또는 신규 컴포넌트 구현 완료 후 최종 품질 게이트로 활용 시.
 - **트리거**: Code review, quality check, TypeScript strict, engine logic review, pre-commit review, security audit, OWASP, performance review.
 
+### 9. Next.js 15+ 어드밴스드 개발 (`engineering:nextjs-master`)
+- **용도**: Next.js 15/16 App Router 기반 고성능 UI/UX 및 서버 로직 구현.
+- **주요 활용**:
+    - Server Actions를 통한 안전한 데이터 뮤테이션 및 낙관적 업데이트(useOptimistic) 구현.
+    - React 19의 새로운 훅(`useFormStatus`, `useFormState`)을 활용한 폼 인터랙션 최적화.
+    - 다이나믹 라우트와 미들웨어를 활용한 정밀한 RBAC(Role-Based Access Control) 보안 설정.
+- **트리거**: Next.js, App Router, Server Action, Middleware, UI Performance.
+
+### 10. 재무 엔진 QA 및 테스팅 (`engineering:financial-qa`)
+- **용도**: 시뮬레이션 엔진의 수학적 무결성 검증 및 회계 정합성 테스팅.
+- **주요 활용**:
+    - **Vitest** 기반의 단위 테스트를 통해 `simulation.ts` 핵심 산식의 회계적 정확성 검증.
+    - 단종(Discontinue) 연도 처리, 인플레이션 역전 현상 등 시계열 데이터의 엣지 케이스 시나리오 테스트.
+    - 대량 데이터 스트레스 테스트를 통한 엔진 연산 부하 및 메모리 누수 검토.
+    - **테스트 프로토콜**: 모든 엔진 로직 수정 시 `npm run test`를 필수 수행하여 회계 무결성을 증명함.
+- **트리거**: Test, Vitest, Engine logic, Math validation, Regression, Edge case.
+
+### 11. 맥락 인식 글로벌 UX 및 L10N (`global:l10n-context`)
+- **용도**: 다국어 환경에서의 유연한 인터페이스 디자인 및 지역별 수치/금융 포맷팅 최적화.
+- **주요 활용**:
+    - 한국어/영어 전환 시 텍스트 가변 길이에 따른 레이아웃 깨짐(Wrapping) 방지 및 유연한 Grid/Flex 구조 리팩토링.
+    - 통화별 소수점 처리 기준(USD: 2자리, KRW: 0자리 등) 및 천 단위 구분자 로케일 자동화.
+    - 버튼 및 메뉴명에 대한 맥락별 번역 품질 관리(Glossary 연계).
+- **트리거**: I18N, L10N, Translation, Currency format, Locale, Responsive L10N.
+
 ---
 
 ## 🚀 에이전트 협업 수칙
@@ -77,6 +102,7 @@
 4.  **Reference Link**: 스킬 적용 결과물은 관련 문서(`src/docs`)나 구현 코드에 주석으로 기록하여 이력을 관리합니다.
 5.  **Export Quality Standard**: Excel/PDF 내보내기 작업 시 반드시 `anthropic-skills:xlsx` 또는 `anthropic-skills:pdf` 스킬을 먼저 호출하여 투자자·CFO 수준의 출력 품질을 보장합니다.
 6.  **Review Gate**: 모든 주요 구현 완료 후 `engineering:code-review` 스킬을 활용하여 Step 5 리뷰를 수행하고, 결과를 `src/docs`에 기록합니다.
+7.  **Test-Driven Reliability**: 엔진의 수학적 공식이나 핵심 로직을 수정할 경우, 반드시 `engineering:financial-qa` 스킬에 따라 테스트 코드를 작성하거나 `npm run test`를 통해 회계적 무결성을 증명해야 합니다.
 
 ---
 
