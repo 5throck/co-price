@@ -49,7 +49,7 @@ try {
 }
 
 // 3. Git commit
-const message = commitMessage ? `[AIG v3.0] ${commitMessage}` : '[AIG v3.0] Auto-update';
+const message = commitMessage ? `[AIG v4.0] ${commitMessage}` : '[AIG v4.0] Auto-update';
 runCommand(`git commit -m "${message.replace(/"/g, '\\"')}"`);
 
 // 4. Git pull --rebase (to avoid conflicts)

@@ -188,7 +188,7 @@ export default function SimulationDashboard({ initialProjectId }: { initialProje
         />
       )}
       {/* ── Sidebar ────────────────────────────────────── */}
-      <aside className="w-60 shrink-0 border-r border-white/5 flex flex-col">
+      <aside className="w-60 shrink-0 border-r border-white/5 rtl:border-r-0 rtl:border-l flex flex-col">
         {/* Logo */}
         <div className="p-5 border-b border-white/5">
           <div className="flex items-center gap-3">

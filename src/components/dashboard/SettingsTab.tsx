@@ -47,11 +47,22 @@ export default function SettingsTab({ state, onStateChange }: Props) {
             <p className={field}><Languages size={10} className="inline mr-1" /> {t("settings_language_context")}</p>
             <select
               value={locale}
-              onChange={e => setLocale(e.target.value as "en" | "ko")}
+              onChange={e => setLocale(e.target.value as any)}
               className={inp}
             >
-              <option value="en">English (AIG Global)</option>
-              <option value="ko">Korean (Regional)</option>
+              <option value="en">English (Global)</option>
+              <option value="ko">한국어 (Regional)</option>
+              <option value="ar">العربية (RTL - Middle East)</option>
+              <option value="de">Deutsch (Europe)</option>
+              <option value="fr">Français (Europe/Canada)</option>
+              <option value="es">Español (ES/LATAM)</option>
+              <option value="zh">中文 (East Asia)</option>
+              <option value="ja">日本語 (East Asia)</option>
+              <option value="it">Italiano (Europe)</option>
+              <option value="pt">Português (Brazil)</option>
+              <option value="th">ไทย (SE Asia)</option>
+              <option value="id">Bahasa Indonesia (SE Asia)</option>
+              <option value="vi">Tiếng Việt (SE Asia)</option>
             </select>
           </div>
           <div className="space-y-4">
@@ -63,7 +74,15 @@ export default function SettingsTab({ state, onStateChange }: Props) {
             >
               <option value="GLOBAL">Global Standards</option>
               <option value="KR">South Korea (Regional)</option>
-              <option value="US">United States (FASB)</option>
+              <option value="US">United States (FASB/US GAAP)</option>
+              <option value="EUROPE">Europe (IFRS/VAT)</option>
+              <option value="MIDDLE_EAST">Middle East (RTL/Tax-Free)</option>
+              <option value="EAST_ASIA">East Asia (CN/JA)</option>
+              <option value="SOUTHEAST_ASIA">Southeast Asia (ASEAN)</option>
+              <option value="SOUTH_ASIA">South Asia (India)</option>
+              <option value="NORTH_AMERICA">North America (CA/US)</option>
+              <option value="SOUTH_AMERICA">South America (BR/ARS)</option>
+              <option value="OCEANIA">Oceania (AU)</option>
             </select>
           </div>
           <div className="space-y-4">
@@ -77,7 +96,7 @@ export default function SettingsTab({ state, onStateChange }: Props) {
               className={inp}
             >
               {SUPPORTED_CURRENCIES.map(c => (
-                <option key={c.code} value={c.code}>{c.code} ({c.symbol})</option>
+                <option key={c.code} value={c.code}>{c.code} ({c.symbol || '??'})</option>
               ))}
             </select>
           </div>

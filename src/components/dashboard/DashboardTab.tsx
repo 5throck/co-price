@@ -22,7 +22,7 @@ function sumYear(data: MonthlyData[], year: number, key: keyof MonthlyData): num
 
 export default function DashboardTab({ state, results, viewMode, onViewModeChange }: Props) {
   const { currency, locale } = state;
-  const { t } = useI18n();
+  const { t, direction } = useI18n();
   const fmt = (v: number) => formatCurrencyShort(v, currency, locale);
   const fmtPct = (v: number) => formatPercent(v, locale);
 
@@ -57,10 +57,20 @@ export default function DashboardTab({ state, results, viewMode, onViewModeChang
 
   const chartOptions = {
     responsive: true, maintainAspectRatio: false,
-    plugins: { legend: { labels: { color: "#6b7280", font: { size: 11, weight: 700 as const }, boxWidth: 12 } }, tooltip: { backgroundColor: "#1c1c1d", borderColor: "#3b82f6", borderWidth: 1 } },
+    plugins: { 
+      legend: { 
+        rtl: direction === "rtl",
+        labels: { color: "#6b7280", font: { size: 11, weight: 700 as const }, boxWidth: 12 } 
+      }, 
+      tooltip: { backgroundColor: "#1c1c1d", borderColor: "#3b82f6", borderWidth: 1, rtl: direction === "rtl" } 
+    },
     scales: {
       x: { ticks: { color: "#4b5563", font: { size: 10 } }, grid: { color: "rgba(255,255,255,0.03)" } },
-      y: { ticks: { color: "#4b5563", font: { size: 10 }, callback: (v: number | string) => `${currency.symbol}${formatNumberShort(typeof v === 'number' ? v : 0, locale)}` }, grid: { color: "rgba(255,255,255,0.03)" } },
+      y: { 
+        position: direction === "rtl" ? ("right" as const) : ("left" as const),
+        ticks: { color: "#4b5563", font: { size: 10 }, callback: (v: number | string) => `${currency.symbol}${formatNumberShort(typeof v === 'number' ? v : 0, locale)}` }, 
+        grid: { color: "rgba(255,255,255,0.03)" } 
+      },
     },
   };
 

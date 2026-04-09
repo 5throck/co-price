@@ -1,14 +1,6 @@
-// ============================================================
-// AIG Platform — Currency & Number Formatting Utilities (v2.0)
-// Reviewed by: Global Strategy & Localization Agent (11th)
-//
-// Key Standards:
-// - en-US: 1,234,567.89  (comma thousands, period decimal)
-// - ko-KR: 1,234,567     (comma thousands, no decimal for KRW)
-// - EUR:   1.234.567,89  (period thousands, comma decimal)
-// ============================================================
+import { CurrencyInfo, Locale as SharedLocale } from "../types";
 
-import { CurrencyInfo } from "../types";
+export type Locale = SharedLocale;
 
 export const SUPPORTED_CURRENCIES: CurrencyInfo[] = [
   { code: "USD", symbol: "$",  exchangeRate: 1.0    },
@@ -17,13 +9,28 @@ export const SUPPORTED_CURRENCIES: CurrencyInfo[] = [
   { code: "JPY", symbol: "¥", exchangeRate: 154.0  },
   { code: "GBP", symbol: "£", exchangeRate: 0.79   },
   { code: "CNY", symbol: "¥", exchangeRate: 7.25   },
+  { code: "SAR", symbol: "SR", exchangeRate: 3.75  },
+  { code: "AED", symbol: "د.إ", exchangeRate: 3.67 },
+  { code: "SGD", symbol: "S$", exchangeRate: 1.35  },
+  { code: "THB", symbol: "฿", exchangeRate: 35.0   },
+  { code: "BRL", symbol: "R$", exchangeRate: 5.2   },
+  { code: "AUD", symbol: "A$", exchangeRate: 1.55  },
 ];
-
-type Locale = 'en' | 'ko';
 
 const LOCALE_MAP: Record<Locale, string> = {
   en: 'en-US',
   ko: 'ko-KR',
+  de: 'de-DE',
+  fr: 'fr-FR',
+  es: 'es-ES',
+  it: 'it-IT',
+  ar: 'ar-SA',
+  zh: 'zh-CN',
+  ja: 'ja-JP',
+  th: 'th-TH',
+  id: 'id-ID',
+  vi: 'vi-VN',
+  pt: 'pt-BR',
 };
 
 // ----------------------------------------------------------------
@@ -32,14 +39,13 @@ const LOCALE_MAP: Record<Locale, string> = {
 
 /**
  * Formats a plain number with locale-appropriate thousand separators and decimals.
- * @example en: 1,234,567.5 | ko: 1,234,568
  */
 export function formatNumber(
   value: number,
   locale: Locale = 'en',
   decimals: number = 0
 ): string {
-  return new Intl.NumberFormat(LOCALE_MAP[locale], {
+  return new Intl.NumberFormat(LOCALE_MAP[locale] || 'en-US', {
     minimumFractionDigits: decimals,
     maximumFractionDigits: decimals,
   }).format(value);
@@ -47,10 +53,9 @@ export function formatNumber(
 
 /**
  * Formats a percentage value.
- * @example formatPercent(52.6, 'en') → "52.6%"
  */
 export function formatPercent(value: number, locale: Locale = 'en', decimals: number = 1): string {
-  return new Intl.NumberFormat(LOCALE_MAP[locale], {
+  return new Intl.NumberFormat(LOCALE_MAP[locale] || 'en-US', {
     style: 'percent',
     minimumFractionDigits: decimals,
     maximumFractionDigits: decimals,
@@ -62,8 +67,7 @@ export function formatPercent(value: number, locale: Locale = 'en', decimals: nu
 // ----------------------------------------------------------------
 
 /**
- * Formats a value in full currency notation (for tables & detailed views).
- * Value is assumed to be in USD. Will be converted using exchangeRate.
+ * Formats a value in full currency notation.
  */
 export function formatCurrency(
   value: number,
@@ -71,11 +75,13 @@ export function formatCurrency(
   locale: Locale = 'en'
 ): string {
   const converted = value * currency.exchangeRate;
-  return new Intl.NumberFormat(LOCALE_MAP[locale], {
+  const noDecimals = ['KRW', 'JPY', 'VND', 'IDR'].includes(currency.code);
+
+  return new Intl.NumberFormat(LOCALE_MAP[locale] || 'en-US', {
     style: 'currency',
     currency: currency.code,
-    minimumFractionDigits: currency.code === 'KRW' || currency.code === 'JPY' ? 0 : 2,
-    maximumFractionDigits: currency.code === 'KRW' || currency.code === 'JPY' ? 0 : 2,
+    minimumFractionDigits: noDecimals ? 0 : 2,
+    maximumFractionDigits: noDecimals ? 0 : 2,
   }).format(converted);
 }
 
@@ -88,39 +94,40 @@ export function formatNumberShort(
   locale: Locale = 'en'
 ): string {
   const absValue = Math.abs(value);
-  // Global Standard (English / other)
-  if (absValue >= 1_000_000_000) {
-    return `${(value / 1_000_000_000).toFixed(1)}B`;
+  
+  // Korean Specific Unit Logic
+  if (locale === 'ko') {
+    if (absValue >= 100_000_000) return `${(value / 100_000_000).toFixed(1)}억`;
+    if (absValue >= 10_000) return `${(value / 10_000).toFixed(0)}만`;
+    return formatNumber(value, locale, 0);
   }
-  if (absValue >= 1_000_000) {
-    return `${(value / 1_000_000).toFixed(1)}M`;
-  }
-  if (absValue >= 1_000) {
-    return `${(value / 1_000).toFixed(1)}K`;
-  }
+
+  // Global Standard (English / Arabic / etc)
+  if (absValue >= 1_000_000_000) return `${(value / 1_000_000_000).toFixed(1)}B`;
+  if (absValue >= 1_000_000) return `${(value / 1_000_000).toFixed(1)}M`;
+  if (absValue >= 1_000) return `${(value / 1_000).toFixed(1)}K`;
 
   return formatNumber(value, locale, 0);
 }
 
 /**
  * Formats a value as a short currency string for KPI cards.
- * KO: ₩1.5억, ₩1,500만  |  EN: $1.5M, $150K
  */
 export function formatCurrencyShort(
   value: number,
   currency: CurrencyInfo,
   locale: Locale = 'en'
 ): string {
-  const converted = value * currency.exchangeRate;
+  const converted = value * (currency.exchangeRate || 1);
   const shortVal = formatNumberShort(converted, locale);
   
-  // Handle prefix vs suffix logic if needed, but for now combine symbol + shortVal
-  return `${currency.symbol}${shortVal}`;
+  // For Arabic or others, the symbol position might be handled by currency mapping
+  // but for short KPI cards, we often use a simplified notation
+  return locale === 'ar' ? `${shortVal} ${currency.symbol}` : `${currency.symbol}${shortVal}`;
 }
 
 /**
- * Formats a raw input number so it can be displayed in input fields
- * with proper locale separators (for display only — NOT for binding to value state).
+ * Formats a raw input number so it can be displayed in input fields.
  */
 export function formatInputDisplay(value: number, locale: Locale = 'en'): string {
   return formatNumber(value, locale, 0);
@@ -128,12 +135,17 @@ export function formatInputDisplay(value: number, locale: Locale = 'en'): string
 
 /**
  * Parses a locale-formatted string back to a plain number.
- * Handles both "1,234,567" and "1.234.567" notations.
  */
 export function parseLocaleNumber(str: string, locale: Locale = 'en'): number {
-  if (locale === 'ko' || locale === 'en') {
-    // For both ko-KR and en-US, comma is the thousands separator
-    return parseFloat(str.replace(/,/g, '').replace(/[^0-9.-]/g, '')) || 0;
+  if (!str) return 0;
+  
+  // Germany, France, Italy, Spain, Brazil etc use Dot as thousand separator and Comma as decimal
+  const isCommaDecimal = ['de', 'fr', 'es', 'it', 'pt'].includes(locale);
+  
+  if (isCommaDecimal) {
+    return parseFloat(str.replace(/\./g, '').replace(',', '.')) || 0;
   }
-  return parseFloat(str.replace(/\./g, '').replace(',', '.')) || 0;
+  
+  // Others (EN, KO, AR, ZH, JA) use Comma as thousand separator and Dot as decimal
+  return parseFloat(str.replace(/,/g, '').replace(/[^0-9.-]/g, '')) || 0;
 }
