@@ -313,8 +313,29 @@ export default function SimulationDashboard({ initialProjectId }: { initialProje
                 {state.project?.name || "Initializing..."} // <span className="text-blue-500">{state.project?.industry}</span>
               </h2>
            </div>
-           
-           <div className="flex items-center gap-3" />
+
+           {/* User info — replaces floating GlobalHeader on this page */}
+           <div className="flex items-center gap-3">
+             <div className="flex items-center gap-3 px-3 py-1.5 bg-white/[0.03] border border-white/8 rounded-xl">
+               <div className="relative">
+                 <div className="w-7 h-7 bg-gradient-to-br from-blue-600 to-purple-600 rounded-lg flex items-center justify-center text-[10px] font-black text-white">
+                   {(session?.user?.name?.[0] || session?.user?.email?.[0] || "?").toUpperCase()}
+                 </div>
+                 <div className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-emerald-500 border-2 border-[#0a0a0b] rounded-full" />
+               </div>
+               <div className="hidden md:block">
+                 <p className="text-[10px] font-black text-white uppercase tracking-tight leading-none">{session?.user?.name || session?.user?.email?.split("@")[0]}</p>
+                 <p className="text-[9px] text-gray-600 uppercase tracking-widest leading-none mt-0.5">{session?.user?.email}</p>
+               </div>
+             </div>
+             <button
+               onClick={() => signOut({ callbackUrl: "/login" })}
+               className="p-2 text-gray-600 hover:text-red-400 hover:bg-red-500/10 border border-white/5 hover:border-red-500/20 rounded-xl transition-all"
+               title={t("nav_logout")}
+             >
+               <LogOut size={13} />
+             </button>
+           </div>
         </header>
 
         <div id="main-viewport" className="flex-1 flex flex-col">

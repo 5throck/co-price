@@ -3,14 +3,17 @@
 import { signOut, useSession } from "next-auth/react";
 import { LogOut } from "lucide-react";
 import { useState } from "react";
+import { usePathname } from "next/navigation";
 import { useI18n } from "@/lib/i18n/I18nContext";
 
 export default function GlobalHeader() {
   const { data: session } = useSession();
   const { t } = useI18n();
   const [showConfirm, setShowConfirm] = useState(false);
+  const pathname = usePathname();
 
-  if (!session) return null;
+  // 루트 경로(시뮬레이션 대시보드)는 자체 헤더에 유저 정보 포함 → GlobalHeader 숨김
+  if (!session || pathname === "/") return null;
 
   return (
     <>
