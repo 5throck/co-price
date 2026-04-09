@@ -56,6 +56,7 @@ export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
   let cumulativeCash = config.capitalStock || 250000;
   let cumulativeNetIncome = 0;
   let netFixedAssets = products.reduce((sum, p) => sum + (p.investment || 0), 0);
+  const accruedExpensesDays = config.accruedExpensesDays ?? 14; // 인건비·고정판관비 미지급 사이클 (기본 14일)
   
   // 운전자본 계정 초기화
   let currentAR = 0;
@@ -91,8 +92,9 @@ export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
 
   // 월별 루프 (1~60개월)
   for (let year = 1; year <= years; year++) {
-    // 연간 누적 손익 (세금 계산용)
+    // 연간 누적 손익·세금 (YTD 누적 방식)
     let annualOP = 0;
+    let cumulativeYearTax = 0; // YTD 누적 세금 (정확한 monthly accrual용)
 
     for (let monthIdx = 0; monthIdx < 12; monthIdx++) {
       const monthNumber = (year - 1) * 12 + monthIdx + 1;
@@ -212,15 +214,14 @@ export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
       const ebitda = operatingProfit + totalCogsMaterialFixed;
 
       annualOP += operatingProfit;
-      
-      // [TAX] Monthly Accrual based on YTD annualized profit estimate
+
+      // [TAX] YTD 누적 세금 기반 월별 accrual — 연간 합산 = calculateTaxKR(연간OP)와 일치
       let taxExpense = 0;
       if (annualOP > 0) {
-        // Simple accrual: calculate tax on YTD annualized OP and prorate for 1 month
-        const annualizedOP = (annualOP / (monthIdx + 1)) * 12;
-        taxExpense = calculateTaxKR(annualizedOP) / 12;
+        const newCumulativeYearTax = calculateTaxKR(annualOP); // YTD 실제 OP 기준 누적 세금
+        taxExpense = newCumulativeYearTax - cumulativeYearTax;
+        cumulativeYearTax = newCumulativeYearTax;
       }
-      // Simplified: Apply annual tax evenly or at year end. Here we mark it at year end for simplicity.
       
       const netIncome = operatingProfit - taxExpense;
       cumulativeNetIncome += netIncome;
@@ -243,8 +244,8 @@ export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
       const apDelta = newAP - currentAP;
       currentAP = newAP;
 
-      // 미지급비용: 인건비 + 고정판관비 (현금 미지급 발생주의 항목)
-      const newAccruedExpenses = (sgaLaborCost + directVariable + sgaFixed) * (config.apDays / 30);
+      // 미지급비용: 인건비 + 고정판관비 (현금 미지급 발생주의 항목, AP와 별도 사이클)
+      const newAccruedExpenses = (sgaLaborCost + directVariable + sgaFixed) * (accruedExpensesDays / 30);
       const accruedDelta = newAccruedExpenses - currentAccruedExpenses;
       currentAccruedExpenses = newAccruedExpenses;
 

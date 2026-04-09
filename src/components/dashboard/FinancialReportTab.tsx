@@ -128,9 +128,9 @@ export default function FinancialReportTab({ state, type }: Props) {
                       <tr className="bg-white/[0.01]"><td colSpan={data.length + 1} className="p-3 px-8 text-[9px] font-black text-gray-600 uppercase tracking-widest">{t("fin_operating_expenses")}</td></tr>
                       <MetricRow label={t("fin_sga_total")} values={data.map(d => d.sga)} growth={data.map(d => d.sgaGrowth)} currency={currency} locale={locale} isNegative materialityThreshold={0.20} />
 
-                      <MetricRow label={t("fin_ebitda")} values={data.map(d => d.ebitda)} growth={data.map(d => d.ebitdaGrowth)} currency={currency} locale={locale} isSubtotal materialityThreshold={0.10} />
                       <MetricRow label={t("table_op")} values={data.map(d => d.operatingProfit)} growth={data.map(d => d.opGrowth)} currency={currency} locale={locale} isHeader materialityThreshold={0.10} />
                       <MetricRow label={t("fin_op_margin")} values={data.map(d => d.margin * 100)} unit="%" locale={locale} isPercent />
+                      <MetricRow label={t("fin_ebitda")} values={data.map(d => d.ebitda)} growth={data.map(d => d.ebitdaGrowth)} currency={currency} locale={locale} isSubtotal materialityThreshold={0.10} />
 
                       <tr className="bg-white/[0.01]"><td colSpan={data.length + 1} className="p-3 px-8 text-[9px] font-black text-gray-600 uppercase tracking-widest">{t("fin_tax_net_position")}</td></tr>
                       <MetricRow label={t("fin_income_tax")} values={data.map(d => d.taxExpense)} currency={currency} locale={locale} isNegative />

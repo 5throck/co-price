@@ -246,6 +246,7 @@ export interface SimulationConfig {
   arDays: number;                                // Accounts Receivable Days (DSO) - default 30-45
   inventoryDays: number;                         // Inventory Days (DIO) - default 30-60
   apDays: number;                                // Accounts Payable Days (DPO) - default 30-45
+  accruedExpensesDays?: number;                  // Accrued Expenses Days (labor/fixed SG&A) - default 14
   taxRate?: number;                              // Global flat tax fallback (Progressive is default in engine)
   wacc?: number;                                 // Weighted Average Cost of Capital (for NPV/DCF)
 
