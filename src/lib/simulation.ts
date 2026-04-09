@@ -121,16 +121,18 @@ export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
         for (const c of activeChannels) {
           const qty = getChannelMonthlyQty(p, c, year, monthIdx, config);
           const supplyPrice = getChannelSupplyPrice(p, c, year, state);
-          
+          const msrpPrice = getChannelMSRP(p, c, year, state);
+
           const rev = qty * supplyPrice;
           const comm = rev * (c.commissionRate || 0);
 
           totalQty += qty;
           pQty += qty;
           totalRevenue += rev;
+          totalMsrpRevenue += qty * msrpPrice; // MSRP 기준 총 소비자 가격 (채널 할인 전)
           pRev += rev;
           sgaChannelCommission += comm;
-          
+
           channelRevenue[c.id] = (channelRevenue[c.id] || 0) + rev;
           productChannelRevenue[p.id][c.id] = rev;
         }
@@ -144,10 +146,12 @@ export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
         }, 0);
         totalCogsMaterialVariable += pQty * unitVarCost;
 
-        // [COGS] Depreciation
-        const depr = (p.fixedBOM || []).reduce((acc, fb) => 
+        // [COGS] Depreciation — launchMonth/discontinueMonth 월 단위 필터링 적용
+        const depr = (p.fixedBOM || []).reduce((acc, fb) =>
           acc + (fb.investmentAmount / (fb.depreciationYears * 12)), 0);
-        totalCogsMaterialFixed += (p.launchYear <= year && p.discontinueYear >= year) ? depr : 0;
+        const productLaunchMonth = ((p.launchYear || 1) - 1) * 12 + (p.launchMonth || 1);
+        const productDiscontinueMonth = ((p.discontinueYear || 5) - 1) * 12 + (p.discontinueMonth || 12);
+        totalCogsMaterialFixed += (monthNumber >= productLaunchMonth && monthNumber <= productDiscontinueMonth) ? depr : 0;
       }
 
       // [LABOR] Scaling Logic

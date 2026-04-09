@@ -232,6 +232,8 @@
   "fin_total_assets": "Total Assets",
   "fin_liab_equity": "Liabilities & Equity",
   "fin_ap": "Accounts Payable (AP)",
+  "fin_accrued_expenses": "Accrued Expenses",
+  "fin_total_liabilities": "Total Liabilities",
   "fin_capital_stock": "Capital Stock (Paid-in)",
   "fin_retained_earnings": "Retained Earnings",
   "fin_total_equity": "Total Equity",

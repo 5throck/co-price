@@ -12,8 +12,10 @@ export function calculateAnnualUnitCost(product: ProductInfo, state: SimulationS
   if (!product.yearlyTargetQty) return 0;
   
   // 1. Variable BOM
+  // annualIncreaseRate 미설정 시 globalInflationRate 사용 (simulation.ts와 동일 기준)
+  const globalInflation = state.config?.globalInflationRate ?? 0.03;
   const varBOMTotal = (product.variableBOM || []).reduce((sum, item) => {
-    const annualIncrease = item.annualIncreaseRate || 0;
+    const annualIncrease = item.annualIncreaseRate ?? globalInflation;
     const yearAdj = Math.pow(1 + annualIncrease, year - 1);
     return sum + (item.unitCost * yearAdj);
   }, 0);
@@ -59,9 +61,10 @@ export function getChannelMSRP(product: ProductInfo, channel: ChannelConfig, yea
  */
 export function getChannelSupplyPrice(product: ProductInfo, channel: ChannelConfig, year: number, state: SimulationState): number {
   const unitCost = calculateAnnualUnitCost(product, state, year);
+  // MSRP와 동일한 multiplier 기준 사용 — 기본값 5.0 (getChannelMSRP와 일치)
   const multiplier = product.multiYearPlan?.[year]?.targetMultiplierOverride
     ?? state.config.targetMultiplier
-    ?? 1.0;
+    ?? 5.0;
 
   const standardSupplyPrice = unitCost * multiplier * (channel.supplyRate || 1.0);
 

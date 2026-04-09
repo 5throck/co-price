@@ -232,6 +232,8 @@
   "fin_total_assets": "자산 총계",
   "fin_liab_equity": "부채 및 자본",
   "fin_ap": "매입 채무 (AP)",
+  "fin_accrued_expenses": "미지급비용",
+  "fin_total_liabilities": "부채 합계",
   "fin_capital_stock": "자본금 (Paid-in)",
   "fin_retained_earnings": "이익 잉여금",
   "fin_total_equity": "자본 총계",

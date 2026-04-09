@@ -29,6 +29,8 @@ export interface YearlyFinancials {
   inventory: number;
   netFixedAssets: number;
   ap: number;
+  accruedExpenses: number;       // 미지급비용 (인건비, 고정판관비)
+  totalLiabilities: number;      // AP + AccruedExpenses
   totalAssets: number;
   totalEquity: number;
   capitalStock: number;
@@ -159,6 +161,8 @@ export async function recalculateAndSaveFinancialsAction(projectId: string, stat
       inventory: lastMonth.inventory,
       netFixedAssets: lastMonth.netFixedAssets,
       ap: lastMonth.accountsPayable,
+      accruedExpenses: lastMonth.accruedExpenses,
+      totalLiabilities: lastMonth.totalLiabilities,
       totalAssets: lastMonth.totalAssets,
       totalEquity: lastMonth.totalEquity,
       capitalStock: lastMonth.capitalStock,

@@ -153,10 +153,12 @@ export default function FinancialReportTab({ state, type }: Props) {
 
                       <tr className="bg-white/2"><td colSpan={data.length + 1} className="p-4 px-8 text-[10px] font-black text-purple-400 uppercase tracking-widest">{t("fin_liab_equity")}</td></tr>
                       <MetricRow label={t("fin_ap")} values={data.map(d => d.ap)} currency={currency} locale={locale} isNegative />
+                      <MetricRow label={t("fin_accrued_expenses")} values={data.map(d => d.accruedExpenses ?? 0)} currency={currency} locale={locale} isNegative />
+                      <MetricRow label={t("fin_total_liabilities")} values={data.map(d => d.totalLiabilities ?? (d.ap + (d.accruedExpenses ?? 0)))} currency={currency} locale={locale} isSubtotal />
                       <MetricRow label={t("fin_capital_stock")} values={data.map(d => d.capitalStock)} currency={currency} locale={locale} />
                       <MetricRow label={t("fin_retained_earnings")} values={data.map(d => d.retainedEarnings)} currency={currency} locale={locale} />
                       <MetricRow label={t("fin_total_equity")} values={data.map(d => d.totalEquity)} growth={data.map(d => d.totalEquityGrowth)} currency={currency} locale={locale} isSubtotal />
-                      <MetricRow label={t("fin_total_liab_equity")} values={data.map(d => d.ap + d.totalEquity)} currency={currency} locale={locale} isTotal />
+                      <MetricRow label={t("fin_total_liab_equity")} values={data.map(d => (d.totalLiabilities ?? (d.ap + (d.accruedExpenses ?? 0))) + d.totalEquity)} currency={currency} locale={locale} isTotal />
                     </>
                   )}
 
