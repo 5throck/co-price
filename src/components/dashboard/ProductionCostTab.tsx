@@ -58,7 +58,7 @@ export default function ProductionCostTab({ state, onStateChange }: Props) {
           </div>
           <div className="flex bg-white/5 rounded-2xl p-1.5 border border-white/10 w-fit">
             {[1, 2, 3, 4, 5].map(yr => (
-              <button key={yr} onClick={() => setSelectedYear(yr)} className={`px-6 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all ${selectedYear === yr ? "bg-amber-600 text-white shadow-[0_0_20px_rgba(245,158,11,0.4)]" : "text-gray-500 hover:text-gray-300"}`}>
+              <button key={yr} onClick={() => setSelectedYear(yr)} className={`px-6 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all ${selectedYear === yr ? "bg-primary text-white shadow-[0_0_20px_hsla(var(--primary-h),var(--primary-s),var(--primary-l),0.4)]" : "text-gray-500 hover:text-gray-300"}`}>
                 {t("view_annual")} {yr}
               </button>
             ))}
@@ -394,7 +394,7 @@ export default function ProductionCostTab({ state, onStateChange }: Props) {
                     ))}
                     <button
                       onClick={() => updateProduct(p.id, { variableBOM: [...p.variableBOM, { id: `vb${Date.now()}`, name: "New Item", unitCost: 0, annualIncreaseRate: 0.03, costQuadrant: 'directVariable' }] })}
-                      className="w-full h-12 rounded-xl border border-dashed border-white/10 text-[10px] font-black text-gray-500 uppercase tracking-widest hover:border-blue-500/50 hover:text-blue-400 transition-all flex items-center justify-center gap-2"
+                      className="w-full min-h-14 rounded-xl border border-dashed border-white/10 text-[10px] font-black text-gray-500 uppercase tracking-widest hover:border-blue-500/50 hover:text-blue-400 transition-all flex items-center justify-center gap-2 py-4"
                     >
                       <Plus size={14} /> {t("add_item")}
                     </button>

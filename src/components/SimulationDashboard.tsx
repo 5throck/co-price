@@ -189,7 +189,7 @@ export default function SimulationDashboard({ initialProjectId }: { initialProje
       )}
 
       {/* ── Fixed Full-Width Top Header ─────────────────── */}
-      <header className="fixed top-0 left-0 right-0 h-14 z-50 border-b border-white/5 px-6 flex items-center justify-between bg-background/80 backdrop-blur-xl shrink-0">
+      <header className="fixed top-0 left-0 right-0 h-16 z-50 border-b border-white/5 px-6 flex items-center justify-between bg-background/80 backdrop-blur-xl shrink-0">
         <div className="flex items-center gap-4">
           <h2 className="text-[10px] font-black uppercase tracking-[0.4em] text-gray-500">
             {state.project?.name || "AIG Platform"}{state.project?.industry && <> · <span className="text-blue-500">{state.project?.industry}</span></>}
@@ -219,7 +219,7 @@ export default function SimulationDashboard({ initialProjectId }: { initialProje
       </header>
 
       {/* ── Body (below fixed header) ───────────────────── */}
-      <div className="flex flex-1 pt-14 overflow-hidden h-[calc(100vh-3.5rem)]">
+      <section className="flex flex-1 pt-16 overflow-hidden h-[calc(100vh-4rem)]">
 
       {/* ── Sidebar ────────────────────────────────────── */}
       <aside className="w-64 shrink-0 border-r border-white/5 flex flex-col h-full bg-background/30 backdrop-blur-sm">

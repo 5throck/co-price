@@ -295,14 +295,14 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
   };
 
   const renderProductLifecycle = () => (
-    <div className="flex h-full animate-fade-in items-start">
-      <div className="w-[38%] space-y-6">
-        <div className="flex items-center justify-between h-10 mb-2">
+    <div className="flex h-full animate-fade-in items-start gap-10">
+      <div className="w-96 shrink-0 space-y-6">
+        <div className="flex items-center justify-between mb-2">
             <div>
                <h3 className="text-xs font-black text-white uppercase tracking-[0.3em]">{t("sales_strategic_architecture")}</h3>
                <p className="text-[9px] text-gray-500 uppercase font-bold tracking-widest mt-1">{t("sales_lifecycle_desc")}</p>
             </div>
-            <button onClick={addProduct} className="flex items-center gap-2 px-6 py-2.5 bg-blue-600 text-white rounded-full text-[10px] font-black uppercase tracking-widest hover:scale-105 transition-all shadow-xl shadow-blue-600/20">
+            <button onClick={addProduct} className="btn-premium !px-6 !py-2.5">
                <Plus size={14} /> {t("sales_add_btn")}
             </button>
         </div>
@@ -310,9 +310,9 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
           {products.map(p => {
             const isSelected = selectedProductId === p.id;
             return (
-              <div key={p.id} onClick={() => setSelectedProductId(p.id)} className={`flex items-center justify-between p-6 rounded-3xl cursor-pointer transition-all duration-500 border-2 ${isSelected ? "border-blue-500/40 bg-blue-600/10 shadow-[0_0_30px_rgba(37,99,235,0.15)] scale-[1.02]" : "border-white/5 hover:bg-white/4"}`}>
+              <div key={p.id} onClick={() => setSelectedProductId(p.id)} className={`flex items-center justify-between p-6 rounded-3xl cursor-pointer transition-all duration-500 border-2 ${isSelected ? "border-primary/40 bg-primary/10 shadow-[0_0_30px_hsla(var(--primary-h),var(--primary-s),var(--primary-l),0.15)] scale-[1.02]" : "border-white/5 hover:bg-white/4"}`}>
                 <div className="flex items-center gap-5">
-                  <div className={`w-10 h-10 rounded-xl flex items-center justify-center transition-colors duration-500 ${isSelected ? "bg-blue-600 text-white shadow-lg shadow-blue-600/30" : "bg-white/5 text-gray-600"}`}>
+                  <div className={`w-10 h-10 rounded-xl flex items-center justify-center transition-colors duration-500 ${isSelected ? "bg-primary text-white shadow-lg shadow-primary/30" : "bg-white/5 text-gray-600"}`}>
                     <Package size={18} />
                   </div>
                   <div>
@@ -345,23 +345,23 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
         </div>
       </div>
 
-      <div className="flex-1 card p-12 border-t-8 border-blue-500/50 bg-black/40 backdrop-blur-3xl h-fit min-h-[600px] shadow-2xl relative">
+      <div className="flex-1 card p-10 border-t-8 border-primary/50 bg-surface/40 backdrop-blur-3xl h-fit min-h-[600px] shadow-2xl relative">
         {selectedProduct ? (
           <div className="space-y-10 animate-fade-in-up">
-            <div className="flex items-center justify-between pb-8 border-b border-white/10 h-14">
+            <div className="flex items-center justify-between pb-6 border-b border-white/5 min-h-16">
               <div className="flex items-center gap-5">
-                 <div className="w-14 h-14 bg-blue-600/10 rounded-3xl flex items-center justify-center border border-blue-500/20 text-blue-400 shadow-xl"><Package size={28} /></div>
+                 <div className="w-14 h-14 bg-primary/10 rounded-3xl flex items-center justify-center border border-primary/20 text-primary shadow-xl"><Package size={28} /></div>
                  <div>
                     <h4 className="text-xl font-black text-white uppercase tracking-tight">{selectedProduct.name}</h4>
                     <p className="text-[10px] text-gray-500 font-bold uppercase tracking-widest mt-1">{t("sales_lifecycle")}</p>
                  </div>
               </div>
-              <button onClick={() => removeProduct(selectedProduct.id)} className="btn-secondary px-8 py-3 !text-[11px] !rounded-full opacity-50 hover:opacity-100 transition-all border-red-500/20 text-red-500 hover:bg-red-500/10 flex items-center justify-center">
+              <button onClick={() => removeProduct(selectedProduct.id)} className="px-6 py-2.5 rounded-full text-[10px] font-black uppercase tracking-widest transition-all border border-danger/20 text-danger hover:bg-danger/10 flex items-center justify-center">
                 <Trash size={16} className="mr-2" /> {t("btn_delete_product")}
               </button>
             </div>
 
-            <div className="p-8 bg-blue-600/5 rounded-3xl border border-blue-500/20 space-y-8">
+            <div className="p-8 bg-primary/5 rounded-3xl border border-primary/20 space-y-8">
               <div>
                  <p className="text-[10px] text-blue-400 font-black uppercase tracking-widest">{t("sales_lifecycle")}</p>
                  <p className="text-[8px] text-gray-500 font-bold uppercase mt-1">{t("sales_lifecycle_desc")}</p>
@@ -685,9 +685,9 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
   const renderChannelAllocation = () => (
     <div className="flex flex-col h-full animate-fade-in space-y-8 pb-32">
       <YearSelector />
-      <div className="flex gap-12 h-full items-start">
-        <div className="w-[38%] space-y-6">
-          <div className="flex items-center justify-between h-10 mb-2">
+      <div className="flex gap-10 h-full items-start">
+        <div className="w-96 shrink-0 space-y-6">
+          <div className="flex items-center justify-between mb-2">
             <div>
              <h3 className="text-xl font-black text-white uppercase tracking-[0.2em] text-gradient">{t("sales_channel_allocation_title")}</h3>
              <p className="text-[10px] text-gray-500 uppercase font-bold tracking-widest mt-1.5">{t("sales_channel_allocation_desc")}</p>
@@ -708,9 +708,9 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
               if (!isActive && !isSelected) return null;
 
               return (
-                <div key={p.id} onClick={() => setSelectedProductId(p.id)} className={`flex items-center justify-between p-6 rounded-3xl cursor-pointer transition-all duration-500 border-2 ${isSelected ? "border-blue-500/40 bg-blue-600/10 shadow-[0_0_30px_rgba(37,99,235,0.15)] scale-[1.02]" : "border-white/5 hover:bg-white/4"} ${!isActive ? "opacity-30 grayscale" : ""}`}>
+                <div key={p.id} onClick={() => setSelectedProductId(p.id)} className={`flex items-center justify-between p-6 rounded-3xl cursor-pointer transition-all duration-500 border-2 ${isSelected ? "border-primary/40 bg-primary/10 shadow-[0_0_30px_hsla(var(--primary-h),var(--primary-s),var(--primary-l),0.15)] scale-[1.02]" : "border-white/5 hover:bg-white/4"} ${!isActive ? "opacity-30 grayscale" : ""}`}>
                   <div className="flex items-center gap-5">
-                    <div className={`w-10 h-10 rounded-xl flex items-center justify-center transition-colors duration-500 ${isSelected ? "bg-blue-600 text-white shadow-lg shadow-blue-600/30" : "bg-white/5 text-gray-600"}`}>
+                    <div className={`w-10 h-10 rounded-xl flex items-center justify-center transition-colors duration-500 ${isSelected ? "bg-primary text-white shadow-lg shadow-primary/30" : "bg-white/5 text-gray-600"}`}>
                       <Package size={18} />
                     </div>
                     <div className="min-w-0">
@@ -730,12 +730,12 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
           </div>
         </div>
 
-        <div className="flex-1 card p-12 border-t-8 border-blue-500/50 bg-black/40 backdrop-blur-3xl h-fit min-h-[600px] shadow-2xl relative">
+        <div className="flex-1 card p-10 border-t-8 border-primary/50 bg-surface/40 backdrop-blur-3xl h-fit min-h-[600px] shadow-2xl relative">
           {selectedProduct ? (
             <div className="space-y-10 animate-fade-in-up">
-              <div className="flex items-center justify-between pb-8 border-b border-white/10 h-14">
+              <div className="flex items-center justify-between pb-6 border-b border-white/5 min-h-16">
                 <div className="flex items-center gap-5">
-                  <div className="w-14 h-14 bg-blue-600/10 rounded-3xl flex items-center justify-center border border-blue-500/20 text-blue-400 shadow-xl"><Layers size={28} /></div>
+                  <div className="w-14 h-14 bg-primary/10 rounded-3xl flex items-center justify-center border border-primary/20 text-primary shadow-xl"><Layers size={28} /></div>
                   <div>
                       <h4 className="text-xl font-black text-white uppercase tracking-tight">{selectedProduct.name}</h4>
                       <p className="text-[10px] text-gray-500 font-bold uppercase tracking-widest mt-1">{t("sales_strategic_architecture")} • {t("view_annual")} {activeYear}</p>
@@ -747,10 +747,10 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
                 <div className="space-y-3">
                   <p className="text-[10px] text-gray-500 font-black uppercase tracking-widest">{t("sales_allocation_protocol")}</p>
                   <div className="flex items-center gap-1.5 p-2 bg-white/5 rounded-3xl border border-white/10">
-                    <button onClick={() => setAllocationMode("top-down")} className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-2xl text-[11px] font-black uppercase transition-all duration-500 ${allocationMode === "top-down" ? "bg-blue-600 text-white shadow-2xl" : "text-gray-500 hover:text-gray-300"}`}>
+                    <button onClick={() => setAllocationMode("top-down")} className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-2xl text-[11px] font-black uppercase transition-all duration-500 ${allocationMode === "top-down" ? "bg-primary text-white shadow-2xl" : "text-gray-500 hover:text-gray-300"}`}>
                       <Percent size={14} /> Top-Down
                     </button>
-                    <button onClick={() => setAllocationMode("bottom-up")} className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-2xl text-[11px] font-black uppercase transition-all duration-500 ${allocationMode === "bottom-up" ? "bg-blue-600 text-white shadow-2xl" : "text-gray-500 hover:text-gray-300"}`}>
+                    <button onClick={() => setAllocationMode("bottom-up")} className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-2xl text-[11px] font-black uppercase transition-all duration-500 ${allocationMode === "bottom-up" ? "bg-primary text-white shadow-2xl" : "text-gray-500 hover:text-gray-300"}`}>
                       <Hash size={14} /> Bottom-Up
                     </button>
                   </div>
