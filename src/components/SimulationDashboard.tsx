@@ -179,7 +179,7 @@ export default function SimulationDashboard({ initialProjectId }: { initialProje
     }
 
   return (
-    <div className="min-h-screen bg-[#0a0a0b] flex flex-col">
+    <div className="flex flex-col h-screen overflow-hidden bg-background">
       {exportModalOpen && (
         <ExportModal
           state={state}
@@ -189,7 +189,7 @@ export default function SimulationDashboard({ initialProjectId }: { initialProje
       )}
 
       {/* ── Fixed Full-Width Top Header ─────────────────── */}
-      <header className="fixed top-0 left-0 right-0 h-14 z-50 border-b border-white/5 px-6 flex items-center justify-between bg-[#0a0a0b]/90 backdrop-blur-md shrink-0">
+      <header className="fixed top-0 left-0 right-0 h-14 z-50 border-b border-white/5 px-6 flex items-center justify-between bg-background/80 backdrop-blur-xl shrink-0">
         <div className="flex items-center gap-4">
           <h2 className="text-[10px] font-black uppercase tracking-[0.4em] text-gray-500">
             {state.project?.name || "AIG Platform"}{state.project?.industry && <> · <span className="text-blue-500">{state.project?.industry}</span></>}
@@ -219,10 +219,10 @@ export default function SimulationDashboard({ initialProjectId }: { initialProje
       </header>
 
       {/* ── Body (below fixed header) ───────────────────── */}
-      <div className="flex flex-1 pt-14 overflow-hidden" style={{ height: "100vh" }}>
+      <div className="flex flex-1 pt-14 overflow-hidden h-[calc(100vh-3.5rem)]">
 
       {/* ── Sidebar ────────────────────────────────────── */}
-      <aside className="w-60 shrink-0 border-r border-white/5 rtl:border-r-0 rtl:border-l flex flex-col overflow-y-auto">
+      <aside className="w-64 shrink-0 border-r border-white/5 flex flex-col h-full bg-background/30 backdrop-blur-sm">
         {/* Logo */}
         <div className="p-5 border-b border-white/5">
           <div className="flex items-center gap-3">
@@ -255,29 +255,32 @@ export default function SimulationDashboard({ initialProjectId }: { initialProje
         </div>
 
         {/* Nav */}
-        <nav className="flex-1 p-3 space-y-1 overflow-y-auto">
+        <nav className="flex-1 p-4 space-y-1.5 overflow-y-auto">
           {TABS.map((tab, idx) => {
             const showGroup = tab.groupKey && (idx === 0 || TABS[idx - 1].groupKey !== tab.groupKey);
             return (
               <React.Fragment key={tab.id}>
                 {showGroup && (
-                  <p className="text-[9px] font-black text-gray-400 uppercase tracking-[0.2em] px-3 mt-6 mb-2 flex items-center gap-2">
-                    <span className="w-1 h-1 bg-blue-500 rounded-full" />
+                  <p className="text-[9px] font-black text-white/30 uppercase tracking-[0.3em] px-3.5 mt-8 mb-2 flex items-center gap-2">
+                    <span className="w-1 h-1 bg-primary/40 rounded-full" />
                     {t(tab.groupKey!)}
                   </p>
                 )}
                 <button
                   onClick={() => setActiveTab(tab.id)}
-                  className={`w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-left transition-all duration-300 text-[10px] font-black uppercase tracking-widest group ${
+                  className={`w-full flex items-center gap-3.5 px-4 py-3 rounded-2xl text-left transition-all duration-300 text-[10px] font-black uppercase tracking-widest group relative ${
                     activeTab === tab.id
-                      ? "bg-blue-600/20 text-blue-400 border border-blue-500/30 shadow-[0_4px_20px_rgba(37,99,235,0.15)] ring-1 ring-blue-500/20"
-                      : "text-gray-500 hover:text-gray-200 hover:bg-white/[0.04] border border-transparent"
+                      ? "bg-primary/10 text-primary border border-primary/20 shadow-[0_4px_20px_hsla(var(--primary-h),var(--primary-s),var(--primary-l),0.1)]"
+                      : "text-white/40 hover:text-white/90 hover:bg-white/[0.04] border border-transparent"
                   }`}
                 >
-                  <div className={`transition-all duration-300 ${activeTab === tab.id ? "text-blue-400 scale-110" : "text-gray-600 group-hover:text-blue-500/50"}`}>
+                  <div className={`transition-all duration-300 ${activeTab === tab.id ? "text-primary scale-110" : "text-white/20 group-hover:text-primary/50"}`}>
                     {tab.icon}
                   </div>
                   <span className={activeTab === tab.id ? "translate-x-0.5 transition-transform" : ""}>{t(tab.labelKey)}</span>
+                  {activeTab === tab.id && (
+                    <div className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-4 bg-primary rounded-r-full shadow-[0_0_10px_var(--primary)]" />
+                  )}
                 </button>
               </React.Fragment>
             );
@@ -340,8 +343,8 @@ export default function SimulationDashboard({ initialProjectId }: { initialProje
       </aside>
 
       {/* ── Main Content ────────────────────────────────── */}
-      <main className="flex-1 overflow-auto flex flex-col">
-        <div id="main-viewport" className="flex-1 flex flex-col">
+      <main className="flex-1 overflow-y-auto h-full scroll-smooth bg-surface/20">
+        <div id="main-viewport" className="w-full max-w-[1840px] mx-auto px-10 py-10 min-h-full flex flex-col gap-10">
         {activeTab === "dashboard" && (
           <DashboardTab
             state={state}
