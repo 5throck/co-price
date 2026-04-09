@@ -63,9 +63,20 @@ This section defines the composition and collaboration framework of the **Agent 
 3.  **Schema & Guidelines:** For DB changes, Prisma models are finalized first, and UI anatomy/guidelines are established.
 4.  **Core Logic Execution:** Develops actual simulation algorithms and backend logic according to the design.
 5.  **Visual Implementation:** Develops business logic integration and dashboard visualization components.
-6.  **Integrity Audit:** **The P&L Engine Auditor verifies calculation accuracy, and the Security Lead ensures data integrity.** Final verification must be recorded.
+6.  **Integrity Audit:** **The P&L Engine Auditor verifies calculation accuracy, and the Security Lead ensures data integrity.** Final verification must be recorded. **If browser-based testing is required, it MUST be performed automatically without human input.**
 7.  **Git Auto-Sync (MANDATORY):** Upon Lead Agent confirmation, **all changes including source code, documentation (.md), and configuration (.json) files** MUST be synced to the Git repository via `npm run git-sync` with technical comments and agent approval markers.
 8.  **Knowledge Distillation:** Summarizes changes in `walkthrough.md` and records acquired domain knowledge into the `knowledge/` directory as a permanent asset before task closure.
+
+---
+
+## 5. Global Financial Input Rules (STRICTLY ENFORCED)
+
+To maintain financial integrity, all inputs via `NumericalInput` must adhere to these boundaries:
+- **Capital Stock (Equity Base)**: ₩0 to ₩10,000,000,000 (10B KRW). For other currencies, this limit is dynamically converted using the current exchange rate.
+- **Financial Seeds (Price, Cost, Investment)**: Must be positive values (> 0).
+- **Quantity & Time (Qty, Capacity, Days, Headcount)**: Must be **Integers** (Whole Numbers) and positive (> 0).
+- **Percentage Inputs (Commission, Tax, Channel Mix, Variable Ratio)**: Must be between 0% and 100%.
+- **Exceptions (Growth & Inflation)**: Growth rates and inflation rates are NOT strictly capped at 0-100% to allow for hyper-growth or deflation scenarios.
 
 ---
 

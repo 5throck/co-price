@@ -41,6 +41,11 @@ Next to the simulation engine implementation, the following core business logic 
 - **Channel Profitability:** Independently calculate the Contribution Margin for each channel and include channel mix optimization suggestions.
 - **Expert Audit:** After every logic change, a numerical verification process by the **P&L Engine Auditor** is mandatory.
 - **Revenue Calculation Consistency (CRITICAL):** Revenue MUST use the `getChannelSupplyPrice() × channelQty` formula as the single source of truth. Direct calculation via `getChannelMSRP() × supplyRate` is prohibited.
+- **Input Validation Rules:**
+    - **Capital Stock**: ₩0 to ₩10B (converted based on currency).
+    - **Numbers (Seeds)**: Must be `> 0` (Price, Cost, Investment, Qty).
+    - **Quantities/Days/Headcount**: Must be **Integers**.
+    - **Percentages**: 0% to 100% (Commission, Tax, Ratio). Exceptions: Growth & Inflation rates.
 
 ---
 
@@ -55,7 +60,7 @@ Next to the simulation engine implementation, the following core business logic 
     3. **Schema & Guidelines**: Finalize Prisma models and UI guidelines first.
     4. **Core Logic Execution**: Develop actual algorithms and backend logic.
     5. **Visual Implementation**: Build dashboard visualizations and interfaces.
-    6. **Integrity Audit**: **Verification of numerical accuracy and data integrity is non-negotiable.**
+    6. **Integrity Audit**: **Verification of numerical accuracy and data integrity is non-negotiable.** If browser testing is needed, it must be performed **automatically** by the agent.
     7. **Git Auto-Sync (ALL CHANGES)**: Reflect EVERY change (Code, .md, .json) in the repository via `npm run git-sync` with detailed comments. Mandatory before task closure.
     8. **Knowledge Distillation**: Summarize changes and document acquired domain knowledge for permanent experience assets.
 

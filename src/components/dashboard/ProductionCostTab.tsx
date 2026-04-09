@@ -247,6 +247,7 @@ export default function ProductionCostTab({ state, onStateChange }: Props) {
                             <NumericalInput
                               value={fb.investmentAmount ?? 0}
                               locale={locale}
+                              min={0.01}
                               onChange={val => updateProduct(p.id, { fixedBOM: p.fixedBOM.map(x => x.id === fb.id ? { ...x, investmentAmount: val } : x) })}
                               prefix={currency.symbol}
                             />
@@ -256,6 +257,8 @@ export default function ProductionCostTab({ state, onStateChange }: Props) {
                             <NumericalInput
                               value={fb.totalProductionCapacity ?? 0}
                               locale={locale}
+                              min={1}
+                              isInteger={true}
                               onChange={val => updateProduct(p.id, { fixedBOM: p.fixedBOM.map(x => x.id === fb.id ? { ...x, totalProductionCapacity: val } : x) })}
                               suffix={t("qty_unit")}
                             />
@@ -265,6 +268,8 @@ export default function ProductionCostTab({ state, onStateChange }: Props) {
                             <NumericalInput
                               value={fb.depreciationYears ?? 5}
                               locale={locale}
+                              min={1}
+                              isInteger={true}
                               onChange={val => updateProduct(p.id, { fixedBOM: p.fixedBOM.map(x => x.id === fb.id ? { ...x, depreciationYears: val } : x) })}
                               suffix="YRS"
                             />
@@ -302,6 +307,8 @@ export default function ProductionCostTab({ state, onStateChange }: Props) {
                     <NumericalInput
                       value={p.maxCapacity || 0}
                       locale={locale}
+                      min={1}
+                      isInteger={true}
                       onChange={(val) => updateProduct(p.id, { maxCapacity: val })}
                       suffix={t("qty_unit")}
                       icon={isOverCap ? <AlertTriangle size={16} className="text-red-500" /> : undefined}
@@ -353,6 +360,7 @@ export default function ProductionCostTab({ state, onStateChange }: Props) {
                               <NumericalInput
                                 value={v.unitCost}
                                 locale={locale}
+                                min={0.01}
                                 onChange={(val) => updateProduct(p.id, { variableBOM: p.variableBOM.map(x => x.id === v.id ? { ...x, unitCost: val } : x) })}
                                 prefix={currency.symbol}
                               />

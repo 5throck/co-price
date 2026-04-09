@@ -386,6 +386,8 @@ export default function ExpensesTab({ state, onStateChange }: Props) {
                            <NumericalInput
                              value={(e.variableRatio ?? 0) * 100}
                              locale={locale}
+                             min={0}
+                             max={100}
                              onChange={(val) => updateExpense(e.id, { variableRatio: val / 100 })}
                              suffix="%"
                              className="!text-xl !font-black !py-4"
@@ -402,6 +404,7 @@ export default function ExpensesTab({ state, onStateChange }: Props) {
                            <NumericalInput
                              value={e.perPersonAmount || 0}
                              locale={locale}
+                             min={0.01}
                              onChange={(val) => updateExpense(e.id, { perPersonAmount: val })}
                              prefix={currency.symbol}
                              className="!text-xl !font-black !py-4"
@@ -425,6 +428,7 @@ export default function ExpensesTab({ state, onStateChange }: Props) {
                               <NumericalInput
                                 value={displayValue}
                                 locale={locale}
+                                min={0.01}
                                 onChange={(val) => updateExpense(e.id, { amountByYear: { ...e.amountByYear, [selectedYear]: val } })}
                                 prefix={currency.symbol}
                                 className={`!text-xl !font-black !py-4 ${isManual ? "shadow-[0_0_20px_rgba(147,51,234,0.1)] border-purple-500/30" : ""}`}

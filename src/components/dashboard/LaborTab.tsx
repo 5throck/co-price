@@ -125,11 +125,11 @@ export default function LaborTab({ state, onStateChange, results }: Props) {
                 <div className="grid grid-cols-2 gap-4">
                   <div>
                     <p className={fieldLabel}><Users size={12} /> {t("labor_initial_count")}</p>
-                    <NumericalInput value={rule.initialCount} locale={locale} onChange={v => updateRule(fn, { initialCount: v })} />
+                    <NumericalInput value={rule.initialCount} locale={locale} min={0} isInteger={true} onChange={v => updateRule(fn, { initialCount: v })} />
                   </div>
                   <div>
                     <p className={fieldLabel}><Clock size={12} /> {t("labor_hiring_lag")}</p>
-                    <NumericalInput value={rule.hiringLag} locale={locale} onChange={v => updateRule(fn, { hiringLag: v })} suffix="Mo" />
+                    <NumericalInput value={rule.hiringLag} locale={locale} min={0} isInteger={true} onChange={v => updateRule(fn, { hiringLag: v })} suffix="Mo" />
                   </div>
                 </div>
 
@@ -158,6 +158,7 @@ export default function LaborTab({ state, onStateChange, results }: Props) {
                     <NumericalInput 
                       value={rule.triggerThreshold} 
                       locale={locale} 
+                      min={0.01}
                       onChange={v => updateRule(fn, { triggerThreshold: v })} 
                       prefix={rule.triggerType === 'revenue' ? currency.symbol : ""}
                       suffix={rule.triggerType === 'revenue' ? "" : "Qty"}
@@ -170,7 +171,7 @@ export default function LaborTab({ state, onStateChange, results }: Props) {
 
                 <div>
                   <p className={fieldLabel}><LayoutGrid size={12} /> {t("labor_span_control")}</p>
-                  <NumericalInput value={rule.leaderSpan} locale={locale} onChange={v => updateRule(fn, { leaderSpan: v })} suffix="HC" />
+                  <NumericalInput value={rule.leaderSpan} locale={locale} min={1} isInteger={true} onChange={v => updateRule(fn, { leaderSpan: v })} suffix="HC" />
                   <p className="text-[9px] text-gray-500 mt-2 italic font-medium">
                     {t("labor_leader_per", { val: rule.leaderSpan })}
                   </p>
@@ -235,6 +236,7 @@ export default function LaborTab({ state, onStateChange, results }: Props) {
                           <NumericalInput 
                             value={scaling.salaryMatrix[fn][h]} 
                             locale={locale} 
+                            min={0.01}
                             onChange={v => updateSalary(fn, h, v)}
                             prefix={currency.symbol}
                             className="bg-white/4 border-white/5 py-4 font-mono text-center"

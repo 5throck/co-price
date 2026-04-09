@@ -182,9 +182,10 @@ export default function SettingsTab({ state, onStateChange }: Props) {
               <NumericalInput
                 value={state.currency.exchangeRate}
                 locale={locale}
+                min={0.0001}
                 onChange={val => {
                   const oldRate = state.currency.exchangeRate;
-                  const newRate = val || 1;
+                  const newRate = val || 0.0001; // Safety fallback
                   const ratio = newRate / oldRate;
 
                   // Update currency rate and rebase seeds
@@ -243,9 +244,12 @@ export default function SettingsTab({ state, onStateChange }: Props) {
           <div className="grid grid-cols-2 gap-6">
              <div className="space-y-3">
                 <p className={field}><Calculator size={12} className="inline mr-2 text-blue-400" /> {t("settings_capital_stock")}</p>
-                <NumericalInput
-                  value={config.capitalStock || 0}
+                <NumericalInput 
+                  value={config.capitalStock} 
                   locale={locale}
+                  min={0}
+                  max={10000000000 / state.currency.exchangeRate}
+                  maxMessage={`Maximum value: ${formatCurrency(10000000000 / state.currency.exchangeRate, state.currency, locale, true)} (10B KRW)`}
                   onChange={(val) => updateConfig({ capitalStock: val })}
                   prefix={state.currency.symbol}
                 />
