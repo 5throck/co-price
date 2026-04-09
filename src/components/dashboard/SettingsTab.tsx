@@ -88,12 +88,12 @@ export default function SettingsTab({ state, onStateChange }: Props) {
                 }
               }}
             >
-              <option value="en">{t("lang_en")}</option>
-              <option value="ko">{t("lang_ko")}</option>
+              <option value="en">English</option>
+              <option value="ko">한국어 (Korean)</option>
               <option value="de">Deutsch (German)</option>
               <option value="fr">Français (French)</option>
               <option value="es">Español (Spanish)</option>
-              <option value="it">Italiano (Italian)</option>
+              <option value="it">Italiano (Italian) </option>
               <option value="zh">简体中文 (Chinese)</option>
               <option value="zhtw">繁體中文 (Taiwan)</option>
               <option value="ja">日本語 (Japanese)</option>

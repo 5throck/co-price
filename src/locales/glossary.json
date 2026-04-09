@@ -1,218 +1,578 @@
 {
   "msrp": {
     "term": "MSRP",
-    "translation": "권장소비자가격",
+    "translation": {
+      "en": "Manufacturer's Suggested Retail Price",
+      "ko": "권장소비자가격",
+      "zh": "建议零售价",
+      "zhtw": "建議零售價",
+      "ar": "سعر التجزئة المقترح للمصنع",
+      "de": "Unverbindliche Preisempfehlung",
+      "es": "Precio de Venta Sugerido",
+      "ms": "Harga Runcit Cadangan"
+    },
     "category": "sales",
     "definition": {
       "en": "Manufacturer's Suggested Retail Price. The nominal price point defined for market positioning and brand value. [Formula: Unit Manufacturing Cost × Target Multiplier]",
-      "ko": "제조사 권장 소비자가격. 시장 포지셔닝과 브랜드 가치를 고려하여 설정된 명목상의 소비자 판매 가격입니다. [공식: 단위 제조원가 × 목표 배수]"
+      "ko": "제조사 권장 소비자가격. 시장 포지셔닝과 브랜드 가치를 고려하여 설정된 명목상의 소비자 판매 가격입니다. [공식: 단위 제조원가 × 목표 배수]",
+      "zh": "制造商建议零售价。为市场定位和品牌价值所定义的名义价格点。[公式：单位制造成本 × 目标倍数]",
+      "zhtw": "製造商建議零售價。為市場定位和品牌價值所定義的名義價格點。[公式：單位製造成本 × 目標倍數]",
+      "ar": "سعر التجزئة المقترح من الشركة المصنعة. هو نقطة السعر الاسمية المحددة لتحديد الموقع في السوق وقيمة العلامة التجارية. [الصيغة: تكلفة تصنيع الوحدة × المضاعف المستهدف]",
+      "de": "Unverbindliche Preisempfehlung des Herstellers. Der für die Marktpositionierung und den Markenwert definierte Nominalpreis. [Formel: Herstellungskosten pro Einheit × Ziel-Multiplikator]",
+      "es": "Precio de venta sugerido por el fabricante. El punto de precio nominal definido para el posicionamiento en el mercado y el valor de marca. [Fórmula: Costo de fabricación unitario × Multiplicador objetivo]",
+      "ms": "Harga Runcit Cadangan Pengeluar. Titik harga nominal yang ditakrifkan untuk kedudukan pasaran dan nilai jenama. [Formula: Kos Pembuatan Unit × Pendarab Sasaran]"
     }
   },
   "supply_price": {
     "term": "Supply Price",
-    "translation": "공급가격",
+    "translation": {
+      "en": "Supply Price",
+      "ko": "공급가격",
+      "zh": "出厂价",
+      "zhtw": "出廠價",
+      "ar": "سعر التوريد",
+      "de": "Abgabepreis",
+      "es": "Precio de Suministro",
+      "ms": "Harga Bekalan"
+    },
     "category": "sales",
     "definition": {
       "en": "The net price at which products are sold to distribution channels, determining the company's gross revenue. [Formula: (Unit Cost × Multiplier × Supply Rate) ± Channel Adjustments]",
-      "ko": "유통 채널에 제품을 공급하는 실질 가격으로, 본사의 매출액을 결정하는 기준 가격입니다. [공식: (단위 원가 × 배수 × 공급률) ± 채널별 조정치]"
+      "ko": "유통 채널에 제품을 공급하는 실질 가격으로, 본사의 매출액을 결정하는 기준 가격입니다. [공식: (단위 원가 × 배수 × 공급률) ± 채널별 조정치]",
+      "zh": "产品销售给分销渠道的净价，决定了公司的总利润。[公式：(单位成本 × 倍数 × 供货率) ± 渠道调整]",
+      "zhtw": "產品銷售給分銷渠道的淨價，決定了公司的總利潤。[公式：(單位成本 × 倍數 × 供貨率) ± 渠道調整]",
+      "ar": "السعر الصافي الذي يتم بموجبه بيع المنتجات لقنوات التوزيع، مما يحدد إجمالي إيرادات الشركة. [الصيغة: (تكلفة الوحدة × المضاعف × معدل التوريد) ± تعديلات القناة]",
+      "de": "Der Nettopreis, zu dem Produkte an Vertriebskanäle verkauft werden. Bestimmt den Bruttoumsatz des Unternehmens. [Formel: (Stückkosten × Multiplikator × Abgabesatz) ± Kanalanpassungen]",
+      "es": "El precio neto al que se venden los productos a los canales de distribución, lo que determina los ingresos brutos de la empresa. [Fórmula: (Costo unitario × Multiplicador × Tasa de suministro) ± Ajustes de canal]",
+      "ms": "Harga bersih produk dijual kepada saluran pengedaran, yang menentukan jumlah hasil syarikat. [Formula: (Kos Unit × Pendarab × Kadar Bekalan) ± Pelarasan Saluran]"
     }
   },
   "supply_rate": {
     "term": "Supply Rate",
-    "translation": "본사 공급률",
+    "translation": {
+      "en": "Supply Rate",
+      "ko": "본사 공급률",
+      "zh": "供货率",
+      "zhtw": "供貨率",
+      "ar": "معدل التوريد",
+      "de": "Abgabesatz",
+      "es": "Tasa de Suministro",
+      "ms": "Kadar Bekalan"
+    },
     "category": "sales",
     "definition": {
       "en": "The percentage of MSRP retained by the manufacturer. High rates indicate strong brand power or direct-to-consumer advantage. [Formula: Supply Price / MSRP]",
-      "ko": "MSRP 대비 본사가 확보하는 가격의 비중입니다. 공급률이 높을수록 브랜드 파워나 D2C 경쟁력이 높음을 의미합니다. [공식: 공급가격 / MSRP]"
+      "ko": "MSRP 대비 본사가 확보하는 가격의 비중입니다. 공급률이 높을수록 브랜드 파워나 D2C 경쟁력이 높음을 의미합니다. [공식: 공급가격 / MSRP]",
+      "zh": "制造商保留的 MSRP 百分比。高费率表示强大的品牌力量或直接面对消费者的优势。[公式：出厂价 / 建议零售价]",
+      "zhtw": "製造商保留的 MSRP 百分比。高費率表示強大的品牌力量或直接面對消費者的優勢。[公式：出廠價 / 建議零售價]",
+      "ar": "نسبة سعر التجزئة المقترح (MSRP) التي تحتفظ بها الشركة المصنعة. تشير المعدلات العالية إلى قوة العلامة التجارية أو ميزة التعامل المباشر مع المستهلك. [الصيغة: سعر التوريد / MSRP]",
+      "de": "Der Prozentsatz der UVP, der beim Hersteller verbleibt. Hohe Sätze deuten auf eine starke Markenmacht oder Vorteile im Direktvertrieb hin. [Formel: Abgabepreis / UVP]",
+      "es": "El porcentaje del MSRP retenido por el fabricante. Las tasas altas indican un fuerte poder de marca o una ventaja de venta directa al consumidor. [Fórmula: Precio de suministro / MSRP]",
+      "ms": "Peratusan MSRP yang dikekalkan oleh pengeluar. Kadar yang tinggi menunjukkan kuasa jenama yang kuat atau kelebihan terus-kepada-pengguna. [Formula: Harga Bekalan / MSRP]"
     }
   },
   "channel_mix": {
     "term": "Channel Mix",
-    "translation": "채널 믹스",
+    "translation": {
+      "en": "Channel Mix",
+      "ko": "채널 믹스",
+      "zh": "渠道结构",
+      "zhtw": "渠道結構",
+      "ar": "مزيج القنوات",
+      "de": "Kanal-Mix",
+      "es": "Miz de Canales",
+      "ms": "Campuran Saluran"
+    },
     "category": "sales",
     "definition": {
       "en": "The strategic distribution proportion across different sales channels. Optimizing this balance maximizes overall profitability.",
-      "ko": "각 유통 채널별 판매량 비중입니다. 수익성이 높은 채널의 비중을 높이는 것이 전체 이익 최적화의 핵심입니다."
+      "ko": "각 유통 채널별 판매량 비중입니다. 수익성이 높은 채널의 비중을 높이는 것이 전체 이익 최적화의 핵심입니다.",
+      "zh": "不同销售渠道的战略分配比例。优化这一平衡可实现整体利润最大化。",
+      "zhtw": "不同銷售渠道的戰略分配比例。優化這一平衡可實現整體利潤最大化。",
+      "ar": "نسبة التوزيع الاستراتيجي عبر قنوات البيع المختلفة. يؤدي تحسين هذا التوازن إلى تعظيم الربحية الإجمالية.",
+      "de": "Der strategische Verteilungsanteil über verschiedene Vertriebskanäle hinweg. Die Optimierung dieses Gleichgewichts maximiert die Gesamtrentabilität.",
+      "es": "La proporción de distribución estratégica entre los diferentes canales de venta. Optimizar este equilibrio maximiza la rentabilidad general.",
+      "ms": "Bahagian pengedaran strategik merentas saluran jualan yang berbeza. Mengoptimumkan keseimbangan ini memaksimumkan keuntungan keseluruhan."
     }
   },
   "asp": {
     "term": "ASP",
-    "translation": "평균판매단가",
+    "translation": {
+      "en": "Average Selling Price",
+      "ko": "평균판매단가",
+      "zh": "平均销售价格",
+      "zhtw": "平均銷售價格",
+      "ar": "متوسط سعر البيع",
+      "de": "Durchschnittlicher Verkaufspreis",
+      "es": "Precio Promedio de Venta",
+      "ms": "Harga Jualan Purata"
+    },
     "category": "sales",
     "definition": {
       "en": "Average Selling Price. The weighted average price of all units sold across all channels and periods. [Formula: Total Revenue / Total Quantity]",
-      "ko": "모든 채널과 기간 동안 판매된 제품의 가중 평균 가격입니다. [공식: 총 매출액 / 총 판매 수량]"
+      "ko": "모든 채널과 기간 동안 판매된 제품의 가중 평균 가격입니다. [공식: 총 매출액 / 총 판매 수량]",
+      "zh": "平均销售价格。在所有渠道和时期销售的所有单位的加权平均价格。[公式：总收入 / 总数量]",
+      "zhtw": "平均銷售價格。在所有渠道和時期銷售的所有單位的加權平均價格。[公式：總收入 / 總數量]",
+      "ar": "متوسط سعر البيع هو المرجح لجميع الوحدات المباعة عبر جميع القنوات والفترات. [الصيغة: إجمالي الإيرادات / إجمالي الكمية]",
+      "de": "Durchschnittlicher Verkaufspreis. Der gewichtete Durchschnittspreis aller über alle Kanäle und Zeiträume verkauften Einheiten. [Formel: Gesamtumsatz / Gesamtmenge]",
+      "es": "Precio promedio de venta. El precio promedio ponderado de todas las unidades vendidas en todos los canales y períodos. [Fórmula: Ingresos totales / Cantidad total]",
+      "ms": "Harga Jualan Purata. Harga purata wajaran bagi semua unit yang dijual merentas semua saluran dan tempoh. [Formula: Jumlah Hasil / Jumlah Kuantiti]"
     }
   },
   "roas": {
     "term": "ROAS",
-    "translation": "광고비 대비 매출액",
+    "translation": {
+      "en": "Return on Ad Spend",
+      "ko": "광고비 대비 매출액",
+      "zh": "广告支出回报率",
+      "zhtw": "廣告支出回報率",
+      "ar": "العائد على الإنفاق الإعلاني",
+      "de": "Anzeigenrentabilität",
+      "es": "Retorno de la Inversión Publicitaria",
+      "ms": "Pulangan atas Perbelanjaan Iklan"
+    },
     "category": "sales",
     "definition": {
       "en": "Return on Ad Spend. Measures the effectiveness of marketing investments in generating revenue. [Formula: Revenue / Advertising Spend]",
-      "ko": "광고 효율성 지표로, 투입된 마케팅 예산 대비 발생한 매출의 비율을 나타냅니다. [공식: 매출액 / 광고비]"
+      "ko": "광고 효율성 지표로, 투입된 마케팅 예산 대비 발생한 매출의 비율을 나타냅니다. [공식: 매출액 / 광고비]",
+      "zh": "广告支出回报率。衡量营销投资在产生收入方面的有效性。[公式：收入 / 广告支出]",
+      "zhtw": "廣告支出回報率。衡量營銷投資在產生收入方面的有效性。[公式：收入 / 廣告支出]",
+      "ar": "العائد على الإنفاق الإعلاني. يقيس مدى فعالية الاستثمارات التسويقية في توليد الإيرادات. [الصيغة: الإيرادات / الإنفاق الإعلاني]",
+      "de": "Investitionsrentabilität für Anzeigen. Misst die Effektivität von Marketinginvestitionen bei der Erzielung von Umsätzen. [Formel: Umsatz / Werbeausgaben]",
+      "es": "Retorno de la inversión publicitaria. Mide la eficacia de las inversiones en marketing para generar ingresos. [Fórmula: Ingresos / Gasto en publicidad]",
+      "ms": "Pulangan atas Perbelanjaan Iklan. Mengukur keberkesanan pelaburan pemasaran dalam menjana hasil. [Formula: Hasil / Perbelanjaan Pengiklanan]"
     }
   },
   "bom": {
     "term": "BOM",
-    "translation": "원자재 명세서",
+    "translation": {
+      "en": "Bill of Materials",
+      "ko": "원자재 명세서",
+      "zh": "物料清单",
+      "zhtw": "物料清單",
+      "ar": "قائمة المواد",
+      "de": "Stückliste",
+      "es": "Lista de Materiales",
+      "ms": "Bil Bahan"
+    },
     "category": "production",
     "definition": {
       "en": "Bill of Materials. A comprehensive list of all raw materials, components, and their respective costs required for one unit. [Standardized by Unit Cost + Inflation]",
-      "ko": "부품 및 원자재 명세서. 제품 한 단위를 생산하는 데 필요한 모든 원부자재 목록과 단가를 정의합니다. [단위 원가 + 물가상승률 기반]"
+      "ko": "부품 및 원자재 명세서. 제품 한 단위를 생산하는 데 필요한 모든 원부자재 목록과 단가를 정의합니다. [단위 원가 + 물가상승률 기반]",
+      "zh": "物料清单。生产一个单位所需的所有原材料、组件及其相应成本的完整列表。[按单位成本 + 通货膨胀标准化]",
+      "zhtw": "物料清單。生產一個單位所需的所有原材料、組件及其相應成本的完整列表。[按單位成本 + 通貨膨脹標準化]",
+      "ar": "قائمة المواد. قائمة شاملة بجميع المواد الخام والمكونات وتكاليفها المطلوبة لوحدة واحدة. [موحد حسب تكلفة الوحدة + التضخم]",
+      "de": "Stückliste. Eine umfassende Liste aller Rohstoffe, Komponenten und ihrer jeweiligen Kosten, die für eine Einheit benötigt werden. [Standardisiert nach Stückkosten + Inflation]",
+      "es": "Lista de materiales. Una lista completa de todas las materias primas, componentes y sus respectivos costos requeridos para una unidad. [Estandarizado por Costo Unitario + Inflación]",
+      "ms": "Bil Bahan. Senarai komprehensif bagi semua bahan mentah, komponen, dan kos masing-masing yang diperlukan untuk satu unit. [Piawaian mengikut Kos Unit + Inflasi]"
     }
   },
   "cogs": {
     "term": "COGS",
-    "translation": "매출원가",
+    "translation": {
+      "en": "Cost of Goods Sold",
+      "ko": "매출원가",
+      "zh": "销货成本",
+      "zhtw": "銷貨成本",
+      "ar": "تكلفة البضاعة المباعة",
+      "de": "Umsatzkosten",
+      "es": "Costo de Ventas",
+      "ms": "Kos Barang Dijual"
+    },
     "category": "production",
     "definition": {
       "en": "Cost of Goods Sold. Total direct cost involved in manufacturing the products sold. [Formula: Direct Material + Mfg Labor + Mfg Overhead]",
-      "ko": "매출원가. 제품 생산 및 서비스 제공에 직접적으로 소요된 모든 비용의 합계입니다. [공식: 직접 재료비 + 제조 노무비 + 제조 간접비]"
+      "ko": "매출원가. 제품 생산 및 서비스 제공에 직접적으로 소요된 모든 비용의 합계입니다. [공식: 직접 재료비 + 제조 노무비 + 제조 간접비]",
+      "zh": "销货成本。制造销售产品所涉及的总直接成本。[公式：直接材料 + 制造人工 + 制造费用]",
+      "zhtw": "銷貨成本。製造銷售產品所涉及總直接成本。[公式：直接材料 + 製造人工 + 製造費用]",
+      "ar": "تكلفة البضاعة المباعة. إجمالي التكلفة المباشرة لتصنيع المنتجات المباعة. [الصيغة: المواد المباشرة + عمالة التصنيع + مصاريف التصنيع غير المباشرة]",
+      "de": "Umsatzkosten. Die gesamten direkten Kosten, die bei der Herstellung der verkauften Produkte anfallen. [Formel: Fertigungsmaterial + Fertigungslohne + Fertigungsgemeinkosten]",
+      "es": "Costo de los bienes vendidos. Costo directo total que implica la fabricación de los productos vendidos. [Fórmula: Materiales directos + Mano de obra de fabricación + Gastos generales de fabricación]",
+      "ms": "Kos Barang Dijual. Jumlah kos langsung yang terlibat dalam pembuatan produk yang dijual. [Formula: Bahan Langsung + Buruh Pembuatan + Overhed Pembuatan]"
     }
   },
   "unit_mfg_cost": {
     "term": "Unit Mfg Cost",
-    "translation": "단위 제조원가",
+    "translation": {
+      "en": "Unit Manufacturing Cost",
+      "ko": "단위 제조원가",
+      "zh": "单位制造成本",
+      "zhtw": "單位製造成本",
+      "ar": "تكلفة تصنيع الوحدة",
+      "de": "Herstellungskosten pro Einheit",
+      "es": "Costo de Fabricación Unitario",
+      "ms": "Kos Pembuatan Unit"
+    },
     "category": "production",
     "definition": {
       "en": "The total manufacturing cost per unit, including both variable materials and allocated fixed costs. [Formula: (Total Variable BOM + Total Allocated Fixed Costs) / Production Volume]",
-      "ko": "제품 한 단위당 발생하는 총 제조 원가입니다. 변동비와 배부된 고정비를 모두 포함합니다. [공식: (총 변동비 + 배부된 총 고정비) / 생산 수량]"
+      "ko": "제품 한 단위당 발생하는 총 제조 원가입니다. 변동비와 배부된 고정비를 모두 포함합니다. [공식: (총 변동비 + 배부된 총 고정비) / 생산 수량]",
+      "zh": "单位总制造成本，包括变动材料和分配的固定成本。[公式：(总变动 BOM + 总分配固定成本) / 产量]",
+      "zhtw": "單位總製造成本，包括變動材料和分配的固定成本。[公式：(總變動 BOM + 總分配固定成本) / 產量]",
+      "ar": "إجمالي تكلفة التصنيع لكل وحدة، بما في ذلك المواد المتغيرة والتكاليف الثابتة المخصصة. [الصيغة: (إجمالي قائمة المواد المتغيرة + إجمالي التكاليف الثابتة المخصصة) / حجم الإنتاج]",
+      "de": "Die gesamten Herstellungskosten pro Einheit, einschließlich variabler Materialien und zugewiesener Fixkosten. [Formel: (Summe variable Stückliste + zugewiesene Fixkosten gesamt) / Produktionsmenge]",
+      "es": "El costo total de fabricación por unidad, que incluye tanto los materiales variables como los costos fijos asignados. [Fórmula: (BOM variable total + Costos fijos asignados totales) / Volumen de producción]",
+      "ms": "Jumlah kos pembuatan bagi setiap unit, termasuk bahan berubah dan kos tetap yang diperuntukkan. [Formula: (Jumlah BOM Berubah + Jumlah Kos Tetap Diperuntukkan) / Isipadu Pengeluaran]"
     }
   },
   "mfg_labor": {
     "term": "Mfg Labor",
-    "translation": "제조 노무비",
+    "translation": {
+      "en": "Mfg Labor Cost",
+      "ko": "제조 노무비",
+      "zh": "制造人工成本",
+      "zhtw": "製造人工成本",
+      "ar": "تكلفة عمالة التصنيع",
+      "de": "Fertigungslohnkosten",
+      "es": "Costo de Mano de Obra de Fab.",
+      "ms": "Kos Buruh Pembuatan"
+    },
     "category": "production",
     "definition": {
       "en": "Labor costs directly attributed to the production process. [Formula: Mfg Headcount × (Salary + Benefits + Severance)]",
-      "ko": "제품 생산 공정에 직접적으로 참여하는 인력의 인건비 및 관련 제반 비용입니다. [공식: 생산 인원 × (연봉 + 복리후생 + 퇴직급여)]"
+      "ko": "제품 생산 공정에 직접적으로 참여하는 인력의 인건비 및 관련 제반 비용입니다. [공식: 생산 인원 × (연봉 + 복리후생 + 퇴직급여)]",
+      "zh": "直接归属于生产过程的人工成本。[公式：制造人数 × (薪资 + 福利 + 遣散费)]",
+      "zhtw": "直接歸屬於生產過程的人工成本。[公式：製造人數 × (薪資 + 福利 + 遣散費)]",
+      "ar": "تكاليف العمالة المرتبطة مباشرة بعملية الإنتاج. [الصيغة: عدد موظفي التصنيع × (الراتب + المزايا + مكافأة نهاية الخدمة)]",
+      "de": "Personalkosten, die direkt dem Produktionsprozess zugeordnet werden können. [Formel: Fertigungspersonal × (Gehalt + Sozialleistungen + Abfindungen)]",
+      "es": "Costos laborales directamente atribuidos al proceso de producción. [Fórmula: Plantilla de fabricación × (Salario + Beneficios + Indemnización)]",
+      "ms": "Kos buruh yang dikaitkan secara langsung dengan proses pengeluaran. [Formula: Bilangan Pekerja Pembuatan × (Gaji + Manfaat + Pampasan)]"
     }
   },
   "capex": {
     "term": "CAPEX",
-    "translation": "자본적 지출",
+    "translation": {
+      "en": "Capital Expenditure",
+      "ko": "자본적 지출",
+      "zh": "资本支出",
+      "zhtw": "資本支出",
+      "ar": "النفقات الرأسمالية",
+      "de": "Investitionsausgaben",
+      "es": "Gastos de Capital",
+      "ms": "Perbelanjaan Modal"
+    },
     "category": "production",
     "definition": {
       "en": "Capital Expenditure. Funds used to acquire, upgrade, and maintain physical assets such as equipment and facilities. [Subject to Depreciation]",
-      "ko": "자본적 지출. 설비, 금형, 건물 등 기업의 고정 자산 취득 및 업그레이드를 위한 투자 비용입니다. [감가상각 대상임]"
+      "ko": "자본적 지출. 설비, 금형, 건물 등 기업의 고정 자산 취득 및 업그레이드를 위한 투자 비용입니다. [감가상각 대상임]",
+      "zh": "资本支出。用于获取、升级和维护物理资产（如设备和设施）的资金。[受折旧影响]",
+      "zhtw": "資本支出。用於獲取、升級和維護物理資產（如設備和設施）的資金。[受折舊影響]",
+      "ar": "النفقات الرأسمالية (CAPEX). الأموال المستخدمة لشراء وترقية وصيانة الأصول المادية مثل المعدات والمرافق. [تخضع للإهلاك]",
+      "de": "Investitionsausgaben. Mittel, die für den Erwerb, die Modernisierung und die Instandhaltung von Sachanlagen wie Ausrüstung und Gebäuden verwendet werden. [Unterliegt der Abschreibung]",
+      "es": "Gastos de capital. Fondos utilizados para adquirir, actualizar y mantener activos físicos como equipos e instalaciones. [Sujeto a depreciación]",
+      "ms": "Perbelanjaan Modal. Dana yang digunakan untuk memperoleh, menaik taraf, dan menyenggara aset fizikal seperti peralatan dan kemudahan. [Tertakluk kepada Susut Nilai]"
     }
   },
   "depreciation": {
     "term": "Depreciation",
-    "translation": "감가상각비",
+    "translation": {
+      "en": "Depreciation",
+      "ko": "감가상각비",
+      "zh": "折旧",
+      "zhtw": "折舊",
+      "ar": "الإهلاك",
+      "de": "Abschreibung",
+      "es": "Depreciación",
+      "ms": "Susut Nilai"
+    },
     "category": "production",
     "definition": {
       "en": "The systematic allocation of the cost of a fixed asset over its useful life. [Formula: Investment Amount / Useful Life (Years)]",
-      "ko": "고정 자산의 가치 감소분을 경제적 수명 주기 동안 비용으로 나누어 배부하는 것입니다. [공식: 투자 금액 / 내용 연수(년)]"
+      "ko": "고정 자산의 가치 감소분을 경제적 수명 주기 동안 비용으로 나누어 배부하는 것입니다. [공식: 투자 금액 / 내용 연수(년)]",
+      "zh": "在固定资产的使用寿命内系统地分配其成本。[公式：投资金额 / 使用寿命（年）]",
+      "zhtw": "在固定資產的使用壽命內系統地分配其成本。[公式：投資金額 / 使用壽命（年）]",
+      "ar": "التوزيع المنتظم لتكلفة الأصل الثابت على مدى عمره الإنتاجي. [الصيغة: مبلغ الاستثمار / العمر الإنتاجي (بالسنوات)]",
+      "de": "Die systematische Verteilung der Kosten eines Anlagegutes über seine Nutzungsdauer. [Formel: Investitionsbetrag / Nutzungsdauer (Jahre)]",
+      "es": "La asignación sistemática del costo de un activo fijo a lo largo de su vida útil. [Fórmula: Monto de inversión / Vida útil (años)]",
+      "ms": "Peruntukan sistematik bagi kos aset tetap sepanjang hayat bergunanya. [Formula: Jumlah Pelaburan / Hayat Berguna (Tahun)]"
     }
   },
   "cm": {
     "term": "CM",
-    "translation": "공헌이익",
+    "translation": {
+      "en": "Contribution Margin",
+      "ko": "공헌이익",
+      "zh": "边际贡献",
+      "zhtw": "邊際貢獻",
+      "ar": "هامش المساهمة",
+      "de": "Deckungsbeitrag",
+      "es": "Margen de Contribución",
+      "ms": "Margin Caruman"
+    },
     "category": "finance",
     "definition": {
       "en": "Contribution Margin. The profit remains after subtracting the variable cost from sales revenue. Essential for covering fixed costs. [Formula: Revenue - Total Variable Cost]",
-      "ko": "매출액에서 변동비를 차감한 이익으로, 고정비를 회수하고 영업이익을 창출하는 원천이 됩니다. [공식: 매출액 - 변동비 합계]"
+      "ko": "매출액에서 변동비를 차감한 이익으로, 고정비를 회수하고 영업이익을 창출하는 원천이 됩니다. [공식: 매출액 - 변동비 합계]",
+      "zh": "边际贡献。销售收入减去变动成本后的剩余利润。对于覆盖固定成本至关重要。[公式：收入 - 总变动成本]",
+      "zhtw": "邊際貢獻。銷售收入減去變動成本後的剩餘利潤。對於覆蓋固定成本至關重要。[公式：收入 - 總變動成本]",
+      "ar": "هامش المساهمة. الربح المتبقي بعد طرح التكلفة المتغيرة من إيرادات المبيعات. ضروري لتغطية التكاليف الثابتة. [الصيغة: الإيرادات - إجمالي التكاليف المتغيرة]",
+      "de": "Deckungsbeitrag. Der Gewinn, der nach Abzug der variablen Kosten vom Umsatzerlös verbleibt. Wesentlich zur Deckung der Fixkosten. [Formel: Umsatz - variable Kosten gesamt]",
+      "es": "Margen de contribución. El beneficio que queda después de restar el costo variable de los ingresos por ventas. Esencial para cubrir los costos fijos. [Fórmula: Ingresos - Costo variable total]",
+      "ms": "Margin Caruman. Keuntungan yang berbaki selepas menolak kos berubah daripada hasil jualan. Penting untuk menampung kos tetap. [Formula: Hasil - Jumlah Kos Berubah]"
     }
   },
   "gross_margin": {
     "term": "Gross Margin",
-    "translation": "매출총이익",
+    "translation": {
+      "en": "Gross Margin",
+      "ko": "매출총이익",
+      "zh": "毛利",
+      "zhtw": "毛利",
+      "ar": "هامش الربح الإجمالي",
+      "de": "Bruttomarge",
+      "es": "Margen Bruto",
+      "ms": "Margin Kasar"
+    },
     "category": "finance",
     "definition": {
       "en": "Profit earned after subtracting manufacturing costs (COGS) from revenue. [Formula: Revenue - COGS]",
-      "ko": "매출액에서 제조 원가(매출원가)를 차감한 기본적인 사업의 이익입니다. [공식: 매출액 - 매출원가]"
+      "ko": "매출액에서 제조 원가(매출원가)를 차감한 기본적인 사업의 이익입니다. [공식: 매출액 - 매출원가]",
+      "zh": "收入减去制造成本（销货成本）后获得的利润。[公式：收入 - 销货成本]",
+      "zhtw": "收入減去製造成本（銷貨成本）後獲得的利潤。[公式：收入 - 銷貨成本]",
+      "ar": "مصطلح الربح المكتسب بعد طرح تكاليف التصنيع (COGS) من الإيرادات. [الصيغة: الإيرادات - COGS]",
+      "de": "Gewinn nach Abzug der Herstellungskosten (COGS) vom Umsatz. [Formel: Umsatz - COGS]",
+      "es": "Beneficio obtenido después de restar los costos de fabricación (COGS) de los ingresos. [Fórmula: Ingresos - COGS]",
+      "ms": "Keuntungan yang diperoleh selepas menolak kos pembuatan (COGS) daripada hasil. [Formula: Hasil - COGS]"
     }
   },
   "op": {
     "term": "Operating Profit",
-    "translation": "영업이익",
+    "translation": {
+      "en": "Operating Profit",
+      "ko": "영업이익",
+      "zh": "营业利润",
+      "zhtw": "營業利潤",
+      "ar": "الربح التشغيلي",
+      "de": "Operatives Ergebnis",
+      "es": "Utilidad Operativa",
+      "ms": "Untung Operasi"
+    },
     "category": "finance",
     "definition": {
       "en": "Profit derived from core operations after subtracting both COGS and SG&A expenses. [Formula: Gross Margin - SG&A Expenses]",
-      "ko": "사업의 핵심 영업 활동을 통해 창출된 이익으로, 판관비까지 모두 차감한 후의 결과입니다. [공식: 매출총이익 - 판매관리비]"
+      "ko": "사업의 핵심 영업 활동을 통해 창출된 이익으로, 판관비까지 모두 차감한 후의 결과입니다. [공식: 매출총이익 - 판매관리비]",
+      "zh": "从核心业务中减去销货成本和管理费用后获得的利润。[公式：毛利 - 管理费用]",
+      "zhtw": "從核心業務中減去銷貨成本和管理費用後獲得的利潤。[公式：毛利 - 管理費用]",
+      "ar": "الربح المشتق من العمليات الأساسية بعد طرح كل من تكلفة المبيعات ومصاريف البيع والإدارة والعمومية. [الصيغة: هامش الربح الإجمالي - مصاريف SG&A]",
+      "de": "Gewinn aus dem eigentlichen Kerngeschäft nach Abzug von COGS und Vertriebs-/Verwaltungskosten. [Formel: Bruttoergebnis - SG&A-Aufwendungen]",
+      "es": "Beneficio derivado de las operaciones principales después de restar tanto los COGS como los gastos de SG&A. [Fórmula: Margen bruto - Gastos de SG&A]",
+      "ms": "Keuntungan yang diperoleh daripada operasi teras selepas menolak kedua-dua kos COGS dan belanja SG&A. [Formula: Margin Kasar - Belanja SG&A]"
     }
   },
   "ebitda": {
     "term": "EBITDA",
-    "translation": "EBITDA",
+    "translation": {
+      "en": "EBITDA",
+      "ko": "EBITDA",
+      "zh": "税息折旧及摊销前利润",
+      "zhtw": "稅息折舊及攤銷前利潤",
+      "ar": "EBITDA",
+      "de": "EBITDA",
+      "es": "EBITDA",
+      "ms": "EBITDA"
+    },
     "category": "finance",
     "definition": {
       "en": "Earnings Before Interest, Taxes, Depreciation, and Amortization. A key proxy for operational cash generation. [Formula: Operating Profit + Depreciation]",
-      "ko": "이자, 세금, 감가상각비를 차감하기 전 이익으로, 기업의 현금 창출 능력을 보여주는 핵심 지표입니다. [공식: 영업이익 + 감가상각비]"
+      "ko": "이자, 세금, 감가상각비를 차감하기 전 이익으로, 기업의 현금 창출 능력을 보여주는 핵심 지표입니다. [공식: 영업이익 + 감가상각비]",
+      "zh": "息税折旧摊销前利润。衡量运营现金产生能力的一个关键代理指标。[公式：营业利润 + 折旧]",
+      "zhtw": "息稅折舊攤銷前利潤。衡量運營現金產生能力的一個關鍵代理指標。[公式：營業利潤 + 折舊]",
+      "ar": "الأرباح قبل الفوائد والضرائب والإهلاك والاستهلاك (EBITDA). هو مقياس رئيسي لتوليد النقد التشغيلي. [الصيغة: الربح التشغيلي + الإهلاك]",
+      "de": "Ergebnis vor Zinsen, Steuern und Abschreibungen auf Sachanlagen und immaterielle Vermögensgegenstände. Eine wichtige Kennzahl für die Cashflow-Generierung im Betrieb. [Formel: Operatives Ergebnis + Abschreibungen]",
+      "es": "Ganancias antes de intereses, impuestos, depreciación y amortización. Un indicador clave de la generación de efectivo operativa. [Fórmula: Utilidad operativa + Depreciación]",
+      "ms": "Pendapatan Sebelum Faedah, Cukai, Susut Nilai, dan Pelunasan. Petunjuk utama bagi penjanaan tunai operasi. [Formula: Untung Operasi + Susut Nilai]"
     }
   },
   "bep": {
     "term": "BEP",
-    "translation": "손익분기점",
+    "translation": {
+      "en": "Break-Even Point",
+      "ko": "손익분기점",
+      "zh": "盈亏平衡点",
+      "zhtw": "盈虧平衡點",
+      "ar": "نقطة التعادل",
+      "de": "Break-Even-Point",
+      "es": "Punto de Equilibrio",
+      "ms": "Titik Pulang Modal"
+    },
     "category": "finance",
     "definition": {
       "en": "Break-Even Point. The sales volume required to result in zero profit or loss. [Formula: Total Fixed Cost / (Unit Supply Price - Unit Variable Cost)]",
-      "ko": "총 수익과 총 비용이 일치하여 이익도 손실도 발생하지 않는 상태의 판매 수량입니다. [공식: 총 고정비 / (단위당 공급가 - 단위당 변동비)]"
+      "ko": "총 수익과 총 비용이 일치하여 이익도 손실도 발생하지 않는 상태의 판매 수량입니다. [공식: 총 고정비 / (단위당 공급가 - 단위당 변동비)]",
+      "zh": "盈亏平衡点。实现零利润或零亏损所需的销售量。[公式：总固定成本 / (单位出厂价 - 单位变动成本)]",
+      "zhtw": "盈虧平衡點。實現零利潤或零虧損所需的銷售量。[公式：總固定成本 / (單位出廠價 - 單位變動成本)]",
+      "ar": "نقطة التعادل. حجم المبيعات المطلوب للوصول إلى صفر ربح أو خسارة. [الصيغة: إجمالي التكلفة الثابتة / (سعر توريد الوحدة - تكلفة الوحدة المتغيرة)]",
+      "de": "Gewinnschwelle. Das Absatzvolumen, das erforderlich ist, um ein Ergebnis von null (weder Gewinn noch Verlust) zu erzielen. [Formel: Fixkosten gesamt / (Abgabepreis pro Einheit - variable Stückkosten)]",
+      "es": "Punto de equilibrio. El volumen de ventas requerido para que el resultado sea cero beneficios o pérdidas. [Fórmula: Costo fijo total / (Precio de suministro unitario - Costo variable unitario)]",
+      "ms": "Titik Pulang Modal. Isipadu jualan yang diperlukan untuk menghasilkan keuntungan atau kerugian sifar. [Formula: Jumlah Kos Tetap / (Harga Bekalan Unit - Kos Berubah Unit)]"
     }
   },
   "mos": {
     "term": "Margin of Safety",
-    "translation": "안전한계",
+    "translation": {
+      "en": "Margin of Safety",
+      "ko": "안전한계",
+      "zh": "安全边际",
+      "zhtw": "安全邊際",
+      "ar": "هامش الأمان",
+      "de": "Sicherheitsmarge",
+      "es": "Margen de Seguridad",
+      "ms": "Margin Keselamatan"
+    },
     "category": "finance",
     "definition": {
       "en": "The percentage by which current sales exceed the break-even point. [Formula: (Current Qty - BEP Qty) / Current Qty]",
-      "ko": "현재 판매량이 손익분기점보다 얼마나 높은지를 나타내며, 사업의 안정성을 측정합니다. [공식: (현재 수량 - BEP 수량) / 현재 수량]"
+      "ko": "현재 판매량이 손익분기점보다 얼마나 높은지를 나타내며, 사업의 안정성을 측정합니다. [공식: (현재 수량 - BEP 수량) / 현재 수량]",
+      "zh": "当前销售额超过盈亏平衡点的百分比。[公式：(当前数量 - 盈亏平衡点数量) / 当前数量]",
+      "zhtw": "當前銷售額超過盈虧平衡點的百分比。[公式：(當前數量 - 盈虧平衡點數量) / 當前數量]",
+      "ar": "النسبة المئوية التي تتجاوز بها المبيعات الحالية نقطة التعادل. [الصيغة: (الكمية الحالية - كمية نقطة التعادل) / الكمية الحالية]",
+      "de": "Der Prozentsatz, um den der aktuelle Absatz den Break-Even-Point übersteigt. [Formel: (Aktuelle Menge - BEP-Menge) / Aktuelle Menge]",
+      "es": "El porcentaje en el que las ventas actuales superan el punto de equilibrio. [Fórmula: (Cantidad actual - Cantidad de BEP) / Cantidad actual]",
+      "ms": "Peratusan di mana jualan semasa melebihi titik pulang modal. [Formula: (Kuantiti Semasa - Kuantiti BEP) / Kuantiti Semasa]"
     }
   },
   "working_capital": {
     "term": "Working Capital",
-    "translation": "순운전자본",
+    "translation": {
+      "en": "Working Capital",
+      "ko": "순운전자본",
+      "zh": "营运资本",
+      "zhtw": "營運資本",
+      "ar": "رأس المال العامل",
+      "de": "Nettoworkingcapital",
+      "es": "Capital de Trabajo",
+      "ms": "Modal Kerja"
+    },
     "category": "finance",
     "definition": {
       "en": "The net amount of resources needed to fund day-to-day operations. [Formula: AR + Inventory - AP]",
-      "ko": "일상적인 기업 운영에 필요한 여유 자본입니다. [공식: 매출채권 + 재고자산 - 매입채무]"
+      "ko": "일상적인 기업 운영에 필요한 여유 자본입니다. [공식: 매출채권 + 재고자산 - 매입채무]",
+      "zh": "日常运营所需的净资源额度。[公式：应收账款 + 存货 - 应付账款]",
+      "zhtw": "日常運營所需的淨資源額度。[公式：應收帳款 + 存貨 - 應付帳款]",
+      "ar": "المبلغ الصافي للموارد اللازمة لتمويل العمليات اليومية. [الصيغة: المدينون + المخزون - الدائنون]",
+      "de": "Der Nettobetrag der Ressourcen, die zur Finanzierung des Tagesgeschäfts benötigt werden. [Formel: Forderungen + Vorräte - Verbindlichkeiten]",
+      "es": "La cantidad neta de recursos necesarios para financiar las operaciones diarias. [Fórmula: AR + Inventario - AP]",
+      "ms": "Jumlah bersih sumber yang diperlukan untuk membiayai operasi harian. [Formula: AR + Inventori - AP]"
     }
   },
   "net_income": {
     "term": "Net Income",
-    "translation": "당기순이익",
+    "translation": {
+      "en": "Net Income",
+      "ko": "당기순이익",
+      "zh": "净利润",
+      "zhtw": "淨利潤",
+      "ar": "صافي الدخل",
+      "de": "Jahresüberschuss",
+      "es": "Utilidad Neta",
+      "ms": "Pendapatan Bersih"
+    },
     "category": "finance",
     "definition": {
       "en": "The final profit remaining after all expenses, including taxes, have been paid. [Formula: Operating Profit - Corporate Tax]",
-      "ko": "모든 비용과 법인세까지 차감한 후 주주에게 귀속되는 최종 이익입니다. [공식: 영업이익 - 법인세 비용]"
+      "ko": "모든 비용과 법인세까지 차감한 후 주주에게 귀속되는 최종 이익입니다. [공식: 영업이익 - 법인세 비용]",
+      "zh": "支付所有费用（包括税费）后剩余的最终利润。[公式：营业利润 - 企业所得税]",
+      "zhtw": "支付所有費用（包括稅費）後剩餘的最終利潤。[公式：營業利潤 - 企業所得稅]",
+      "ar": "صافي الربح النهائي المتبقي بعد دفع جميع المصاريف، بما في ذلك الضرائب. [الصيغة: الربح التشغيلي - ضريبة دخل الشركات]",
+      "de": "Der endgültige Gewinn, der nach Abzug aller Aufwendungen, einschließlich Steuern, verbleibt. [Formel: Operatives Ergebnis - Ertragsteuern]",
+      "es": "El beneficio final restante después de haber pagado todos los gastos, incluidos los impuestos. [Fórmula: Utilidad operativa - Impuestos corporativos]",
+      "ms": "Keuntungan akhir yang berbaki selepas semua belanja, termasuk cukai, telah dibayar. [Formula: Untung Operasi - Cukai Korporat]"
     }
   },
   "multidimensional_analysis": {
     "term": "Multidimensional Analysis",
-    "translation": "다차원 분석",
+    "translation": {
+      "en": "Multidimensional Analysis",
+      "ko": "다차원 분석",
+      "zh": "多维分析",
+      "zhtw": "多維分析",
+      "ar": "تحليل متعدد الأبعاد",
+      "de": "Multidimensionale Analyse",
+      "es": "Análisis Multidimensional",
+      "ms": "Analisis Pelbagai Dimensi"
+    },
     "category": "sales",
     "definition": {
       "en": "A sophisticated analytical approach that evaluates business performance across multiple dimensions such as products, channels, and time periods simultaneously.",
-      "ko": "제품, 채널, 기간 등 다양한 차원을 동시에 교차 분석하여 비즈니스 성과를 입체적으로 평가하는 분석 방식입니다."
+      "ko": "제품, 채널, 기간 등 다양한 차원을 동시에 교차 분석하여 비즈니스 성과를 입체적으로 평가하는 분석 방식입니다.",
+      "zh": "一种复杂的分析方法，能够同时评估跨越产品、渠道和时间段等多个维度的业务表现。",
+      "zhtw": "一種複雜的分析方法，能夠同時評估跨越產品、渠道和時間段等多個維度的業務表現。",
+      "ar": "نهج تحليلي متطور يقيم أداء الأعمال عبر أبعاد متعددة مثل المنتجات والقنوات والفترات الزمنية في وقت واحد.",
+      "de": "Ein anspruchsvoller Analyseansatz, der die Geschäftsleistung über verschiedene Dimensionen wie Produkte, Kanäle und Zeiträume hinweg gleichzeitig bewertet.",
+      "es": "Un enfoque analítico sofisticado que evalúa el rendimiento del negocio en múltiples dimensiones, como productos, canales y períodos de tiempo simultáneamente.",
+      "ms": "Pendekatan analisis canggih yang menilai prestasi perniagaan merentas pelbagai dimensi seperti produk, saluran dan tempoh masa secara serentak."
     }
   },
   "cost_management": {
     "term": "Cost Management",
-    "translation": "비용 관리",
+    "translation": {
+      "en": "Cost Management",
+      "ko": "비용 관리",
+      "zh": "成本管理",
+      "zhtw": "成本管理",
+      "ar": "إدارة التكاليف",
+      "de": "Kostenmanagement",
+      "es": "Gestión de Costos",
+      "ms": "Pengurusan Kos"
+    },
     "category": "finance",
     "definition": {
       "en": "The process of planning, estimating, and controlling costs throughout the business lifecycle to ensure profitability.",
-      "ko": "사업 전반의 수익성 확보를 위해 비용을 계획, 추정 및 통제하는 일련의 관리 과정입니다."
+      "ko": "사업 전반의 수익성 확보를 위해 비용을 계획, 추정 및 통제하는 일련의 관리 과정입니다.",
+      "zh": "在整个业务生命周期中规划、估算和控制成本以确保盈利的过程。",
+      "zhtw": "在整個業務生命週期中規劃、估算和控制成本以確保盈利的過程。",
+      "ar": "عملية التخطيط والتقدير والرقابة على التكاليف طوال دورة حياة العمل لضمان الربحية.",
+      "de": "Der Prozess der Planung, Schätzung und Kontrolle der Kosten über den gesamten Geschäftslebenszyklus hinweg, um die Rentabilität sicherzustellen.",
+      "es": "El proceso de planificación, estimación y control de costos a lo largo del ciclo de vida del negocio para garantizar la rentabilidad.",
+      "ms": "Proses merancang, menganggar, dan mengawal kos sepanjang kitaran hayat perniagaan untuk memastikan keuntungan."
     }
   },
   "product_portfolio": {
     "term": "Product Portfolio",
-    "translation": "제품 포트폴리오",
+    "translation": {
+      "en": "Product Portfolio",
+      "ko": "제품 포트폴리오",
+      "zh": "产品组合",
+      "zhtw": "產品組合",
+      "ar": "محفظة المنتجات",
+      "de": "Produktportfolio",
+      "es": "Portafolio de Productos",
+      "ms": "Portfolio Produk"
+    },
     "category": "sales",
     "definition": {
       "en": "The collection of all products or services offered by a company, managed strategically to maximize market share and profit.",
-      "ko": "기업이 제공하는 모든 제품 및 서비스의 집합으로, 시장 점유율과 이익을 극대화하기 위해 전략적으로 관리됩니다."
+      "ko": "기업이 제공하는 모든 제품 및 서비스의 집합으로, 시장 점유율과 이익을 극대화하기 위해 전략적으로 관리됩니다.",
+      "zh": "公司提供的所有产品或服务的集合，通过战略管理以实现市场份额和利润的最大化。",
+      "zhtw": "公司提供的所有產品或服務的集合，通過戰略管理以實現市場份額和利潤的最大化。",
+      "ar": "مجموعة جميع المنتجات أو الخدمات التي تقدمها الشركة، والتي تتم إدارتها بشكل استراتيجي لتعظيم الحصة السوقية والربح.",
+      "de": "Die Gesamtheit aller von einem Unternehmen angebotenen Produkte oder Dienstleistungen, die strategisch gemanagt werden, um Marktanteil und Gewinn zu maximieren.",
+      "es": "La colección de todos los productos o servicios que ofrece una empresa, gestionados estratégicamente para maximizar la participación de mercado y los beneficios.",
+      "ms": "Kumpulan semua produk atau perkhidmatan yang ditawarkan oleh sesebuah syarikat, yang diuruskan secara strategik untuk memaksimumkan bahagian pasaran dan keuntungan."
     }
   },
   "foundational_setup": {
     "term": "Foundational Setup",
-    "translation": "기초 시뮬레이션 환경",
+    "translation": {
+      "en": "Foundational Setup",
+      "ko": "기초 시뮬레이션 환경",
+      "zh": "基础设置",
+      "zhtw": "基礎設置",
+      "ar": "الإعداد التأسيسي",
+      "de": "Grundkonfiguration",
+      "es": "Configuración Fundamental",
+      "ms": "Persediaan Asas"
+    },
     "category": "finance",
     "definition": {
       "en": "The essential configuration of core variables and environmental factors that form the basis for accurate business simulations.",
-      "ko": "정밀한 비즈니스 시뮬레이션을 위해 기반이 되는 핵심 변수 및 환경 요인에 대한 기초 설정입니다."
+      "ko": "정밀한 비즈니스 시뮬레이션을 위해 기반이 되는 핵심 변수 및 환경 요인에 대한 기초 설정입니다.",
+      "zh": "形成准确业务仿真基础的核心变量和环境因素的基本配置。",
+      "zhtw": "形成準確業務模擬基礎的核心變量和環境因素的基本配置。",
+      "ar": "التكوين الأساسي للمتغيرات الجوهرية والعوامل البيئية التي تشكل الأساس لمحاكاة أعمال دقيقة.",
+      "de": "Die wesentliche Konfiguration von Kernvariablen und Umweltfaktoren, die die Grundlage für genaue Geschäftssimulationen bilden.",
+      "es": "La configuración esencial de las variables centrales y los factores ambientales que forman la base para simulaciones empresariales precisas.",
+      "ms": "Konfigurasi penting bagi pemboleh ubah teras dan faktor persekitaran yang membentuk asas kepada simulasi perniagaan yang tepat."
     }
   }
 }

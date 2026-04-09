@@ -54,8 +54,10 @@ export function I18nProvider({ children }: { children: ReactNode }) {
 
   const t = (key: string, data?: Record<string, any>): string => {
     const translationSet = translations[locale] || translations["en"];
+    const fallbackSet = translations["en"];
+    
     // @ts-ignore - Dynamic key lookup
-    let translated = translationSet[key] || key;
+    let translated = translationSet[key] || fallbackSet[key] || key;
 
     if (data) {
       Object.keys(data).forEach((placeholder) => {

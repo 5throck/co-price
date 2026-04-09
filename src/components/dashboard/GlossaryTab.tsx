@@ -18,10 +18,13 @@ export default function GlossaryTab() {
   ];
 
   const filteredGlossary = Object.entries(glossary).filter(([_, item]) => {
+    const def = (item.definition[locale] || item.definition['en'] || '').toLowerCase();
+    const trans = (typeof item.translation === 'object' ? (item.translation[locale] || item.translation['en'] || '') : item.translation).toLowerCase();
+    
     const matchesSearch = 
       item.term.toLowerCase().includes(searchTerm.toLowerCase()) || 
-      item.translation.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      item.definition[locale].toLowerCase().includes(searchTerm.toLowerCase());
+      trans.includes(searchTerm.toLowerCase()) ||
+      def.includes(searchTerm.toLowerCase());
     
     const matchesCategory = activeCategory === "all" || item.category === activeCategory;
     
@@ -29,12 +32,12 @@ export default function GlossaryTab() {
   });
 
   // Helper to extract formula from definition
-  const renderDefinition = (def: string) => {
-    // Matches either [Formula: ...] or [공식: ...]
-    const formulaMatch = def.match(/\[(Formula|공식): (.*?)\]/i);
+  const renderDefinition = (defObj: Record<string, string>) => {
+    const def = defObj[locale] || defObj['en'] || '';
+    // Matches either [Formula: ...] or [공식: ...] or other language equivalents if we add them
+    const formulaMatch = def.match(/\[(Formula|공식|公式|Formel|Fórmula|صيغة|Formula): (.*?)\]/i);
     if (formulaMatch) {
       const mainText = def.replace(formulaMatch[0], "").trim();
-      const formulaType = formulaMatch[1];
       const formulaVal = formulaMatch[2];
       
       return (
@@ -62,6 +65,13 @@ export default function GlossaryTab() {
         {def}
       </p>
     );
+  };
+
+  const getTranslation = (trans: any) => {
+    if (typeof trans === 'object') {
+      return trans[locale] || trans['en'] || '';
+    }
+    return trans;
   };
 
   return (
@@ -120,7 +130,7 @@ export default function GlossaryTab() {
                 </div>
                 <div>
                     <span className="text-sm font-black text-white/90 uppercase tracking-tight block leading-none">{item.term}</span>
-                    <span className="text-[9px] font-bold text-gray-500 uppercase tracking-wider block mt-1">{item.translation}</span>
+                    <span className="text-[9px] font-bold text-gray-500 uppercase tracking-wider block mt-1">{getTranslation(item.translation)}</span>
                 </div>
               </div>
               <div className={`text-[8px] font-black px-2 py-1 rounded-md uppercase tracking-widest border ${
@@ -132,7 +142,7 @@ export default function GlossaryTab() {
                 {item.category}
               </div>
             </div>
-            {renderDefinition(item.definition[locale])}
+            {renderDefinition(item.definition)}
           </div>
         ))}
 
