@@ -88,16 +88,6 @@ export function formatNumberShort(
   locale: Locale = 'en'
 ): string {
   const absValue = Math.abs(value);
-  if (locale === 'ko') {
-    if (absValue >= 100_000_000) {
-      return `${formatNumber(value / 100_000_000, 'ko', 1)}억`;
-    }
-    if (absValue >= 10_000) {
-      return `${formatNumber(value / 10_000, 'ko', 1)}만`;
-    }
-    return formatNumber(value, 'ko', 0);
-  }
-
   // Global Standard (English / other)
   if (absValue >= 1_000_000_000) {
     return `${(value / 1_000_000_000).toFixed(1)}B`;
@@ -109,7 +99,7 @@ export function formatNumberShort(
     return `${(value / 1_000).toFixed(1)}K`;
   }
 
-  return formatNumber(value, 'en', 0);
+  return formatNumber(value, locale, 0);
 }
 
 /**

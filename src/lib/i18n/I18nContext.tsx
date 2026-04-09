@@ -9,6 +9,7 @@ export type Locale = "en" | "ko";
 export interface GlossaryItem {
   term: string;
   translation: string;
+  category: "production" | "finance" | "sales" | "general";
   definition: {
     en: string;
     ko: string;
