@@ -197,7 +197,7 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
     setLocalMix(newMix);
   };
 
-  const updateLifecycle = (productId: string, patch: { launchYear?: number, discontinueYear?: number }) => {
+  const updateLifecycle = (productId: string, patch: { launchYear?: number, discontinueYear?: number, launchMonth?: number, discontinueMonth?: number }) => {
     updateProduct(productId, patch);
   };
 
@@ -366,23 +366,24 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
                  <p className="text-[10px] text-blue-400 font-black uppercase tracking-widest">{t("sales_lifecycle")}</p>
                  <p className="text-[8px] text-gray-500 font-bold uppercase mt-1">{t("sales_lifecycle_desc")}</p>
               </div>
-              
+
+              {/* Year sliders */}
               <div className="grid grid-cols-2 gap-10">
                 <div className="space-y-3">
                   <div className="flex justify-between items-center px-1">
                     <label className="text-[10px] text-gray-500 font-black uppercase tracking-widest">{t("sales_launch")}</label>
                     <span className="text-xs font-black text-blue-400">Y{selectedProduct.launchYear}</span>
                   </div>
-                  <input 
-                    type="range" 
-                    min="1" 
-                    max={config.simulationPeriodYears} 
+                  <input
+                    type="range"
+                    min="1"
+                    max={config.simulationPeriodYears}
                     step="1"
                     className="w-full h-1.5 bg-white/10 rounded-lg appearance-none cursor-pointer accent-blue-500"
                     value={selectedProduct.launchYear}
                     onChange={(e) => {
                       const val = parseInt(e.target.value);
-                      updateLifecycle(selectedProduct.id, { 
+                      updateLifecycle(selectedProduct.id, {
                         launchYear: val,
                         discontinueYear: Math.max(val, selectedProduct.discontinueYear)
                       });
@@ -394,16 +395,16 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
                     <label className="text-[10px] text-gray-500 font-black uppercase tracking-widest">{t("sales_discontinue")}</label>
                     <span className="text-xs font-black text-blue-400">Y{selectedProduct.discontinueYear}</span>
                   </div>
-                  <input 
-                    type="range" 
-                    min="1" 
-                    max={config.simulationPeriodYears} 
+                  <input
+                    type="range"
+                    min="1"
+                    max={config.simulationPeriodYears}
                     step="1"
                     className="w-full h-1.5 bg-white/10 rounded-lg appearance-none cursor-pointer accent-blue-500"
                     value={selectedProduct.discontinueYear}
                     onChange={(e) => {
                       const val = parseInt(e.target.value);
-                      updateLifecycle(selectedProduct.id, { 
+                      updateLifecycle(selectedProduct.id, {
                         discontinueYear: val,
                         launchYear: Math.min(val, selectedProduct.launchYear)
                       });
@@ -412,15 +413,85 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
                 </div>
               </div>
 
-              <div className="flex items-center gap-1.5 pt-2">
-                {yearsArray.map(y => {
-                  const isActive = y >= selectedProduct.launchYear && y <= selectedProduct.discontinueYear;
-                  return (
-                    <div key={y} className={`flex-1 h-3 rounded-full transition-all duration-500 ${isActive ? "bg-blue-600 shadow-[0_0_10px_rgba(37,99,235,0.4)]" : "bg-white/5"}`} />
-                  );
-                })}
+              {/* Month dropdowns */}
+              <div className="grid grid-cols-2 gap-10">
+                <div className="space-y-3">
+                  <div className="flex justify-between items-center px-1">
+                    <label className="text-[10px] text-gray-500 font-black uppercase tracking-widest">{t("sales_launch_month")}</label>
+                    <span className="text-xs font-black text-blue-400">M{selectedProduct.launchMonth ?? 1}</span>
+                  </div>
+                  <select
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:border-blue-500/50 appearance-none cursor-pointer"
+                    value={selectedProduct.launchMonth ?? 1}
+                    onChange={(e) => {
+                      const val = parseInt(e.target.value);
+                      const sameYear = selectedProduct.launchYear === selectedProduct.discontinueYear;
+                      updateLifecycle(selectedProduct.id, {
+                        launchMonth: val,
+                        discontinueMonth: sameYear ? Math.max(val, selectedProduct.discontinueMonth ?? 12) : (selectedProduct.discontinueMonth ?? 12)
+                      });
+                    }}
+                  >
+                    {Array.from({ length: 12 }, (_, i) => i + 1).map(m => (
+                      <option key={m} value={m} className="bg-gray-900">{m}</option>
+                    ))}
+                  </select>
+                </div>
+                <div className="space-y-3">
+                  <div className="flex justify-between items-center px-1">
+                    <label className="text-[10px] text-gray-500 font-black uppercase tracking-widest">{t("sales_discontinue_month")}</label>
+                    <span className="text-xs font-black text-blue-400">M{selectedProduct.discontinueMonth ?? 12}</span>
+                  </div>
+                  <select
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:border-blue-500/50 appearance-none cursor-pointer"
+                    value={selectedProduct.discontinueMonth ?? 12}
+                    onChange={(e) => {
+                      const val = parseInt(e.target.value);
+                      const sameYear = selectedProduct.launchYear === selectedProduct.discontinueYear;
+                      updateLifecycle(selectedProduct.id, {
+                        discontinueMonth: val,
+                        launchMonth: sameYear ? Math.min(val, selectedProduct.launchMonth ?? 1) : (selectedProduct.launchMonth ?? 1)
+                      });
+                    }}
+                  >
+                    {Array.from({ length: 12 }, (_, i) => i + 1).map(m => (
+                      <option key={m} value={m} className="bg-gray-900">{m}</option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              {/* Monthly granularity visual bar */}
+              <div className="space-y-2 pt-1">
+                <div className="flex items-end gap-0.5">
+                  {yearsArray.map(y => {
+                    const launchYear = selectedProduct.launchYear;
+                    const discYear = selectedProduct.discontinueYear;
+                    const launchMo = selectedProduct.launchMonth ?? 1;
+                    const discMo = selectedProduct.discontinueMonth ?? 12;
+                    return Array.from({ length: 12 }, (_, mi) => {
+                      const m = mi + 1;
+                      const afterLaunch = y > launchYear || (y === launchYear && m >= launchMo);
+                      const beforeEol = y < discYear || (y === discYear && m <= discMo);
+                      const isActive = afterLaunch && beforeEol;
+                      return (
+                        <div
+                          key={`${y}-${m}`}
+                          className={`flex-1 h-3 rounded-sm transition-all duration-300 ${isActive ? "bg-blue-500 shadow-[0_0_6px_rgba(59,130,246,0.4)]" : "bg-white/5"}`}
+                        />
+                      );
+                    });
+                  })}
+                </div>
+                <div className="flex items-center">
+                  {yearsArray.map(y => (
+                    <div key={y} className="flex-1 text-center text-[8px] text-gray-600 font-bold">Y{y}</div>
+                  ))}
+                </div>
               </div>
             </div>
+
+            {/* Product identity & volume */}
             <div className="grid grid-cols-2 gap-8">
                 <div className="space-y-4">
                   <label className="text-[10px] text-gray-500 font-black uppercase tracking-widest">{t("sales_display_identity")}</label>
@@ -443,8 +514,8 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
                       <NumericalInput
                         value={(selectedProduct.volumeGrowth?.annualGrowthRate || 0) * 100}
                         locale={locale}
-                        onChange={(val) => updateProduct(selectedProduct.id, { 
-                          volumeGrowth: { ...selectedProduct.volumeGrowth, annualGrowthRate: val / 100 } 
+                        onChange={(val) => updateProduct(selectedProduct.id, {
+                          volumeGrowth: { ...selectedProduct.volumeGrowth, annualGrowthRate: val / 100 }
                         })}
                         suffix="%"
                         className="!py-2 !text-[11px]"
@@ -454,6 +525,37 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
                     </div>
                   </div>
                 </div>
+            </div>
+
+            {/* Price growth & capacity */}
+            <div className="grid grid-cols-2 gap-8">
+              <div className="space-y-4">
+                <label className="text-[10px] text-gray-500 font-black uppercase tracking-widest">{t("sales_annual_price_growth")}</label>
+                <NumericalInput
+                  value={(selectedProduct.annualPriceGrowthRate ?? 0) * 100}
+                  locale={locale}
+                  onChange={(val) => updateProduct(selectedProduct.id, { annualPriceGrowthRate: val / 100 })}
+                  suffix="%"
+                  icon={<TrendingUp size={16} />}
+                  warningThreshold={50}
+                  warningMessage={t("warning_high_ratio")}
+                />
+              </div>
+              <div className="space-y-4">
+                <label className="text-[10px] text-gray-500 font-black uppercase tracking-widest">{t("sales_max_capacity")}</label>
+                <div className="relative">
+                  <NumericalInput
+                    value={selectedProduct.maxCapacity ?? 0}
+                    locale={locale}
+                    onChange={(val) => updateProduct(selectedProduct.id, { maxCapacity: val > 0 ? val : undefined })}
+                    suffix={t("qty_unit")}
+                    icon={<Package size={16} />}
+                  />
+                  {!selectedProduct.maxCapacity && (
+                    <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[9px] text-gray-600 font-bold uppercase pointer-events-none">{t("sales_max_capacity_unlimited")}</span>
+                  )}
+                </div>
+              </div>
             </div>
           </div>
         ) : (
