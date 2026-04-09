@@ -15,6 +15,24 @@ interface Props {
   onStateChange: (s: SimulationState) => void; 
 }
 
+const DEFAULT_MAPPINGS: Record<string, { region: string; currencyCode: string }> = {
+  en: { region: "US", currencyCode: "USD" },
+  ko: { region: "KR", currencyCode: "KRW" },
+  de: { region: "DE", currencyCode: "EUR" },
+  fr: { region: "FR", currencyCode: "EUR" },
+  es: { region: "ES", currencyCode: "EUR" },
+  it: { region: "IT", currencyCode: "EUR" },
+  ar: { region: "SA", currencyCode: "SAR" },
+  zh: { region: "CN", currencyCode: "CNY" },
+  ja: { region: "JP", currencyCode: "JPY" },
+  th: { region: "TH", currencyCode: "THB" },
+  id: { region: "ID", currencyCode: "USD" },
+  vi: { region: "VN", currencyCode: "USD" },
+  pt: { region: "PT", currencyCode: "EUR" },
+  ms: { region: "MY", currencyCode: "MYR" },
+  zhtw: { region: "TW", currencyCode: "TWD" },
+};
+
 export default function SettingsTab({ state, onStateChange }: Props) {
   const { config, locale: stateLocale, currency } = state;
   const { locale, setLocale, t } = useI18n();
@@ -49,8 +67,22 @@ export default function SettingsTab({ state, onStateChange }: Props) {
               className={inp}
               value={locale}
               onChange={(e) => {
-                setLocale(e.target.value as any);
-                onStateChange({ ...state, locale: e.target.value as any });
+                const newLocale = e.target.value;
+                setLocale(newLocale as any);
+                
+                // Auto-Sync Logic
+                const mapping = DEFAULT_MAPPINGS[newLocale];
+                if (mapping) {
+                  const newCurrency = SUPPORTED_CURRENCIES.find(c => c.code === mapping.currencyCode) || state.currency;
+                  onStateChange({ 
+                    ...state, 
+                    locale: newLocale as any,
+                    region: mapping.region as any,
+                    currency: newCurrency
+                  });
+                } else {
+                  onStateChange({ ...state, locale: newLocale as any });
+                }
               }}
             >
               <option value="en">English (US)</option>
