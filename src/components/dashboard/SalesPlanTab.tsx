@@ -929,34 +929,12 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
   );
 
   return (
-    <div className="space-y-12">
-      <div className="flex items-center justify-between p-2.5 bg-white/5 rounded-full border border-white/10 backdrop-blur-3xl shadow-2xl">
-        <div className="flex items-center gap-1.5">
-          <button onClick={() => setActiveSubTab("lifecycle")} className={`px-10 py-3.5 rounded-full text-[11px] font-black uppercase tracking-widest flex items-center gap-3 transition-all duration-500 ${activeSubTab === "lifecycle" ? "bg-blue-600 text-white shadow-[0_0_30px_rgba(37,99,235,0.4)]" : "text-gray-500 hover:text-gray-300 hover:bg-white/5"}`}>
-            <Zap size={16} /> {t("sales_lifecycle")}
-          </button>
-          <button onClick={() => setActiveSubTab("policy")} className={`px-10 py-3.5 rounded-full text-[11px] font-black uppercase tracking-widest flex items-center gap-3 transition-all duration-500 ${activeSubTab === "policy" ? "bg-blue-600 text-white shadow-[0_0_30px_rgba(37,99,235,0.4)]" : "text-gray-500 hover:text-gray-300 hover:bg-white/5"}`}>
-            <Globe size={16} /> {t("sales_channel_policy")}
-          </button>
-          <button onClick={() => setActiveSubTab("channels")} className={`px-10 py-3.5 rounded-full text-[11px] font-black uppercase tracking-widest flex items-center gap-3 transition-all duration-500 ${activeSubTab === "channels" ? "bg-blue-600 text-white shadow-[0_0_30px_rgba(37,99,235,0.4)]" : "text-gray-500 hover:text-gray-300 hover:bg-white/5"}`}>
-            <ShoppingCart size={16} /> {t("sales_allocation")}
-          </button>
-          <button onClick={() => setActiveSubTab("pricing")} className={`px-10 py-3.5 rounded-full text-[11px] font-black uppercase tracking-widest flex items-center gap-3 transition-all duration-500 ${activeSubTab === "pricing" ? "bg-blue-600 text-white shadow-[0_0_30px_rgba(37,99,235,0.4)]" : "text-gray-500 hover:text-gray-300 hover:bg-white/5"}`}>
-            <Target size={16} /> {t("sales_pricing_v4")}
-          </button>
-          <button onClick={() => setActiveSubTab("portfolio")} className={`px-10 py-3.5 rounded-full text-[11px] font-black uppercase tracking-widest flex items-center gap-3 transition-all duration-500 ${activeSubTab === "portfolio" ? "bg-blue-600 text-white shadow-[0_0_30px_rgba(37,99,235,0.4)]" : "text-gray-500 hover:text-gray-300 hover:bg-white/5"}`}>
-            <BarChart3 size={16} /> {t("tab_portfolio_matrix")}
-          </button>
-        </div>
-      </div>
-
-      <div className="min-h-[600px]">
-        {activeSubTab === "lifecycle" && renderProductLifecycle()}
-        {activeSubTab === "policy" && renderSalesChannelPolicy()}
-        {activeSubTab === "channels" && renderChannelAllocation()}
-        {activeSubTab === "pricing" && renderPricingStrategy()}
-        {activeSubTab === "portfolio" && renderPortfolioStatus()}
-      </div>
+    <div className="min-h-[600px]">
+      {activeSubTab === "lifecycle" && renderProductLifecycle()}
+      {activeSubTab === "policy" && renderSalesChannelPolicy()}
+      {activeSubTab === "channels" && renderChannelAllocation()}
+      {activeSubTab === "pricing" && renderPricingStrategy()}
+      {activeSubTab === "portfolio" && renderPortfolioStatus()}
     </div>
   );
 }
