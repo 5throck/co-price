@@ -49,15 +49,15 @@ Next to the simulation engine implementation, the following core business logic 
 - **Communication Strategy (IMPORTANT):** 
     - **Interaction Language:** **All agent responses, reports, and interface-related discussions with the USER must be performed in KOREAN (한국어).**
     - **Documentation Language:** Core project documentation and internal rules are maintained in **ENGLISH** to adhere to global standards.
-- **Standard 8-Step Process (MANDATORY):** 
-    1. **Strategic Council**: Lead Agent convenes experts to confirm feasibility and goals.
-    2. **Document First**: Draft `implementation_plan.md` and obtain explicit user approval.
+- **Standard 8-Step Process (STRICTLY MANDATORY):** 
+    1. **Strategic Council**: Lead Agent MUST convene specialists to confirm feasibility. **No planning without consultation.**
+    2. **Document First**: Draft `implementation_plan.md` with consultation reports and obtain explicit approval.
     3. **Schema & Guidelines**: Finalize Prisma models and UI guidelines first.
     4. **Core Logic Execution**: Develop actual algorithms and backend logic.
     5. **Visual Implementation**: Build dashboard visualizations and interfaces.
-    6. **Integrity Audit**: **Final verification of numerical accuracy and data integrity.**
-    7. **Git Auto-Sync**: Reflect changes in the repository via `npm run git-sync` with technical comments.
-    8. **Knowledge Distillation**: Summarize changes and document acquired domain knowledge for experience as an asset.
+    6. **Integrity Audit**: **Verification of numerical accuracy and data integrity is non-negotiable.**
+    7. **Git Auto-Sync (ALL CHANGES)**: Reflect EVERY change (Code, .md, .json) in the repository via `npm run git-sync` with detailed comments. Mandatory before task closure.
+    8. **Knowledge Distillation**: Summarize changes and document acquired domain knowledge for permanent experience assets.
 - **Document-First Principle:** Decisions made at the design stage must be reflected in relevant markdown (`.md`) files before starting implementation.
 - **Agent Skill Utilization:** Search for and review the feasibility of relevant skills before implementation.
 - **Current Skills:** `prisma-7`, `sheet-model`, `math-function-plotter-plotly`, `nextjs-master`, `financial-qa`, `l10n-context`. See [`./src/docs/SKILLS.md`](./src/docs/SKILLS.md) for details.

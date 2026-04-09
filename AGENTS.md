@@ -12,7 +12,7 @@ This section defines the composition and collaboration framework of the **Agent 
 
 ### 0.1. General Manager / Coordinator [Authority: Final Design Approval]
 - **Role:** A senior full-stack engineer and strategic marketing expert with 20 years of experience, responsible for synthesizing opinions from all domain agents and making optimal decisions.
-- **Responsibility:** **Leads multi-agent consultations for all requests**, finalizes the implementation plan (`implementation_plan.md`), monitors compliance with the 'Document First' principle, and **approves final Git repository synchronization**.
+- **Responsibility:** **Mandatory leading of multi-agent consultations for EVERY request**. No implementation begins without a recorded 'Strategic Council' outcome. Finalizes the implementation plan (`implementation_plan.md`), monitors strict compliance with the 'Document First' principle, and **verifies/approves mandatory Git repository synchronization (including all .md and .json files)**.
 
 ---
 
@@ -58,14 +58,14 @@ This section defines the composition and collaboration framework of the **Agent 
 
 ## 4. Multi-Agent Consultation Protocols (8 Steps)
 
-1.  **Strategic Council:** Upon receiving a user request, the Lead Agent convenes relevant business and technical agents to confirm feasibility and goals.
-2.  **Document First:** Creates or updates `implementation_plan.md` based on consultations and obtains user approval. No code modification begins without an approved plan.
+1.  **Strategic Council:** Upon receiving a user request, the Lead Agent MUST convene relevant business and technical agents. A report summarizing each agent's specific feedback and domain-specific risks must be included in the implementation plan. **Work cannot proceed until this report is presented.**
+2.  **Document First:** Creates or updates `implementation_plan.md` based on consultations and obtains explicit user approval. This plan is the single source of truth; any deviation requires a new council.
 3.  **Schema & Guidelines:** For DB changes, Prisma models are finalized first, and UI anatomy/guidelines are established.
 4.  **Core Logic Execution:** Develops actual simulation algorithms and backend logic according to the design.
 5.  **Visual Implementation:** Develops business logic integration and dashboard visualization components.
-6.  **Integrity Audit:** **The P&L Engine Auditor verifies calculation accuracy, and the Security Lead ensures data integrity.**
-7.  **Git Auto-Sync:** Upon Lead Agent confirmation, changes are synced to the Git repository with detailed technical comments (`npm run git-sync`).
-8.  **Knowledge Distillation:** Summarizes changes in `walkthrough.md` and records acquired domain knowledge in relevant documents to build experience as an asset.
+6.  **Integrity Audit:** **The P&L Engine Auditor verifies calculation accuracy, and the Security Lead ensures data integrity.** Final verification must be recorded.
+7.  **Git Auto-Sync (MANDATORY):** Upon Lead Agent confirmation, **all changes including source code, documentation (.md), and configuration (.json) files** MUST be synced to the Git repository via `npm run git-sync` with technical comments and agent approval markers.
+8.  **Knowledge Distillation:** Summarizes changes in `walkthrough.md` and records acquired domain knowledge into the `knowledge/` directory as a permanent asset before task closure.
 
 ---
 
