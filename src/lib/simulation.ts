@@ -275,7 +275,8 @@ export async function getMonthlyLaborCost(
 
   let monthlyGross: number;
   if (labor.salaryByYear?.[year]) {
-    monthlyGross = labor.salaryByYear[year];
+    // salaryByYear stores annual salary — divide by 12 to get monthly gross
+    monthlyGross = labor.salaryByYear[year] / 12;
   } else {
     const increaseFactor = Math.pow(1 + (labor.annualIncreaseRate || 0), year - 1);
     const currentBaseMonthly = (labor.baseSalary || 0) * increaseFactor;
@@ -384,6 +385,7 @@ export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
           const lagTargetMonth = monthNumber - rule.hiringLag;
           if (lagTargetMonth > 0) {
              const pastPerformance = results[lagTargetMonth - 1];
+             if (!pastPerformance) return;
              const triggerVal = rule.triggerType === 'revenue' ? pastPerformance.revenue : pastPerformance.qty;
              if (rule.triggerThreshold > 0) {
                memberCount = rule.initialCount + Math.floor(triggerVal / rule.triggerThreshold);

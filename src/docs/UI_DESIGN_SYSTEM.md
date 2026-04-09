@@ -71,4 +71,39 @@
 > "평범한 UI는 실패입니다. 모든 페이지는 글래스모피즘의 깊이감과 HSL 액센트 컬러의 세련미를 가져야 합니다. 수치 데이터는 반드시 **JetBrains Mono**와 **Tabular-nums**를 사용하여 수직 정렬되어야 전문가용 도구로서의 신뢰감을 줄 수 있습니다."
 
 ---
+
+## 6. 구현 검증 원칙 (Implementation Audit Rules)
+
+> AIG 디자인 에이전트 코드 검수 기준 — 2026-04-09 수립
+
+### 6.1. 컬러 토큰 사용 규칙 (Mandatory)
+- **하드코딩 금지**: `bg-[#0a0a0b]` 등 hex 직접 사용 금지. 반드시 CSS 변수(`var(--background)`) 또는 Tailwind 시맨틱 토큰(`bg-background`) 사용.
+- **Tailwind 커스텀 토큰 등록 위치**: `tailwind.config.ts`의 `theme.extend.colors`에 `background: 'var(--background)'`, `surface: 'var(--surface)'` 등 등록 후 `bg-background`, `bg-surface` 유틸리티 클래스 사용.
+- **다크 모드 전용**: `bg-[#f8f9fa]`와 같은 밝은 배경 사용 엄금. 위반 시 즉시 `bg-surface-2`로 교체.
+
+### 6.2. Border Radius 계층 토큰 (Mandatory)
+| 계층 | 토큰 | 적용 위치 |
+|---|---|---|
+| Primary Card | `rounded-3xl` (24px) | 메인 카드, 패널 |
+| Inner Panel | `rounded-2xl` (20px) | 카드 내부 서브 영역 |
+| Control | `rounded-xl` (16px) | 버튼, 인풋, 뱃지 |
+- **위반 사례**: `rounded-[2rem]`, `rounded-[2.5rem]` 직접 지정 금지. 위 3단계 토큰만 사용.
+
+### 6.3. i18n 하드코딩 금지 (Mandatory)
+- 모든 UI 텍스트는 반드시 `t()` 함수를 통해 번역 키로 참조.
+- 번역 키 신규 추가 시 `ko.json`과 `en.json` 동시 업데이트 필수.
+- 번역 누락 시 raw key 문자열이 표시되므로 PR 전 양쪽 파일 검수 필수.
+
+### 6.4. 로딩/스피너 컴포넌트 통일 원칙
+- 인라인 `border-blue-500/30 border-t-blue-500 animate-spin` 패턴 금지.
+- `src/components/common/` 하위의 공통 `<LoadingSpinner />` 컴포넌트 재사용 원칙.
+
+### 6.5. 액센트 컬러 4단계 투명도 원칙
+액센트 컬러는 반드시 4단계 계층으로만 사용:
+1. `/10` — 배경 (e.g., `bg-primary/10`)
+2. `/20` — 보더 (e.g., `border-primary/20`)
+3. `/30~60` — 포커스 링, 쉐도우
+4. `400` — 텍스트 (e.g., `text-emerald-400`)
+
+---
 *Last updated: 2026-04-09*

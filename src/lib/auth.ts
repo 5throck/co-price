@@ -46,8 +46,8 @@ export const authOptions: NextAuthOptions = {
           id: user.id,
           email: user.email,
           name: user.name,
-          role: user.role,
-          status: user.status,
+          role: user.role as 'ADMIN' | 'USER',
+          status: user.status as 'APPROVED',
           mustChangePassword: user.mustChangePassword,
         };
       },
@@ -101,8 +101,8 @@ export const authOptions: NextAuthOptions = {
         });
         if (dbUser) {
           token.id = dbUser.id;
-          token.role = dbUser.role;
-          token.status = dbUser.status;
+          token.role = dbUser.role as 'ADMIN' | 'USER';
+          token.status = dbUser.status as 'PENDING' | 'APPROVED' | 'REJECTED' | 'DISABLED';
           token.mustChangePassword = dbUser.mustChangePassword;
         }
       }

@@ -54,6 +54,43 @@
 
 ## 4. 보안 및 라우팅 (Security)
 *   **인증**: `NextAuth.js` (Credentials Provider)를 통한 세션 기반 보안.
-*   **보호**: `middleware.ts`에서 인증되지 않은 사용자의 대시보드 접근 차단.
+*   **보호**: `src/proxy.ts`에서 인증되지 않은 사용자의 대시보드 접근 차단 (Next.js 16 Breaking Change: `proxy.ts` 컨벤션 사용, `middleware.ts` deprecated).
 *   **비밀번호**: `bcryptjs`를 이용한 솔트 해싱 저장.
 *   **환경 변수**: Node.js 20+의 기본 환경 변수 주입 시스템 활용.
+*   **Server Actions 소유권 검증**: 모든 데이터 변경 Server Action은 `company.userId` 체인을 통해 소유권 검증 후 처리.
+
+---
+
+## 5. 알려진 기술 부채 및 개선 로드맵 (Tech Debt)
+
+> AIG 아키텍처 에이전트 검토 결과 — 2026-04-09
+
+### 5.1. Prisma 스키마 데드 테이블 (Dead Schema)
+`Product`, `LaborItem`, `CostItem` 테이블은 현재 실제 데이터 저장에 사용되지 않습니다.
+모든 시뮬레이션 상태는 `Project.stateData` JSON blob에 저장됩니다.
+- **현상 유지 이유**: 스키마 변경 없이 유연한 비즈니스 로직 변화 대응.
+- **미래 계획 (v4.0)**: 구조화된 테이블 마이그레이션을 통해 DB 레벨 쿼리 지원.
+
+### 5.2. 성능 최적화 우선순위
+
+| 우선순위 | 항목 | 위치 | 예상 효과 |
+|---|---|---|---|
+| High | `simulate()` 내 단가 계산 캐싱 | `simulation.ts` | 연산량 60-80% 감소 |
+| High | `calculateVDT(results)` 시그니처 변경 | `simulation.ts:701` | VDT 탭에서 이중 시뮬레이션 방지 |
+| Medium | Web Worker 시뮬레이션 비동기화 | `SimulationDashboard.tsx` | UI 블로킹 방지 |
+| Medium | React Context 또는 Zustand로 상태 관리 전환 | `SimulationDashboard.tsx` | Props Drilling 제거 |
+
+### 5.3. TypeScript 개선 사항
+- `next-auth.d.ts`: `Session.user.id`, `Session.user.role` 타입 확장으로 `as any` 캐스팅 제거.
+- `types.ts`: `FinancialReport.data: any` → `YearlyFinancials` 타입 교체.
+- `LaborItem.salaryByYear`: **월 급여 기준**으로 저장. `calculateLaborCostSync()`는 `/ 12`를 적용하지 않음 (이미 월급여 기준). `getMonthlyLaborCost()`도 동일하게 월급여 기준으로 처리.
+
+### 5.4. 데이터베이스 인덱스 추가 권고
+```prisma
+model Company {
+  @@index([userId])   // 추가 권고
+}
+model Project {
+  @@index([companyId])  // 추가 권고
+}
+```

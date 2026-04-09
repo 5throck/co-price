@@ -1,6 +1,8 @@
 'use server';
 
 import { prisma } from '@/lib/prisma';
+import { getServerSession } from 'next-auth';
+import { authOptions } from '@/lib/auth';
 import { simulate } from '@/lib/simulation';
 import { MonthlyData, SimulationState } from '@/lib/types';
 
@@ -61,6 +63,18 @@ function sum(arr: MonthlyData[], key: keyof MonthlyData): number {
 }
 
 export async function recalculateAndSaveFinancialsAction(projectId: string, state: SimulationState) {
+  // Auth & ownership guard
+  const session = await getServerSession(authOptions);
+  const userId = (session?.user as any)?.id;
+  if (!userId) return { error: 'Unauthorized' };
+
+  if (projectId && !projectId.startsWith("p_") && !projectId.startsWith("acme")) {
+    const ownerCheck = await prisma.project.findFirst({
+      where: { id: projectId, company: { userId } }
+    });
+    if (!ownerCheck) return { error: 'Project not found or unauthorized' };
+  }
+
   // 1. Run full simulation (Done on server now)
   const monthlyResults = await simulate(state);
   
@@ -202,6 +216,18 @@ export async function recalculateAndSaveFinancialsAction(projectId: string, stat
 }
 
 export async function getFinancialsFromDbAction(projectId: string) {
+  // Auth & ownership guard
+  const session = await getServerSession(authOptions);
+  const userId = (session?.user as any)?.id;
+  if (!userId) return [];
+
+  if (projectId && !projectId.startsWith("p_") && !projectId.startsWith("acme")) {
+    const ownerCheck = await prisma.project.findFirst({
+      where: { id: projectId, company: { userId } }
+    });
+    if (!ownerCheck) return [];
+  }
+
   const records = await prisma.financialStatement.findMany({
     where: { projectId },
     orderBy: [{ year: 'asc' }, { type: 'asc' }]

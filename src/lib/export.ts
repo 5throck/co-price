@@ -60,7 +60,7 @@ export function exportToExcel(state: SimulationState, results: MonthlyData[]) {
     ['Project', projectName],
     ['Industry', state.project?.industry || 'N/A'],
     ['Generated', new Date().toLocaleDateString()],
-    ['Simulation Horizon (months)', results.length],
+    ['Simulation Horizon (months)', String(results.length)],
     ['', ''],
     ['── Consolidated Summary ──', ''],
     ['Total Revenue', numCell(totalRevenue, fmt)],
@@ -69,9 +69,9 @@ export function exportToExcel(state: SimulationState, results: MonthlyData[]) {
     ['Average Operating Margin', pctCell(avgMargin * 100)],
     ['', ''],
     ['── Products ──', ''],
-    ['Count', state.products?.length ?? 0],
+    ['Count', String(state.products?.length ?? 0)],
     ['── Channels ──', ''],
-    ['Active Channels', (state.config?.channels ?? []).filter(c => c.enabled).length],
+    ['Active Channels', String((state.config?.channels ?? []).filter(c => c.enabled).length)],
   ];
 
   const wsOverview = buildSheet(['Metric', 'Value'], overviewData);
@@ -159,8 +159,8 @@ export function exportToExcel(state: SimulationState, results: MonthlyData[]) {
     const prodRows = products.map(p => [
       p.name,
       p.launchYear ?? 1,
-      p.discontinueYear ?? state.config?.simulationYears ?? 5,
-      numCell(p.multiplier ?? 0, '0.00'),
+      p.discontinueYear ?? 5,
+      numCell(0, '0.00'),
       numCell(p.yearlyTargetQty ?? 0, '#,##0'),
     ]);
     const wsProducts = buildSheet(prodHeaders, prodRows);

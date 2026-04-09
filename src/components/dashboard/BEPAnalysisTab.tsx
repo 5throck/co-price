@@ -3,7 +3,7 @@ import React, { useMemo } from "react";
 import { BarChart3, TrendingUp, Factory, AlertTriangle, Calculator, DollarSign, Target, ArrowRight } from "lucide-react";
 import { SimulationState, ProductInfo } from "@/lib/types";
 import { formatCurrency, formatNumber } from "@/lib/i18n/currency";
-import { calculateBEP, getWeightedSupplyPrice, getYearlyQty, getChannelMSRP } from "@/lib/simulation";
+import { calculateBEP, getYearlyQty, getChannelSupplyPrice } from "@/lib/simulation";
 import { useI18n } from "@/lib/i18n/I18nContext";
 
 interface Props { state: SimulationState; }
@@ -80,13 +80,14 @@ export default function BEPAnalysisTab({ state }: Props) {
               const activeChannels = p.useGlobalChannels ? config.channels : (p.channels ?? config.channels);
               const effectiveChannels = activeChannels.filter(c => c.enabled);
               
-              // Weighted Supply Price for the selected year
-              const weightedSupply = effectiveChannels.length > 0 
+              // Weighted Supply Price for the selected year — uses getChannelSupplyPrice() as single source of truth
+              const totalMix = effectiveChannels.reduce((s, x) => s + x.mixRatio, 0) || 1;
+              const weightedSupply = effectiveChannels.length > 0
                 ? effectiveChannels.reduce((acc, c) => {
-                    const msrp = getChannelMSRP(p, c, selectedYear, state);
-                    return acc + (msrp * c.supplyRate * (c.mixRatio / (effectiveChannels.reduce((s, x) => s + x.mixRatio, 0) || 1)));
+                    const supplyPrice = getChannelSupplyPrice(p, c, selectedYear, state);
+                    return acc + (supplyPrice * (c.mixRatio / totalMix));
                   }, 0)
-                : p.msrp;
+                : (p.msrp ?? 0);
 
               const yearlyQty = getYearlyQty(p, selectedYear);
               const maxCap = p.maxCapacity || 0;
@@ -206,7 +207,7 @@ export default function BEPAnalysisTab({ state }: Props) {
                               <p className="text-xs font-black text-white font-mono">{formatCurrency(totalRevenue, currency, locale)}</p>
                            </div>
                            <div className="p-3 bg-white/2 rounded-xl border border-white/5">
-                              <p className="text-[8px] text-gray-500 font-black uppercase mb-1">Operating Profit</p>
+                              <p className="text-[8px] text-gray-500 font-black uppercase mb-1">CM after Fixed BOM</p>
                               <p className={`text-xs font-black font-mono ${isProfitable ? 'text-emerald-400' : 'text-red-400'}`}>
                                 {formatCurrency(contributionMargin - fixedCostTotal, currency, locale)}
                               </p>

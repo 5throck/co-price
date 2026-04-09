@@ -54,32 +54,20 @@ export async function createProjectAction(companyId: string, name: string, indus
   
   if (!company) throw new Error('Company not found or unauthorized');
 
+  // Create project without stateData first to get the generated ID
   const project = await prisma.project.create({
-    data: {
-      companyId,
-      name,
-      industry,
-      stateData: JSON.stringify({
-        ...initialState,
-        project: {
-          id: 'temp', // Will be replaced after creation if needed, but DB generates CUID
-          name,
-          industry,
-          createdAt: new Date()
-        }
-      })
-    }
+    data: { companyId, name, industry }
   });
 
-  // Update stateData with the actual generated project ID
+  // Now build finalState with the real ID and persist in a single update
   const finalState = {
-     ...initialState,
-     project: {
-       id: project.id,
-       name,
-       industry,
-       createdAt: project.createdAt
-     }
+    ...initialState,
+    project: {
+      id: project.id,
+      name,
+      industry,
+      createdAt: project.createdAt
+    }
   };
 
   await prisma.project.update({

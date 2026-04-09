@@ -29,7 +29,7 @@ export default function FinancialReportTab({ state, type }: Props) {
       setSaving(true);
       try {
         const results = await recalculateAndSaveFinancialsAction(project.id, state);
-        setData(results);
+        if (!('error' in results)) setData(results);
       } catch (err) {
         console.error("Auto-sync failed", err);
       } finally {

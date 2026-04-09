@@ -79,9 +79,10 @@ export async function getAdminStatsAction() {
 import bcrypt from 'bcryptjs';
 
 export async function updateAdminPasswordAction(newPassword: string) {
+  await ensureAdmin();
   const session = await getServerSession(authOptions);
   const userId = (session?.user as any)?.id;
-  
+
   if (!userId) throw new Error('Unauthorized');
 
   const hashedPassword = await bcrypt.hash(newPassword, 10);
