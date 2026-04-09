@@ -5,7 +5,7 @@
 import {
   SimulationState, SimulationConfig, MonthlyData, ProductInfo, LaborItem, CostItem,
   ChannelConfig, VolumeGrowthConfig, SEASONALITY_PROFILES, SeasonalityPreset,
-  Region, VDTDriver, LaborScalingRule
+  Region, VDTDriver, LaborScalingRule, LaborFunction, LaborHierarchy
 } from './types';
 
 // [MODULES] Import refactored logic
@@ -60,6 +60,7 @@ export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
   let currentAR = 0;
   let currentInventory = 0;
   let currentAP = 0;
+  let currentAccruedExpenses = 0; // 미지급비용 (인건비·고정판관비, AP와 분리)
 
   const yearsArray = Array.from({ length: years }, (_, i) => i + 1);
 
@@ -158,7 +159,7 @@ export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
 
       // [LABOR] Cost Calculation
       const inflationFactor = Math.pow(1 + config.globalInflationRate, year -1);
-      const getSalary = (fn: any, h: any) => config.laborScaling.salaryMatrix[fn][h] * inflationFactor / 12 * (1 + config.defaultBenefitsRatio + config.defaultSeveranceRatio);
+      const getSalary = (fn: LaborFunction, h: LaborHierarchy) => config.laborScaling.salaryMatrix[fn][h] * inflationFactor / 12 * (1 + config.defaultBenefitsRatio + config.defaultSeveranceRatio);
 
       const hcSales = calculateHeadcountBreakdown('Sales', currentStaff.Sales, config);
       const hcMfg = calculateHeadcountBreakdown('Mfg', currentStaff.Mfg, config);
@@ -169,7 +170,10 @@ export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
       const adminLaborCost = hcAdmin.CEO * getSalary('Admin', 'CEO') + hcAdmin.Leader * getSalary('Admin', 'Leader') + hcAdmin.Member * getSalary('Admin', 'Member');
 
       const sgaLaborCost = salesLaborCost + adminLaborCost;
-      const directVariable = mfgLaborCost; // Treated as fixed-allocated but stored in directVariable for legacy reasons
+      // 제조 인건비: 변동직접비(directVariable)로 분류하나 CM 산식에서는 제외.
+      // 이유: 제조 인력은 단기적으로 고정성이 강해 고정직접비(directFixed)로 취급.
+      // CM = Revenue - (변동재료비 + 채널커미션 + 변동판관비) 기준 유지.
+      const directVariable = mfgLaborCost;
 
       // [SG&A] Fixed & Variable Expenses
       let sgaFixed = 0;
@@ -229,11 +233,17 @@ export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
       const invDelta = newInv - currentInventory;
       currentInventory = newInv;
 
-      const newAP = (totalCogsMaterialVariable + sgaFixed) * (config.apDays / 30);
+      // AP: 매입채무 — 재료비(변동 COGS)에 대한 외상매입금만 포함
+      const newAP = totalCogsMaterialVariable * (config.apDays / 30);
       const apDelta = newAP - currentAP;
       currentAP = newAP;
 
-      const cfo = netIncome + depreciation - arDelta - invDelta + apDelta;
+      // 미지급비용: 인건비 + 고정판관비 (현금 미지급 발생주의 항목)
+      const newAccruedExpenses = (sgaLaborCost + directVariable + sgaFixed) * (config.apDays / 30);
+      const accruedDelta = newAccruedExpenses - currentAccruedExpenses;
+      currentAccruedExpenses = newAccruedExpenses;
+
+      const cfo = netIncome + depreciation - arDelta - invDelta + apDelta + accruedDelta;
       const cfi = -capex;
       const cff = 0;
       const netCashFlow = cfo + cfi + cff;
@@ -242,6 +252,8 @@ export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
 
       const totalAssets = cumulativeCash + currentAR + currentInventory + netFixedAssets;
       const totalEquity = (config.capitalStock || 0) + cumulativeNetIncome;
+      // BS 균형: 부채 = AP(매입채무) + 미지급비용
+      const totalLiabilities = currentAP + currentAccruedExpenses;
 
       results.push({
         month: monthNumber, year, monthName: MONTH_NAMES[monthIdx],
@@ -259,7 +271,7 @@ export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
         grossMargin: totalRevenue > 0 ? (grossProfit / totalRevenue) : 0,
         netMargin: totalRevenue > 0 ? (netIncome / totalRevenue) : 0,
         cash: cumulativeCash, accountsReceivable: currentAR, inventory: currentInventory,
-        netFixedAssets, accountsPayable: currentAP, totalAssets, totalLiabilities: currentAP,
+        netFixedAssets, accountsPayable: currentAP, accruedExpenses: currentAccruedExpenses, totalAssets, totalLiabilities,
         capitalStock: config.capitalStock || 0, retainedEarnings: cumulativeNetIncome, totalEquity,
         cfo, cfi, cff, netCashFlow, cumulativeCash, cumulativeNetIncome,
         contributionMargin: totalRevenue - (totalCogsMaterialVariable + sgaChannelCommission + sgaVariable),
@@ -310,8 +322,7 @@ export function calculateBEP(product: ProductInfo, state: SimulationState): numb
     
     const weightedSupply = effectiveChannels.length > 0
       ? effectiveChannels.reduce((acc, c) => {
-          const multiplier = state.config.targetMultiplier || 1.0;
-          const supplyPrice = (product.msrp || 0) * multiplier * (c.supplyRate || 1.0); // Simplified for static BEP
+          const supplyPrice = getChannelSupplyPrice(product, c, 1, state); // Year 1 기준, simulation과 동일 공급가 기준
           return acc + (supplyPrice * (c.mixRatio / totalMix));
         }, 0)
       : (product.msrp ?? 0);

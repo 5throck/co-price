@@ -8,11 +8,11 @@
  * 2억 이하: 9%, 2억~200억: 19%, 200억~3000억: 21%, 300억 초과: 24% (v2024 기준 근사)
  * + 지방소득세 10% 별도 가산
  */
-export function calculateTaxKR(annualNetIncome: number): number {
-  if (annualNetIncome <= 0) return 0;
-  
+export function calculateTaxKR(annualOperatingProfit: number): number {
+  if (annualOperatingProfit <= 0) return 0;
+
   let tax = 0;
-  let remaining = annualNetIncome;
+  let remaining = annualOperatingProfit;
 
   // 1단계: 2억 이하 (9%)
   const tier1 = Math.min(remaining, 200_000_000);

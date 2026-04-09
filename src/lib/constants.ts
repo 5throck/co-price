@@ -56,7 +56,9 @@ export const DEFAULT_STATE: SimulationState = {
       depreciationYears: 5,
       maxCapacity: 20000,
       launchYear: 1,
+      launchMonth: 1,
       discontinueYear: 5,
+      discontinueMonth: 12,
     },
   ],
   labor: [

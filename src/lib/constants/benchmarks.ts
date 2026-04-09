@@ -8,14 +8,8 @@ export interface IndustryBenchmark {
   name: string;
   defaultMultiplier: number;
   multiplierRange: [number, number];
-  description: {
-    en: string;
-    ko: string;
-  };
-  tips: {
-    en: string[];
-    ko: string[];
-  };
+  description: Record<string, string>;
+  tips: Record<string, string[]>;
 }
 
 export const INDUSTRY_BENCHMARKS: Record<string, IndustryBenchmark> = {

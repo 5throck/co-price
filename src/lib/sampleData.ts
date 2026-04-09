@@ -60,7 +60,9 @@ export const ACME_PRODUCTS: ProductInfo[] = [
     depreciationYears: 5,
     maxCapacity: 20000,
     launchYear: 1,
+    launchMonth: 1,
     discontinueYear: 5,
+    discontinueMonth: 12,
   },
   {
     id: 'acme-product-b',
@@ -84,7 +86,9 @@ export const ACME_PRODUCTS: ProductInfo[] = [
     depreciationYears: 5,
     maxCapacity: 15000,
     launchYear: 1,
+    launchMonth: 1,
     discontinueYear: 5,
+    discontinueMonth: 12,
   },
   {
     id: 'acme-product-c',
@@ -108,7 +112,9 @@ export const ACME_PRODUCTS: ProductInfo[] = [
     depreciationYears: 5,
     maxCapacity: 30000,
     launchYear: 1,
+    launchMonth: 1,
     discontinueYear: 5,
+    discontinueMonth: 12,
   },
 ];
 

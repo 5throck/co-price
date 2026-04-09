@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import { SimulationState, ProductInfo, ChannelConfig, MultiYearPlan, MonthlyData } from "@/lib/types";
 import { formatNumber, formatCurrency, formatCurrencyShort } from "@/lib/i18n/currency";
-import { getYearlyQty, getChannelMonthlyQty, getChannelMSRP, getChannelSupplyPrice, calculateAnnualUnitCost } from "@/lib/simulation";
+import { getYearlyQty, getChannelMonthlyQty, getChannelSupplyPrice, calculateAnnualUnitCost } from "@/lib/simulation";
 import { useI18n } from "@/lib/i18n/I18nContext";
 import NumericalInput from "@/components/common/NumericalInput";
 import { moveItemInArray } from "@/lib/utils/array";
@@ -99,7 +99,9 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
            1: { channelMix: {}, channelMSRP: {} }
         },
         launchYear: 1,
-        discontinueYear: config.simulationPeriodYears || 5
+        launchMonth: 1,
+        discontinueYear: config.simulationPeriodYears || 5,
+        discontinueMonth: 12
      };
      onStateChange({ ...state, products: [...products, newProduct] });
      setSelectedProductId(newId);

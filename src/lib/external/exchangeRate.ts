@@ -1,4 +1,5 @@
 import { SUPPORTED_CURRENCIES } from "../i18n/currency";
+import { prisma } from "@/lib/prisma";
 
 /**
  * AIG v4.0 Exchange Rate Synchronization Engine (Core Logic)

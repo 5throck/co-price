@@ -3,7 +3,7 @@ import React, { useMemo } from "react";
 import { Factory, DollarSign, BarChart3, Calculator, ShoppingCart, Trash2, Plus, AlertTriangle, Lightbulb, Lock, ChevronUp, ChevronDown } from "lucide-react";
 import { SimulationState, ProductInfo, FixedBOMItem, CostQuadrant } from "@/lib/types";
 import { formatCurrency, formatNumber } from "@/lib/i18n/currency";
-import { calculateBEP, getWeightedSupplyPrice, getYearlyQty } from "@/lib/simulation";
+import { calculateBEP, getYearlyQty } from "@/lib/simulation";
 import { useI18n } from "@/lib/i18n/I18nContext";
 import NumericalInput from "@/components/common/NumericalInput";
 import { PRODUCTION_COST_PRESETS } from "@/lib/constants/costPresets";

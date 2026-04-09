@@ -32,9 +32,10 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     async function initRates() {
       const data = await getAndSyncExchangeRates();
       // Update in-memory static info for formatting utilities
+      const rates = data.rates as Record<string, number>;
       SUPPORTED_CURRENCIES.forEach(curr => {
-        if (data.rates[curr.code]) {
-          curr.exchangeRate = data.rates[curr.code];
+        if (rates[curr.code]) {
+          curr.exchangeRate = rates[curr.code];
         }
       });
       console.log("[AIG I18N] Exchange rates initialized via Server Action.");

@@ -315,6 +315,7 @@ export interface MonthlyData {
   inventory: number;
   netFixedAssets: number;
   accountsPayable: number;
+  accruedExpenses: number;       // 미지급비용 (인건비, 임대료 등 비현금 미지급 항목)
   totalAssets: number;
   totalLiabilities: number;
   capitalStock: number;
