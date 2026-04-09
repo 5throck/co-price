@@ -156,13 +156,14 @@ export default function LaborTab({ state, onStateChange, results }: Props) {
                   <div className="animate-slide-up">
                     <p className={fieldLabel}><TrendingUp size={12} /> {t("labor_threshold", { type: rule.triggerType === 'revenue' ? t("table_revenue") : (rule.triggerType === 'volume' ? t("total_units_sold" as any) : t("qty_unit")) })}</p>
                     <NumericalInput 
-                      value={Math.round(rule.triggerThreshold * (rule.triggerType === 'revenue' ? currency.exchangeRate : 1))} 
+                      value={rule.triggerThreshold} 
                       locale={locale} 
-                      onChange={v => updateRule(fn, { triggerThreshold: v / (rule.triggerType === 'revenue' ? currency.exchangeRate : 1) })} 
-                      suffix={rule.triggerType === 'revenue' ? currency.symbol : "Qty"}
+                      onChange={v => updateRule(fn, { triggerThreshold: v })} 
+                      prefix={rule.triggerType === 'revenue' ? currency.symbol : ""}
+                      suffix={rule.triggerType === 'revenue' ? "" : "Qty"}
                     />
                     <p className="text-[9px] text-gray-500 mt-2 italic font-medium">
-                      {t("labor_member_per", { val: rule.triggerType === 'revenue' ? formatCurrency(rule.triggerThreshold, currency, locale) : formatNumber(rule.triggerThreshold, locale), unit: rule.triggerType === 'revenue' ? "" : (t("qty_unit")) })}
+                      {t("labor_member_per", { val: rule.triggerType === 'revenue' ? formatCurrency(rule.triggerThreshold, currency, locale, true) : formatNumber(rule.triggerThreshold, locale), unit: rule.triggerType === 'revenue' ? "" : (t("qty_unit")) })}
                     </p>
                   </div>
                 )}
@@ -232,9 +233,10 @@ export default function LaborTab({ state, onStateChange, results }: Props) {
                       ) : (
                         <div className="max-w-[200px] mx-auto scale-95 hover:scale-100 transition-transform">
                           <NumericalInput 
-                            value={Math.round(scaling.salaryMatrix[fn][h] * currency.exchangeRate)} 
+                            value={scaling.salaryMatrix[fn][h]} 
                             locale={locale} 
-                            onChange={v => updateSalary(fn, h, v / currency.exchangeRate)}
+                            onChange={v => updateSalary(fn, h, v)}
+                            prefix={currency.symbol}
                             className="bg-white/4 border-white/5 py-4 font-mono text-center"
                           />
                         </div>
@@ -310,13 +312,13 @@ export default function LaborTab({ state, onStateChange, results }: Props) {
                     <tr key={row.month} className="hover:bg-white/2 transition-colors">
                       <td className="px-4 py-3 text-[11px] font-bold text-gray-400">{row.monthName}</td>
                       <td className="px-4 py-3 text-[11px] text-blue-300 text-center font-mono font-black">{salesHC}</td>
-                      <td className="px-4 py-3 text-[10px] text-blue-400/70 text-right font-mono">{formatCurrency(salesCost, currency, locale)}</td>
+                      <td className="px-4 py-3 text-[10px] text-blue-400/70 text-right font-mono">{formatCurrency(salesCost, currency, locale, true)}</td>
                       <td className="px-4 py-3 text-[11px] text-amber-300 text-center font-mono font-black">{mfgHC}</td>
-                      <td className="px-4 py-3 text-[10px] text-amber-400/70 text-right font-mono">{formatCurrency(row.cogsLabor, currency, locale)}</td>
+                      <td className="px-4 py-3 text-[10px] text-amber-400/70 text-right font-mono">{formatCurrency(row.cogsLabor, currency, locale, true)}</td>
                       <td className="px-4 py-3 text-[11px] text-purple-300 text-center font-mono font-black">{adminHC}</td>
-                      <td className="px-4 py-3 text-[10px] text-purple-400/70 text-right font-mono">{formatCurrency(adminCost, currency, locale)}</td>
+                      <td className="px-4 py-3 text-[10px] text-purple-400/70 text-right font-mono">{formatCurrency(adminCost, currency, locale, true)}</td>
                       <td className="px-4 py-3 text-[11px] font-black text-white text-right font-mono">{row.headcount.total}</td>
-                      <td className="px-4 py-3 text-[11px] font-black text-emerald-400 text-right font-mono">{formatCurrency(totalLaborCost, currency, locale)}</td>
+                      <td className="px-4 py-3 text-[11px] font-black text-emerald-400 text-right font-mono">{formatCurrency(totalLaborCost, currency, locale, true)}</td>
                     </tr>
                   );
                 })}

@@ -129,7 +129,7 @@ export default function ValueDriverTree({ state, results, drivers, onExportClick
 
   const pctAbs = (v: number) => `${(v * 100).toFixed(1)}%`;
   const ppDelta = (d: number) => `${d >= 0 ? '+' : ''}${(d * 100).toFixed(1)}pp`;
-  const shortFmt = (v: number) => formatCurrencyShort(v, currency, locale);
+  const shortFmt = (v: number) => formatCurrencyShort(v, currency, locale, true);
 
   return (
     <div className="p-6 flex flex-col overflow-hidden" style={{ height: 'calc(100vh - 3.5rem)' }}>
@@ -250,7 +250,7 @@ function TreeNode({
     if (unit === 'units') {
       return formatNumberShort(v, locale);
     }
-    return formatCurrencyShort(v, currency, locale);
+    return formatCurrencyShort(v, currency, locale, true);
   };
 
   const deltaInfo = (curr: number, tgt?: number) => {
@@ -328,7 +328,7 @@ function TreeNode({
             <span className="text-[7px] font-black uppercase tracking-wider text-gray-700">Sens 1%</span>
             <span className="text-[8px] font-black text-gray-500">
               {node.sensitivityDeltaOP >= 0 ? '+' : ''}
-              {formatCurrencyShort(Math.abs(node.sensitivityDeltaOP), currency, locale)}
+              {formatCurrencyShort(Math.abs(node.sensitivityDeltaOP), currency, locale, true)}
               &nbsp;OP
             </span>
           </div>

@@ -30,9 +30,9 @@ export default function ExpensesTab({ state, onStateChange }: Props) {
       category: template?.category || "fixed_sga",
       isVariable: template?.isVariable || false, 
       calcMethod: template?.isVariable ? 'revenue_ratio' : 'direct_input',
-      yearlyAmount: 12000000 / currency.exchangeRate,
+      yearlyAmount: 12000000,
       variableRatio: template?.isVariable ? 0.02 : undefined,
-      perPersonAmount: 120000 / currency.exchangeRate, // Default ~$100/mo
+      perPersonAmount: 120000, // Default ~$100/mo base
       headcountFilter: { functions: ["Sales", "Admin"], hierarchies: ["Member"] },
       monthlyDistribution: Array(12).fill(1),
       monthlyAmounts: [],
@@ -59,9 +59,9 @@ export default function ExpensesTab({ state, onStateChange }: Props) {
         category: (p.defaultCategory as ExpenseCategory) || (p.quadrant.includes('Variable') ? 'variable_sga' : 'fixed_sga'),
         isVariable: calcMethod === 'revenue_ratio',
         calcMethod,
-        yearlyAmount: calcMethod === 'direct_input' ? 12000000 / currency.exchangeRate : 0,
+        yearlyAmount: calcMethod === 'direct_input' ? 12000000 : 0,
         variableRatio: calcMethod === 'revenue_ratio' ? 0.02 : undefined,
-        perPersonAmount: calcMethod === 'per_person' ? 120000 / currency.exchangeRate : 0,
+        perPersonAmount: calcMethod === 'per_person' ? 120000 : 0,
         monthlyDistribution: Array(12).fill(1),
         monthlyAmounts: [],
         amountByYear: {},
@@ -168,7 +168,7 @@ export default function ExpensesTab({ state, onStateChange }: Props) {
             }`}
           >
             <div className={`text-[8px] font-black uppercase tracking-widest mb-1 ${selectedYear === ys.yr ? "text-white/70" : "text-gray-600"}`}>Year {ys.yr}</div>
-            <div className="text-xs font-black font-mono tracking-tight">{formatCurrency(ys.totalSga, currency, locale)}</div>
+            <div className="text-xs font-black font-mono tracking-tight">{formatCurrency(ys.totalSga, currency, locale, true)}</div>
           </button>
         ))}
       </div>
@@ -203,9 +203,7 @@ export default function ExpensesTab({ state, onStateChange }: Props) {
                   </div>
                   <div className="text-right px-4">
                     <p className="text-[9px] text-gray-600 font-black uppercase tracking-widest mb-1">Projected Y{selectedYear}</p>
-                    <p className="text-lg font-black text-white/40 font-mono tracking-tighter italic">
-                      {formatCurrency(val, currency, locale)}
-                    </p>
+                      {formatCurrency(val, currency, locale, true)}
                   </div>
                 </div>
               </div>
@@ -402,9 +400,10 @@ export default function ExpensesTab({ state, onStateChange }: Props) {
                         <div className="animate-in zoom-in-95 duration-200">
                            <p className={field}>{t("exp_calc_per_person")} (Monthly)</p>
                            <NumericalInput
-                             value={Math.round((e.perPersonAmount || 0) * currency.exchangeRate)}
+                             value={e.perPersonAmount || 0}
                              locale={locale}
-                             onChange={(val) => updateExpense(e.id, { perPersonAmount: val / currency.exchangeRate })}
+                             onChange={(val) => updateExpense(e.id, { perPersonAmount: val })}
+                             prefix={currency.symbol}
                              className="!text-xl !font-black !py-4"
                            />
                            <div className="mt-4 p-3 rounded-xl bg-purple-500/5 border border-purple-500/10 flex items-center gap-3">
@@ -424,9 +423,10 @@ export default function ExpensesTab({ state, onStateChange }: Props) {
                            </div>
                            <div className="flex items-center gap-3">
                               <NumericalInput
-                                value={Math.round(displayValue * currency.exchangeRate)}
+                                value={displayValue}
                                 locale={locale}
-                                onChange={(val) => updateExpense(e.id, { amountByYear: { ...e.amountByYear, [selectedYear]: val / currency.exchangeRate } })}
+                                onChange={(val) => updateExpense(e.id, { amountByYear: { ...e.amountByYear, [selectedYear]: val } })}
+                                prefix={currency.symbol}
                                 className={`!text-xl !font-black !py-4 ${isManual ? "shadow-[0_0_20px_rgba(147,51,234,0.1)] border-purple-500/30" : ""}`}
                               />
                               {isManual && (
@@ -440,7 +440,7 @@ export default function ExpensesTab({ state, onStateChange }: Props) {
                            </div>
                            {!isManual && (
                               <div className="mt-3 flex items-center justify-between px-1">
-                                 <p className="text-[9px] text-gray-600 font-black uppercase tracking-tight">{t("exp_y1_base_prefix")} {formatCurrency(e.yearlyAmount || 0, currency, locale)}</p>
+                                 <p className="text-[9px] text-gray-600 font-black uppercase tracking-tight">{t("exp_y1_base_prefix")} {formatCurrency(e.yearlyAmount || 0, currency, locale, true)}</p>
                                  {e.useInflation && (
                                     <span className="text-[9px] text-purple-400 font-black uppercase tracking-widest flex items-center gap-1 animate-pulse">
                                        <Activity size={10} /> Inflation Synced

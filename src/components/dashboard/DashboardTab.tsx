@@ -23,7 +23,7 @@ function sumYear(data: MonthlyData[], year: number, key: keyof MonthlyData): num
 export default function DashboardTab({ state, results, viewMode, onViewModeChange }: Props) {
   const { currency, locale } = state;
   const { t, direction } = useI18n();
-  const fmt = (v: number) => formatCurrencyShort(v, currency, locale);
+  const fmt = (v: number) => formatCurrencyShort(v, currency, locale, true);
   const fmtPct = (v: number) => formatPercent(v, locale);
 
   const yearSummaries = useMemo(() => [1, 2, 3, 4, 5].map(yr => ({
@@ -50,8 +50,8 @@ export default function DashboardTab({ state, results, viewMode, onViewModeChang
   const chartData = {
     labels: chartLabels,
     datasets: [
-      { label: t("dash_legend_revenue"), data: (viewMode === "yearly" ? yearSummaries : results).map(d => (viewMode === "yearly" ? (d as typeof yearSummaries[0]).revenue : (d as MonthlyData).revenue) * currency.exchangeRate), borderColor: "#3b82f6", backgroundColor: "rgba(59,130,246,0.08)", fill: true, tension: 0.4, pointRadius: 3, borderWidth: 2 },
-      { label: t("dash_legend_op"), data: (viewMode === "yearly" ? yearSummaries : results).map(d => (viewMode === "yearly" ? (d as typeof yearSummaries[0]).opProfit : (d as MonthlyData).operatingProfit) * currency.exchangeRate), borderColor: "#10b981", backgroundColor: "rgba(16,185,129,0.06)", fill: true, tension: 0.4, pointRadius: 3, borderWidth: 2 },
+      { label: t("dash_legend_revenue"), data: (viewMode === "yearly" ? yearSummaries : results).map(d => (viewMode === "yearly" ? (d as typeof yearSummaries[0]).revenue : (d as MonthlyData).revenue)), borderColor: "#3b82f6", backgroundColor: "rgba(59,130,246,0.08)", fill: true, tension: 0.4, pointRadius: 3, borderWidth: 2 },
+      { label: t("dash_legend_op"), data: (viewMode === "yearly" ? yearSummaries : results).map(d => (viewMode === "yearly" ? (d as typeof yearSummaries[0]).opProfit : (d as MonthlyData).operatingProfit)), borderColor: "#10b981", backgroundColor: "rgba(16,185,129,0.06)", fill: true, tension: 0.4, pointRadius: 3, borderWidth: 2 },
     ],
   };
 

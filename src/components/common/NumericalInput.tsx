@@ -10,6 +10,7 @@ interface NumericalInputProps extends Omit<React.InputHTMLAttributes<HTMLInputEl
   locale: Locale;
   onChange: (value: number) => void;
   decimals?: number;
+  prefix?: string;
   suffix?: string;
   icon?: React.ReactNode;
   warningThreshold?: number;
@@ -26,6 +27,7 @@ export default function NumericalInput({
   locale,
   onChange,
   decimals = 0,
+  prefix,
   suffix,
   icon,
   warningThreshold,
@@ -78,6 +80,11 @@ export default function NumericalInput({
           {icon}
         </div>
       )}
+      {prefix && !icon && (
+        <div className="absolute left-4 text-[10px] font-black text-gray-600 uppercase tracking-widest pointer-events-none group-focus-within:text-blue-500/50 transition-colors">
+          {prefix}
+        </div>
+      )}
       <input
         {...props}
         type="text"
@@ -92,7 +99,7 @@ export default function NumericalInput({
           focus:outline-none focus:border-primary/60 focus:bg-primary/5
           focus:shadow-[0_0_0_3px_hsla(var(--primary-h),var(--primary-s),var(--primary-l),0.15),0_0_20px_hsla(var(--primary-h),var(--primary-s),var(--primary-l),0.2)]
           transition-all duration-300
-          ${icon ? 'pl-11' : ''}
+          ${icon ? 'pl-11' : prefix ? 'pl-10' : ''}
           ${suffix ? 'pr-12' : ''}
           placeholder:text-white/10
         `}

@@ -9,6 +9,7 @@ import { SimulationState } from "@/lib/types";
 import { useI18n } from "@/lib/i18n/I18nContext";
 import { SUPPORTED_CURRENCIES } from "@/lib/i18n/currency";
 import NumericalInput from "@/components/common/NumericalInput";
+import { rebaseSimulationState } from "@/lib/i18n/rebase";
 
 interface Props { 
   state: SimulationState; 
@@ -157,7 +158,16 @@ export default function SettingsTab({ state, onStateChange }: Props) {
               value={state.currency.code}
               onChange={e => {
                 const c = SUPPORTED_CURRENCIES.find(curr => curr.code === e.target.value);
-                if (c) onStateChange({ ...state, currency: c });
+                if (c) {
+                  const oldRate = state.currency.exchangeRate;
+                  const newRate = c.exchangeRate;
+                  const ratio = newRate / oldRate;
+                  
+                  // Atomic rebase and update
+                  const rebasedState = rebaseSimulationState(state, ratio, c.code);
+                  rebasedState.currency = c;
+                  onStateChange(rebasedState);
+                }
               }}
               className={inp}
             >
@@ -172,10 +182,16 @@ export default function SettingsTab({ state, onStateChange }: Props) {
               <NumericalInput
                 value={state.currency.exchangeRate}
                 locale={locale}
-                onChange={val => onStateChange({
-                  ...state,
-                  currency: { ...state.currency, exchangeRate: val || 1 }
-                })}
+                onChange={val => {
+                  const oldRate = state.currency.exchangeRate;
+                  const newRate = val || 1;
+                  const ratio = newRate / oldRate;
+
+                  // Update currency rate and rebase seeds
+                  const rebasedState = rebaseSimulationState(state, ratio, state.currency.code);
+                  rebasedState.currency.exchangeRate = newRate;
+                  onStateChange(rebasedState);
+                }}
               />
             </div>
           )}

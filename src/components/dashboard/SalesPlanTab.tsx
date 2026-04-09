@@ -915,7 +915,7 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
                       <Zap size={14} /> {t("sales_est_unit_cost")} (Y{activeYear})
                     </p>
                     <p className="text-3xl font-black font-mono text-white tracking-tighter">
-                      {formatCurrency(calculateAnnualUnitCost(selectedProduct, state, activeYear), currency, locale)}
+                      {formatCurrency(calculateAnnualUnitCost(selectedProduct, state, activeYear), currency, locale, true)}
                     </p>
                     <p className="text-[9px] text-gray-500 font-bold uppercase tracking-widest">{t("sales_cost_includes")}</p>
                   </div>
@@ -930,7 +930,7 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
                     </div>
                     <div className="flex items-center gap-4">
                       <p className="text-3xl font-black font-mono text-amber-400 tracking-tighter">
-                        {formatCurrency(getChannelMSRP(selectedProduct, activeChannels[0] || state.config.channels[0], activeYear, state), currency, locale)}
+                        {formatCurrency(getChannelMSRP(selectedProduct, activeChannels[0] || state.config.channels[0], activeYear, state), currency, locale, true)}
                       </p>
                       <div className="w-24">
                         <NumericalInput
@@ -975,7 +975,7 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
                       <div className="col-span-3 overflow-hidden">
                         <label className="text-[13px] text-gray-300 font-black uppercase tracking-tight truncate block">{ch.name}</label>
                         <div className="flex items-center gap-2 mt-1">
-                          <p className="text-[8px] text-gray-600 font-bold uppercase">Base: {formatCurrency(standardSupply, currency, locale)}</p>
+                          <p className="text-[8px] text-gray-600 font-bold uppercase">Base: {formatCurrency(standardSupply, currency, locale, true)}</p>
                           <span className="text-[8px] text-gray-800">|</span>
                           <p className="text-[8px] text-gray-600 font-bold uppercase">Rate: {(ch.supplyRate * 100).toFixed(0)}%</p>
                         </div>
@@ -1000,7 +1000,7 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
 
                       <div className="col-span-3">
                         <div className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-right relative group/price">
-                          <span className="text-sm font-mono font-black text-white">{formatCurrency(finalSupply, currency, locale)}</span>
+                          <span className="text-sm font-mono font-black text-white">{formatCurrency(finalSupply, currency, locale, true)}</span>
                           <div className="flex items-center justify-end gap-1.5 mt-1">
                             <span className="text-[8px] text-purple-400/70 font-black uppercase tracking-tighter">×</span>
                             <span className="text-[9px] text-purple-300/80 font-black font-mono">{formatNumber(Math.round(channelQty), locale)}</span>
@@ -1014,7 +1014,7 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
 
                       <div className="col-span-2">
                         <div className="w-full bg-purple-500/5 border border-purple-500/10 rounded-xl px-4 py-3 text-right">
-                          <span className="text-sm font-mono font-black text-purple-400 leading-tight block">{formatCurrency(estRevenue, currency, locale)}</span>
+                          <span className="text-sm font-mono font-black text-purple-400 leading-tight block">{formatCurrency(estRevenue, currency, locale, true)}</span>
                         </div>
                       </div>
                     </div>

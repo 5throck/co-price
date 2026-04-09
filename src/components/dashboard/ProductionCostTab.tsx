@@ -245,9 +245,10 @@ export default function ProductionCostTab({ state, onStateChange }: Props) {
                           <div>
                             <p className="text-[9px] text-gray-500 font-black uppercase mb-1.5">{t("cost_investment_amount")}</p>
                             <NumericalInput
-                              value={Math.round((fb.investmentAmount ?? 0) * currency.exchangeRate)}
+                              value={fb.investmentAmount ?? 0}
                               locale={locale}
-                              onChange={val => updateProduct(p.id, { fixedBOM: p.fixedBOM.map(x => x.id === fb.id ? { ...x, investmentAmount: val / currency.exchangeRate } : x) })}
+                              onChange={val => updateProduct(p.id, { fixedBOM: p.fixedBOM.map(x => x.id === fb.id ? { ...x, investmentAmount: val } : x) })}
+                              prefix={currency.symbol}
                             />
                           </div>
                           <div>
@@ -274,7 +275,7 @@ export default function ProductionCostTab({ state, onStateChange }: Props) {
                             <p className="text-[9px] font-black uppercase text-amber-500/60 tracking-widest mb-1">{t("cost_unit_std_cost")}</p>
                             <p className="text-sm font-black text-amber-400 font-mono">
                               {(fb.totalProductionCapacity ?? 0) > 0
-                                ? `${formatCurrency((fb.investmentAmount ?? 0) / fb.totalProductionCapacity, currency, locale)} / UNIT`
+                                ? `${formatCurrency((fb.investmentAmount ?? 0) / fb.totalProductionCapacity, currency, locale, true)} / UNIT`
                                 : `— (${t("sales_target_qty")} ${t("input_required")})`}
                             </p>
                           </div>
@@ -282,7 +283,7 @@ export default function ProductionCostTab({ state, onStateChange }: Props) {
                             <p className="text-[9px] font-black uppercase text-amber-500/60 tracking-widest mb-1">{t("cost_annual_depreciation")}</p>
                             <p className="text-sm font-black text-amber-400 font-mono">
                               {(fb.depreciationYears ?? 0) > 0
-                                ? `${formatCurrency((fb.investmentAmount ?? 0) / fb.depreciationYears, currency, locale)} / YR`
+                                ? `${formatCurrency((fb.investmentAmount ?? 0) / fb.depreciationYears, currency, locale, true)} / YR`
                                 : `— (${t("cost_depreciation_years")} ${t("input_required")})`}
                             </p>
                           </div>
@@ -350,9 +351,10 @@ export default function ProductionCostTab({ state, onStateChange }: Props) {
                             <div>
                               <p className="text-[9px] text-gray-500 font-bold mb-1 uppercase">{t("cost_base_unit_cost")}</p>
                               <NumericalInput
-                                value={Math.round(v.unitCost * currency.exchangeRate)}
+                                value={v.unitCost}
                                 locale={locale}
-                                onChange={(val) => updateProduct(p.id, { variableBOM: p.variableBOM.map(x => x.id === v.id ? { ...x, unitCost: val / currency.exchangeRate } : x) })}
+                                onChange={(val) => updateProduct(p.id, { variableBOM: p.variableBOM.map(x => x.id === v.id ? { ...x, unitCost: val } : x) })}
+                                prefix={currency.symbol}
                               />
                             </div>
                             <div>
@@ -401,7 +403,7 @@ export default function ProductionCostTab({ state, onStateChange }: Props) {
                   </div>
                   <div className="bg-blue-500/5 p-4 rounded-xl border border-blue-500/10 flex justify-between items-center">
                     <p className="text-[10px] font-black uppercase text-blue-400/70 tracking-[0.15em]">{t("total_var_unit_cost")}</p>
-                    <p className="text-base font-black text-blue-400 font-mono">{formatCurrency(unitVarCost, currency, locale)}/{t("unit")}</p>
+                    <p className="text-base font-black text-blue-400 font-mono">{formatCurrency(unitVarCost, currency, locale, true)}/{t("unit")}</p>
                   </div>
                 </div>
               </div>
@@ -442,11 +444,11 @@ export default function ProductionCostTab({ state, onStateChange }: Props) {
                             </span>
                           </td>
                           <td className="px-4 py-3 text-[11px] text-gray-300 font-mono text-right">
-                            {formatCurrency(fb.investmentAmount ?? 0, currency, locale)}
+                            {formatCurrency(fb.investmentAmount ?? 0, currency, locale, true)}
                           </td>
                           <td className="px-4 py-3 text-[11px] text-amber-400 font-mono text-right">
                             {(fb.depreciationYears ?? 0) > 0
-                              ? `${formatCurrency((fb.investmentAmount ?? 0) / fb.depreciationYears, currency, locale)} /yr`
+                              ? `${formatCurrency((fb.investmentAmount ?? 0) / fb.depreciationYears, currency, locale, true)} /yr`
                               : '—'}
                           </td>
                           <td className="px-4 py-3 text-[11px] text-emerald-400 font-mono text-right">

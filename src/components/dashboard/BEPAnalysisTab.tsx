@@ -125,12 +125,12 @@ export default function BEPAnalysisTab({ state }: Props) {
                     </div>
                     <div className="card p-6">
                       <p className={field}><Calculator size={12} className="inline mr-1" /> CM / Unit</p>
-                      <p className="text-3xl font-black text-primary font-mono">{formatCurrency(weightedSupply - unitVarCost, currency, locale)}</p>
+                      <p className="text-3xl font-black text-primary font-mono">{formatCurrency(weightedSupply - unitVarCost, currency, locale, true)}</p>
                       <p className="text-[9px] text-gray-500 font-bold uppercase mt-2">Contribution Margin per unit</p>
                     </div>
                     <div className="card p-6">
                       <p className={field}><DollarSign size={12} className="inline mr-1" /> Fixed Charge</p>
-                      <p className="text-3xl font-black text-amber-500 font-mono">{formatCurrency(fixedCostTotal, currency, locale)}</p>
+                      <p className="text-3xl font-black text-amber-500 font-mono">{formatCurrency(fixedCostTotal, currency, locale, true)}</p>
                       <p className="text-[9px] text-gray-500 font-bold uppercase mt-2">Total Fixed Costs for Year {selectedYear}</p>
                     </div>
                   </div>
@@ -204,12 +204,12 @@ export default function BEPAnalysisTab({ state }: Props) {
                         <div className="pt-4 grid grid-cols-2 gap-4">
                            <div className="p-3 bg-white/2 rounded-xl border border-white/5">
                               <p className="text-[8px] text-gray-500 font-black uppercase mb-1">Target Revenue</p>
-                              <p className="text-xs font-black text-white font-mono">{formatCurrency(totalRevenue, currency, locale)}</p>
+                              <p className="text-xs font-black text-white font-mono">{formatCurrency(totalRevenue, currency, locale, true)}</p>
                            </div>
                            <div className="p-3 bg-white/2 rounded-xl border border-white/5">
                               <p className="text-[8px] text-gray-500 font-black uppercase mb-1">CM after Fixed BOM</p>
                               <p className={`text-xs font-black font-mono ${isProfitable ? 'text-emerald-400' : 'text-red-400'}`}>
-                                {formatCurrency(contributionMargin - fixedCostTotal, currency, locale)}
+                                {formatCurrency(contributionMargin - fixedCostTotal, currency, locale, true)}
                               </p>
                            </div>
                         </div>

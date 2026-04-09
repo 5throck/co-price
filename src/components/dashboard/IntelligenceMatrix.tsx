@@ -317,7 +317,7 @@ export default function IntelligenceMatrix({ state, selectedYears, onYearsChange
                   cursor={{fill: 'rgba(255,255,255,0.02)'}}
                   contentStyle={{backgroundColor: '#0f0f12', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '1rem', color: '#fff', fontSize: '11px', fontWeight: 900, boxShadow: '0 20px 40px rgba(0,0,0,0.5)'}}
                   itemStyle={{paddingTop: '2px', paddingBottom: '2px'}}
-                  formatter={(value: any) => formatCurrency(Number(value) || 0, currency, locale)}
+                  formatter={(value: any) => formatCurrency(Number(value) || 0, currency, locale, true)}
                 />
                 <Legend 
                   verticalAlign="top"
@@ -341,7 +341,7 @@ export default function IntelligenceMatrix({ state, selectedYears, onYearsChange
                <h3 className="text-[11px] font-black text-white uppercase tracking-[0.25em]">{t("sales_data_sheet")}</h3>
              </div>
              <p className="text-[10px] font-black text-blue-400 font-mono">
-               Σ {formatCurrency(Object.values(data).reduce((acc, row) => acc + Object.values(row).reduce((s, v) => s + v, 0), 0), currency, locale).split('.')[0]}
+               Σ {formatCurrency(Object.values(data).reduce((acc, row) => acc + Object.values(row).reduce((s, v) => s + v, 0), 0), currency, locale, true).split('.')[0]}
              </p>
           </div>
           
@@ -384,13 +384,13 @@ export default function IntelligenceMatrix({ state, selectedYears, onYearsChange
                              className="px-6 py-5 text-right border-r border-white/5 last:border-r-0 font-mono transition-all duration-500 relative"
                              style={{ backgroundColor: intensity > 0.05 ? bgColor : undefined }}
                            >
-                             <p className="text-[10px] font-black text-gray-300 relative z-10">{formatCurrency(val, currency, locale).replace(/(\.00|)$/, '')}</p>
+                             <p className="text-[10px] font-black text-gray-300 relative z-10">{formatCurrency(val, currency, locale, true).replace(/(\.00|)$/, '')}</p>
                              {intensity > 0.7 && <div className="absolute inset-0 bg-white/[0.02] border-l-2 border-white/10" />}
                            </td>
                          );
                       })}
                       <td className="px-6 py-5 text-right bg-blue-600/[0.03] font-mono">
-                         <p className="text-xs font-black text-blue-400">{formatCurrency(rowSum, currency, locale).replace(/(\.00|)$/, '')}</p>
+                         <p className="text-xs font-black text-blue-400">{formatCurrency(rowSum, currency, locale, true).replace(/(\.00|)$/, '')}</p>
                       </td>
                     </tr>
                   );
@@ -404,13 +404,13 @@ export default function IntelligenceMatrix({ state, selectedYears, onYearsChange
                        const colSum = yItems.reduce((s, y) => s + data[y.id][x.id], 0);
                        return (
                          <td key={x.id} className="px-6 py-5 text-right border-r border-white/5 last:border-r-0 font-mono">
-                            <p className="text-[11px] text-white">{formatCurrency(colSum, currency, locale).replace(/(\.00|)$/, '')}</p>
+                            <p className="text-[11px] text-white">{formatCurrency(colSum, currency, locale, true).replace(/(\.00|)$/, '')}</p>
                          </td>
                        );
                      })}
                      <td className="px-6 py-5 text-right bg-blue-600/15 font-mono">
                         <p className="text-xs text-white tracking-tighter">
-                          {formatCurrency(Object.values(data).reduce((acc, row) => acc + Object.values(row).reduce((s, v) => s + v, 0), 0), currency, locale).replace(/(\.00|)$/, '')}
+                          {formatCurrency(Object.values(data).reduce((acc, row) => acc + Object.values(row).reduce((s, v) => s + v, 0), 0), currency, locale, true).replace(/(\.00|)$/, '')}
                         </p>
                      </td>
                   </tr>

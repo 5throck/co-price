@@ -78,9 +78,10 @@ export function formatPercent(value: number, locale: Locale = 'en', decimals: nu
 export function formatCurrency(
   value: number,
   currency: CurrencyInfo,
-  locale: Locale = 'en'
+  locale: Locale = 'en',
+  raw: boolean = false
 ): string {
-  const converted = value * currency.exchangeRate;
+  const converted = raw ? value : value * (currency.exchangeRate || 1);
   const noDecimals = ['KRW', 'JPY', 'VND', 'IDR'].includes(currency.code);
 
   return new Intl.NumberFormat(LOCALE_MAP[locale] || 'en-US', {
@@ -122,13 +123,12 @@ export function formatNumberShort(
 export function formatCurrencyShort(
   value: number,
   currency: CurrencyInfo,
-  locale: Locale = 'en'
+  locale: Locale = 'en',
+  raw: boolean = false
 ): string {
-  const converted = value * (currency.exchangeRate || 1);
+  const converted = raw ? value : value * (currency.exchangeRate || 1);
   const shortVal = formatNumberShort(converted, locale);
   
-  // For Arabic or others, the symbol position might be handled by currency mapping
-  // but for short KPI cards, we often use a simplified notation
   return locale === 'ar' ? `${shortVal} ${currency.symbol}` : `${currency.symbol}${shortVal}`;
 }
 

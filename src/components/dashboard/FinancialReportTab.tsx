@@ -250,7 +250,7 @@ function MetricRow({
                   ? v.toFixed(1) + unit
                   : isQty
                     ? formatNumber(v, locale)
-                    : formatCurrency(v, currency, locale)}
+                    : formatCurrency(v, currency, locale, true)}
                 {isNegative && v > 0 ? ')' : ''}
               </span>
               {g !== undefined && (
