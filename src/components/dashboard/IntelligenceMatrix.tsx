@@ -280,11 +280,11 @@ export default function IntelligenceMatrix({ state, selectedYears, onYearsChange
 
 
       {/* 3. Parallel Analysis Deck: Visualizer & Data Table */}
-      <div className="grid grid-cols-1 xl:grid-cols-12 gap-10 items-stretch min-h-[540px]">
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-stretch min-h-[480px]">
         
         {/* Left: Revenue Distribution Visualizer (7/12) */}
-        <div className="xl:col-span-7 card p-8 bg-white/[0.01] border border-white/10 rounded-3xl shadow-2xl flex flex-col backdrop-blur-md">
-          <div className="flex items-center justify-between mb-8">
+        <div className="xl:col-span-7 card p-6 bg-white/[0.01] border border-white/10 rounded-3xl shadow-2xl flex flex-col backdrop-blur-md">
+          <div className="flex items-center justify-between mb-6">
             <div className="flex items-center gap-3">
               <div className="w-1.5 h-6 bg-gradient-to-b from-purple-500 to-transparent rounded-full" />
               <h3 className="text-[11px] font-black text-white uppercase tracking-[0.25em]">{t("sales_revenue_dist")}</h3>
@@ -335,7 +335,7 @@ export default function IntelligenceMatrix({ state, selectedYears, onYearsChange
 
         {/* Right: Detailed Data Sheet (5/12) */}
         <div className="xl:col-span-5 flex flex-col card rounded-3xl border border-white/10 bg-black/40 shadow-2xl backdrop-blur-md overflow-hidden">
-          <div className="p-8 border-b border-white/5 bg-white/[0.01] flex items-center justify-between">
+          <div className="p-6 border-b border-white/5 bg-white/[0.01] flex items-center justify-between">
              <div className="flex items-center gap-3">
                <div className="w-1.5 h-6 bg-gradient-to-b from-blue-500 to-transparent rounded-full" />
                <h3 className="text-[11px] font-black text-white uppercase tracking-[0.25em]">{t("sales_data_sheet")}</h3>

@@ -124,9 +124,9 @@ export default function DashboardTab({ state, results, viewMode, onViewModeChang
 
 
       {/* Year Cards */}
-      <div className="grid grid-cols-5 gap-6 animate-slide-up overflow-x-auto pb-6 custom-scrollbar" style={{ animationDelay: '0.5s' }}>
+      <div className="grid grid-cols-5 gap-5 animate-slide-up overflow-x-auto pb-4 custom-scrollbar" style={{ animationDelay: '0.5s' }}>
         {yearSummaries.map(ys => (
-          <div key={ys.year} className="card p-8 relative overflow-hidden group border-l-4 border-l-primary/50 min-w-[220px]">
+          <div key={ys.year} className="card p-6 relative overflow-hidden group border-l-4 border-l-primary/50 min-w-[220px]">
             <div className="absolute top-0 right-0 p-4 opacity-[0.03] pointer-events-none group-hover:opacity-10 transition-opacity">
               <TrendingUp size={120} />
             </div>
@@ -134,9 +134,9 @@ export default function DashboardTab({ state, results, viewMode, onViewModeChang
               <span className="text-[10px] font-black text-gray-500 uppercase tracking-[0.2em]">{t("view_annual")} {ys.year} {t("revenue_target")}</span>
               <span className="px-2 py-0.5 bg-primary/10 border border-primary/20 rounded text-[8px] font-black text-primary uppercase tracking-widest">{t("dash_projected")}</span>
             </div>
-            <p className="text-3xl font-black text-white mb-2 text-mono-val tracking-tighter">{fmt(ys.revenue)}</p>
-            <p className="text-[10px] text-gray-500 font-black tracking-[0.1em] uppercase mb-8">{t("dash_est_units", { qty: formatNumber(ys.qty, locale) })}</p>
-            <div className="space-y-4 pt-6 border-t border-white/5">
+            <p className="text-3xl font-black text-white mb-1.5 text-mono-val tracking-tighter">{fmt(ys.revenue)}</p>
+            <p className="text-[10px] text-gray-500 font-black tracking-[0.1em] uppercase mb-6">{t("dash_est_units", { qty: formatNumber(ys.qty, locale) })}</p>
+            <div className="space-y-3 pt-5 border-t border-white/5">
               {[
                 { label: t("view_gross_margin"), value: ys.revenue > 0 ? (ys.grossProfit / ys.revenue) * 100 : 0, positive: true },
                 { label: t("view_op_margin"), value: ys.revenue > 0 ? (ys.opProfit / ys.revenue) * 100 : 0, positive: ys.opProfit > 0 },

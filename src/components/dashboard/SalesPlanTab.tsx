@@ -295,8 +295,8 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
   };
 
   const renderProductLifecycle = () => (
-    <div className="flex h-full animate-fade-in items-start gap-10">
-      <div className="w-96 shrink-0 space-y-6">
+    <div className="flex h-full animate-fade-in items-start gap-6">
+      <div className="w-96 shrink-0 space-y-5">
         <div className="flex items-center justify-between mb-2">
             <div>
                <h3 className="text-xs font-black text-white uppercase tracking-[0.3em]">{t("sales_strategic_architecture")}</h3>
@@ -345,9 +345,9 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
         </div>
       </div>
 
-      <div className="flex-1 card p-10 border-t-8 border-primary/50 bg-surface/40 backdrop-blur-3xl h-fit min-h-[600px] shadow-2xl relative">
+      <div className="flex-1 card p-7 border-t-8 border-primary/50 bg-surface/40 backdrop-blur-3xl h-fit min-h-[600px] shadow-2xl relative">
         {selectedProduct ? (
-          <div className="space-y-10 animate-fade-in-up">
+          <div className="space-y-6 animate-fade-in-up">
             <div className="flex items-center justify-between pb-6 border-b border-white/5 min-h-16">
               <div className="flex items-center gap-5">
                  <div className="w-14 h-14 bg-primary/10 rounded-3xl flex items-center justify-center border border-primary/20 text-primary shadow-xl"><Package size={28} /></div>
@@ -492,8 +492,8 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
             </div>
 
             {/* Product identity & volume */}
-            <div className="grid grid-cols-2 gap-8">
-                <div className="space-y-4">
+            <div className="grid grid-cols-2 gap-6">
+                <div className="space-y-3">
                   <label className="text-[10px] text-gray-500 font-black uppercase tracking-widest">{t("sales_display_identity")}</label>
                   <input type="text" className="w-full bg-white/5 border border-white/10 rounded-xl px-5 py-3 text-sm text-white focus:border-blue-500/50" value={selectedProduct.name} onChange={(e) => updateProduct(selectedProduct.id, { name: e.target.value })} />
                </div>
@@ -528,8 +528,8 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
             </div>
 
             {/* Price growth & capacity */}
-            <div className="grid grid-cols-2 gap-8">
-              <div className="space-y-4">
+            <div className="grid grid-cols-2 gap-6">
+              <div className="space-y-3">
                 <label className="text-[10px] text-gray-500 font-black uppercase tracking-widest">{t("sales_annual_price_growth")}</label>
                 <NumericalInput
                   value={(selectedProduct.annualPriceGrowthRate ?? 0) * 100}
@@ -683,10 +683,10 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
   );
 
   const renderChannelAllocation = () => (
-    <div className="flex flex-col h-full animate-fade-in space-y-8 pb-32">
+    <div className="flex flex-col h-full animate-fade-in space-y-6 pb-32">
       <YearSelector />
-      <div className="flex gap-10 h-full items-start">
-        <div className="w-96 shrink-0 space-y-6">
+      <div className="flex gap-6 h-full items-start">
+        <div className="w-96 shrink-0 space-y-5">
           <div className="flex items-center justify-between mb-2">
             <div>
              <h3 className="text-xl font-black text-white uppercase tracking-[0.2em] text-gradient">{t("sales_channel_allocation_title")}</h3>
@@ -730,7 +730,7 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
           </div>
         </div>
 
-        <div className="flex-1 card p-10 border-t-8 border-primary/50 bg-surface/40 backdrop-blur-3xl h-fit min-h-[600px] shadow-2xl relative">
+        <div className="flex-1 card p-7 border-t-8 border-primary/50 bg-surface/40 backdrop-blur-3xl h-fit min-h-[600px] shadow-2xl relative">
           {selectedProduct ? (
             <div className="space-y-10 animate-fade-in-up">
               <div className="flex items-center justify-between pb-6 border-b border-white/5 min-h-16">

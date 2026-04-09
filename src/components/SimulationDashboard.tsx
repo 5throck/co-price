@@ -255,20 +255,20 @@ export default function SimulationDashboard({ initialProjectId }: { initialProje
         </div>
 
         {/* Nav */}
-        <nav className="flex-1 p-4 space-y-1.5 overflow-y-auto">
+        <nav className="flex-1 p-3 space-y-1 overflow-y-auto">
           {TABS.map((tab, idx) => {
             const showGroup = tab.groupKey && (idx === 0 || TABS[idx - 1].groupKey !== tab.groupKey);
             return (
               <React.Fragment key={tab.id}>
                 {showGroup && (
-                  <p className="text-[9px] font-black text-white/30 uppercase tracking-[0.3em] px-3.5 mt-8 mb-2 flex items-center gap-2">
+                  <p className="text-[9px] font-black text-white/30 uppercase tracking-[0.3em] px-3.5 mt-5 mb-1.5 flex items-center gap-2">
                     <span className="w-1 h-1 bg-primary/40 rounded-full" />
                     {t(tab.groupKey!)}
                   </p>
                 )}
                 <button
                   onClick={() => setActiveTab(tab.id)}
-                  className={`w-full flex items-center gap-3.5 px-4 py-3 rounded-2xl text-left transition-all duration-300 text-[10px] font-black uppercase tracking-widest group relative ${
+                  className={`w-full flex items-center gap-3.5 px-4 py-2.25 rounded-2xl text-left transition-all duration-300 text-[10px] font-black uppercase tracking-widest group relative ${
                     activeTab === tab.id
                       ? "bg-primary/10 text-primary border border-primary/20 shadow-[0_4px_20px_hsla(var(--primary-h),var(--primary-s),var(--primary-l),0.1)]"
                       : "text-white/40 hover:text-white/90 hover:bg-white/[0.04] border border-transparent"
@@ -344,7 +344,7 @@ export default function SimulationDashboard({ initialProjectId }: { initialProje
 
       {/* ── Main Content ────────────────────────────────── */}
       <main className="flex-1 overflow-y-auto h-full scroll-smooth bg-surface/20">
-        <div id="main-viewport" className="w-full max-w-[1840px] mx-auto px-10 py-10 min-h-full flex flex-col gap-10">
+        <div id="main-viewport" className="w-full max-w-[1840px] mx-auto px-8 py-6 min-h-full flex flex-col gap-6">
         {activeTab === "dashboard" && (
           <DashboardTab
             state={state}
@@ -395,7 +395,7 @@ export default function SimulationDashboard({ initialProjectId }: { initialProje
         </div>
       </main>
 
-      </div>
+      </section>
     </div>
   );
 }
