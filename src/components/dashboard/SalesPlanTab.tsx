@@ -295,7 +295,7 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
   };
 
   const renderProductLifecycle = () => (
-    <div className="flex gap-12 h-full animate-fade-in items-start">
+    <div className="flex h-full animate-fade-in items-start">
       <div className="w-[38%] space-y-6">
         <div className="flex items-center justify-between h-10 mb-2">
             <div>
@@ -569,8 +569,8 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
     <div className="space-y-8 animate-fade-in-up pb-32">
         <div className="flex items-center justify-between">
           <div>
-             <h3 className="text-2xl font-black text-white uppercase tracking-tight text-gradient">{t("sales_channel_policy_title")}</h3>
-             <p className="text-[10px] text-gray-500 uppercase font-bold tracking-widest mt-1">{t("sales_channel_policy_desc")}</p>
+             <h3 className="text-xl font-black text-white uppercase tracking-[0.2em] text-gradient">{t("sales_channel_policy_title")}</h3>
+             <p className="text-[10px] text-gray-500 uppercase font-bold tracking-widest mt-1.5">{t("sales_channel_policy_desc")}</p>
           </div>
           <button 
             onClick={addGlobalChannel}
@@ -689,9 +689,9 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
         <div className="w-[38%] space-y-6">
           <div className="flex items-center justify-between h-10 mb-2">
             <div>
-              <h3 className="text-xs font-black text-white uppercase tracking-[0.3em]">{t("sales_channel_allocation_title")} ({t("view_year")} {activeYear})</h3>
-              <p className="text-[9px] text-gray-500 uppercase font-bold tracking-widest mt-1">{t("sales_channel_allocation_desc")}</p>
-            </div>
+             <h3 className="text-xl font-black text-white uppercase tracking-[0.2em] text-gradient">{t("sales_channel_allocation_title")}</h3>
+             <p className="text-[10px] text-gray-500 uppercase font-bold tracking-widest mt-1.5">{t("sales_channel_allocation_desc")}</p>
+          </div>
             <button onClick={() => activeYear > 1 && copyYearData(activeYear - 1, activeYear)} className="text-[9px] font-black uppercase text-gray-500 hover:text-blue-400 flex items-center gap-2 px-4 py-2 border border-white/10 rounded-2xl transition-all hover:bg-white/5">
               <Copy size={12} /> {t("sales_sync_prev_year")}
             </button>

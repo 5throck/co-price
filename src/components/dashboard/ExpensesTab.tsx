@@ -129,8 +129,8 @@ export default function ExpensesTab({ state, onStateChange }: Props) {
     <div className="dashboard-container h-full overflow-auto no-scrollbar pt-12 pb-24 space-y-8 animate-fade-in text-white">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-black uppercase tracking-tight text-gradient">{t("nav_cost_expenses")}</h1>
-          <p className="text-[10px] text-gray-500 uppercase tracking-widest mt-1">{t("exp_subtitle")}</p>
+          <h3 className="text-xl font-black text-white uppercase tracking-[0.2em] text-gradient">{t("nav_cost_expenses")}</h3>
+          <p className="text-[10px] text-gray-500 uppercase font-bold tracking-widest mt-1.5">{t("exp_subtitle")}</p>
         </div>
         <div className="flex items-center gap-3">
           <button onClick={loadPresets} className="px-5 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-wider text-gray-400 border border-white/10 hover:bg-white/5 transition-all flex items-center gap-2">

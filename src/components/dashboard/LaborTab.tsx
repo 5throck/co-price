@@ -83,18 +83,18 @@ export default function LaborTab({ state, onStateChange, results }: Props) {
 
       {/* Header & Stats */}
       <div className="flex items-end justify-between">
-        <div>
-          <div className="flex items-center gap-2 mb-2">
-            <div className="bg-blue-500/10 text-blue-400 p-1.5 rounded-lg border border-blue-500/20">
-              <Sparkles size={16} />
+          <div>
+            <div className="flex items-center gap-2 mb-3">
+              <div className="bg-blue-500/10 text-blue-400 p-1.5 rounded-lg border border-blue-500/20 shadow-lg shadow-blue-500/10">
+                <Sparkles size={16} />
+              </div>
+              <span className="text-[10px] font-black text-blue-500 uppercase tracking-widest">{t("labor_engine_ver")}</span>
             </div>
-            <span className="text-[10px] font-black text-blue-500 uppercase tracking-widest">{t("labor_engine_ver")}</span>
+            <h3 className="text-xl font-black text-white uppercase tracking-[0.2em] text-gradient">{t("labor_title")}</h3>
+            <p className="text-[10px] text-gray-500 uppercase font-black tracking-widest mt-2 flex items-center gap-2">
+              <Clock size={12} /> {t("labor_subtitle")}
+            </p>
           </div>
-          <h1 className="text-3xl font-black text-white uppercase tracking-tighter text-gradient">{t("labor_title")}</h1>
-          <p className="text-[10px] text-gray-500 uppercase tracking-widest mt-2 flex items-center gap-2">
-            <Clock size={12} /> {t("labor_subtitle")}
-          </p>
-        </div>
 
         <div className="flex gap-4">
           <div className="bg-white/5 border border-white/10 rounded-2xl px-6 py-4 flex flex-col items-center group hover:border-blue-500/30 transition-all">

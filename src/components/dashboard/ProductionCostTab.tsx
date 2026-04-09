@@ -51,8 +51,8 @@ export default function ProductionCostTab({ state, onStateChange }: Props) {
       <div className="flex flex-col gap-6">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-2xl font-black text-white uppercase tracking-tight text-gradient">{t("nav_production")}</h1>
-            <p className="text-[10px] text-gray-500 uppercase tracking-widest mt-1">
+            <h3 className="text-xl font-black text-white uppercase tracking-[0.2em] text-gradient">{t("nav_production")}</h3>
+            <p className="text-[10px] text-gray-500 uppercase font-bold tracking-widest mt-1.5">
               {t("cost_desc")}
             </p>
           </div>
@@ -116,8 +116,9 @@ export default function ProductionCostTab({ state, onStateChange }: Props) {
         const totalUnitCost = unitFixedBOMCost + unitVarCost;
 
         return (
-          <div key={p.id} className="space-y-8 animate-slide-up">
-            <div className="card p-8 space-y-8 border-l-4 border-amber-500/50">
+          <div key={p.id} className="space-y-8 animate-slide-up pb-32">
+            <div className="glass bg-white/[0.02] backdrop-blur-3xl p-10 space-y-10 border-white/10 rounded-[2.5rem] shadow-2xl border-l-8 border-l-amber-500/50 relative overflow-hidden">
+              <div className="absolute top-0 right-0 w-64 h-64 bg-amber-500/5 rounded-full blur-3xl -mr-32 -mt-32 pointer-events-none" />
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-4">
                   <div className="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center">

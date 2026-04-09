@@ -177,10 +177,7 @@ export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
       const adminLaborCost = hcAdmin.CEO * getSalary('Admin', 'CEO') + hcAdmin.Leader * getSalary('Admin', 'Leader') + hcAdmin.Member * getSalary('Admin', 'Member');
 
       const sgaLaborCost = salesLaborCost + adminLaborCost;
-      // 제조 인건비: 변동직접비(directVariable)로 분류하나 CM 산식에서는 제외.
-      // 이유: 제조 인력은 단기적으로 고정성이 강해 고정직접비(directFixed)로 취급.
-      // CM = Revenue - (변동재료비 + 채널커미션 + 변동판관비) 기준 유지.
-      const directVariable = mfgLaborCost;
+      const mfgLaborCostTotal = mfgLaborCost;
 
       // [SG&A] Fixed & Variable Expenses
       let sgaFixed = 0;
@@ -208,7 +205,7 @@ export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
       }
 
       // [P&L] Summary
-      const grossProfit = totalRevenue - (totalCogsMaterialFixed + totalCogsMaterialVariable + directVariable);
+      const grossProfit = totalRevenue - (totalCogsMaterialFixed + totalCogsMaterialVariable + mfgLaborCostTotal);
       const operatingProfit = grossProfit - (sgaLaborCost + sgaFixed + sgaVariable + sgaChannelCommission);
       const totalCost = (totalRevenue - operatingProfit);
       const ebitda = operatingProfit + totalCogsMaterialFixed;
@@ -245,7 +242,7 @@ export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
       currentAP = newAP;
 
       // 미지급비용: 인건비 + 고정판관비 (현금 미지급 발생주의 항목, AP와 별도 사이클)
-      const newAccruedExpenses = (sgaLaborCost + directVariable + sgaFixed) * (accruedExpensesDays / 30);
+      const newAccruedExpenses = (sgaLaborCost + mfgLaborCostTotal + sgaFixed) * (accruedExpensesDays / 30);
       const accruedDelta = newAccruedExpenses - currentAccruedExpenses;
       currentAccruedExpenses = newAccruedExpenses;
 
@@ -266,10 +263,14 @@ export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
         qty: totalQty, revenue: totalRevenue, msrpRevenue: totalMsrpRevenue,
         cogsMaterialFixed: totalCogsMaterialFixed,
         cogsMaterialVariable: totalCogsMaterialVariable,
-        cogsLabor: directVariable,
+        cogsLabor: mfgLaborCostTotal,
         cogsOverhead: 0,
-        directVariable, directFixed: totalCogsMaterialFixed, indirectVariable: sgaVariable + sgaChannelCommission, indirectFixed: sgaFixed + sgaLaborCost,
-        variableCogs: totalCogsMaterialVariable, fixedCogs: totalCogsMaterialFixed + directVariable,
+        directVariable: 0, // 제조인건비는 고정비(Fixed)로 분류
+        directFixed: totalCogsMaterialFixed + mfgLaborCostTotal, 
+        indirectVariable: sgaVariable + sgaChannelCommission, 
+        indirectFixed: sgaFixed + sgaLaborCost,
+        variableCogs: totalCogsMaterialVariable, 
+        fixedCogs: totalCogsMaterialFixed + mfgLaborCostTotal,
         sgaLabor: sgaLaborCost,
         sgaFixed, sgaVariable, sgaChannelCommission,
         totalCost, ebitda, grossProfit, operatingProfit, taxExpense, netIncome,

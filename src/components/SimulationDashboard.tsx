@@ -192,7 +192,7 @@ export default function SimulationDashboard({ initialProjectId }: { initialProje
       <header className="fixed top-0 left-0 right-0 h-14 z-50 border-b border-white/5 px-6 flex items-center justify-between bg-[#0a0a0b]/90 backdrop-blur-md shrink-0">
         <div className="flex items-center gap-4">
           <h2 className="text-[10px] font-black uppercase tracking-[0.4em] text-gray-500">
-            {state.project?.name || "AIG Platform"} // <span className="text-blue-500">{state.project?.industry}</span>
+            {state.project?.name || "AIG Platform"}{state.project?.industry && <> · <span className="text-blue-500">{state.project?.industry}</span></>}
           </h2>
         </div>
         <div className="flex items-center gap-3">
@@ -261,22 +261,23 @@ export default function SimulationDashboard({ initialProjectId }: { initialProje
             return (
               <React.Fragment key={tab.id}>
                 {showGroup && (
-                  <p className="text-[9px] font-black text-gray-600 uppercase tracking-widest px-3 mt-4 mb-1">
+                  <p className="text-[9px] font-black text-gray-400 uppercase tracking-[0.2em] px-3 mt-6 mb-2 flex items-center gap-2">
+                    <span className="w-1 h-1 bg-blue-500 rounded-full" />
                     {t(tab.groupKey!)}
                   </p>
                 )}
                 <button
                   onClick={() => setActiveTab(tab.id)}
-                  className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left transition-all duration-200 text-[10px] font-black uppercase tracking-widest ${
+                  className={`w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-left transition-all duration-300 text-[10px] font-black uppercase tracking-widest group ${
                     activeTab === tab.id
-                      ? "bg-blue-600/20 text-blue-400 border border-blue-500/30 shadow-[0_0_15px_rgba(59,130,246,0.2)]"
-                      : "text-gray-500 hover:text-gray-300 hover:bg-white/4"
+                      ? "bg-blue-600/20 text-blue-400 border border-blue-500/30 shadow-[0_4px_20px_rgba(37,99,235,0.15)] ring-1 ring-blue-500/20"
+                      : "text-gray-500 hover:text-gray-200 hover:bg-white/[0.04] border border-transparent"
                   }`}
                 >
-                  <div className={activeTab === tab.id ? "text-blue-400" : "text-gray-600"}>
+                  <div className={`transition-all duration-300 ${activeTab === tab.id ? "text-blue-400 scale-110" : "text-gray-600 group-hover:text-blue-500/50"}`}>
                     {tab.icon}
                   </div>
-                  <span>{t(tab.labelKey)}</span>
+                  <span className={activeTab === tab.id ? "translate-x-0.5 transition-transform" : ""}>{t(tab.labelKey)}</span>
                 </button>
               </React.Fragment>
             );
@@ -391,7 +392,7 @@ export default function SimulationDashboard({ initialProjectId }: { initialProje
         </div>
       </main>
 
-      </div>{/* end body wrapper */}
+      </div>
     </div>
   );
 }
