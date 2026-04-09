@@ -1,13 +1,12 @@
 import { SUPPORTED_CURRENCIES } from "../i18n/currency";
-import { prisma } from "../prisma";
 
 /**
- * AIG v4.0 Exchange Rate Synchronization Engine
+ * AIG v4.0 Exchange Rate Synchronization Engine (Core Logic)
  * 
  * Logic:
  * - Syncs with external API (ER-API Free Tier)
  * - Benchmark: New York Monday 09:00 AM (EST/EDT)
- * - Persists rates to Database for simulation stability
+ * - Note: DB Persistence logic is handled via Server Actions to maintain Client/Server boundary.
  */
 
 const API_URL = "https://open.er-api.com/v6/latest/USD";
@@ -89,31 +88,9 @@ export async function fetchExchangeRates(): Promise<ExchangeRateData> {
 
 /**
  * Specialized hook-like function to update SUPPORTED_CURRENCIES in-memory
- * (In a real app, this would update a DB or Global State)
+ * NOTE: For DB persistence, use Server Actions from "@/app/actions/exchange"
  */
 export async function syncGlobalCurrencies() {
-  // Try to load from DB first to see if we have valid rates
-  try {
-    const dbRates = await prisma.exchangeRate.findMany();
-    if (dbRates.length > 0) {
-      dbRates.forEach(dbRate => {
-        const curr = SUPPORTED_CURRENCIES.find(c => c.code === dbRate.code);
-        if (curr) {
-          curr.exchangeRate = dbRate.rate;
-        }
-      });
-      console.log("[AIG] Exchange rates loaded from DB.");
-      
-      // If DB data is fresh (before benchmark), we can skip API call
-      const latestBenchmark = dbRates[0].benchmarkDate.getTime();
-      if (Date.now() < latestBenchmark) {
-         return;
-      }
-    }
-  } catch (err) {
-    console.warn("[AIG] Failed to load rates from DB, falling back to API/Static", err);
-  }
-
   const data = await fetchExchangeRates();
   
   SUPPORTED_CURRENCIES.forEach(curr => {
@@ -122,5 +99,5 @@ export async function syncGlobalCurrencies() {
     }
   });
   
-  console.log(`[AIG] Exchange rates synced and persisted. Next Benchmark: ${new Date(data.nextSync).toISOString()}`);
+  console.log(`[AIG Logic] Static rates synced. Next Benchmark: ${new Date(data.nextSync).toISOString()}`);
 }

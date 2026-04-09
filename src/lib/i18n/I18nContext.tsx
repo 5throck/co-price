@@ -2,7 +2,8 @@ import React, { createContext, useContext, useState, useEffect, ReactNode } from
 import { translations } from "./translations";
 import glossaryData from "@/locales/glossary.json";
 import { Locale as SharedLocale } from "../types";
-import { syncGlobalCurrencies } from "../external/exchangeRate";
+import { getAndSyncExchangeRates } from "@/app/actions/exchange";
+import { SUPPORTED_CURRENCIES } from "./currency";
 
 export type Locale = SharedLocale;
 
@@ -26,9 +27,19 @@ const I18nContext = createContext<I18nContextType | undefined>(undefined);
 export function I18nProvider({ children }: { children: ReactNode }) {
   const [locale, setLocale] = useState<Locale>("ko");
 
-  // Initialize exchange rates on load
+  // Initialize exchange rates on load via Server Action
   useEffect(() => {
-    syncGlobalCurrencies();
+    async function initRates() {
+      const data = await getAndSyncExchangeRates();
+      // Update in-memory static info for formatting utilities
+      SUPPORTED_CURRENCIES.forEach(curr => {
+        if (data.rates[curr.code]) {
+          curr.exchangeRate = data.rates[curr.code];
+        }
+      });
+      console.log("[AIG I18N] Exchange rates initialized via Server Action.");
+    }
+    initRates();
   }, []);
 
   // Determine direction based on locale
