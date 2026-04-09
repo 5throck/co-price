@@ -48,8 +48,11 @@ export default function SettingsTab({ state, onStateChange }: Props) {
     <div className="p-6 space-y-6 overflow-y-auto no-scrollbar max-h-full pb-20">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-black text-white uppercase tracking-tight text-gradient">{t("settings_title")}</h1>
-          <p className="text-[10px] text-gray-500 uppercase tracking-widest mt-1">{t("settings_subtitle")}</p>
+          <span className="text-[10px] font-black text-blue-500 uppercase tracking-widest">{t("settings_engine_ver")}</span>
+          <h1 className="text-3xl font-black text-white uppercase tracking-tighter text-gradient">{t("settings_title")}</h1>
+          <p className="text-[10px] text-gray-500 uppercase tracking-widest mt-2 flex items-center gap-2">
+            <Clock size={12} /> {t("settings_audit_active")}
+          </p>
         </div>
         <div className="px-4 py-2 bg-blue-500/10 border border-blue-500/20 rounded-full text-[10px] font-black text-blue-400 uppercase tracking-widest">
           AIG Control Center v2.3
@@ -85,21 +88,21 @@ export default function SettingsTab({ state, onStateChange }: Props) {
                 }
               }}
             >
-              <option value="en">English (US)</option>
-              <option value="ko">한국어 (Korean)</option>
+              <option value="en">{t("lang_en")}</option>
+              <option value="ko">{t("lang_ko")}</option>
               <option value="de">Deutsch (German)</option>
               <option value="fr">Français (French)</option>
               <option value="es">Español (Spanish)</option>
               <option value="it">Italiano (Italian)</option>
-              <option value="ar">العربية (Arabic)</option>
               <option value="zh">简体中文 (Chinese)</option>
+              <option value="zhtw">繁體中文 (Taiwan)</option>
               <option value="ja">日本語 (Japanese)</option>
-              <option value="th">ไทย (Thai)</option>
-              <option value="id">Bahasa Indonesia (Indonesian)</option>
-              <option value="vi">Tiếng Việt (Vietnamese)</option>
+              <option value="ar">العربية (Arabic)</option>
               <option value="pt">Português (Portuguese)</option>
-              <option value="ms">Bahasa Melayu (Malay)</option>
-              <option value="zhtw">繁體中文 (Chinese Traditional)</option>
+              <option value="vi">Tiếng Việt (Vietnamese)</option>
+              <option value="th">ไทย (Thai)</option>
+              <option value="id">Bahasa Indonesia</option>
+              <option value="ms">Bahasa Melayu</option>
             </select>
           </div>
           <div className="space-y-4">
@@ -113,34 +116,34 @@ export default function SettingsTab({ state, onStateChange }: Props) {
             >
               <optgroup label="Global & Continental">
                 <option value="GLOBAL">Global Standards (IFRS)</option>
-                <option value="NORTH_AMERICA">North America</option>
-                <option value="SOUTH_AMERICA">South America</option>
-                <option value="EUROPE">Europe (IFRS/VAT)</option>
-                <option value="MIDDLE_EAST">Middle East</option>
-                <option value="EAST_ASIA">East Asia</option>
-                <option value="SOUTHEAST_ASIA">Southeast Asia</option>
-                <option value="SOUTH_ASIA">South Asia</option>
-                <option value="OCEANIA">Oceania</option>
+                <option value="NORTH_AMERICA">{t("region_north_america")}</option>
+                <option value="SOUTH_AMERICA">{t("region_south_america")}</option>
+                <option value="EUROPE">{t("region_europe")}</option>
+                <option value="MIDDLE_EAST">{t("region_middle_east")}</option>
+                <option value="EAST_ASIA">{t("region_east_asia")}</option>
+                <option value="SOUTHEAST_ASIA">{t("region_southeast_asia")}</option>
+                <option value="SOUTH_ASIA">{t("region_south_asia")}</option>
+                <option value="OCEANIA">{t("region_oceania")}</option>
               </optgroup>
               <optgroup label="Countries/Specific Markets">
-                <option value="US">United States (US)</option>
-                <option value="CA">Canada (CA)</option>
-                <option value="UK">United Kingdom (UK)</option>
-                <option value="KR">South Korea (KR)</option>
-                <option value="JP">Japan (JP)</option>
-                <option value="CN">China (CN)</option>
-                <option value="TW">Taiwan (TW)</option>
-                <option value="MY">Malaysia (MY)</option>
-                <option value="SG">Singapore (SG)</option>
-                <option value="TH">Thailand (TH)</option>
-                <option value="VN">Vietnam (VN)</option>
-                <option value="ID">Indonesia (ID)</option>
-                <option value="AU">Australia (AU)</option>
-                <option value="DE">Germany (DE)</option>
-                <option value="FR">France (FR)</option>
-                <option value="ES">Spain (ES)</option>
-                <option value="IT">Italy (IT)</option>
-                <option value="PT">Portugal (PT)</option>
+                <option value="US">United States</option>
+                <option value="CA">Canada</option>
+                <option value="UK">United Kingdom</option>
+                <option value="KR">Korea (Republic of)</option>
+                <option value="JP">Japan</option>
+                <option value="CN">China</option>
+                <option value="TW">Taiwan</option>
+                <option value="MY">Malaysia</option>
+                <option value="SG">Singapore</option>
+                <option value="TH">Thailand</option>
+                <option value="VN">Vietnam</option>
+                <option value="ID">Indonesia</option>
+                <option value="AU">Australia</option>
+                <option value="DE">Germany</option>
+                <option value="FR">France</option>
+                <option value="ES">Spain</option>
+                <option value="IT">Italy</option>
+                <option value="PT">Portugal</option>
                 <option value="BR">Brazil (BR)</option>
                 <option value="SA">Saudi Arabia (SA)</option>
                 <option value="AE">United Arab Emirates (AE)</option>
@@ -199,6 +202,9 @@ export default function SettingsTab({ state, onStateChange }: Props) {
              </div>
              <div className="space-y-3">
                 <p className={field}><Clock size={12} className="inline mr-2 text-amber-400" /> {t("settings_sim_horizon")}</p>
+                <div className="flex items-center gap-2 text-[10px] font-black text-blue-500/80 bg-blue-500/5 px-4 py-2 rounded-full border border-blue-500/10">
+                  <ShieldCheck size={14} /> {t("settings_pro_audit_status")}
+                </div>
                 <div className="flex items-center gap-4 bg-black/20 p-4 rounded-xl border border-white/5 h-[46px]">
                   <input 
                     type="range" min="1" max="10" 

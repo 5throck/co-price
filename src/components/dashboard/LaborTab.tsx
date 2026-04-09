@@ -88,7 +88,7 @@ export default function LaborTab({ state, onStateChange, results }: Props) {
             <div className="bg-blue-500/10 text-blue-400 p-1.5 rounded-lg border border-blue-500/20">
               <Sparkles size={16} />
             </div>
-            <span className="text-[10px] font-black text-blue-500 uppercase tracking-widest">AIG Labor Engine v2.5</span>
+            <span className="text-[10px] font-black text-blue-500 uppercase tracking-widest">{t("labor_engine_ver")}</span>
           </div>
           <h1 className="text-3xl font-black text-white uppercase tracking-tighter text-gradient">{t("labor_title")}</h1>
           <p className="text-[10px] text-gray-500 uppercase tracking-widest mt-2 flex items-center gap-2">
@@ -135,18 +135,18 @@ export default function LaborTab({ state, onStateChange, results }: Props) {
 
                 <div>
                   <p className={fieldLabel}><Zap size={12} /> {t("labor_trigger_type")}</p>
-                  <div className="grid grid-cols-3 gap-2">
+                    <div className="grid grid-cols-3 gap-2">
                     {['revenue', 'volume', 'fixed'].map(t_key => (
                       <button 
                         key={t_key}
-                        onClick={() => updateRule(fn, { triggerType: t_key })}
+                        onClick={() => updateRule(fn, { triggerType: t_key as any })}
                         className={`py-2 rounded-xl text-[9px] font-black uppercase tracking-widest border transition-all ${
                           rule.triggerType === t_key 
                             ? "bg-blue-600 border-blue-500 text-white shadow-[0_0_15px_rgba(37,99,235,0.3)]" 
                             : "bg-white/5 border-white/10 text-gray-500 hover:bg-white/10"
                         }`}
                       >
-                        {t(t_key.charAt(0).toUpperCase() + t_key.slice(1) as any) || t_key}
+                        {t(`labor_trigger_${t_key}` as any)}
                       </button>
                     ))}
                   </div>
@@ -221,7 +221,7 @@ export default function LaborTab({ state, onStateChange, results }: Props) {
                 <tr key={fn} className="hover:bg-white/2 transition-colors">
                   <td className="px-8 py-6 font-black text-white/80 uppercase text-xs tracking-wider flex items-center gap-3">
                     <div className={`w-2 h-2 rounded-full ${fn === 'Sales' ? 'bg-blue-500' : fn === 'Mfg' ? 'bg-amber-500' : 'bg-purple-500'}`} />
-                    {fn} Organization
+                    {fn} {t("labor_org_suffix")}
                   </td>
                   {HIERARCHIES.map(h => (
                     <td key={h} className="px-8 py-6">
@@ -339,7 +339,7 @@ export default function LaborTab({ state, onStateChange, results }: Props) {
         <div className="flex flex-col items-center gap-4 text-center">
           <div className="w-16 h-1 bg-gradient-to-r from-transparent via-blue-500 to-transparent rounded-full" />
           <p className="text-[9px] font-black uppercase tracking-[0.2em] text-gray-500">
-            Professional Labor Projection Engine &copy; 2026 AIG Group
+            {t("labor_copyright")}
           </p>
         </div>
       </div>

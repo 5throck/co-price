@@ -1,4 +1,4 @@
-# Product Requirements Document (PRD) v3.1
+# Product Requirements Document (PRD) v3.2
 
 This document is the **Single Source of Truth (SST)** for the **AI-based Pricing Management Simulation Platform (AIG v3.1)**, covering the entire functional scope, business and simulation logic, and data model.
 
@@ -22,8 +22,8 @@ This document is the **Single Source of Truth (SST)** for the **AI-based Pricing
 
 ### 2.1. Sales Plan
 1.  **Product Lifecycle Mgmt (PLM)**: 
-    *   Set **Launch Year** and **Discontinue Year** per product.
-    *   All production/sales data is treated as zero outside the active period.
+    *   Set **Launch Year & Month** and **Discontinue Year & Month** per product.
+    *   All production/sales data is treated as zero before the launch month and after the discontinue month.
 2.  **Sales Channel Policy**: 
     *   Manage **Supply Rate**, **Commission Rate**, and **Mix Ratio** per channel.
     *   Toggle support for channel activation/deactivation.
@@ -76,7 +76,8 @@ This document is the **Single Source of Truth (SST)** for the **AI-based Pricing
 *   **COGS**: Direct Materials + Allocated Mfg Labor + Mfg Overhead + Depreciation.
 *   **Operating Profit (OP)**: Net Revenue - COGS - SG&A Expenses.
 *   **ROAS**: (Revenue / Advertising Spend) × 100.
-*   **Contribution Margin (CM)**: Revenue - Variable Costs (Direct Material + Commission + Variable SG&A).
+*   **Contribution Margin (CM)**: Revenue - Variable Costs (Direct Material + Commission + Variable SG&A). 
+    *   *Note: Mfg Labor is treated as an allocated fixed cost and excluded from CM to ensure pure product-level variable profitability analysis.*
 
 ### 3.3. Hybrid Control Rules
 *   **Override Priority**: If a user directly enters figures (quantity, headcount, costs, etc.) for a specific year, it overrides the system's auto-inflation/scaling formulas.

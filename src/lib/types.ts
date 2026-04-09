@@ -125,7 +125,9 @@ export interface ProductInfo {
 
   // Lifecycle & Status (PLM)
   launchYear: number;            // Year product enters the market (1-10)
+  launchMonth: number;           // Month product enters (1-12)
   discontinueYear: number;       // Year product exits the market (1-10)
+  discontinueMonth: number;      // Month product exits (1-12)
 
   // Investment & Production Cost (CAPEX)
   /** @deprecated FixedBOMItem.investmentAmount 를 사용하세요. 하위호환용으로 유지됩니다. */

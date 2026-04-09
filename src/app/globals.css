@@ -95,7 +95,7 @@
   .input-field {
     background: rgba(255, 255, 255, 0.04);
     border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 0.875rem;
+    border-radius: 1rem; /* Control Standard: 16px */
     color: var(--text);
     padding: 1rem 1.25rem;
     width: 100%;
@@ -122,7 +122,7 @@
   /* --- Buttons --- */
   .btn-premium {
     padding: 0.875rem 2rem;
-    border-radius: 0.875rem;
+    border-radius: 1rem; /* Control Standard: 16px */
     font-weight: 800;
     cursor: pointer;
     transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
@@ -180,7 +180,7 @@
 
   /* --- Cards --- */
   .card {
-    border-radius: 1.5rem;
+    border-radius: 1.5rem; /* Primary Card: 24px */
     padding: 2rem;
     transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
     border: 1px solid var(--border);

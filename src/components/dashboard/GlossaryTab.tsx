@@ -48,7 +48,7 @@ export default function GlossaryTab() {
             </div>
             <span className="text-[9px] font-black text-blue-400 uppercase tracking-[0.2em] relative z-10 flex items-center gap-2">
                <div className="w-1.5 h-1.5 bg-blue-500 rounded-full animate-pulse" />
-               {formulaType === 'Formula' ? 'Calculation Formula' : '계산 공식'}
+               {t("glossary_calc_formula")}
             </span>
             <p className="text-[11px] font-mono text-blue-200/90 leading-normal relative z-10 break-all">
               {formulaVal}

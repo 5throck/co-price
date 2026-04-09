@@ -134,7 +134,7 @@ export default function DashboardTab({ state, results, viewMode, onViewModeChang
               <span className="text-[10px] font-black text-gray-500 uppercase tracking-[0.2em]">{t("view_annual")} {ys.year} {t("revenue_target")}</span>
               <span className="px-2 py-0.5 bg-blue-500/10 border border-blue-500/20 rounded text-[8px] font-black text-blue-400 uppercase tracking-widest">{t("dash_projected")}</span>
             </div>
-            <p className="text-3xl font-black text-white mb-2 font-mono tracking-tighter">{fmt(ys.revenue)}</p>
+            <p className="text-3xl font-black text-white mb-2 text-mono-val tracking-tighter">{fmt(ys.revenue)}</p>
             <p className="text-[10px] text-gray-500 font-black tracking-[0.1em] uppercase mb-8">{t("dash_est_units", { qty: formatNumber(ys.qty, locale) })}</p>
             <div className="space-y-4 pt-6 border-t border-white/5">
               {[
@@ -144,7 +144,7 @@ export default function DashboardTab({ state, results, viewMode, onViewModeChang
               ].map(row => (
                 <div key={row.label} className="flex justify-between items-center">
                   <span className="text-[10px] text-gray-400 font-black uppercase tracking-widest">{row.label}</span>
-                  <span className={`text-[13px] font-black font-mono ${row.positive ? "text-emerald-400" : "text-red-400"}`}>{fmtPct(row.value)}</span>
+                  <span className={`text-[13px] font-black text-mono-val ${row.positive ? "text-emerald-400" : "text-red-400"}`}>{fmtPct(row.value)}</span>
                 </div>
               ))}
             </div>
