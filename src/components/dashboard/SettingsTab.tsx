@@ -45,44 +45,75 @@ export default function SettingsTab({ state, onStateChange }: Props) {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div className="space-y-4">
             <p className={field}><Languages size={10} className="inline mr-1" /> {t("settings_language_context")}</p>
-            <select
-              value={locale}
-              onChange={e => setLocale(e.target.value as any)}
+            <select 
               className={inp}
+              value={locale}
+              onChange={(e) => {
+                setLocale(e.target.value as any);
+                onStateChange({ ...state, locale: e.target.value as any });
+              }}
             >
-              <option value="en">English (Global)</option>
-              <option value="ko">한국어 (Regional)</option>
-              <option value="ar">العربية (RTL - Middle East)</option>
-              <option value="de">Deutsch (Europe)</option>
-              <option value="fr">Français (Europe/Canada)</option>
-              <option value="es">Español (ES/LATAM)</option>
-              <option value="zh">中文 (East Asia)</option>
-              <option value="ja">日本語 (East Asia)</option>
-              <option value="it">Italiano (Europe)</option>
-              <option value="pt">Português (Brazil)</option>
-              <option value="th">ไทย (SE Asia)</option>
-              <option value="id">Bahasa Indonesia (SE Asia)</option>
-              <option value="vi">Tiếng Việt (SE Asia)</option>
+              <option value="en">English (US)</option>
+              <option value="ko">한국어 (Korean)</option>
+              <option value="de">Deutsch (German)</option>
+              <option value="fr">Français (French)</option>
+              <option value="es">Español (Spanish)</option>
+              <option value="it">Italiano (Italian)</option>
+              <option value="ar">العربية (Arabic)</option>
+              <option value="zh">简体中文 (Chinese)</option>
+              <option value="ja">日本語 (Japanese)</option>
+              <option value="th">ไทย (Thai)</option>
+              <option value="id">Bahasa Indonesia (Indonesian)</option>
+              <option value="vi">Tiếng Việt (Vietnamese)</option>
+              <option value="pt">Português (Portuguese)</option>
+              <option value="ms">Bahasa Melayu (Malay)</option>
+              <option value="zhtw">繁體中文 (Chinese Traditional)</option>
             </select>
           </div>
           <div className="space-y-4">
             <p className={field}><Building2 size={10} className="inline mr-1" /> {t("settings_regulatory_region")}</p>
-            <select
-              value={state.region}
-              onChange={e => onStateChange({ ...state, region: e.target.value as any })}
+            <select 
               className={inp}
+              value={state.region}
+              onChange={(e) => {
+                onStateChange({ ...state, region: e.target.value as any });
+              }}
             >
-              <option value="GLOBAL">Global Standards</option>
-              <option value="KR">South Korea (Regional)</option>
-              <option value="US">United States (FASB/US GAAP)</option>
-              <option value="EUROPE">Europe (IFRS/VAT)</option>
-              <option value="MIDDLE_EAST">Middle East (RTL/Tax-Free)</option>
-              <option value="EAST_ASIA">East Asia (CN/JA)</option>
-              <option value="SOUTHEAST_ASIA">Southeast Asia (ASEAN)</option>
-              <option value="SOUTH_ASIA">South Asia (India)</option>
-              <option value="NORTH_AMERICA">North America (CA/US)</option>
-              <option value="SOUTH_AMERICA">South America (BR/ARS)</option>
-              <option value="OCEANIA">Oceania (AU)</option>
+              <optgroup label="Global & Continental">
+                <option value="GLOBAL">Global Standards (IFRS)</option>
+                <option value="NORTH_AMERICA">North America</option>
+                <option value="SOUTH_AMERICA">South America</option>
+                <option value="EUROPE">Europe (IFRS/VAT)</option>
+                <option value="MIDDLE_EAST">Middle East</option>
+                <option value="EAST_ASIA">East Asia</option>
+                <option value="SOUTHEAST_ASIA">Southeast Asia</option>
+                <option value="SOUTH_ASIA">South Asia</option>
+                <option value="OCEANIA">Oceania</option>
+              </optgroup>
+              <optgroup label="Countries/Specific Markets">
+                <option value="US">United States (US)</option>
+                <option value="CA">Canada (CA)</option>
+                <option value="UK">United Kingdom (UK)</option>
+                <option value="KR">South Korea (KR)</option>
+                <option value="JP">Japan (JP)</option>
+                <option value="CN">China (CN)</option>
+                <option value="TW">Taiwan (TW)</option>
+                <option value="MY">Malaysia (MY)</option>
+                <option value="SG">Singapore (SG)</option>
+                <option value="TH">Thailand (TH)</option>
+                <option value="VN">Vietnam (VN)</option>
+                <option value="ID">Indonesia (ID)</option>
+                <option value="AU">Australia (AU)</option>
+                <option value="DE">Germany (DE)</option>
+                <option value="FR">France (FR)</option>
+                <option value="ES">Spain (ES)</option>
+                <option value="IT">Italy (IT)</option>
+                <option value="PT">Portugal (PT)</option>
+                <option value="BR">Brazil (BR)</option>
+                <option value="SA">Saudi Arabia (SA)</option>
+                <option value="AE">United Arab Emirates (AE)</option>
+                <option value="CH">Switzerland (CH)</option>
+              </optgroup>
             </select>
           </div>
           <div className="space-y-4">

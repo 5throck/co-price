@@ -14,6 +14,8 @@ const LOCALE_MAP: Record<Locale, string> = {
   id: 'id-ID',
   vi: 'vi-VN',
   pt: 'pt-BR',
+  ms: 'ms-MY',
+  zhtw: 'zh-TW',
 };
 
 /**

@@ -51,14 +51,14 @@ Next to the simulation engine implementation, the following core business logic 
     - **Documentation Language:** Core project documentation and internal rules are maintained in **ENGLISH** to adhere to global standards.
 - **Standard 8-Step Process (STRICTLY MANDATORY):** 
     1. **Strategic Council**: Lead Agent MUST convene specialists to confirm feasibility. **No planning without consultation.**
-    2. **Document First**: Draft `implementation_plan.md` with consultation reports. **[AUTONOMOUS ACTION]**: For clear technical fixes, urgent recovery, or minor follow-ups, the Lead Agent may decide to proceed to execution without explicit user approval after drafting the plan.
+    2. **Document First**: Draft `implementation_plan.md` with consultation reports. Obtain explicit user approval before proceeding to execution.
     3. **Schema & Guidelines**: Finalize Prisma models and UI guidelines first.
     4. **Core Logic Execution**: Develop actual algorithms and backend logic.
     5. **Visual Implementation**: Build dashboard visualizations and interfaces.
     6. **Integrity Audit**: **Verification of numerical accuracy and data integrity is non-negotiable.**
     7. **Git Auto-Sync (ALL CHANGES)**: Reflect EVERY change (Code, .md, .json) in the repository via `npm run git-sync` with detailed comments. Mandatory before task closure.
     8. **Knowledge Distillation**: Summarize changes and document acquired domain knowledge for permanent experience assets.
-- **Lead Agent Authority (Autonomous Decision):** If the General Manager determines a request is an urgent recovery, a logical bug fix, or a task with zero strategic ambiguity, they can initiate implementation immediately after recording the Council's decision in `implementation_plan.md`.
+
 - **Document-First Principle:** Decisions made at the design stage must be reflected in relevant markdown (`.md`) files before starting implementation.
 - **README Management Standard (AIG v4.0):**
     - **Vision & Scenario:** README must start with the strategic value of the simulation and specific business use cases.

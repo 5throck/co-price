@@ -4,12 +4,12 @@
 //              Sales Agent, Global Strategy Agent
 // ============================================================
 
-export type Locale = 'en' | 'ko' | 'de' | 'fr' | 'es' | 'it' | 'ar' | 'zh' | 'ja' | 'th' | 'id' | 'vi' | 'pt';
+export type Locale = 'en' | 'ko' | 'de' | 'fr' | 'es' | 'it' | 'ar' | 'zh' | 'ja' | 'th' | 'id' | 'vi' | 'pt' | 'ms' | 'zhtw';
 export type Region = 
   | 'GLOBAL' | 'NORTH_AMERICA' | 'SOUTH_AMERICA' 
   | 'EUROPE' | 'MIDDLE_EAST' 
   | 'SOUTHEAST_ASIA' | 'EAST_ASIA' | 'SOUTH_ASIA' 
-  | 'OCEANIA' | 'KR' | 'US';
+  | 'OCEANIA' | 'KR' | 'US' | 'JP' | 'CN' | 'UK' | 'FR' | 'DE' | 'ES' | 'IT' | 'SA' | 'AE' | 'SG' | 'TH' | 'BR' | 'AU' | 'ID' | 'VN' | 'CA' | 'MY' | 'TW' | 'CH' | 'PT';
 export type CostQuadrant = 'directVariable' | 'directFixed' | 'indirectVariable' | 'indirectFixed';
 
 export interface CurrencyInfo {

@@ -15,6 +15,10 @@ export const SUPPORTED_CURRENCIES: CurrencyInfo[] = [
   { code: "THB", symbol: "฿", exchangeRate: 35.0   },
   { code: "BRL", symbol: "R$", exchangeRate: 5.2   },
   { code: "AUD", symbol: "A$", exchangeRate: 1.55  },
+  { code: "CAD", symbol: "$",  exchangeRate: 1.37  },
+  { code: "MYR", symbol: "RM", exchangeRate: 4.75  },
+  { code: "TWD", symbol: "NT$", exchangeRate: 32.5 },
+  { code: "CHF", symbol: "CHF", exchangeRate: 0.91 },
 ];
 
 const LOCALE_MAP: Record<Locale, string> = {
@@ -31,6 +35,8 @@ const LOCALE_MAP: Record<Locale, string> = {
   id: 'id-ID',
   vi: 'vi-VN',
   pt: 'pt-BR',
+  ms: 'ms-MY',
+  zhtw: 'zh-TW',
 };
 
 // ----------------------------------------------------------------
