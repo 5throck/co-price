@@ -340,6 +340,7 @@
   "settings_language_context": "Language context",
   "settings_regulatory_region": "Regulatory Region",
   "settings_base_currency": "Base Currency",
+  "settings_ex_rate": "Exchange Rate",
   "settings_strategic_targets": "Strategic Target Settings",
   "settings_target_multiplier": "Target Multiplier (MSRP)",
   "settings_sim_horizon": "Simulation Horizon",

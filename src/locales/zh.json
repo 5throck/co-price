@@ -352,6 +352,7 @@
   "settings_language_context": "语言上下文",
   "settings_regulatory_region": "合规区域",
   "settings_base_currency": "基准货币",
+  "settings_ex_rate": "汇率",
   "settings_strategic_targets": "战略目标设置",
   "settings_target_multiplier": "目标倍数 (MSRP)",
   "settings_sim_horizon": "仿真周期",

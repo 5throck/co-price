@@ -237,18 +237,33 @@ export default function SettingsTab({ state, onStateChange }: Props) {
              </div>
              <div className="space-y-4">
                 <p className={field}><Settings2 size={12} className="inline mr-2 text-purple-400" /> {t("settings_wc_days")}</p>
-                <div className="grid grid-cols-3 gap-2">
-                   <div>
-                      <p className="text-[8px] font-black text-gray-600 uppercase mb-1">{t("settings_ar_days")}</p>
-                      <NumericalInput value={config.arDays} locale={locale} onChange={v => updateConfig({ arDays: v })} className="!p-1 !text-xs" />
+                <div className="grid grid-cols-3 gap-3">
+                   <div className="space-y-1.5 flex flex-col">
+                      <p className="text-[10px] font-black text-gray-500 uppercase tracking-tight min-h-[1.5rem] flex items-end pb-1 leading-tight">{t("settings_ar_days")}</p>
+                      <NumericalInput 
+                        value={config.arDays} 
+                        locale={locale} 
+                        onChange={v => updateConfig({ arDays: v })} 
+                        className="!px-3 !py-2 !text-xs bg-black/30 border-white/5 mt-auto" 
+                      />
                    </div>
-                   <div>
-                      <p className="text-[8px] font-black text-gray-600 uppercase mb-1">{t("settings_inv_days")}</p>
-                      <NumericalInput value={config.inventoryDays} locale={locale} onChange={v => updateConfig({ inventoryDays: v })} className="!p-1 !text-xs" />
+                   <div className="space-y-1.5 flex flex-col">
+                      <p className="text-[10px] font-black text-gray-500 uppercase tracking-tight min-h-[1.5rem] flex items-end pb-1 leading-tight">{t("settings_inv_days")}</p>
+                      <NumericalInput 
+                        value={config.inventoryDays} 
+                        locale={locale} 
+                        onChange={v => updateConfig({ inventoryDays: v })} 
+                        className="!px-3 !py-2 !text-xs bg-black/30 border-white/5 mt-auto" 
+                      />
                    </div>
-                   <div>
-                      <p className="text-[8px] font-black text-gray-600 uppercase mb-1">{t("settings_ap_days")}</p>
-                      <NumericalInput value={config.apDays} locale={locale} onChange={v => updateConfig({ apDays: v })} className="!p-1 !text-xs" />
+                   <div className="space-y-1.5 flex flex-col">
+                      <p className="text-[10px] font-black text-gray-500 uppercase tracking-tight min-h-[1.5rem] flex items-end pb-1 leading-tight">{t("settings_ap_days")}</p>
+                      <NumericalInput 
+                        value={config.apDays} 
+                        locale={locale} 
+                        onChange={v => updateConfig({ apDays: v })} 
+                        className="!px-3 !py-2 !text-xs bg-black/30 border-white/5 mt-auto" 
+                      />
                    </div>
                 </div>
              </div>

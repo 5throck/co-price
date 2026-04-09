@@ -342,6 +342,7 @@
   "settings_language_context": "언어 설정 (Language)",
   "settings_regulatory_region": "지역 (Region)",
   "settings_base_currency": "기준 통화 (Currency)",
+  "settings_ex_rate": "환율 (Exchange Rate)",
   "settings_strategic_targets": "전략적 목표 설정",
   "settings_target_multiplier": "목표 배수 (MSRP Multiplier)",
   "settings_sim_horizon": "시뮬레이션 기간",

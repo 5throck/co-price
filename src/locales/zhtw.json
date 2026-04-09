@@ -352,6 +352,7 @@
   "settings_language_context": "語言上下文",
   "settings_regulatory_region": "合規區域",
   "settings_base_currency": "基準貨幣",
+  "settings_ex_rate": "匯率",
   "settings_strategic_targets": "戰略目標設置",
   "settings_target_multiplier": "目標倍數 (MSRP)",
   "settings_sim_horizon": "模擬週期",

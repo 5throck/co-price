@@ -352,6 +352,7 @@
   "settings_language_context": "سياق اللغة",
   "settings_regulatory_region": "المنطقة التنظيمية",
   "settings_base_currency": "العملة الأساسية",
+  "settings_ex_rate": "سعر الصرف",
   "settings_strategic_targets": "إعدادات الأهداف الاستراتيجية",
   "settings_target_multiplier": "المضاعف المستهدف (MSRP)",
   "settings_sim_horizon": "أفق المحاكاة",
