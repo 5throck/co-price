@@ -14,14 +14,18 @@
     --surface-2: #1c1c1d;
     --surface-3: #232324;
     --border: #232324;
-    --text: #f4f4f5;
-    --text-muted: #71717a;
+    --text: #ffffff;  /* Raised for pure readability */
+    --text-muted: #a1a1aa; /* High contrast muted text */
     --primary: #3b82f6;
     --primary-dark: #2563eb;
     --secondary: #06b6d4;
     --emerald: #10b981;
     --purple: #8b5cf6;
     --danger: #ef4444;
+    
+    /* Admin Premium Theme */
+    --admin-active-bg: rgba(59, 130, 246, 0.15);
+    --admin-hover-bg: rgba(255, 255, 255, 0.08);
   }
 
   *, *::before, *::after {

@@ -1,45 +1,49 @@
-# 🚀 AIG Pricing Management Simulation v4.0 (Global Edition)
+# 🚀 AIG Pricing Management Simulation v4.0 (Global Enterprise Edition)
 
-An advanced, enterprise-grade simulation platform for manufacturing startups and strategic financial planning. Now expanded to support **20+ global regions**, including full **RTL (Right-to-Left)** support for the Middle East.
+## 🌎 Project Vision: Strategic Financial Intelligence
+The **AIG Pricing Management Simulation** is a high-fidelity, multidimensional planning platform designed for manufacturing startups and enterprise financial strategists. It enables founders to simulate complex P&L scenarios, optimize channel mix, and predict global profitability with mathematical precision.
 
-[![AIG Engine v4.0 Audit](https://img.shields.io/badge/AIG_Engine-v4.0_Audited-blue.svg)](#)
-[![I18N Support](https://img.shields.io/badge/I18N-20+_Locales-emerald.svg)](#)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-
-## ✨ Key Global Features (AIG v4.0)
-
-- **🌎 Universal L10N Framework**: Independent configuration of Region and Language. Supports 13+ languages including Korean, Arabic, German, French, Spanish, Chinese, and Japanese.
-- **📈 Monday 9AM Sync**: Real-time exchange rate synchronization with external APIs, benchmarked to **Monday 09:00 AM New York Time (EST/EDT)** for simulation consistency.
-- **↔️ RTL native Layout**: Full Right-to-Left orientation support for Arabic-speaking markets with intelligent chart axis flipping (Y-axis on right).
-- **📉 Multiregional Economics**: Pre-configured regional parameters for Europe (VAT/IFRS), Middle East (Tax-free), USA (FASB), and more.
-- **💎 Premium BI Visualization**: Glassmorphism dashboard with advanced Waterfall Charts, Value Driver Trees (VDT), and Income Statements.
-
-## 🛠️ Technical Stack
-
-- **Framework**: Next.js 16 (App Router)
-- **Language**: TypeScript
-- **Styling**: Vanilla CSS + CSS Modules
-- **State Management**: React Context (I18N), Local Storage Persistence
-- **Simulation**: High-precision math engine in `simulation.ts`
-- **I18N**: Custom dynamic `Intl`-based formatter
-
-## 🚀 Quick Start
-
-```bash
-# Install dependencies
-npm install
-
-# Run development server
-npm run dev
-# Server accessible on: http://localhost:9981
-```
-
-## 📂 Project Governance
-
-All architectural decisions and agent roles are defined in:
-- `AGENTS.md`: Multi-agent collaboration protocols (AIG v4.0).
-- `ARCHITECTURE.md`: Technical design patterns.
-- `PRD.md`: Product requirements and calculation logic.
+### 🛡️ AIG Governance (Multi-Agent Collaboration)
+This project is governed by the **Agent Intelligence Group (AIG)**, ensuring that every line of code meets both technical excellence and financial audit standards:
+- **Financial Intelligence**: P&L integrity, BEP/VAT/Tax logic auditing.
+- **Technical Architecture**: Next.js 16 (Turbopack) scalability and Prisma/DB security.
+- **UX & Localization**: Premium Bi-visuals and global L10N (20+ regions, RTL support).
 
 ---
-© 2026 AIG Platform — Strategic Financial Intelligence Group.
+
+## ✨ Strategic Global Features
+- **📊 Real-time P&L Simulation**: High-precision math engine for time-series projections.
+- **💱 Dynamic Exchange Rate Sync**: Persistent Database-driven currency rates benchmarked to **Monday 09:00 AM New York (EST)**.
+- **🌍 Universal Localization**: Deep L10N support including Arabic (RTL), Japanese, European, and American standards.
+- **💎 Glassmorphism BI Dashboard**: Premium visual system for C-level decision making.
+
+---
+
+## 🚀 Execution & Setup Guide
+
+### 1. Environmental Prerequisites
+- **Node.js**: v20+ (LTS recommended)
+- **Database**: SQLite (managed via Prisma ORM)
+
+### 2. Rapid Deployment
+```bash
+# Clone and install
+npm install
+
+# Database Initialization (Mandatory)
+node node_modules/prisma/build/index.js db push
+
+# Launch Strategic Command
+npm run dev
+```
+*Access the local command center at: `http://localhost:9981`*
+
+---
+
+## 📂 Architecture & Governance Documentation
+- [`AGENTS.md`](./AGENTS.md): Detailed agent roles and 8-step collaboration protocols.
+- [`ARCHITECTURE.md`](./src/docs/ARCHITECTURE.md): Technical design patterns and state management.
+- [`PRD.md`](./src/docs/PRD.md): Simulation logic and core business formulas.
+
+---
+© 2026 AIG — Advanced Agentic Coding Group | Strategic Financial Intelligence Group.

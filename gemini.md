@@ -59,5 +59,9 @@ Next to the simulation engine implementation, the following core business logic 
     7. **Git Auto-Sync (ALL CHANGES)**: Reflect EVERY change (Code, .md, .json) in the repository via `npm run git-sync` with detailed comments. Mandatory before task closure.
     8. **Knowledge Distillation**: Summarize changes and document acquired domain knowledge for permanent experience assets.
 - **Document-First Principle:** Decisions made at the design stage must be reflected in relevant markdown (`.md`) files before starting implementation.
+- **README Management Standard (AIG v4.0):**
+    - **Vision & Scenario:** README must start with the strategic value of the simulation and specific business use cases.
+    - **Agent Roles:** Clearly explain how the AIG group (Finance, Tech, UX) contributes to the platform.
+    - **Execution Guide:** Provide not just commands, but expected environmental configurations and integrity checks.
 - **Agent Skill Utilization:** Search for and review the feasibility of relevant skills before implementation.
 - **Current Skills:** `prisma-7`, `sheet-model`, `math-function-plotter-plotly`, `nextjs-master`, `financial-qa`, `l10n-context`. See [`./src/docs/SKILLS.md`](./src/docs/SKILLS.md) for details.

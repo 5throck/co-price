@@ -1,4 +1,5 @@
 import { SUPPORTED_CURRENCIES } from "../i18n/currency";
+import { prisma } from "../prisma";
 
 /**
  * AIG v4.0 Exchange Rate Synchronization Engine
@@ -6,7 +7,7 @@ import { SUPPORTED_CURRENCIES } from "../i18n/currency";
  * Logic:
  * - Syncs with external API (ER-API Free Tier)
  * - Benchmark: New York Monday 09:00 AM (EST/EDT)
- * - Provides cached rates for simulation stability
+ * - Persists rates to Database for simulation stability
  */
 
 const API_URL = "https://open.er-api.com/v6/latest/USD";
@@ -53,10 +54,24 @@ export async function fetchExchangeRates(): Promise<ExchangeRateData> {
     const data = await response.json();
 
     if (data.result === "success") {
+      const nextSync = getNextSyncTime(new Date(now));
+      
+      // Persist to DB
+      console.log("[AIG] Persisting rates to DB...");
+      for (const [code, rate] of Object.entries(data.rates as Record<string, number>)) {
+        if (SUPPORTED_CURRENCIES.some(c => c.code === code)) {
+          await prisma.exchangeRate.upsert({
+            where: { code },
+            update: { rate, benchmarkDate: new Date(nextSync), lastSync: new Date() },
+            create: { code, rate, benchmarkDate: new Date(nextSync), lastSync: new Date() },
+          });
+        }
+      }
+
       rateCache = {
         rates: data.rates,
         lastUpdate: now,
-        nextSync: getNextSyncTime(new Date(now)),
+        nextSync: nextSync,
       };
       return rateCache;
     }
@@ -77,6 +92,28 @@ export async function fetchExchangeRates(): Promise<ExchangeRateData> {
  * (In a real app, this would update a DB or Global State)
  */
 export async function syncGlobalCurrencies() {
+  // Try to load from DB first to see if we have valid rates
+  try {
+    const dbRates = await prisma.exchangeRate.findMany();
+    if (dbRates.length > 0) {
+      dbRates.forEach(dbRate => {
+        const curr = SUPPORTED_CURRENCIES.find(c => c.code === dbRate.code);
+        if (curr) {
+          curr.exchangeRate = dbRate.rate;
+        }
+      });
+      console.log("[AIG] Exchange rates loaded from DB.");
+      
+      // If DB data is fresh (before benchmark), we can skip API call
+      const latestBenchmark = dbRates[0].benchmarkDate.getTime();
+      if (Date.now() < latestBenchmark) {
+         return;
+      }
+    }
+  } catch (err) {
+    console.warn("[AIG] Failed to load rates from DB, falling back to API/Static", err);
+  }
+
   const data = await fetchExchangeRates();
   
   SUPPORTED_CURRENCIES.forEach(curr => {
@@ -85,5 +122,5 @@ export async function syncGlobalCurrencies() {
     }
   });
   
-  console.log(`[AIG] Exchange rates synced. NY Monday Sync Benchmark: ${new Date(data.nextSync).toISOString()}`);
+  console.log(`[AIG] Exchange rates synced and persisted. Next Benchmark: ${new Date(data.nextSync).toISOString()}`);
 }

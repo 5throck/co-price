@@ -34,17 +34,17 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
         {/* Navigation */}
         <nav className="flex-1 p-6 space-y-2">
-          <p className="text-[9px] font-black text-gray-700 uppercase tracking-[0.4em] mb-6 px-2">Management Protocol</p>
+          <p className="text-[9px] font-black text-gray-500 uppercase tracking-[0.4em] mb-6 px-2">Management Protocol</p>
           {ADMIN_NAV.map((item) => {
             const isActive = pathname === item.href;
             return (
               <Link
                 key={item.id}
                 href={item.href}
-                className={`w-full flex items-center justify-between px-4 py-4 rounded-2xl transition-all duration-300 group ${
+                className={`w-full flex items-center justify-between px-4 py-4 rounded-2xl transition-all duration-300 group border ${
                   isActive 
-                    ? "bg-blue-600/10 border border-blue-500/20 text-blue-400 shadow-[0_0_20px_rgba(59,130,246,0.05)]" 
-                    : "text-gray-500 hover:text-gray-300 hover:bg-white/4 border border-transparent"
+                    ? "bg-[var(--admin-active-bg)] border-blue-500/30 text-blue-400 shadow-[0_0_20px_rgba(59,130,246,0.1)]" 
+                    : "text-gray-400 hover:text-white hover:bg-[var(--admin-hover-bg)] border-transparent"
                 }`}
               >
                 <div className="flex items-center gap-4">
