@@ -179,7 +179,7 @@ export default function SimulationDashboard({ initialProjectId }: { initialProje
     }
 
   return (
-    <div className="min-h-screen bg-[#0a0a0b] flex">
+    <div className="min-h-screen bg-[#0a0a0b] flex flex-col">
       {exportModalOpen && (
         <ExportModal
           state={state}
@@ -187,8 +187,42 @@ export default function SimulationDashboard({ initialProjectId }: { initialProje
           onClose={() => setExportModalOpen(false)}
         />
       )}
+
+      {/* ── Fixed Full-Width Top Header ─────────────────── */}
+      <header className="fixed top-0 left-0 right-0 h-14 z-50 border-b border-white/5 px-6 flex items-center justify-between bg-[#0a0a0b]/90 backdrop-blur-md shrink-0">
+        <div className="flex items-center gap-4">
+          <h2 className="text-[10px] font-black uppercase tracking-[0.4em] text-gray-500">
+            {state.project?.name || "AIG Platform"} // <span className="text-blue-500">{state.project?.industry}</span>
+          </h2>
+        </div>
+        <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 px-3 py-1.5 bg-white/[0.03] border border-white/8 rounded-xl">
+            <div className="relative">
+              <div className="w-7 h-7 bg-gradient-to-br from-blue-600 to-purple-600 rounded-lg flex items-center justify-center text-[10px] font-black text-white">
+                {(session?.user?.name?.[0] || session?.user?.email?.[0] || "?").toUpperCase()}
+              </div>
+              <div className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-emerald-500 border-2 border-[#0a0a0b] rounded-full" />
+            </div>
+            <div className="hidden md:block">
+              <p className="text-[10px] font-black text-white uppercase tracking-tight leading-none">{session?.user?.name || session?.user?.email?.split("@")[0]}</p>
+              <p className="text-[9px] text-gray-600 uppercase tracking-widest leading-none mt-0.5">{session?.user?.email}</p>
+            </div>
+          </div>
+          <button
+            onClick={() => signOut({ callbackUrl: "/login" })}
+            className="p-2 text-gray-600 hover:text-red-400 hover:bg-red-500/10 border border-white/5 hover:border-red-500/20 rounded-xl transition-all"
+            title={t("nav_logout")}
+          >
+            <LogOut size={13} />
+          </button>
+        </div>
+      </header>
+
+      {/* ── Body (below fixed header) ───────────────────── */}
+      <div className="flex flex-1 pt-14 overflow-hidden" style={{ height: "100vh" }}>
+
       {/* ── Sidebar ────────────────────────────────────── */}
-      <aside className="w-60 shrink-0 border-r border-white/5 rtl:border-r-0 rtl:border-l flex flex-col">
+      <aside className="w-60 shrink-0 border-r border-white/5 rtl:border-r-0 rtl:border-l flex flex-col overflow-y-auto">
         {/* Logo */}
         <div className="p-5 border-b border-white/5">
           <div className="flex items-center gap-3">
@@ -306,38 +340,6 @@ export default function SimulationDashboard({ initialProjectId }: { initialProje
 
       {/* ── Main Content ────────────────────────────────── */}
       <main className="flex-1 overflow-auto flex flex-col">
-        {/* Universal Header for Global Actions */}
-        <header className="h-14 shrink-0 border-b border-white/5 px-6 flex items-center justify-between bg-[#0a0a0b]/80 backdrop-blur-md sticky top-0 z-50">
-           <div className="flex items-center gap-4">
-              <h2 className="text-[10px] font-black uppercase tracking-[0.4em] text-gray-500">
-                {state.project?.name || "Initializing..."} // <span className="text-blue-500">{state.project?.industry}</span>
-              </h2>
-           </div>
-
-           {/* User info — replaces floating GlobalHeader on this page */}
-           <div className="flex items-center gap-3">
-             <div className="flex items-center gap-3 px-3 py-1.5 bg-white/[0.03] border border-white/8 rounded-xl">
-               <div className="relative">
-                 <div className="w-7 h-7 bg-gradient-to-br from-blue-600 to-purple-600 rounded-lg flex items-center justify-center text-[10px] font-black text-white">
-                   {(session?.user?.name?.[0] || session?.user?.email?.[0] || "?").toUpperCase()}
-                 </div>
-                 <div className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-emerald-500 border-2 border-[#0a0a0b] rounded-full" />
-               </div>
-               <div className="hidden md:block">
-                 <p className="text-[10px] font-black text-white uppercase tracking-tight leading-none">{session?.user?.name || session?.user?.email?.split("@")[0]}</p>
-                 <p className="text-[9px] text-gray-600 uppercase tracking-widest leading-none mt-0.5">{session?.user?.email}</p>
-               </div>
-             </div>
-             <button
-               onClick={() => signOut({ callbackUrl: "/login" })}
-               className="p-2 text-gray-600 hover:text-red-400 hover:bg-red-500/10 border border-white/5 hover:border-red-500/20 rounded-xl transition-all"
-               title={t("nav_logout")}
-             >
-               <LogOut size={13} />
-             </button>
-           </div>
-        </header>
-
         <div id="main-viewport" className="flex-1 flex flex-col">
         {activeTab === "dashboard" && (
           <DashboardTab
@@ -388,6 +390,8 @@ export default function SimulationDashboard({ initialProjectId }: { initialProje
         {activeTab === "glossary" && <GlossaryTab />}
         </div>
       </main>
+
+      </div>{/* end body wrapper */}
     </div>
   );
 }
