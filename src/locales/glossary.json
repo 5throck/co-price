@@ -178,5 +178,41 @@
       "en": "The final profit remaining after all expenses, including taxes, have been paid. [Formula: Operating Profit - Corporate Tax]",
       "ko": "모든 비용과 법인세까지 차감한 후 주주에게 귀속되는 최종 이익입니다. [공식: 영업이익 - 법인세 비용]"
     }
+  },
+  "multidimensional_analysis": {
+    "term": "Multidimensional Analysis",
+    "translation": "다차원 분석",
+    "category": "sales",
+    "definition": {
+      "en": "A sophisticated analytical approach that evaluates business performance across multiple dimensions such as products, channels, and time periods simultaneously.",
+      "ko": "제품, 채널, 기간 등 다양한 차원을 동시에 교차 분석하여 비즈니스 성과를 입체적으로 평가하는 분석 방식입니다."
+    }
+  },
+  "cost_management": {
+    "term": "Cost Management",
+    "translation": "비용 관리",
+    "category": "finance",
+    "definition": {
+      "en": "The process of planning, estimating, and controlling costs throughout the business lifecycle to ensure profitability.",
+      "ko": "사업 전반의 수익성 확보를 위해 비용을 계획, 추정 및 통제하는 일련의 관리 과정입니다."
+    }
+  },
+  "product_portfolio": {
+    "term": "Product Portfolio",
+    "translation": "제품 포트폴리오",
+    "category": "sales",
+    "definition": {
+      "en": "The collection of all products or services offered by a company, managed strategically to maximize market share and profit.",
+      "ko": "기업이 제공하는 모든 제품 및 서비스의 집합으로, 시장 점유율과 이익을 극대화하기 위해 전략적으로 관리됩니다."
+    }
+  },
+  "foundational_setup": {
+    "term": "Foundational Setup",
+    "translation": "기초 시뮬레이션 환경",
+    "category": "finance",
+    "definition": {
+      "en": "The essential configuration of core variables and environmental factors that form the basis for accurate business simulations.",
+      "ko": "정밀한 비즈니스 시뮬레이션을 위해 기반이 되는 핵심 변수 및 환경 요인에 대한 기초 설정입니다."
+    }
   }
 }
