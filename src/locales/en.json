@@ -114,6 +114,8 @@
   "sales_adjustment": "Adjustment",
   "sales_supply_price_qty": "Supply Price / QTY",
   "sales_est_revenue": "Est. Revenue",
+  "sales_pricing_v4": "Pricing Matrix",
+  "tab_portfolio_matrix": "Portfolio Matrix",
   "sales_strategic_architecture": "Strategic Architecture",
   "sales_display_identity": "Display Identity",
   "sales_portfolio_selection_tip": "Select from Active Portfolio",

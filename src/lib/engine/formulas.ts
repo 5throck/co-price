@@ -36,16 +36,46 @@ export function calculateAnnualUnitCost(product: ProductInfo, state: SimulationS
 }
 
 /**
+ * 채널 MSRP 계산 (Unit Cost × Multiplier, 채널 supplyRate 미적용)
+ * 가격 전략 화면에서 Base MSRP 표시 및 multiplier 조정에 사용
+ */
+export function getChannelMSRP(product: ProductInfo, channel: ChannelConfig, year: number, state: SimulationState): number {
+  const unitCost = calculateAnnualUnitCost(product, state, year);
+  const multiplier = product.multiYearPlan?.[year]?.targetMultiplierOverride
+    ?? state.config.targetMultiplier
+    ?? 5.0;
+
+  const baseMSRP = unitCost * multiplier;
+  const plan = product.multiYearPlan?.[year];
+  if (plan?.referencePriceOverride !== undefined) {
+    return plan.referencePriceOverride;
+  }
+  return baseMSRP;
+}
+
+/**
  * 채널별 공급가 (Supply Price) 계산
- * Formula: Unit Cost * Multiplier * Supply Rate
+ * Formula: Unit Cost × Multiplier × Supply Rate (± Adjustment)
  */
 export function getChannelSupplyPrice(product: ProductInfo, channel: ChannelConfig, year: number, state: SimulationState): number {
   const unitCost = calculateAnnualUnitCost(product, state, year);
-  
-  // targetMultiplier can be overridden per product or year in the future
-  const multiplier = state.config.targetMultiplier || 1.0;
-  
-  return unitCost * multiplier * (channel.supplyRate || 1.0);
+  const multiplier = product.multiYearPlan?.[year]?.targetMultiplierOverride
+    ?? state.config.targetMultiplier
+    ?? 1.0;
+
+  const standardSupplyPrice = unitCost * multiplier * (channel.supplyRate || 1.0);
+
+  const plan = product.multiYearPlan?.[year];
+  if (!plan) return standardSupplyPrice;
+
+  const adjValue = plan.channelSupplyAdjustment?.[channel.id] ?? 0;
+  const adjMode = plan.channelSupplyAdjustmentMode?.[channel.id] ?? 'percent';
+
+  if (adjMode === 'percent') {
+    return standardSupplyPrice * (1 + adjValue);
+  } else {
+    return standardSupplyPrice + adjValue;
+  }
 }
 
 /**

@@ -114,6 +114,8 @@
   "sales_adjustment": "조정",
   "sales_supply_price_qty": "공급가 / 수량",
   "sales_est_revenue": "예상 매출",
+  "sales_pricing_v4": "가격 매트릭스",
+  "tab_portfolio_matrix": "포트폴리오 매트릭스",
   "sales_strategic_architecture": "전략적 아키텍처",
   "sales_display_identity": "식별 정보",
   "sales_portfolio_selection_tip": "활성 포트폴리오에서 선택하십시오",

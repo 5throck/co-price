@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import { SimulationState, ProductInfo, ChannelConfig, MultiYearPlan, MonthlyData } from "@/lib/types";
 import { formatNumber, formatCurrency, formatCurrencyShort } from "@/lib/i18n/currency";
-import { getYearlyQty, getChannelMonthlyQty, getChannelSupplyPrice, calculateAnnualUnitCost } from "@/lib/simulation";
+import { getYearlyQty, getChannelMonthlyQty, getChannelMSRP, getChannelSupplyPrice, calculateAnnualUnitCost } from "@/lib/simulation";
 import { useI18n } from "@/lib/i18n/I18nContext";
 import NumericalInput from "@/components/common/NumericalInput";
 import { moveItemInArray } from "@/lib/utils/array";
@@ -199,6 +199,32 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
 
   const updateLifecycle = (productId: string, patch: { launchYear?: number, discontinueYear?: number }) => {
     updateProduct(productId, patch);
+  };
+
+  const saveMultiplierChange = (newMult: number) => {
+    if (!selectedProduct) return;
+    const multiYearPlan = { ...(selectedProduct.multiYearPlan || {}) };
+    const currentYearPlan = multiYearPlan[activeYear] || { channelMix: {}, channelMSRP: {}, channelPriceRatio: {}, channelAdjustment: {} };
+    multiYearPlan[activeYear] = { ...currentYearPlan, targetMultiplierOverride: newMult };
+    updateProduct(selectedProduct.id, { multiYearPlan });
+  };
+
+  const saveAdjustmentChange = (channelId: string, newVal: number) => {
+    if (!selectedProduct) return;
+    const multiYearPlan = { ...(selectedProduct.multiYearPlan || {}) };
+    const currentYearPlan = multiYearPlan[activeYear] || { channelMix: {} };
+    const channelSupplyAdjustment = { ...(currentYearPlan.channelSupplyAdjustment || {}), [channelId]: newVal };
+    multiYearPlan[activeYear] = { ...currentYearPlan, channelSupplyAdjustment };
+    updateProduct(selectedProduct.id, { multiYearPlan });
+  };
+
+  const saveAdjustmentModeChange = (channelId: string, mode: 'percent' | 'absolute') => {
+    if (!selectedProduct) return;
+    const multiYearPlan = { ...(selectedProduct.multiYearPlan || {}) };
+    const currentYearPlan = multiYearPlan[activeYear] || { channelMix: {} };
+    const channelSupplyAdjustmentMode = { ...(currentYearPlan.channelSupplyAdjustmentMode || {}), [channelId]: mode };
+    multiYearPlan[activeYear] = { ...currentYearPlan, channelSupplyAdjustmentMode };
+    updateProduct(selectedProduct.id, { multiYearPlan });
   };
 
   const copyYearData = useCallback((fromYear: number, toYear: number) => {
@@ -730,7 +756,176 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
   );
 
   const renderPricingStrategy = () => (
-    <div className="py-20 text-center opacity-30"><Layers size={64} className="mx-auto mb-8" /><p className="text-lg font-black uppercase tracking-[0.5em]">Pricing Model v4.0 Active</p></div>
+    <div className="flex flex-col h-full animate-fade-in">
+      <YearSelector />
+      <div className="flex gap-12 h-full items-start">
+        {/* Product Selector */}
+        <div className="w-[38%] space-y-6">
+          <div className="flex items-center justify-between h-10 mb-2">
+            <div>
+              <h3 className="text-xs font-black text-white uppercase tracking-[0.3em]">{t("sales_pricing_strategy_title")} ({t("view_year")} {activeYear})</h3>
+              <p className="text-[9px] text-gray-500 uppercase font-bold tracking-widest mt-1">{t("sales_pricing_strategy_desc")}</p>
+            </div>
+          </div>
+          <div className="space-y-3">
+            {products.map(p => {
+              const isActive = activeYear >= p.launchYear && activeYear <= p.discontinueYear;
+              const isSelected = selectedProductId === p.id;
+              if (!isActive && !isSelected) return null;
+              return (
+                <div key={p.id} onClick={() => setSelectedProductId(p.id)} className={`flex items-center justify-between p-6 rounded-[2.2rem] cursor-pointer transition-all duration-500 border-2 ${isSelected ? "border-purple-500/40 bg-purple-600/10 shadow-[0_0_30px_rgba(147,51,234,0.15)] scale-[1.02]" : "border-white/5 hover:bg-white/4"} ${!isActive ? "opacity-30 grayscale" : ""}`}>
+                  <div className="flex items-center gap-5">
+                    <div className={`w-10 h-10 rounded-2xl flex items-center justify-center transition-colors duration-500 ${isSelected ? "bg-purple-600 text-white shadow-lg shadow-purple-600/30" : "bg-white/5 text-gray-600"}`}>
+                      <ShoppingCart size={18} />
+                    </div>
+                    <div className="min-w-0">
+                      <p className={`text-sm font-black truncate transition-colors ${isSelected ? "text-white" : "text-gray-400"}`}>{p.name}</p>
+                      <p className="text-[10px] text-gray-600 font-bold uppercase tracking-widest mt-1">{isActive ? "Unit Cost Plus Multiplier" : "Discontinued"}</p>
+                    </div>
+                  </div>
+                  <ChevronRight size={14} className={isSelected ? "text-purple-400" : "text-gray-700"} />
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Pricing Detail Panel */}
+        <div className="flex-1 card p-12 border-t-8 border-purple-500/50 bg-black/40 backdrop-blur-3xl h-fit min-h-[600px] shadow-2xl relative">
+          {selectedProduct ? (
+            <div className="space-y-10 animate-fade-in-up">
+              {/* Header */}
+              <div className="flex items-center justify-between pb-8 border-b border-white/10 h-14">
+                <div className="flex items-center gap-5">
+                  <div className="w-14 h-14 bg-purple-600/10 rounded-3xl flex items-center justify-center border border-purple-500/20 text-purple-400 shadow-xl"><Banknote size={28} /></div>
+                  <div>
+                    <h4 className="text-xl font-black text-white uppercase tracking-tight">{selectedProduct.name}</h4>
+                    <p className="text-[10px] text-gray-500 font-bold uppercase tracking-widest mt-1">Revenue Optimization Architecture • {t("view_annual")} {activeYear}</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Unit Cost & MSRP */}
+              <div className="p-8 bg-purple-600/5 rounded-[2.5rem] border border-purple-500/20 mb-8 shadow-2xl relative overflow-hidden">
+                <div className="grid grid-cols-2 gap-12 relative z-10">
+                  <div className="space-y-4">
+                    <p className="text-[10px] text-purple-400 font-black uppercase tracking-widest flex items-center gap-2">
+                      <Zap size={14} /> {t("sales_est_unit_cost")} (Y{activeYear})
+                    </p>
+                    <p className="text-3xl font-black font-mono text-white tracking-tighter">
+                      {formatCurrency(calculateAnnualUnitCost(selectedProduct, state, activeYear), currency, locale)}
+                    </p>
+                    <p className="text-[9px] text-gray-500 font-bold uppercase tracking-widest">{t("sales_cost_includes")}</p>
+                  </div>
+                  <div className="space-y-4 border-l border-white/10 pl-12 relative">
+                    <div className="flex items-center justify-between">
+                      <p className="text-[10px] text-amber-500 font-black uppercase tracking-widest flex items-center gap-2">
+                        <Banknote size={14} /> {t("sales_base_msrp_target")}
+                      </p>
+                      <div className="px-2 py-0.5 bg-emerald-500/10 text-emerald-500 text-[8px] font-black uppercase tracking-tighter rounded-full border border-emerald-500/20">
+                        Multiplier: {(getPlan(selectedProduct, activeYear).targetMultiplierOverride ?? state.config.targetMultiplier ?? 5).toFixed(1)}x
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-4">
+                      <p className="text-3xl font-black font-mono text-amber-400 tracking-tighter">
+                        {formatCurrency(getChannelMSRP(selectedProduct, activeChannels[0] || state.config.channels[0], activeYear, state), currency, locale)}
+                      </p>
+                      <div className="w-24">
+                        <NumericalInput
+                          value={getPlan(selectedProduct, activeYear).targetMultiplierOverride ?? state.config.targetMultiplier ?? 5}
+                          locale={locale}
+                          onChange={(val) => saveMultiplierChange(val)}
+                          suffix="x"
+                          className="!py-1.5 !text-xs !bg-amber-500/5 !border-amber-500/20 !text-amber-400"
+                        />
+                      </div>
+                    </div>
+                    <p className="text-[9px] text-gray-500 font-bold uppercase tracking-widest">{t("sales_calculated_base")}</p>
+                  </div>
+                </div>
+                <div className="absolute top-0 right-0 w-64 h-64 bg-purple-600/5 rounded-full blur-3xl -mr-32 -mt-32" />
+              </div>
+
+              {/* Channel Rows */}
+              <div className="space-y-4">
+                <div className="grid grid-cols-12 gap-5 px-8 text-[10px] font-black text-gray-600 uppercase tracking-widest">
+                  <div className="col-span-3">{t("view_channel")}</div>
+                  <div className="col-span-2 text-center">{t("sales_mode")}</div>
+                  <div className="col-span-2 text-center">{t("sales_adjustment")}</div>
+                  <div className="col-span-3 text-right">{t("sales_supply_price_qty")}</div>
+                  <div className="col-span-2 text-right">{t("sales_est_revenue")}</div>
+                </div>
+
+                {activeChannels.map(ch => {
+                  const plan = getPlan(selectedProduct, activeYear);
+                  const standardSupply = calculateAnnualUnitCost(selectedProduct, state, activeYear) * (state.config.targetMultiplier || 5.0) * (ch.supplyRate || 0.5);
+                  const finalSupply = getChannelSupplyPrice(selectedProduct, ch, activeYear, state);
+                  const adjMode = plan.channelSupplyAdjustmentMode?.[ch.id] || "percent";
+                  const adjustment = plan.channelSupplyAdjustment?.[ch.id] || 0;
+                  const yearlyQty = getYearlyQty(selectedProduct, activeYear);
+                  const channelMixRatio = plan.channelMix?.[ch.id] ?? (selectedProduct.useGlobalChannels ? ch.mixRatio : (selectedProduct.channels?.find(c => c.id === ch.id)?.mixRatio || 0));
+                  const channelQty = yearlyQty * channelMixRatio;
+                  const estRevenue = finalSupply * channelQty;
+                  const displayAdjustment = adjMode === "percent" ? Math.round(adjustment * 100) : adjustment;
+
+                  return (
+                    <div key={ch.id} className="grid grid-cols-12 items-center gap-5 glass p-6 rounded-[2.2rem] border border-white/5 hover:border-purple-500/30 transition-all group">
+                      <div className="col-span-3 overflow-hidden">
+                        <label className="text-[13px] text-gray-300 font-black uppercase tracking-tight truncate block">{ch.name}</label>
+                        <div className="flex items-center gap-2 mt-1">
+                          <p className="text-[8px] text-gray-600 font-bold uppercase">Base: {formatCurrency(standardSupply, currency, locale)}</p>
+                          <span className="text-[8px] text-gray-800">|</span>
+                          <p className="text-[8px] text-gray-600 font-bold uppercase">Rate: {(ch.supplyRate * 100).toFixed(0)}%</p>
+                        </div>
+                      </div>
+
+                      <div className="col-span-2 flex justify-center">
+                        <div className="inline-flex bg-white/5 p-1 rounded-xl border border-white/10">
+                          <button onClick={() => saveAdjustmentModeChange(ch.id, "percent")} className={`px-3 py-1 rounded-lg text-[9px] font-black uppercase transition-all ${adjMode === "percent" ? "bg-purple-600 text-white shadow-lg" : "text-gray-500 hover:text-gray-300"}`}>%</button>
+                          <button onClick={() => saveAdjustmentModeChange(ch.id, "absolute")} className={`px-3 py-1 rounded-lg text-[9px] font-black uppercase transition-all ${adjMode === "absolute" ? "bg-purple-600 text-white shadow-lg" : "text-gray-500 hover:text-gray-300"}`}>$</button>
+                        </div>
+                      </div>
+
+                      <div className="col-span-2">
+                        <NumericalInput
+                          value={displayAdjustment}
+                          locale={locale}
+                          onChange={(val) => saveAdjustmentChange(ch.id, adjMode === "percent" ? val / 100 : val)}
+                          suffix={adjMode === "percent" ? "%" : ""}
+                          className={`!py-2 !text-center !text-sm ${adjustment > 0 ? "text-blue-400" : adjustment < 0 ? "text-red-400" : ""}`}
+                        />
+                      </div>
+
+                      <div className="col-span-3">
+                        <div className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-right relative group/price">
+                          <span className="text-sm font-mono font-black text-white">{formatCurrency(finalSupply, currency, locale)}</span>
+                          <div className="flex items-center justify-end gap-1.5 mt-1">
+                            <span className="text-[8px] text-purple-400/70 font-black uppercase tracking-tighter">×</span>
+                            <span className="text-[9px] text-purple-300/80 font-black font-mono">{formatNumber(Math.round(channelQty), locale)}</span>
+                            <span className="text-[8px] text-gray-600 font-bold uppercase tracking-tighter">units</span>
+                          </div>
+                          <div className="absolute -top-2 -right-2 px-1.5 py-0.5 bg-purple-500 text-white text-[7px] font-black rounded-md opacity-0 group-hover/price:opacity-100 transition-opacity">
+                            {(finalSupply / Math.max(calculateAnnualUnitCost(selectedProduct, state, activeYear), 1)).toFixed(2)}x Cost
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="col-span-2">
+                        <div className="w-full bg-purple-500/5 border border-purple-500/10 rounded-xl px-4 py-3 text-right">
+                          <span className="text-sm font-mono font-black text-purple-400 leading-tight block">{formatCurrency(estRevenue, currency, locale)}</span>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          ) : (
+            <div className="text-center py-40 opacity-20"><ShoppingCart size={64} className="mx-auto mb-8" /><p className="text-xs font-black uppercase tracking-[0.4em]">Channel Audit Not Selected</p></div>
+          )}
+        </div>
+      </div>
+    </div>
   );
 
   return (

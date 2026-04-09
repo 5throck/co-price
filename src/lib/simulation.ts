@@ -9,9 +9,10 @@ import {
 } from './types';
 
 // [MODULES] Import refactored logic
-import { 
-  calculateAnnualUnitCost, 
-  getChannelSupplyPrice, 
+import {
+  calculateAnnualUnitCost,
+  getChannelMSRP,
+  getChannelSupplyPrice,
   getChannelMonthlyQty,
   getYearlyQty
 } from './engine/formulas';
@@ -26,7 +27,7 @@ import {
 const MONTH_NAMES = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 
 // Re-export core formulas for backward compatibility with UI components
-export { calculateAnnualUnitCost, getChannelSupplyPrice, getChannelMonthlyQty, getYearlyQty };
+export { calculateAnnualUnitCost, getChannelMSRP, getChannelSupplyPrice, getChannelMonthlyQty, getYearlyQty };
 
 /**
  * 전년도 실적 기반 연간 평균 급여 계산 (인플레이션 반영)
