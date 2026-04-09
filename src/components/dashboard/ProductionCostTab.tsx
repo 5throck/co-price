@@ -210,7 +210,7 @@ export default function ProductionCostTab({ state, onStateChange }: Props) {
                             onChange={e => updateProduct(p.id, { fixedBOM: p.fixedBOM.map(x => x.id === fb.id ? { ...x, name: e.target.value } : x) })}
                           />
                           <select
-                            className="bg-white/5 border border-white/10 rounded-xl px-2 py-2 text-[9px] text-gray-400 font-black uppercase tracking-tighter focus:outline-none focus:border-amber-500/50"
+                            className="bg-[#1a1a1c] border border-white/10 rounded-xl px-2 py-2 text-[9px] text-gray-400 font-black uppercase tracking-tighter focus:outline-none focus:border-amber-500/50 transition-all cursor-pointer"
                             value={fb.costQuadrant || 'directFixed'}
                             onChange={e => updateProduct(p.id, { fixedBOM: p.fixedBOM.map(x => x.id === fb.id ? { ...x, costQuadrant: e.target.value as CostQuadrant } : x) })}
                           >
