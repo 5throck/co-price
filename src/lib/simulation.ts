@@ -279,15 +279,52 @@ export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
 /**
  * BEP 달성 시점 계산 (개월 수)
  */
-export function calculateTimeToBEP(results: MonthlyData[]): number {
-  const bepIdx = results.findIndex(m => m.cumulativeNetIncome >= 0);
-  return bepIdx === -1 ? -1 : bepIdx + 1;
-}
-
 /**
  * VDT (Value Driver Tree) 민감도 분석용 데이터 생성
+ * v3.2: UI 호환성을 위해 Promise를 반환하는 async 함수로 정의합니다.
  */
-export function generateVDTData(results: MonthlyData[], state: SimulationState): VDTDriver[] {
+export async function generateVDTData(state: SimulationState): Promise<VDTDriver[]> {
     // VDT implementation... (To be refactored further in the future if needed)
     return [];
 }
+
+/**
+ * 정적 BEP 수량 계산 (Single Product / 단일 연도 기준)
+ * Formula: Fixed Cost / (Weighted Supply Price - Unit Var Cost)
+ */
+export function calculateBEP(product: ProductInfo, state: SimulationState): number {
+    if (!product || !product.yearlyTargetQty) return 0;
+
+    // 1. 연간 감가상각비 (Fixed Cost)
+    const annualDepreciation = product.fixedBOM.length > 0
+      ? product.fixedBOM.reduce((acc, fb) => acc + (fb.investmentAmount ?? 0) / Math.max(fb.depreciationYears, 1), 0)
+      : (product.investment ?? 0) / Math.max(product.depreciationYears, 1);
+
+    // 2. 단위당 변동비 (Unit Variable Cost)
+    const unitVarCost = product.variableBOM.reduce((acc, v) => acc + (v.unitCost ?? 0), 0);
+
+    // 3. 가중 평균 공급가 (Weighted Supply Price)
+    const activeChannels = product.useGlobalChannels ? state.config.channels : (product.channels ?? state.config.channels);
+    const effectiveChannels = activeChannels.filter(c => c.enabled);
+    const totalMix = effectiveChannels.reduce((s, x) => s + x.mixRatio, 0) || 1;
+    
+    const weightedSupply = effectiveChannels.length > 0
+      ? effectiveChannels.reduce((acc, c) => {
+          const multiplier = state.config.targetMultiplier || 1.0;
+          const supplyPrice = (product.msrp || 0) * multiplier * (c.supplyRate || 1.0); // Simplified for static BEP
+          return acc + (supplyPrice * (c.mixRatio / totalMix));
+        }, 0)
+      : (product.msrp ?? 0);
+
+    const marginPerUnit = weightedSupply - unitVarCost;
+    if (marginPerUnit <= 0) return 0;
+
+    return Math.round(annualDepreciation / marginPerUnit);
+}
+
+// Backward compatibility aliases
+export const calculateTimeToBEP = (results: MonthlyData[]) => {
+  const bepIdx = results.findIndex(m => m.cumulativeNetIncome >= 0);
+  return bepIdx === -1 ? -1 : bepIdx + 1;
+};
+export const calculateVDT = generateVDTData;

@@ -1,58 +1,87 @@
-# Database Schema Reference v3.1
+# ERD & Data Schema Reference v4.0 — Developer & AI Guide
 
-This document describes the database structure and data management strategy for the **AIG v3.1** platform.
-
----
-
-## 1. Current Implementation (JSON Serialization)
-
-To flexibly manage complex and fluid simulation states, the current system serializes core data into JSON strings for storage.
-
-### 1.1. Prisma Model Overview (`schema.prisma`)
-
-#### `User` (User Management)
-*   **id**: String (PK)
-*   **email**: String (Unique)
-*   **password**: String (Hash)
-
-#### `Project` (Simulation Instance)
-*   **id**: String (PK)
-*   **userId**: String (FK)
-*   **companyName**: String
-*   **industry**: String
-*   **stateData**: **LongText / String (JSON Serialization)** — A single source storing the entire simulation input state, including products, labor, and expenses.
-*   **updatedAt**: DateTime
-
-#### `FinancialReport` (Financial Analysis Cache)
-*   **id**: String (PK)
-*   **projectId**: String (FK)
-*   **year**: Int
-*   **type**: String (IS, BS, CFS)
-*   **data**: String (JSON aggregated data)
+This document defines the data architecture of the **AIG v4.0** platform, covering both the relational Prisma schema and the internal JSON state structure. It is optimized for **Vibe Coding**.
 
 ---
 
-## 2. Future Roadmap (Full Normalization)
+## 1. Relational Schema (Prisma Layer)
 
-To enable detailed business metric queries and handle bulk data, a transition to a fully normalized schema is planned.
+The system uses SQLite/PostgreSQL for persistent storage.
 
-### 2.1. Normalized Entities
-1.  **Product Entity**: Manage individual product information and lifecycle.
-2.  **Channel Entity**: Manage commissions, supply rates, and sales mix per distribution channel.
-3.  **BOM Item Entity**: Manage fixed/variable materials per product.
-4.  **Labor Item Entity**: Manage headcount and salaries by department and hierarchy.
-5.  **Expense Item Entity**: Manage SG&A items and annual overrides.
+```mermaid
+erDiagram
+    User ||--o{ Company : "manages"
+    Company ||--o{ Project : "owns"
+    Project ||--o{ Product : "aggregates"
+    Project ||--o{ LaborItem : "calculates"
+    Project ||--o{ CostItem : "tracks"
+    Project ||--o{ FinancialStatement : "reports"
+    
+    User {
+        String id PK
+        String email UK
+        String password
+        String role
+    }
+    
+    Project {
+        String id PK
+        String companyId FK
+        String stateData "JSON - Single Source of Truth"
+        String industry
+    }
+    
+    Product {
+        String id PK
+        String projectId FK
+        Float fixedBOM
+        Float variableBOM
+        Int yearlyTargetQty
+    }
+    
+    FinancialStatement {
+        String id PK
+        Int year
+        String type "IS | BS | CFS"
+        String data "JSON Aggregation"
+    }
 
-### 2.2. Benefits of Normalization
-*   Enables DB-level detailed metric analysis (e.g., extracting models with the top 10% ROAS across all projects).
-*   Enforces data integrity validation at the DB constraint level.
-*   Optimizes client memory usage (fetching only necessary data).
+    ExchangeRate {
+        String code "USD | KRW | etc"
+        Float rate
+    }
+```
 
 ---
 
-## 3. Data Transformation Process
+## 2. Internal JSON Architecture (`SimulationState`)
 
-*   **Load**: Fetch `stateData` from the DB and parse it into a `SimulationState` object.
-*   **Update**: Modify internal information of `SimulationState` upon UI changes.
-*   **Save**: Serialize the entire `SimulationState` back to JSON and update the DB.
-*   **Audit**: Core fields (e.g., company name, industry) are promoted to separate columns for indexing and searching, managed through redundant storage.
+The `Project.stateData` field contains a deeply nested JSON object. This is the **actual input** for the simulation engine.
+
+### 2.1. Root Object Structure
+```typescript
+interface SimulationState {
+  config: SimulationConfig;   // Global rules (Inflation, Scaling Rules)
+  products: ProductInfo[];     // Multi-year planning & BOM
+  labor: LaborItem[];         // Salaries & Headcount
+  expenses: CostItem[];       // Fixed/Variable SGA
+  currency: CurrencyInfo;     // Exchange rates
+}
+```
+
+### 2.2. Critical Field Constraints
+| Module | Field | Type | Rule |
+|---|---|---|---|
+| **Channel** | `mixRatio` | `0.0 - 1.0` | Sum of all active channels must be exactly 1.0. |
+| **Product** | `yearlyTargetQty` | `Integer` | Base volume for Year 1. |
+| **Labor** | `baseSalary` | `Float` | Monthly base salary (USD/Local). |
+| **Expenses** | `monthlyDistribution` | `number[12]` | Weights per month for SG&A allocation. |
+
+---
+
+## 3. Data Flow Integrity Rules
+
+1.  **Serialization**: Before saving, any circular dependencies in the React state must be scrubbed.
+2.  **Versioning**: The engine detects if `stateData` is from an older version and applies migrations (e.g., adding `launchMonth` if missing).
+3.  **Audit Consistency**: Core metadata (Project Name, Industry) in the DB columns MUST match the data inside `stateData` JSON.
+4.  **Exchange Rates**: The `ExchangeRate` table provides the bridge for UI display in local currencies without altering the base USD logic in the engine.
