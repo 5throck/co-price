@@ -1,6 +1,6 @@
-# Product Requirements Document (PRD) v3.2
+# Product Requirements Document (PRD) v4.0
 
-This document is the **Single Source of Truth (SST)** for the **AI-based Pricing Management Simulation Platform (AIG v3.1)**, covering the entire functional scope, business and simulation logic, and data model.
+This document is the **Single Source of Truth (SST)** for the **AI-based Pricing Management Simulation Platform (AIG v4.0)**, covering the entire functional scope, business and simulation logic, and data model.
 
 ---
 

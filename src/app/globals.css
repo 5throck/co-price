@@ -10,19 +10,26 @@
 @layer base {
   :root {
     color-scheme: dark;
-    --background: #0a0a0b;
-    --surface: #141415;
-    --surface-2: #1c1c1d;
-    --surface-3: #232324;
-    --border: #232324;
-    --text: #ffffff;  /* Raised for pure readability */
-    --text-muted: #a1a1aa; /* High contrast muted text */
+    --background: #080809;
+    --surface: #111112;
+    --surface-2: #18181a;
+    --surface-3: #202022;
+    --border: rgba(255, 255, 255, 0.08);
+    --text: #ffffff;
+    --text-muted: #8e8e93;
     --primary: #3b82f6;
     --primary-dark: #2563eb;
     --secondary: #06b6d4;
     --emerald: #10b981;
     --purple: #8b5cf6;
     --danger: #ef4444;
+    
+    /* Radius Tokens v5.0 */
+    --radius-full: 9999px;
+    --radius-3xl: 24px;
+    --radius-2xl: 20px;
+    --radius-xl: 16px;
+    --radius-lg: 12px;
     
     /* Admin Premium Theme */
     --admin-active-bg: rgba(59, 130, 246, 0.15);
@@ -180,7 +187,7 @@
 
   /* --- Cards --- */
   .card {
-    border-radius: 1.5rem; /* Primary Card: 24px */
+    border-radius: var(--radius-3xl); /* Primary Card: 24px */
     padding: 2rem;
     transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
     border: 1px solid var(--border);

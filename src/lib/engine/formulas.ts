@@ -91,3 +91,22 @@ export function getChannelMonthlyQty(
     const monthlyWeight = profile[monthIdx];
     return (yearlyQty * growthFactor * mixRatio) * (monthlyWeight / totalWeight);
   }
+
+/**
+ * 전년도 seed 기반 특정 연도의 연간 목표 수량 산출
+ */
+export function getYearlyQty(product: ProductInfo, year: number): number {
+  const baseQty = product.yearlyTargetQty || 0;
+  const growthMode = product.volumeGrowth?.mode || 'annual_rate';
+  
+  if (growthMode === 'annual_rate') {
+    const rate = product.volumeGrowth?.annualGrowthRate || 0;
+    return Math.round(baseQty * Math.pow(1 + rate, year - 1));
+  } else if (growthMode === 'annual_absolute') {
+    const targets = product.volumeGrowth?.yearlyTargets || {};
+    const key = `y${year}` as keyof typeof targets;
+    return Math.round((targets as any)[key] ?? baseQty);
+  }
+  
+  return baseQty;
+}

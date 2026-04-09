@@ -78,7 +78,6 @@ export default function IntelligenceMatrix({ state, selectedYears, onYearsChange
       });
     });
 
-    // Summing from pre-computed results loop
     results.forEach(m => {
       if (!selectedYears.includes(m.year)) return;
       const yrStr = m.year.toString();
@@ -111,26 +110,22 @@ export default function IntelligenceMatrix({ state, selectedYears, onYearsChange
     return { xItems, yItems, data };
   }, [products, activeChannels, yearsArray, axisX, axisY, selectedYears, selectedProductIds, selectedChannelIds, results, activeTab]);
 
-
-
   const { xItems, yItems, data } = matrixData;
 
-  // Prepare data format for Recharts
   const chartData = useMemo(() => {
     return yItems.map(y => {
       const row: any = { name: y.label };
       xItems.forEach(x => {
-        row[x.label] = data[y.id][x.id]; // Value for each X category
+        row[x.label] = data[y.id][x.id];
       });
       return row;
     });
   }, [data, xItems, yItems]);
 
-  // Color palette for Recharts stacked bars
   const colors = ["#3b82f6", "#8b5cf6", "#10b981", "#f59e0b", "#ec4899", "#06b6d4"];
 
   const formatYAxis = (tickItem: any) => {
-    return formatCurrency(tickItem, currency, locale).replace(/(\.\d+|)$/, ''); // Strip decimals for axis
+    return formatCurrency(tickItem, currency, locale).replace(/(\.\d+|)$/, '');
   };
 
   return (
@@ -161,26 +156,26 @@ export default function IntelligenceMatrix({ state, selectedYears, onYearsChange
         </div>
         
         <div className="pr-8 text-right">
-           <h2 className="text-xl font-black text-white uppercase tracking-tight text-gradient">Intelligence Matrix</h2>
-           <p className="text-[9px] text-gray-500 font-black uppercase tracking-widest mt-1">Cross-Dimensional Revenue Analysis Engine</p>
+           <h2 className="text-xl font-black text-white uppercase tracking-tight text-gradient">{t("matrix_title")}</h2>
+           <p className="text-[9px] text-gray-500 font-black uppercase tracking-widest mt-1">{t("matrix_engine_desc")}</p>
         </div>
       </div>
-      <div className="glass rounded-[1.8rem] border border-white/10 bg-white/[0.02] p-6 space-y-5 backdrop-blur-3xl shadow-2xl">
+      <div className="glass rounded-3xl border border-white/10 bg-white/[0.02] p-6 space-y-5 backdrop-blur-3xl shadow-2xl">
         <div className="flex items-center justify-between border-b border-white/5 pb-4">
           <div className="flex items-center gap-3">
              <LayoutGrid size={18} className="text-purple-400" />
-             <h3 className="text-xs font-black text-white uppercase tracking-[0.2em]">Matrix Analysis Scope</h3>
+             <h3 className="text-xs font-black text-white uppercase tracking-[0.2em]">{t("matrix_scope")}</h3>
           </div>
           <div className="flex items-center gap-2">
-             <span className="text-[9px] font-black text-gray-500 uppercase tracking-widest mr-2">Dimensions Sync:</span>
+             <span className="text-[9px] font-black text-gray-500 uppercase tracking-widest mr-2">{t("matrix_sync")}:</span>
              <div className="px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-[8px] font-black uppercase">
-               {selectedProductIds.length} Products
+               {selectedProductIds.length} {t("view_product")}
              </div>
              <div className="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[8px] font-black uppercase">
-               {selectedChannelIds.length} Channels
+               {selectedChannelIds.length} {t("view_channel")}
              </div>
              <div className="px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/20 text-purple-400 text-[8px] font-black uppercase">
-               {selectedYears.length} Years
+               {selectedYears.length} {t("view_year")}
              </div>
           </div>
         </div>
@@ -190,16 +185,16 @@ export default function IntelligenceMatrix({ state, selectedYears, onYearsChange
           <div className="lg:col-span-5 space-y-3">
             <div className="flex items-center justify-between">
               <p className="text-[10px] text-gray-400 font-black uppercase tracking-widest flex items-center gap-2">
-                <Calendar size={12} className="text-purple-500" /> Analysis Period
+                <Calendar size={12} className="text-purple-500" /> {t("matrix_period")}
               </p>
               <button
                  onClick={() => onYearsChange(selectedYears.length === yearsArray.length ? [1] : [...yearsArray])}
                  className="text-[8px] font-black text-purple-400 uppercase hover:text-purple-300 transition-colors"
               >
-                 {selectedYears.length === yearsArray.length ? "Custom Scope" : "Select All Years"}
+                 {selectedYears.length === yearsArray.length ? t("matrix_custom_scope") : t("matrix_select_all")}
               </button>
             </div>
-            <div className="flex flex-wrap gap-1.5 p-1.5 bg-white/3 border border-white/5 rounded-2xl">
+            <div className="flex flex-wrap gap-1.5 p-1.5 bg-white/3 border border-white/5 rounded-3xl">
                {yearsArray.map(yr => {
                  const isSelected = selectedYears.includes(yr);
                  return (
@@ -227,16 +222,16 @@ export default function IntelligenceMatrix({ state, selectedYears, onYearsChange
           <div className="lg:col-span-4 space-y-3">
             <div className="flex items-center justify-between">
               <p className="text-[10px] text-gray-400 font-black uppercase tracking-widest flex items-center gap-2">
-                <Package size={12} className="text-blue-500" /> Hardware Series
+                <Package size={12} className="text-blue-500" /> {t("sales_mfg_series")}
               </p>
               <button 
                 onClick={() => setSelectedProductIds(selectedProductIds.length === products.length ? [products[0].id] : products.map(p => p.id))}
                 className="text-[8px] text-blue-400 font-black uppercase hover:text-blue-300"
               >
-                {selectedProductIds.length === products.length ? "Reset" : "Full Portfolio"}
+                {selectedProductIds.length === products.length ? t("btn_reset") : t("sales_full_portfolio")}
               </button>
             </div>
-            <div className="flex flex-wrap gap-1.5 p-1.5 bg-white/3 border border-white/5 rounded-2xl min-h-[46px]">
+            <div className="flex flex-wrap gap-1.5 p-1.5 bg-white/3 border border-white/5 rounded-3xl min-h-[46px]">
               {products.map(p => {
                  const isSelected = selectedProductIds.includes(p.id);
                  return (
@@ -256,16 +251,16 @@ export default function IntelligenceMatrix({ state, selectedYears, onYearsChange
           <div className="lg:col-span-3 space-y-3">
             <div className="flex items-center justify-between">
               <p className="text-[10px] text-gray-400 font-black uppercase tracking-widest flex items-center gap-2">
-                <Globe size={12} className="text-emerald-500" /> Sales Channels
+                <Globe size={12} className="text-emerald-500" /> {t("sales_market_channel")}
               </p>
               <button 
                 onClick={() => setSelectedChannelIds(selectedChannelIds.length === activeChannels.length ? [activeChannels[0].id] : activeChannels.map(c => c.id))}
                 className="text-[8px] text-emerald-400 font-black uppercase hover:text-emerald-300"
               >
-                {selectedChannelIds.length === activeChannels.length ? "Reset" : "Global Channels"}
+                {selectedChannelIds.length === activeChannels.length ? t("btn_reset") : t("sales_global_channels")}
               </button>
             </div>
-            <div className="flex flex-wrap gap-1.5 p-1.5 bg-white/3 border border-white/5 rounded-2xl min-h-[46px]">
+            <div className="flex flex-wrap gap-1.5 p-1.5 bg-white/3 border border-white/5 rounded-3xl min-h-[46px]">
               {activeChannels.map(c => {
                  const isSelected = selectedChannelIds.includes(c.id);
                  return (
@@ -288,14 +283,14 @@ export default function IntelligenceMatrix({ state, selectedYears, onYearsChange
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-10 items-stretch min-h-[540px]">
         
         {/* Left: Revenue Distribution Visualizer (7/12) */}
-        <div className="xl:col-span-7 card p-8 bg-white/[0.01] border border-white/10 rounded-[1.8rem] shadow-2xl flex flex-col backdrop-blur-md">
+        <div className="xl:col-span-7 card p-8 bg-white/[0.01] border border-white/10 rounded-3xl shadow-2xl flex flex-col backdrop-blur-md">
           <div className="flex items-center justify-between mb-8">
             <div className="flex items-center gap-3">
               <div className="w-1.5 h-6 bg-gradient-to-b from-purple-500 to-transparent rounded-full" />
-              <h3 className="text-[11px] font-black text-white uppercase tracking-[0.25em]">Revenue Distribution Chart</h3>
+              <h3 className="text-[11px] font-black text-white uppercase tracking-[0.25em]">{t("sales_revenue_dist")}</h3>
             </div>
             <div className="flex items-center gap-1.5 text-[8px] text-gray-500 font-bold uppercase tracking-widest">
-              Live Projection <div className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse" />
+              {t("matrix_live_projection")} <div className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse" />
             </div>
           </div>
           
@@ -339,11 +334,11 @@ export default function IntelligenceMatrix({ state, selectedYears, onYearsChange
         </div>
 
         {/* Right: Detailed Data Sheet (5/12) */}
-        <div className="xl:col-span-5 flex flex-col card rounded-[1.8rem] border border-white/10 bg-black/40 shadow-2xl backdrop-blur-md overflow-hidden">
+        <div className="xl:col-span-5 flex flex-col card rounded-3xl border border-white/10 bg-black/40 shadow-2xl backdrop-blur-md overflow-hidden">
           <div className="p-8 border-b border-white/5 bg-white/[0.01] flex items-center justify-between">
              <div className="flex items-center gap-3">
                <div className="w-1.5 h-6 bg-gradient-to-b from-blue-500 to-transparent rounded-full" />
-               <h3 className="text-[11px] font-black text-white uppercase tracking-[0.25em]">Detailed Data Sheet</h3>
+               <h3 className="text-[11px] font-black text-white uppercase tracking-[0.25em]">{t("sales_data_sheet")}</h3>
              </div>
              <p className="text-[10px] font-black text-blue-400 font-mono">
                Σ {formatCurrency(Object.values(data).reduce((acc, row) => acc + Object.values(row).reduce((s, v) => s + v, 0), 0), currency, locale).split('.')[0]}
@@ -363,7 +358,7 @@ export default function IntelligenceMatrix({ state, selectedYears, onYearsChange
                     </th>
                   ))}
                   <th className="px-6 py-4 text-right border-b border-blue-500/20 bg-blue-600/10 min-w-[140px]">
-                    <p className="text-[9px] font-black text-blue-400 uppercase tracking-widest text-shadow-sm">TOTAL</p>
+                    <p className="text-[9px] font-black text-blue-400 uppercase tracking-widest text-shadow-sm">{t("view_total")}</p>
                   </th>
                 </tr>
               </thead>
@@ -378,21 +373,21 @@ export default function IntelligenceMatrix({ state, selectedYears, onYearsChange
                          <p className="text-[11px] font-black text-white uppercase tracking-tight group-hover:text-blue-400 transition-colors">{y.label}</p>
                       </td>
                       {xItems.map((x, xIdx) => {
-                        const val = data[y.id][x.id];
-                        const intensity = val / maxRowVal;
-                        const channelColors = ["rgba(59,130,246,0.1)", "rgba(139,92,246,0.1)", "rgba(16,185,129,0.1)", "rgba(245,158,11,0.1)"];
-                        const bgColor = axisX === "channel" ? channelColors[xIdx % channelColors.length].replace("0.1", (0.04 + intensity * 0.15).toString()) : `rgba(255,255,255,${0.01 + intensity * 0.05})`;
+                         const val = data[y.id][x.id];
+                         const intensity = val / maxRowVal;
+                         const channelColors = ["rgba(59,130,246,0.1)", "rgba(139,92,246,0.1)", "rgba(16,185,129,0.1)", "rgba(245,158,11,0.1)"];
+                         const bgColor = axisX === "channel" ? channelColors[xIdx % channelColors.length].replace("0.1", (0.04 + intensity * 0.15).toString()) : `rgba(255,255,255,${0.01 + intensity * 0.05})`;
 
-                        return (
-                          <td 
-                            key={x.id} 
-                            className="px-6 py-5 text-right border-r border-white/5 last:border-r-0 font-mono transition-all duration-500 relative"
-                            style={{ backgroundColor: intensity > 0.05 ? bgColor : undefined }}
-                          >
-                            <p className="text-[10px] font-black text-gray-300 relative z-10">{formatCurrency(val, currency, locale).replace(/(\.00|)$/, '')}</p>
-                            {intensity > 0.7 && <div className="absolute inset-0 bg-white/[0.02] border-l-2 border-white/10" />}
-                          </td>
-                        );
+                         return (
+                           <td 
+                             key={x.id} 
+                             className="px-6 py-5 text-right border-r border-white/5 last:border-r-0 font-mono transition-all duration-500 relative"
+                             style={{ backgroundColor: intensity > 0.05 ? bgColor : undefined }}
+                           >
+                             <p className="text-[10px] font-black text-gray-300 relative z-10">{formatCurrency(val, currency, locale).replace(/(\.00|)$/, '')}</p>
+                             {intensity > 0.7 && <div className="absolute inset-0 bg-white/[0.02] border-l-2 border-white/10" />}
+                           </td>
+                         );
                       })}
                       <td className="px-6 py-5 text-right bg-blue-600/[0.03] font-mono">
                          <p className="text-xs font-black text-blue-400">{formatCurrency(rowSum, currency, locale).replace(/(\.00|)$/, '')}</p>
@@ -404,7 +399,7 @@ export default function IntelligenceMatrix({ state, selectedYears, onYearsChange
               {yItems.length > 1 && (
                 <tfoot>
                   <tr className="bg-white/5 font-black border-t-2 border-white/10">
-                     <td className="px-6 py-5"><p className="text-[9px] font-black text-gray-500 uppercase tracking-widest">GRAND TOTAL</p></td>
+                     <td className="px-6 py-5"><p className="text-[9px] font-black text-gray-500 uppercase tracking-widest">{t("matrix_grand_total")}</p></td>
                      {xItems.map(x => {
                        const colSum = yItems.reduce((s, y) => s + data[y.id][x.id], 0);
                        return (
@@ -425,7 +420,7 @@ export default function IntelligenceMatrix({ state, selectedYears, onYearsChange
             {yItems.length === 0 && (
               <div className="flex flex-col items-center justify-center p-20 opacity-20">
                 <LayoutGrid size={48} className="mb-4" />
-                <p className="text-[10px] font-black uppercase tracking-widest">No dimension items selected</p>
+                <p className="text-[10px] font-black uppercase tracking-widest">{t("matrix_no_data")}</p>
               </div>
             )}
           </div>

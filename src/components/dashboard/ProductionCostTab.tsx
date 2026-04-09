@@ -437,7 +437,7 @@ export default function ProductionCostTab({ state, onStateChange }: Props) {
                           <td className="px-4 py-3 text-[11px] text-white font-bold">{fb.name}</td>
                           <td className="px-4 py-3">
                             <span className={`text-[9px] font-black uppercase tracking-widest px-2 py-1 rounded-lg ${fb.costQuadrant === 'directFixed' ? 'bg-amber-500/10 text-amber-400' : 'bg-purple-500/10 text-purple-400'}`}>
-                              {fb.costQuadrant === 'directFixed' ? 'Direct Fixed' : 'Indirect Fixed'}
+                              {fb.costQuadrant === 'directFixed' ? t("cost_direct_fixed") : t("cost_indirect_fixed")}
                             </span>
                           </td>
                           <td className="px-4 py-3 text-[11px] text-gray-300 font-mono text-right">

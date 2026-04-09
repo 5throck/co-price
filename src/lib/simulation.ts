@@ -12,7 +12,8 @@ import {
 import { 
   calculateAnnualUnitCost, 
   getChannelSupplyPrice, 
-  getChannelMonthlyQty 
+  getChannelMonthlyQty,
+  getYearlyQty
 } from './engine/formulas';
 import { 
   calculateRequiredCount, 
@@ -25,7 +26,7 @@ import {
 const MONTH_NAMES = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 
 // Re-export core formulas for backward compatibility with UI components
-export { calculateAnnualUnitCost, getChannelSupplyPrice, getChannelMonthlyQty };
+export { calculateAnnualUnitCost, getChannelSupplyPrice, getChannelMonthlyQty, getYearlyQty };
 
 /**
  * 전년도 실적 기반 연간 평균 급여 계산 (인플레이션 반영)
@@ -202,7 +203,14 @@ export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
       const ebitda = operatingProfit + totalCogsMaterialFixed;
 
       annualOP += operatingProfit;
-      const taxExpense = monthIdx === 11 ? calculateTaxKR(Math.max(0, annualOP)) / 12 : 0; 
+      
+      // [TAX] Monthly Accrual based on YTD annualized profit estimate
+      let taxExpense = 0;
+      if (annualOP > 0) {
+        // Simple accrual: calculate tax on YTD annualized OP and prorate for 1 month
+        const annualizedOP = (annualOP / (monthIdx + 1)) * 12;
+        taxExpense = calculateTaxKR(annualizedOP) / 12;
+      }
       // Simplified: Apply annual tax evenly or at year end. Here we mark it at year end for simplicity.
       
       const netIncome = operatingProfit - taxExpense;

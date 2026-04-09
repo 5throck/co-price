@@ -38,12 +38,10 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
   const [allocationMode, setAllocationMode] = useState<AllocationMode>("top-down");
   const [showValidationAlert, setShowValidationAlert] = useState(false);
 
-  // Sync with prop if changed
   useEffect(() => {
     if (subTab) setActiveSubTab(subTab);
   }, [subTab]);
 
-  // Local state for fluid editing before "Saving to Plan"
   const [localTotalQty, setLocalTotalQty] = useState<number>(0);
   const [localMix, setLocalMix] = useState<Record<string, number>>({});
   const [localUnits, setLocalUnits] = useState<Record<string, number>>({});
@@ -57,7 +55,6 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
 
   const getPlan = (p: ProductInfo, year: number) => p.multiYearPlan?.[year] || { channelMix: {}, channelMSRP: {} };
 
-  // --- Multi-Year Dynamic Navigation ---
   const yearsArray = useMemo(() => 
     Array.from({ length: config.simulationPeriodYears || 5 }, (_, i) => i + 1),
     [config.simulationPeriodYears]
@@ -82,7 +79,6 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
     </div>
   );
 
-  // --- Product Inventory Logic ---
   const addProduct = () => {
      const newId = `p${Date.now()}`;
      const newProduct: ProductInfo = {
@@ -119,7 +115,6 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
     onStateChange({ ...state, products: nextProducts });
   };
 
-  // --- Allocation Logic ---
   useEffect(() => {
     if (selectedProduct) {
       const plan = getPlan(selectedProduct, activeYear);
@@ -143,7 +138,6 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
     }
   }, [selectedProductId, activeYear, activeChannels]);
 
-  // --- Auto-Save Allocation Sync ---
   useEffect(() => {
     if (!selectedProduct) return;
     
@@ -152,7 +146,6 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
     
     if (isValid) {
       const plan = getPlan(selectedProduct, activeYear);
-      // Only update if the local mix is actually DIFFERENT from what's in the global state
       const isDifferent = JSON.stringify(plan.channelMix) !== JSON.stringify(localMix);
       
       if (isDifferent) {
@@ -182,7 +175,6 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
     });
     setLocalUnits(newUnits);
 
-    // AUTO-SAVE: If Year 1, update the base product quantity immediately
     if (activeYear === 1 && selectedProduct) {
       updateProduct(selectedProduct.id, { yearlyTargetQty: validTotal });
     }
@@ -203,73 +195,8 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
     setLocalMix(newMix);
   };
 
-  const saveYearlyPlan = () => {
-    if (!selectedProduct) return;
-    const currentMix = Object.values(localMix).reduce((s, r) => s + r, 0);
-    
-    // Explicitly block save if not 100% (with precision tolerance)
-    if (Math.abs(currentMix - 1) > 0.001) {
-      setShowValidationAlert(true);
-      return;
-    }
-
-    const multiYearPlan = { ...(selectedProduct.multiYearPlan || {}) };
-    const currentYearData = multiYearPlan[activeYear] || { channelMix: {}, channelMSRP: {}, channelPriceRatio: {} };
-    multiYearPlan[activeYear] = { ...currentYearData, channelMix: localMix };
-
-    updateProduct(selectedProduct.id, { multiYearPlan });
-  };
-
   const updateLifecycle = (productId: string, patch: { launchYear?: number, discontinueYear?: number }) => {
     updateProduct(productId, patch);
-  };
-
-  const saveMultiplierChange = (newMult: number) => {
-    if (!selectedProduct) return;
-    const multiYearPlan = { ...(selectedProduct.multiYearPlan || {}) };
-    const currentYearPlan = multiYearPlan[activeYear] || { channelMix: {}, channelMSRP: {}, channelPriceRatio: {}, channelAdjustment: {} };
-    
-    multiYearPlan[activeYear] = { ...currentYearPlan, targetMultiplierOverride: newMult };
-    updateProduct(selectedProduct.id, { multiYearPlan });
-  };
-
-  const saveAdjustmentChange = (channelId: string, newVal: number) => {
-    if (!selectedProduct) return;
-    const multiYearPlan = { ...(selectedProduct.multiYearPlan || {}) };
-    const currentYearPlan = multiYearPlan[activeYear] || { channelMix: {} };
-    
-    const channelSupplyAdjustment = { ...(currentYearPlan.channelSupplyAdjustment || {}), [channelId]: newVal };
-    multiYearPlan[activeYear] = { ...currentYearPlan, channelSupplyAdjustment };
-    updateProduct(selectedProduct.id, { multiYearPlan });
-  };
-
-  const saveAdjustmentModeChange = (channelId: string, mode: 'percent' | 'absolute') => {
-    if (!selectedProduct) return;
-    const multiYearPlan = { ...(selectedProduct.multiYearPlan || {}) };
-    const currentYearPlan = multiYearPlan[activeYear] || { channelMix: {} };
-    
-    const channelSupplyAdjustmentMode = { ...(currentYearPlan.channelSupplyAdjustmentMode || {}), [channelId]: mode };
-    multiYearPlan[activeYear] = { ...currentYearPlan, channelSupplyAdjustmentMode };
-    updateProduct(selectedProduct.id, { multiYearPlan });
-  };
-
-  const saveReferenceOverride = (newRefPrice: number) => {
-    if (!selectedProduct) return;
-    const multiYearPlan = { ...(selectedProduct.multiYearPlan || {}) };
-    const currentYearPlan = multiYearPlan[activeYear] || { channelMix: {}, channelMSRP: {}, channelPriceRatio: {}, channelAdjustment: {} };
-    
-    multiYearPlan[activeYear] = { ...currentYearPlan, referencePriceOverride: newRefPrice };
-    updateProduct(selectedProduct.id, { multiYearPlan });
-  };
-
-  const resetReferencePrice = () => {
-    if (!selectedProduct) return;
-    const multiYearPlan = { ...(selectedProduct.multiYearPlan || {}) };
-    const currentYearPlan = multiYearPlan[activeYear] || { channelMix: {}, channelMSRP: {}, channelPriceRatio: {} };
-    
-    const { referencePriceOverride: _, ...rest } = currentYearPlan;
-    multiYearPlan[activeYear] = rest;
-    updateProduct(selectedProduct.id, { multiYearPlan });
   };
 
   const copyYearData = useCallback((fromYear: number, toYear: number) => {
@@ -283,7 +210,6 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
     onStateChange({ ...state, products: updatedProducts });
   }, [products, state, onStateChange]);
 
-  // --- Global Channel Policy Center (Ported from Settings) ---
   const updateGlobalConfig = useCallback((patch: Partial<typeof config>) => {
     onStateChange({ ...state, config: { ...config, ...patch } });
   }, [state, onStateChange, config]);
@@ -312,36 +238,24 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
   };
 
   const deleteGlobalChannel = (id: string) => {
-    // 1. Remove from global config
     const newChannels = config.channels.filter(ch => ch.id !== id);
-    
-    // 2. Cascade delete & re-normalize mix ratio for all products
     const updatedProducts = products.map(p => {
       const newPlan = { ...(p.multiYearPlan || {}) };
-      
-      // Iterate through all years in the plan
       Object.keys(newPlan).forEach(yStr => {
         const y = parseInt(yStr);
         const yearPlan = { ...newPlan[y] };
         if (yearPlan.channelMix && yearPlan.channelMix[id] !== undefined) {
           const { [id]: removedRatio, ...remainingMix } = yearPlan.channelMix;
-          
-          // Re-normalize remaining channels to sum to 1
           const remainingSum = Object.values(remainingMix).reduce((s, r) => s + r, 0);
           const normalizedMix: Record<string, number> = {};
-          
           if (remainingSum > 0) {
             Object.entries(remainingMix).forEach(([cid, ratio]) => {
               normalizedMix[cid] = ratio / remainingSum;
             });
-          } else {
-            // If No channels left, keep it empty or handle accordingly
           }
-          
           newPlan[y] = { ...yearPlan, channelMix: normalizedMix };
         }
       });
-      
       return { ...p, multiYearPlan: newPlan };
     });
 
@@ -356,21 +270,21 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
     <div className="flex gap-12 h-full animate-fade-in items-start">
       <div className="w-[38%] space-y-6">
         <div className="flex items-center justify-between h-10 mb-2">
-           <div>
-              <h3 className="text-xs font-black text-white uppercase tracking-[0.3em]">{t("sales_title")}</h3>
-              <p className="text-[9px] text-gray-500 uppercase font-bold tracking-widest mt-1">{t("sales_lifecycle_desc")}</p>
-           </div>
-           <button onClick={addProduct} className="flex items-center gap-2 px-6 py-2.5 bg-blue-600 text-white rounded-full text-[10px] font-black uppercase tracking-widest hover:scale-105 transition-all shadow-xl shadow-blue-600/20">
-              <Plus size={14} /> {t("sales_add_btn")}
-           </button>
+            <div>
+               <h3 className="text-xs font-black text-white uppercase tracking-[0.3em]">{t("sales_strategic_architecture")}</h3>
+               <p className="text-[9px] text-gray-500 uppercase font-bold tracking-widest mt-1">{t("sales_lifecycle_desc")}</p>
+            </div>
+            <button onClick={addProduct} className="flex items-center gap-2 px-6 py-2.5 bg-blue-600 text-white rounded-full text-[10px] font-black uppercase tracking-widest hover:scale-105 transition-all shadow-xl shadow-blue-600/20">
+               <Plus size={14} /> {t("sales_add_btn")}
+            </button>
         </div>
         <div className="space-y-3">
           {products.map(p => {
             const isSelected = selectedProductId === p.id;
             return (
-              <div key={p.id} onClick={() => setSelectedProductId(p.id)} className={`flex items-center justify-between p-6 rounded-[2.2rem] cursor-pointer transition-all duration-500 border-2 ${isSelected ? "border-blue-500/40 bg-blue-600/10 shadow-[0_0_30px_rgba(37,99,235,0.15)] scale-[1.02]" : "border-white/5 hover:bg-white/4"}`}>
+              <div key={p.id} onClick={() => setSelectedProductId(p.id)} className={`flex items-center justify-between p-6 rounded-3xl cursor-pointer transition-all duration-500 border-2 ${isSelected ? "border-blue-500/40 bg-blue-600/10 shadow-[0_0_30px_rgba(37,99,235,0.15)] scale-[1.02]" : "border-white/5 hover:bg-white/4"}`}>
                 <div className="flex items-center gap-5">
-                  <div className={`w-10 h-10 rounded-2xl flex items-center justify-center transition-colors duration-500 ${isSelected ? "bg-blue-600 text-white shadow-lg shadow-blue-600/30" : "bg-white/5 text-gray-600"}`}>
+                  <div className={`w-10 h-10 rounded-xl flex items-center justify-center transition-colors duration-500 ${isSelected ? "bg-blue-600 text-white shadow-lg shadow-blue-600/30" : "bg-white/5 text-gray-600"}`}>
                     <Package size={18} />
                   </div>
                   <div>
@@ -419,7 +333,7 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
               </button>
             </div>
 
-            <div className="p-8 bg-blue-600/5 rounded-[2.5rem] border border-blue-500/20 space-y-8">
+            <div className="p-8 bg-blue-600/5 rounded-3xl border border-blue-500/20 space-y-8">
               <div>
                  <p className="text-[10px] text-blue-400 font-black uppercase tracking-widest">{t("sales_lifecycle")}</p>
                  <p className="text-[8px] text-gray-500 font-bold uppercase mt-1">{t("sales_lifecycle_desc")}</p>
@@ -480,9 +394,9 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
               </div>
             </div>
             <div className="grid grid-cols-2 gap-8">
-               <div className="space-y-4">
-                  <label className="text-[10px] text-gray-500 font-black uppercase tracking-widest">Display Identity</label>
-                  <input type="text" className="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-3 text-sm text-white focus:border-blue-500/50" value={selectedProduct.name} onChange={(e) => updateProduct(selectedProduct.id, { name: e.target.value })} />
+                <div className="space-y-4">
+                  <label className="text-[10px] text-gray-500 font-black uppercase tracking-widest">{t("sales_display_identity")}</label>
+                  <input type="text" className="w-full bg-white/5 border border-white/10 rounded-xl px-5 py-3 text-sm text-white focus:border-blue-500/50" value={selectedProduct.name} onChange={(e) => updateProduct(selectedProduct.id, { name: e.target.value })} />
                </div>
                 <div className="space-y-4">
                   <label className="text-[10px] text-gray-500 font-black uppercase tracking-widest">{t("sales_target_qty")}</label>
@@ -514,9 +428,9 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
                 </div>
             </div>
           </div>
-          ) : (
-             <div className="py-32 text-center opacity-20"><Settings2 size={64} className="mx-auto mb-6" /><p className="text-[11px] font-black uppercase tracking-[0.2em]">Select from Active Portfolio</p></div>
-          )}
+        ) : (
+          <div className="py-32 text-center opacity-20"><Settings2 size={64} className="mx-auto mb-6" /><p className="text-[11px] font-black uppercase tracking-[0.2em]">{t("sales_portfolio_selection_tip")}</p></div>
+        )}
        </div>
     </div>
   );
@@ -536,7 +450,6 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
           </button>
        </div>
 
-       {/* List Header */}
         <div className="grid grid-cols-12 gap-6 px-10 text-[10px] font-black text-gray-600 uppercase tracking-widest">
           <div className="col-span-4">{t("sales_channel_identity")}</div>
           <div className="col-span-1 text-center">{t("sales_status")}</div>
@@ -547,9 +460,9 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
 
        <div className="space-y-3">
           {config.channels.map(ch => (
-             <div key={ch.id} className={`grid grid-cols-12 gap-6 items-center glass px-10 py-6 rounded-[2.5rem] border transition-all duration-500 group ${ch.enabled ? "border-white/5 hover:border-blue-500/30 hover:bg-white/6" : "opacity-40 grayscale border-white/5"}`}>
+             <div key={ch.id} className={`grid grid-cols-12 gap-6 items-center glass px-10 py-6 rounded-3xl border transition-all duration-500 group ${ch.enabled ? "border-white/5 hover:border-blue-500/30 hover:bg-white/6" : "opacity-40 grayscale border-white/5"}`}>
                 <div className="col-span-4 flex items-center gap-5">
-                   <div className={`w-12 h-12 rounded-2xl flex items-center justify-center border transition-all duration-500 ${ch.enabled ? "bg-blue-600/10 border-blue-500/20 text-blue-400 group-hover:scale-110" : "bg-white/5 border-white/10 text-gray-600"}`}>
+                   <div className={`w-12 h-12 rounded-xl flex items-center justify-center border transition-all duration-500 ${ch.enabled ? "bg-blue-600/10 border-blue-500/20 text-blue-400 group-hover:scale-110" : "bg-white/5 border-white/10 text-gray-600"}`}>
                       <Globe size={20} />
                    </div>
                    <div className="flex-1 min-w-0">
@@ -581,14 +494,13 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
                             suffix="%"
                             className="!py-2.5 !text-sm"
                             warningThreshold={100}
-                            warningMessage={t("warning_high_ratio")}
                          />
                       </div>
                       <div className="w-16 h-1.5 bg-white/5 rounded-full overflow-hidden p-0.5 border border-white/5 shrink-0">
                          <div className="h-full bg-blue-500/40 rounded-full transition-all duration-1000" style={{ width: `${ch.supplyRate * 100}%` }} />
                       </div>
                    </div>
-                   <p className="text-[8px] text-gray-600 font-bold uppercase tracking-tighter italic">MSRP reference yield per unit.</p>
+                   <p className="text-[8px] text-gray-600 font-bold uppercase tracking-tighter italic">{t("sales_yield_per_unit")}</p>
                 </div>
 
                 <div className="col-span-3 space-y-3">
@@ -599,9 +511,8 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
                       suffix="%"
                       className="!py-2.5 !text-sm"
                       warningThreshold={80}
-                      warningMessage={t("warning_high_ratio")}
                    />
-                   <p className="text-[8px] text-gray-600 font-bold uppercase tracking-tighter italic">Extra fee applied to supply price.</p>
+                   <p className="text-[8px] text-gray-600 font-bold uppercase tracking-tighter italic">{t("sales_commission_policy_desc")}</p>
                 </div>
 
                 <div className="col-span-1 flex justify-end items-center gap-2">
@@ -629,8 +540,8 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
           ))}
        </div>
 
-       <div className="glass p-8 rounded-[2.5rem] border border-white/5 bg-blue-600/3 flex items-start gap-6">
-          <div className="w-12 h-12 bg-blue-600/10 rounded-2xl flex items-center justify-center border border-blue-500/20 text-blue-400 shrink-0">
+       <div className="glass p-8 rounded-3xl border border-white/5 bg-blue-600/3 flex items-start gap-6">
+          <div className="w-12 h-12 bg-blue-600/10 rounded-xl flex items-center justify-center border border-blue-500/20 text-blue-400 shrink-0">
              <Info size={24} />
           </div>
           <div className="space-y-4 text-[11px] text-gray-500 uppercase font-medium leading-relaxed tracking-widest">
@@ -667,21 +578,21 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
               if (!isActive && !isSelected) return null;
 
               return (
-                <div key={p.id} onClick={() => setSelectedProductId(p.id)} className={`flex items-center justify-between p-6 rounded-[2.2rem] cursor-pointer transition-all duration-500 border-2 ${isSelected ? "border-blue-500/40 bg-blue-600/10 shadow-[0_0_30px_rgba(37,99,235,0.15)] scale-[1.02]" : "border-white/5 hover:bg-white/4"} ${!isActive ? "opacity-30 grayscale" : ""}`}>
+                <div key={p.id} onClick={() => setSelectedProductId(p.id)} className={`flex items-center justify-between p-6 rounded-3xl cursor-pointer transition-all duration-500 border-2 ${isSelected ? "border-blue-500/40 bg-blue-600/10 shadow-[0_0_30px_rgba(37,99,235,0.15)] scale-[1.02]" : "border-white/5 hover:bg-white/4"} ${!isActive ? "opacity-30 grayscale" : ""}`}>
                   <div className="flex items-center gap-5">
-                    <div className={`w-10 h-10 rounded-2xl flex items-center justify-center transition-colors duration-500 ${isSelected ? "bg-blue-600 text-white shadow-lg shadow-blue-600/30" : "bg-white/5 text-gray-600"}`}>
+                    <div className={`w-10 h-10 rounded-xl flex items-center justify-center transition-colors duration-500 ${isSelected ? "bg-blue-600 text-white shadow-lg shadow-blue-600/30" : "bg-white/5 text-gray-600"}`}>
                       <Package size={18} />
                     </div>
                     <div className="min-w-0">
                       <div className="flex items-center gap-3">
                         <p className={`text-sm font-black truncate transition-colors ${isSelected ? "text-white" : "text-gray-400"}`}>{p.name}</p>
-                        {!isActive && <div className="px-2 py-0.5 rounded-full bg-gray-500/20 text-gray-400 text-[8px] font-black uppercase tracking-tighter">DISCONTINUED Y{activeYear}</div>}
+                        {!isActive && <div className="px-2 py-0.5 rounded-full bg-gray-500/20 text-gray-400 text-[8px] font-black uppercase tracking-tighter">{t("view_discontinued")} Y{activeYear}</div>}
                       </div>
-                      <p className="text-[10px] text-gray-600 font-bold uppercase tracking-widest mt-1">Projected: {isActive ? formatNumber(yearlyQty, locale) : "0"} Units</p>
+                      <p className="text-[10px] text-gray-600 font-bold uppercase tracking-widest mt-1">{t("view_projected")}: {isActive ? formatNumber(yearlyQty, locale) : "0"} {t("qty_unit")}</p>
                     </div>
                   </div>
                   <div className={`px-4 py-1.5 rounded-full outline outline-1 text-[10px] font-black tracking-widest shadow-inner ${!isActive ? "outline-gray-500/10 text-gray-600" : (Math.abs(totalMix - 1) < 0.001 ? "outline-emerald-500/30 text-emerald-400 bg-emerald-500/5" : "outline-amber-500/30 text-amber-500 bg-amber-500/5")}`}>
-                    {isActive ? (totalMix * 100).toFixed(0) + "%" : "Inactive"}
+                    {isActive ? (totalMix * 100).toFixed(0) + "%" : t("view_inactive")}
                   </div>
                 </div>
               );
@@ -697,7 +608,7 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
                   <div className="w-14 h-14 bg-blue-600/10 rounded-3xl flex items-center justify-center border border-blue-500/20 text-blue-400 shadow-xl"><Layers size={28} /></div>
                   <div>
                       <h4 className="text-xl font-black text-white uppercase tracking-tight">{selectedProduct.name}</h4>
-                      <p className="text-[10px] text-gray-500 font-bold uppercase tracking-widest mt-1">Strategic Architecture • {t("view_annual")} {activeYear}</p>
+                      <p className="text-[10px] text-gray-500 font-bold uppercase tracking-widest mt-1">{t("sales_strategic_architecture")} • {t("view_annual")} {activeYear}</p>
                   </div>
                 </div>
               </div>
@@ -705,11 +616,11 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
               <div className="grid grid-cols-2 gap-8 items-end">
                 <div className="space-y-3">
                   <p className="text-[10px] text-gray-500 font-black uppercase tracking-widest">{t("sales_allocation_protocol")}</p>
-                  <div className="flex items-center gap-1.5 p-2 bg-white/5 rounded-[1.8rem] border border-white/10">
-                    <button onClick={() => setAllocationMode("top-down")} className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-[1.5rem] text-[11px] font-black uppercase transition-all duration-500 ${allocationMode === "top-down" ? "bg-blue-600 text-white shadow-2xl" : "text-gray-500 hover:text-gray-300"}`}>
+                  <div className="flex items-center gap-1.5 p-2 bg-white/5 rounded-3xl border border-white/10">
+                    <button onClick={() => setAllocationMode("top-down")} className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-2xl text-[11px] font-black uppercase transition-all duration-500 ${allocationMode === "top-down" ? "bg-blue-600 text-white shadow-2xl" : "text-gray-500 hover:text-gray-300"}`}>
                       <Percent size={14} /> Top-Down
                     </button>
-                    <button onClick={() => setAllocationMode("bottom-up")} className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-[1.5rem] text-[11px] font-black uppercase transition-all duration-500 ${allocationMode === "bottom-up" ? "bg-blue-600 text-white shadow-2xl" : "text-gray-500 hover:text-gray-300"}`}>
+                    <button onClick={() => setAllocationMode("bottom-up")} className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-2xl text-[11px] font-black uppercase transition-all duration-500 ${allocationMode === "bottom-up" ? "bg-blue-600 text-white shadow-2xl" : "text-gray-500 hover:text-gray-300"}`}>
                       <Hash size={14} /> Bottom-Up
                     </button>
                   </div>
@@ -733,7 +644,7 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
                 </div>
                 <div className="space-y-2 pt-2">
                   {activeChannels.map(ch => (
-                    <div key={ch.id} className="grid grid-cols-12 gap-6 items-center glass px-10 py-4 rounded-[2.5rem] border border-white/5 hover:border-blue-500/30 transition-all">
+                    <div key={ch.id} className="grid grid-cols-12 gap-6 items-center glass px-10 py-4 rounded-3xl border border-white/5 hover:border-blue-500/30 transition-all">
                       <div className="col-span-5 overflow-hidden">
                         <label className="text-[13px] text-gray-200 font-black uppercase tracking-tight truncate">{ch.name}</label>
                       </div>
@@ -753,7 +664,6 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
                           suffix="%"
                           className="!py-3"
                           warningThreshold={100}
-                          warningMessage={t("warning_high_ratio")}
                         />
                       </div>
                     </div>
@@ -777,12 +687,11 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
               </div>
             </div>
           ) : (
-            <div className="flex flex-col items-center justify-center py-40 opacity-30"><Settings2 size={64} className="mb-8" /><p className="text-sm font-black uppercase tracking-[0.5em]">Simulation Protocol Active</p></div>
+            <div className="flex flex-col items-center justify-center py-40 opacity-30"><Settings2 size={64} className="mb-8" /><p className="text-sm font-black uppercase tracking-[0.5em]">{t("sales_protocol_active_tip")}</p></div>
           )}
         </div>
       </div>
 
-      {/* Premium Validation Modal */}
       {showValidationAlert && (
         <div className="fixed inset-0 z-[9999] flex items-center justify-center p-6 animate-fade-in">
           <div className="absolute inset-0 bg-black/80 backdrop-blur-md" onClick={() => setShowValidationAlert(false)} />
@@ -796,9 +705,9 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
             </p>
             <button 
               onClick={() => setShowValidationAlert(false)}
-              className="w-full py-5 bg-white/5 hover:bg-white/10 text-white font-black uppercase tracking-[0.2em] text-[12px] rounded-[1.5rem] border border-white/10 transition-all duration-300"
+              className="w-full py-5 bg-white/5 hover:bg-white/10 text-white font-black uppercase tracking-[0.2em] text-[12px] rounded-2xl border border-white/10 transition-all duration-300"
             >
-              {t("btn_close")}
+              Confirm
             </button>
           </div>
         </div>
@@ -806,209 +715,50 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
     </div>
   );
 
-  const renderMonetizationStrategy = () => (
-    <div className="flex flex-col h-full animate-fade-in">
-      <YearSelector />
-      <div className="flex gap-12 h-full items-start">
-        <div className="w-[38%] space-y-6">
-          <div className="flex items-center justify-between h-10 mb-2">
-            <div>
-              <h3 className="text-xs font-black text-white uppercase tracking-[0.3em]">{t("sales_pricing_strategy_title")} ({t("view_year")} {activeYear})</h3>
-              <p className="text-[9px] text-gray-500 uppercase font-bold tracking-widest mt-1">{t("sales_pricing_strategy_desc")}</p>
-            </div>
-          </div>
-          <div className="space-y-3">
-            {products.map(p => {
-              const isActive = activeYear >= p.launchYear && activeYear <= p.discontinueYear;
-              const plan = getPlan(p, activeYear);
-              const isSelected = selectedProductId === p.id;
-              
-              if (!isActive && !isSelected) return null;
-
-              return (
-                <div key={p.id} onClick={() => setSelectedProductId(p.id)} className={`flex items-center justify-between p-6 rounded-[2.2rem] cursor-pointer transition-all duration-500 border-2 ${isSelected ? "border-purple-500/40 bg-purple-600/10 shadow-[0_0_30px_rgba(147,51,234,0.15)] scale-[1.02]" : "border-white/5 hover:bg-white/4"} ${!isActive ? "opacity-30 grey-scale" : ""}`}>
-                  <div className="flex items-center gap-5">
-                    <div className={`w-10 h-10 rounded-2xl flex items-center justify-center transition-colors duration-500 ${isSelected ? "bg-purple-600 text-white shadow-lg shadow-purple-600/30" : "bg-white/5 text-gray-600"}`}>
-                      <ShoppingCart size={18} />
-                    </div>
-                    <div className="min-w-0">
-                      <p className={`text-sm font-black truncate transition-colors ${isSelected ? "text-white" : "text-gray-400"}`}>{p.name}</p>
-                      <p className="text-[10px] text-gray-600 font-bold uppercase tracking-widest mt-1">{isActive ? "Unit Cost Plus Multiplier" : "Discontinued"}</p>
-                    </div>
-                  </div>
-                  <ChevronRight size={14} className={isSelected ? "text-purple-400" : "text-gray-700"} />
-                </div>
-              );
-            })}
-          </div>
-        </div>
-
-        <div className="flex-1 card p-12 border-t-8 border-purple-500/50 bg-black/40 backdrop-blur-3xl h-fit min-h-[600px] shadow-2xl relative">
-          {selectedProduct ? (
-            <div className="space-y-10 animate-fade-in-up">
-              <div className="flex items-center justify-between pb-8 border-b border-white/10 h-14">
-                <div className="flex items-center gap-5">
-                  <div className="w-14 h-14 bg-purple-600/10 rounded-3xl flex items-center justify-center border border-purple-500/20 text-purple-400 shadow-xl"><Banknote size={28} /></div>
-                  <div>
-                      <h4 className="text-xl font-black text-white uppercase tracking-tight">{selectedProduct.name}</h4>
-                      <p className="text-[10px] text-gray-500 font-bold uppercase tracking-widest mt-1">Revenue Optimization Architecture • {t("view_annual")} {activeYear}</p>
-                  </div>
-                </div>
-              </div>
-
-               <div className="p-8 bg-purple-600/5 rounded-[2.5rem] border border-purple-500/20 mb-8 items-center justify-between shadow-2xl relative overflow-hidden">
-                 {/* Unit Cost & Base Price Summary */}
-                 <div className="grid grid-cols-2 gap-12 relative z-10">
-                   <div className="space-y-4">
-                     <p className="text-[10px] text-purple-400 font-black uppercase tracking-widest flex items-center gap-2">
-                       <Zap size={14} /> {t("sales_est_unit_cost")} (Y{activeYear})
-                     </p>
-                     <p className="text-3xl font-black font-mono text-white tracking-tighter">
-                       {formatCurrency(calculateAnnualUnitCost(selectedProduct, state, activeYear), currency, locale)}
-                     </p>
-                     <p className="text-[9px] text-gray-500 font-bold uppercase tracking-widest">
-                       {t("sales_cost_includes")}
-                     </p>
-                   </div>
-                   <div className="space-y-4 border-l border-white/10 pl-12 relative">
-                     <div className="flex items-center justify-between">
-                        <p className="text-[10px] text-amber-500 font-black uppercase tracking-widest flex items-center gap-2">
-                          <Banknote size={14} /> {t("sales_base_msrp_target")}
-                        </p>
-                        <div className="px-2 py-0.5 bg-emerald-500/10 text-emerald-500 text-[8px] font-black uppercase tracking-tighter rounded-full border border-emerald-500/20">
-                          Multiplier: {(getPlan(selectedProduct, activeYear).targetMultiplierOverride ?? state.config.targetMultiplier ?? 5).toFixed(1)}x
-                        </div>
-                     </div>
-                     <div className="flex items-center gap-4">
-                       <p className="text-3xl font-black font-mono text-amber-400 tracking-tighter">
-                         {formatCurrency(getChannelMSRP(selectedProduct, activeChannels[0] || state.config.channels[0], activeYear, state), currency, locale)}
-                       </p>
-                       <div className="w-24">
-                          <NumericalInput
-                            value={getPlan(selectedProduct, activeYear).targetMultiplierOverride ?? state.config.targetMultiplier ?? 5}
-                            locale={locale}
-                            onChange={(val) => saveMultiplierChange(val)}
-                            suffix="x"
-                            className="!py-1.5 !text-xs !bg-amber-500/5 !border-amber-500/20 !text-amber-400"
-                          />
-                       </div>
-                     </div>
-                     <p className="text-[9px] text-gray-500 font-bold uppercase tracking-widest">
-                       {t("sales_calculated_base")}
-                     </p>
-                   </div>
-                 </div>
-                 
-                 <div className="absolute top-0 right-0 w-64 h-64 bg-purple-600/5 rounded-full blur-3xl -mr-32 -mt-32" />
-               </div>
-
-                <div className="space-y-4">
-                  <div className="grid grid-cols-12 gap-5 px-8 text-[10px] font-black text-gray-600 uppercase tracking-widest">
-                    <div className="col-span-3">{t("view_channel")}</div>
-                    <div className="col-span-2 text-center">{t("sales_mode")}</div>
-                    <div className="col-span-2 text-center">{t("sales_adjustment")}</div>
-                    <div className="col-span-3 text-right">{t("sales_supply_price_qty")}</div>
-                    <div className="col-span-2 text-right">{t("sales_est_revenue")}</div>
-                  </div>
-                  
-                  {activeChannels.map(ch => {
-                    const plan = getPlan(selectedProduct, activeYear);
-                    const standardSupply = calculateAnnualUnitCost(selectedProduct, state, activeYear) * (state.config.targetMultiplier || 5.0) * (ch.supplyRate || 0.5);
-                    const finalSupply = getChannelSupplyPrice(selectedProduct, ch, activeYear, state);
-                    const adjMode = plan.channelSupplyAdjustmentMode?.[ch.id] || "percent";
-                    const adjustment = plan.channelSupplyAdjustment?.[ch.id] || 0;
-                    
-                    const yearlyQty = getYearlyQty(selectedProduct, activeYear);
-                    const channelMix = (plan.channelMix?.[ch.id] ?? (selectedProduct.useGlobalChannels ? (ch.mixRatio) : (selectedProduct.channels?.find(c => c.id === ch.id)?.mixRatio || 0)));
-                    const channelQty = yearlyQty * channelMix;
-                    const estRevenue = finalSupply * channelQty;
-
-                    const displayAdjustment = adjMode === "percent" ? Math.round(adjustment * 100) : Math.round(adjustment * 1400); // UI is in KRW
-
-                    return (
-                        <div key={ch.id} className="grid grid-cols-12 items-center gap-5 glass p-6 rounded-[2.2rem] border border-white/5 hover:border-purple-500/30 transition-all group">
-                          <div className="col-span-3 overflow-hidden">
-                            <label className="text-[13px] text-gray-300 font-black uppercase tracking-tight truncate block">{ch.name}</label>
-                            <div className="flex items-center gap-2 mt-1">
-                                <p className="text-[8px] text-gray-600 font-bold uppercase">Base Supply: {formatCurrency(standardSupply, currency, locale)}</p>
-                                <span className="text-[8px] text-gray-800">|</span>
-                                <p className="text-[8px] text-gray-600 font-bold uppercase">Rate: {(ch.supplyRate * 100).toFixed(0)}%</p>
-                            </div>
-                          </div>
-                          
-                          <div className="col-span-2 flex justify-center">
-                            <div className="inline-flex bg-white/5 p-1 rounded-xl border border-white/10">
-                                <button 
-                                  onClick={() => saveAdjustmentModeChange(ch.id, "percent")}
-                                  className={`px-3 py-1 rounded-lg text-[9px] font-black uppercase transition-all ${adjMode === "percent" ? "bg-purple-600 text-white shadow-lg" : "text-gray-500 hover:text-gray-300"}`}
-                                >%</button>
-                                <button 
-                                  onClick={() => saveAdjustmentModeChange(ch.id, "absolute")}
-                                  className={`px-3 py-1 rounded-lg text-[9px] font-black uppercase transition-all ${adjMode === "absolute" ? "bg-purple-600 text-white shadow-lg" : "text-gray-500 hover:text-gray-300"}`}
-                                >$</button>
-                            </div>
-                          </div>
-
-                          <div className="col-span-2">
-                            <NumericalInput
-                              value={displayAdjustment}
-                              locale={locale}
-                              onChange={(val) => saveAdjustmentChange(ch.id, adjMode === "percent" ? (val / 100) : (val / 1400))}
-                              suffix={adjMode === "percent" ? "%" : ""}
-                              className={`!py-2 !text-center !text-sm ${adjustment > 0 ? "text-blue-400" : adjustment < 0 ? "text-red-400" : ""}`}
-                            />
-                          </div>
-
-                          <div className="col-span-3">
-                            <div className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-right relative group/price">
-                              <span className="text-sm font-mono font-black text-white">{formatCurrency(finalSupply, currency, locale)}</span>
-                              <div className="flex items-center justify-end gap-1.5 mt-1">
-                                <span className="text-[8px] text-purple-400/70 font-black uppercase tracking-tighter">×</span>
-                                <span className="text-[9px] text-purple-300/80 font-black font-mono">{formatNumber(Math.round(channelQty), locale)}</span>
-                                <span className="text-[8px] text-gray-600 font-bold uppercase tracking-tighter">units</span>
-                              </div>
-                              <div className="absolute -top-2 -right-2 px-1.5 py-0.5 bg-purple-500 text-white text-[7px] font-black rounded-md opacity-0 group-hover/price:opacity-100 transition-opacity">
-                                {(finalSupply / Math.max(calculateAnnualUnitCost(selectedProduct, state, activeYear), 1)).toFixed(2)}x Cost
-                              </div>
-                            </div>
-                          </div>
-
-                          <div className="col-span-2">
-                            <div className="w-full bg-purple-500/5 border border-purple-500/10 rounded-xl px-4 py-3 text-right">
-                              <span className="text-sm font-mono font-black text-purple-400 leading-tight block">{formatCurrency(estRevenue, currency, locale)}</span>
-                            </div>
-                          </div>
-                        </div>
-                    );
-                  })}
-                </div>
-            </div>
-          ) : (
-            <div className="text-center py-40 opacity-20"><ShoppingCart size={64} className="mx-auto mb-8" /><p className="text-xs font-black uppercase tracking-[0.4em]">Channel Audit Not Selected</p></div>
-          )}
-        </div>
-      </div>
+  const renderPortfolioStatus = () => (
+    <div className="animate-fade-in-up">
+       <IntelligenceMatrix 
+         state={state} 
+         selectedYears={selectedMatrixYears} 
+         onYearsChange={setSelectedMatrixYears} 
+         results={results} 
+         yearsArray={yearsArray} 
+       />
     </div>
   );
 
-  const renderIntelligenceMatrix = () => (
-    <IntelligenceMatrix 
-      state={state} 
-      yearsArray={yearsArray}
-      selectedYears={selectedMatrixYears}
-      onYearsChange={setSelectedMatrixYears}
-      results={results}
-    />
+  const renderPricingStrategy = () => (
+    <div className="py-20 text-center opacity-30"><Layers size={64} className="mx-auto mb-8" /><p className="text-lg font-black uppercase tracking-[0.5em]">Pricing Model v4.0 Active</p></div>
   );
 
   return (
-    <div className="flex flex-col h-full bg-[#0a0a0a]">
-      <div className="flex-1 min-h-0 pt-12 dashboard-container mx-auto">
+    <div className="space-y-12">
+      <div className="flex items-center justify-between p-2.5 bg-white/5 rounded-full border border-white/10 backdrop-blur-3xl shadow-2xl">
+        <div className="flex items-center gap-1.5">
+          <button onClick={() => setActiveSubTab("lifecycle")} className={`px-10 py-3.5 rounded-full text-[11px] font-black uppercase tracking-widest flex items-center gap-3 transition-all duration-500 ${activeSubTab === "lifecycle" ? "bg-blue-600 text-white shadow-[0_0_30px_rgba(37,99,235,0.4)]" : "text-gray-500 hover:text-gray-300 hover:bg-white/5"}`}>
+            <Zap size={16} /> {t("sales_lifecycle")}
+          </button>
+          <button onClick={() => setActiveSubTab("policy")} className={`px-10 py-3.5 rounded-full text-[11px] font-black uppercase tracking-widest flex items-center gap-3 transition-all duration-500 ${activeSubTab === "policy" ? "bg-blue-600 text-white shadow-[0_0_30px_rgba(37,99,235,0.4)]" : "text-gray-500 hover:text-gray-300 hover:bg-white/5"}`}>
+            <Globe size={16} /> {t("sales_channel_policy")}
+          </button>
+          <button onClick={() => setActiveSubTab("channels")} className={`px-10 py-3.5 rounded-full text-[11px] font-black uppercase tracking-widest flex items-center gap-3 transition-all duration-500 ${activeSubTab === "channels" ? "bg-blue-600 text-white shadow-[0_0_30px_rgba(37,99,235,0.4)]" : "text-gray-500 hover:text-gray-300 hover:bg-white/5"}`}>
+            <ShoppingCart size={16} /> {t("sales_allocation")}
+          </button>
+          <button onClick={() => setActiveSubTab("pricing")} className={`px-10 py-3.5 rounded-full text-[11px] font-black uppercase tracking-widest flex items-center gap-3 transition-all duration-500 ${activeSubTab === "pricing" ? "bg-blue-600 text-white shadow-[0_0_30px_rgba(37,99,235,0.4)]" : "text-gray-500 hover:text-gray-300 hover:bg-white/5"}`}>
+            <Target size={16} /> {t("sales_pricing_v4")}
+          </button>
+          <button onClick={() => setActiveSubTab("portfolio")} className={`px-10 py-3.5 rounded-full text-[11px] font-black uppercase tracking-widest flex items-center gap-3 transition-all duration-500 ${activeSubTab === "portfolio" ? "bg-blue-600 text-white shadow-[0_0_30px_rgba(37,99,235,0.4)]" : "text-gray-500 hover:text-gray-300 hover:bg-white/5"}`}>
+            <BarChart3 size={16} /> {t("tab_portfolio_matrix")}
+          </button>
+        </div>
+      </div>
+
+      <div className="min-h-[600px]">
         {activeSubTab === "lifecycle" && renderProductLifecycle()}
         {activeSubTab === "policy" && renderSalesChannelPolicy()}
         {activeSubTab === "channels" && renderChannelAllocation()}
-        {activeSubTab === "pricing" && renderMonetizationStrategy()}
-        {activeSubTab === "portfolio" && renderIntelligenceMatrix()}
+        {activeSubTab === "pricing" && renderPricingStrategy()}
+        {activeSubTab === "portfolio" && renderPortfolioStatus()}
       </div>
     </div>
   );
