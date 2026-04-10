@@ -63,7 +63,7 @@ export default function NumericalInput({
     if (min !== undefined && num < min) return minMessage || `Minimum value: ${formatNumber(min, locale, isInteger ? 0 : decimals)}`;
     if (max !== undefined && num > max) return maxMessage || `Maximum value: ${formatNumber(max, locale, isInteger ? 0 : decimals)}`;
     return null;
-  }, [min, max, isInteger, locale, decimals, minMessage, maxMessage]);
+  }, [min, max, isInteger, locale, decimals, minMessage, maxMessage, displayValue]);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const raw = e.target.value;

@@ -77,9 +77,16 @@ export default function ProjectList({ companyId, initialProjects, defaultState }
     if (!confirm("Are you sure you want to delete this project? All simulation data will be lost.")) return;
     
     startTransition(async () => {
-      const res = await deleteProjectAction(id);
-      if (res.success) {
-        setProjects(projects.filter(p => p.id !== id));
+      try {
+        const res = await deleteProjectAction(id);
+        if (res.success) {
+          setProjects(projects.filter(p => p.id !== id));
+        } else {
+          alert(`프로젝트 삭제에 실패했습니다: ${res.error}`);
+        }
+      } catch (err) {
+        alert("프로젝트 삭제 중 예기치 않은 오류가 발생했습니다.");
+        console.error(err);
       }
     });
   };
@@ -102,21 +109,23 @@ export default function ProjectList({ companyId, initialProjects, defaultState }
         {projects.map((project) => {
           const isRenaming = renamingId === project.id;
           return (
-          <div key={project.id} className="group relative">
-          <Link
-            href={isRenaming ? "#" : `/?projectId=${project.id}`}
-            onClick={isRenaming ? (e) => e.preventDefault() : undefined}
-            className="flex items-center justify-between p-8 bg-white/5 border border-white/10 rounded-[2rem] hover:bg-white/10 hover:border-white/20 transition-all duration-300 backdrop-blur-xl relative overflow-hidden block"
+          <div 
+            key={project.id} 
+            className="group relative flex items-center justify-between p-8 bg-white/5 border border-white/10 rounded-[2rem] hover:bg-white/10 hover:border-white/20 transition-all duration-300 backdrop-blur-xl overflow-hidden"
           >
-             <div className="absolute -bottom-10 -left-10 w-32 h-32 bg-blue-600/10 rounded-full blur-[40px] opacity-0 group-hover:opacity-100 transition-opacity" />
+             <div className="absolute -bottom-10 -left-10 w-32 h-32 bg-blue-600/10 rounded-full blur-[40px] opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
 
-             <div className="flex items-center gap-8 relative z-10 flex-1 min-w-0">
+             <Link
+               href={isRenaming ? "#" : `/?projectId=${project.id}`}
+               onClick={isRenaming ? (e) => e.preventDefault() : undefined}
+               className="flex items-center gap-8 relative z-10 flex-1 min-w-0"
+             >
                 <div className="w-14 h-14 bg-white/5 rounded-2xl flex items-center justify-center border border-white/10 group-hover:bg-blue-600/20 group-hover:border-blue-500/30 transition-all duration-300 shrink-0">
                    {INDUSTRIES.find(i => i.id === project.industry)?.icon || <FlaskConical size={20} />}
                 </div>
                 <div className="flex-1 min-w-0">
                    {isRenaming ? (
-                     <div onClick={e => e.preventDefault()} className="flex items-center gap-3">
+                     <div onClick={e => e.stopPropagation()} className="flex items-center gap-3">
                        <input
                          autoFocus
                          value={renameName}
@@ -150,10 +159,10 @@ export default function ProjectList({ companyId, initialProjects, defaultState }
                      </div>
                    )}
                 </div>
-             </div>
+             </Link>
 
              {!isRenaming && (
-               <div className="flex items-center gap-4 relative z-10">
+               <div className="flex items-center gap-4 relative z-10 ml-4">
                   <button
                     onClick={(e) => startRename(e, project)}
                     className="p-3 text-gray-700 hover:text-blue-400 hover:bg-blue-500/10 rounded-xl transition-all opacity-0 group-hover:opacity-100"
@@ -164,15 +173,18 @@ export default function ProjectList({ companyId, initialProjects, defaultState }
                   <button
                     onClick={(e) => handleDelete(e, project.id)}
                     className="p-3 text-gray-700 hover:text-red-500 hover:bg-red-500/10 rounded-xl transition-all opacity-0 group-hover:opacity-100"
+                    title="프로젝트 삭제"
                   >
                      <Trash2 size={16} />
                   </button>
-                  <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-blue-600 group-hover:scale-110 transition-all shadow-xl">
+                  <Link 
+                    href={`/?projectId=${project.id}`}
+                    className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-blue-600 group-hover:scale-110 transition-all shadow-xl"
+                  >
                      <ArrowRight size={18} />
-                  </div>
+                  </Link>
                </div>
              )}
-          </Link>
           </div>
           );
         })}

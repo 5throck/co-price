@@ -132,22 +132,33 @@ export async function updateProjectNameAction(id: string, name: string) {
 }
 
 export async function deleteProjectAction(projectId: string) {
+  try {
     const userId = await getUserId();
     
     // Verify ownership through company
     const project = await prisma.project.findFirst({
-        where: { 
-            id: projectId,
-            company: { userId }
-        }
+      where: { 
+        id: projectId,
+        company: { userId }
+      }
     });
 
-    if (!project) throw new Error('Project not found or unauthorized');
+    if (!project) {
+      return { success: false, error: 'Project not found or unauthorized' };
+    }
+
+    console.log(`[Project Deletion] Starting deletion of project ${projectId} (Name: ${project.name})`);
 
     await prisma.project.delete({
-        where: { id: projectId }
+      where: { id: projectId }
     });
+
+    console.log(`[Project Deletion] Successfully deleted project ${projectId}`);
 
     revalidatePath(`/companies/${project.companyId}/projects`);
     return { success: true };
+  } catch (error: any) {
+    console.error(`[Project Deletion Error] ${error.message}`);
+    return { success: false, error: error.message || 'Failed to delete project' };
+  }
 }
