@@ -21,7 +21,7 @@ import {
   calculateHeadcountBreakdown 
 } from './engine/labor';
 import { 
-  calculateTaxKR 
+  calculateTax 
 } from './engine/tax';
 
 const MONTH_NAMES = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -215,7 +215,7 @@ export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
       // [TAX] YTD 누적 세금 기반 월별 accrual — 연간 합산 = calculateTaxKR(연간OP)와 일치
       let taxExpense = 0;
       if (annualOP > 0) {
-        const newCumulativeYearTax = calculateTaxKR(annualOP); // YTD 실제 OP 기준 누적 세금
+        const newCumulativeYearTax = calculateTax(annualOP, state.region); // YTD 실제 OP 기준 누적 세금 (Region-aware)
         taxExpense = newCumulativeYearTax - cumulativeYearTax;
         cumulativeYearTax = newCumulativeYearTax;
       }

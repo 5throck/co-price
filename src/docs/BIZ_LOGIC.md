@@ -71,15 +71,21 @@ $$C_{labor} = \sum_{hc} (\text{MonthlyBase} \times F_{inf} \times (1 + r_{benefi
 
 ## 4. Financial Statement Engineering (P&L to CF)
 
-### 4.1. Progressive Tax Calculation (YTD Accrual)
-The engine implements a 4-tier progressive tax system (KR Standard) plus a 10% local tax.
+### 4.1. Global Multi-Regional Tax Engine (v4.5)
+The engine automatically shifts tax calculation logic based on the `state.region` setting.
 
-| Tier | Range | Rate (Base) |
-|---|---|---|
-| Tier 1 | $\le ₩200M$ | 9% |
-| Tier 2 | $₩200M < X \le ₩20B$ | 19% |
-| Tier 3 | $₩20B < X \le ₩300B$ | 21% |
-| Tier 4 | $> ₩300B$ | 24% |
+| Region | Logic Type | Rate / Structure | Key Guard |
+|---|---|---|---|
+| **KR (South Korea)** | Progressive | 9% / 19% / 21% / 24% | + 10% Local Surtax |
+| **US (USA/CA)** | Flat + Min | ~28.0% Combined (Fed + CA State) | **$800 Minimum Tax** applies even at loss |
+| **JP (Japan)** | SME Tiered | 15% (first 8M) / 30.6% (Main) | SME incentives based on income |
+| **CN (China)** | Incentive | 5% (Small) / 25% (Standard) | High-tech/Small enterprise tiers |
+| **TW (Taiwan)** | Flat | 20.0% | $120k TWD tax-free threshold |
+| **EU (UK/DE/FR/ES/IT/PT)** | Mixed | 25% - 30% | Includes UK marginal relief & DE trade tax |
+| **ASIA (SG/MY/VN/TH/ID)** | Tiered | 17% - 24% | Singapore partial exemption modeled |
+| **BR (Brazil)** | Combined | ~34.0% | IRPJ + Surtax + CSLL |
+
+**Formula:** $Tax_{YTD} = f_{tax}(OP_{YTD}, Region)$
 
 **Formula:** $Tax_{m} = [f_{tax}(OP_{YTD}) \times 1.1] - \sum Tax_{m-1..1}$
 
