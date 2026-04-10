@@ -81,7 +81,7 @@ export default function CompanyProfileTab({ state, onStateChange }: Props) {
               
               <div className="col-span-2 pt-6 border-t border-white/5 opacity-40">
                 <p className="text-[9px] text-gray-500 font-bold uppercase tracking-widest leading-relaxed">
-                  {t("prof_sys_init") || "System Initialization"}: {project?.createdAt?.toLocaleDateString(locale === 'ko' ? 'ko-KR' : 'en-US')}
+                  {t("prof_sys_init") || "System Initialization"}: {project?.createdAt ? new Date(project.createdAt).toLocaleDateString(locale === 'ko' ? 'ko-KR' : 'en-US') : '-'}
                 </p>
                 <p className="text-[8px] text-gray-600 font-medium uppercase tracking-[0.1em] mt-1">
                   {t("prof_foundation") || "Foundation for AIG P&L Architecture and Tax Matrix."}
