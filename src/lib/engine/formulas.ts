@@ -57,43 +57,68 @@ export function getChannelMSRP(product: ProductInfo, channel: ChannelConfig, yea
 
 /**
  * 채널별 공급가 (Supply Price) 계산
- * Formula: Unit Cost × Multiplier × Supply Rate (± Adjustment)
+ * Formula: MSRP × Supply Rate × (1 + Channel Adjustment)
+ * v3.5: MSRP Override를 완벽하게 반영하며, 채널별 특수 조정값(priceAdjustment)을 포함합니다.
  */
 export function getChannelSupplyPrice(product: ProductInfo, channel: ChannelConfig, year: number, state: SimulationState): number {
-  const unitCost = calculateAnnualUnitCost(product, state, year);
-  // MSRP와 동일한 multiplier 기준 사용 — 기본값 5.0 (getChannelMSRP와 일치)
-  const multiplier = product.multiYearPlan?.[year]?.targetMultiplierOverride
-    ?? state.config.targetMultiplier
-    ?? 5.0;
+  // 1. Base MSRP fetching (handles unit cost, multiplier, and manual overrides)
+  const msrp = getChannelMSRP(product, channel, year, state);
 
-  const standardSupplyPrice = unitCost * multiplier * (channel.supplyRate || 1.0);
+  // 2. Standard Channel Supply Price
+  // Manufacturer receives a percentage of the MSRP defined by the supplyRate
+  let supplyPrice = msrp * (channel.supplyRate || 1.0);
 
-  const plan = product.multiYearPlan?.[year];
-  if (!plan) return standardSupplyPrice;
-
-  const adjValue = plan.channelSupplyAdjustment?.[channel.id] ?? 0;
-  const adjMode = plan.channelSupplyAdjustmentMode?.[channel.id] ?? 'percent';
-
-  if (adjMode === 'percent') {
-    return standardSupplyPrice * (1 + adjValue);
-  } else {
-    return standardSupplyPrice + adjValue;
+  // 3. Product-Channel Specific Price Adjustment (from channelSales)
+  // e.g. D2C might have 0.1 (+10%) premium adjustment
+  const channelSaleConfig = product.channelSales?.[channel.id];
+  if (channelSaleConfig?.priceAdjustment) {
+    // Note: rebase logic ensures this is a ratio (0.1, -0.05 etc)
+    const adj = channelSaleConfig.priceAdjustment[channel.id] ?? 0;
+    supplyPrice *= (1 + adj);
   }
+
+  // 4. Multi-Year Strategy Adjustment (Manual fine-tuning per year)
+  const plan = product.multiYearPlan?.[year];
+  if (plan) {
+    const planAdj = plan.channelSupplyAdjustment?.[channel.id] ?? 0;
+    const planAdjMode = plan.channelSupplyAdjustmentMode?.[channel.id] ?? 'percent';
+
+    if (planAdjMode === 'percent') {
+      supplyPrice *= (1 + planAdj);
+    } else {
+      // Currency context: absolute adjustment should be in the current local currency
+      supplyPrice += planAdj;
+    }
+  }
+
+  return supplyPrice;
 }
 
 /**
- * 채널별 월간 예상 판매 수량 계산 (L10N & PLM v3.2)
+ * 채널별 월간 예상 판매 수량 계산 (L10N & PLM v3.5)
+ * v3.5: 채널별 직접 수량 목표(channelSales)를 mixRatio보다 우선 순위로 적용합니다.
  */
 export function getChannelMonthlyQty(
     product: ProductInfo, 
     channel: ChannelConfig, 
     year: number, 
     monthIdx: number,
-    config: { channels: ChannelConfig[] } // Pass config for mix ratio if needed
+    config: { channels: ChannelConfig[] }
   ): number {
-    const yearlyQty = product.yearlyTargetQty || 0;
+    // 1. Determine Yearly Base Qty for this channel
+    // Priority: channelSales.yearlyTargetQty > (global yearlyTargetQty * channel.mixRatio)
+    let channelYearlyBase = 0;
+    const channelSaleConfig = product.channelSales?.[channel.id];
+
+    if (channelSaleConfig?.yearlyTargetQty !== undefined) {
+      channelYearlyBase = channelSaleConfig.yearlyTargetQty;
+    } else {
+      const globalQty = product.yearlyTargetQty || 0;
+      const mixRatio = channel.mixRatio || 0;
+      channelYearlyBase = globalQty * mixRatio;
+    }
     
-    // Growth Adjustment
+    // 2. Growth Adjustment (Multi-year escalation)
     let growthFactor = 1.0;
     const growthMode = product.volumeGrowth?.mode || 'annual_rate';
     if (growthMode === 'annual_rate') {
@@ -101,18 +126,16 @@ export function getChannelMonthlyQty(
       growthFactor = Math.pow(1 + rate, year - 1);
     }
     
-    // Channel Mix (Product level mix ratio or legacy global mix)
-    const mixRatio = channel.mixRatio || 0;
-    
-    // Seasonality
-    const preset = product.seasonalityPreset || 'uniform';
-    const custom = product.customSeasonality;
+    // 3. Seasonality
+    // Priority: channel-level preset > product-level preset
+    const preset = channelSaleConfig?.seasonalityPreset || product.seasonalityPreset || 'uniform';
+    const custom = channelSaleConfig?.customSeasonality || product.customSeasonality;
     const profile = preset === 'custom' && custom ? custom : SEASONALITY_PROFILES[preset];
     const totalWeight = profile.reduce((a, b) => a + b, 0);
     
     if (totalWeight <= 0) return 0;
   
-    // [PLM v3.2] Lifecycle Filter
+    // 4. Lifecycle Filter (PLM)
     const monthNumber = (year - 1) * 12 + monthIdx + 1;
     const launchMonthVal = ((product.launchYear || 1) - 1) * 12 + (product.launchMonth || 1);
     const discontinueMonthVal = ((product.discontinueYear || 5) - 1) * 12 + (product.discontinueMonth || 12);
@@ -122,7 +145,7 @@ export function getChannelMonthlyQty(
     }
     
     const monthlyWeight = profile[monthIdx];
-    return (yearlyQty * growthFactor * mixRatio) * (monthlyWeight / totalWeight);
+    return (channelYearlyBase * growthFactor) * (monthlyWeight / totalWeight);
   }
 
 /**
