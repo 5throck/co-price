@@ -8,12 +8,12 @@ const dbPath = path.resolve(process.cwd(), "prisma", "dev.db");
 const globalForPrisma = global as unknown as { prisma: PrismaClient };
 
 function createPrismaClient() {
-  const sqlite = new Database(dbPath);
-  sqlite.pragma("foreign_keys = ON");
-  const adapter = new PrismaBetterSqlite3(sqlite);
+  const adapter = new PrismaBetterSqlite3({ 
+    url: `file:${dbPath}` 
+  });
+  
   return new PrismaClient({ 
-    adapter,
-    datasources: { db: { url: `file:${dbPath}` } }
+    adapter
   });
 }
 
