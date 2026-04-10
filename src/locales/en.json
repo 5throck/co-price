@@ -225,7 +225,7 @@
   "fin_ebitda": "EBITDA",
   "fin_op_margin": "Operating Margin (%)",
   "fin_tax_net_position": "Tax & Net Position",
-  "fin_income_tax": "Corporate Income Tax (KR Legal)",
+  "fin_income_tax": "Corporate Income Tax",
   "fin_net_income": "Net Income (After Tax)",
   "fin_net_margin": "Net Profit Margin (%)",
   "fin_current_assets": "Current Assets",
