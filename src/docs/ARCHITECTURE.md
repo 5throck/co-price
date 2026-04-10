@@ -1,62 +1,71 @@
-# Architecture Reference v4.0 — Developer & AI Implementation Guide
+# Architecture Reference v4.1 — Developer & AI Implementation Guide
 
-This document describes the technical architecture of the **AIG v4.0** platform. It is optimized for **Vibe Coding**, providing clear module boundaries and data flow logic.
+This document describes the technical architecture of the **AIG v4.1** platform. It provides clear module boundaries and data flow logic required for simulation execution and AI-assisted maintenance.
 
 ---
 
 ## 1. Core Tech Stack
 *   **Framework**: Next.js 16 (App Router, React 19)
-*   **Database**: SQLite 3 / Prisma 7 ORM
+*   **Database**: SQLite 3 / Prisma 7 ORM (Relational + JSON Hybrid)
 *   **Logic**: High-Precision Math (TypeScript)
-*   **Authentication**: NextAuth.js (Session-based)
+*   **Aesthetics**: Onyx 2.0 (Glassmorphism + Dark Mode)
 
 ---
 
 ## 2. Directory & Module Map
 
-### 2.1. `src/lib/engine` — The Mathematical Core
-All financial intelligence is isolated here. Modifying these files impacts the entire simulation.
-*   `formulas.ts`: Core unit cost, supply price, and monthly quantity logic.
-*   `labor.ts`: Dynamic headcount scaling and leader-member span rules.
-*   `tax.ts`: Progressive tax calculation algorithms.
+### 2.1. `src/lib/engine` — Mathematical Primitives
+Isolated logic for unit-level calculations.
+*   `formulas.ts`: Monthly quantity projection, Supply/MSRP pricing, Unit cost inflation.
+*   `labor.ts`: Headcount scaling thresholds and hierarchy breakdown (CEO/Leader/Member).
+*   `tax.ts`: Progressive tax bracket logic (KR-focused currently).
 
 ### 2.2. `src/lib/simulation.ts` — The Orchestrator
-*   Input: `SimulationState` object.
-*   Process: Iterative 60-120 month loop.
-*   Output: `MonthlyData[]` (Ready for charting and P&L reporting).
+The main entry point for generating time-series data.
+*   **`simulate(state)`**: Executes the main loop (typically 60-120 months).
+*   **`generateVDTData(state)`**: Decomposes profit into a tree of causal drivers (Price, Volume, Fixed/Variable Costs).
+*   **`calculateBEP(product, state)`**: Calculates static Break-Even Point based on weighted channel margins.
 
-### 2.3. `src/components/dashboard` — UI Layers
-*   `SimulationDashboard.tsx`: Top-level state owner. Passes `state` and `onStateChange` to tabs.
-*   `SalesPlanTab.tsx`: PLM, Channel mix, and Allocation logic.
-*   `IntelligenceMatrix.tsx`: High-end grid for multi-dimensional data visualization.
+### 2.3. `src/components/dashboard` — BI Layers
+*   `SimulationDashboard.tsx`: Root state manager for simulation results.
+*   `IntelligenceMatrix.tsx`: High-density visualization of multi-dimensional financial data.
+*   `WaterfallChart.tsx`: Visual bridge for P&L variance analysis.
 
 ---
 
-## 3. Data Flow & Synchronization
+## 3. Simulation Data Flow
 
-### 3.1. The "State-to-Engine" Loop
-1.  **User Input**: Updates a field in `SimulationState` via a Server Action or local React state.
-2.  **Simulation Execution**: The `simulate(state)` function is triggered (typically memoized).
-3.  **UI Refresh**: Results flow into `MonthlyData`, updating charts and KPIs.
-4.  **Persistence**: The entire `SimulationState` is serialized as JSON and saved to `Project.stateData`.
+### 3.1. The "State-to-Engine" Loop (4 Phases)
+1.  **Preparation**: Initialize seeds, pre-calculate yearly totals, and set starting cash/assets.
+2.  **Monthly Cycle**:
+    - **Sales**: Calculate Qty -> Project Revenue (Supply Price).
+    - **Costs**: Calculate Material BOM -> Labor Costs -> SG&A Expenses.
+    - **P&L**: Calculate Operating Profit -> Accrue Tax -> Net Income.
+    - **Balance Sheet**: Adjust Working Capital (AR/Inv/AP) -> Update Cash -> Assets/Liabilities.
+3.  **Aggregation**: Roll up monthly results into annual summaries.
+4.  **Forecasting**: Apply growth rates and inflation factors for the remainder of the period.
 
-### 3.2. Server Actions Pattern
-All database mutations MUST use Next.js Server Actions (e.g., `updateProjectAction`).
-*   **Location**: `src/app/actions.ts`
-*   **Validation**: Uses `zod` for schema enforcement.
+### 3.2. VDT Decomposition logic
+The Value Driver Tree (VDT) maps the P&L components into a hierarchical structure:
+`Operating Profit` = `Gross Margin` - `Fixed Costs`
+`Gross Margin` = `Revenue` - `Variable Costs`
+`Revenue` = `Price (ASP)` x `Volume (Qty)`
 
 ---
 
 ## 4. Technical Debt & Safety Rules (STRICT)
 
-1.  **Immutability**: Always return a new state object during updates (`{ ...state, products: ... }`).
-2.  **Precision**: Unit costs and salaries are stored in their native scale. Only convert symbols at the UI layer using `formatCurrency`.
-3.  **Scaling Lag**: Labor scaling triggers MUST look back 2 months to determine current headcount impact.
-4.  **Security**: Dashboard access is protected by the `auth.ts` middleware logic. Ensure `userId` check is present in all project fetchers.
+1.  **Immutability**: The orchestrator must never mutate the `SimulationState`. Always return fresh `MonthlyData[]`.
+2.  **Precision Handling**: Use high-precision floats for internal math. Conversion to integers is only permitted for **Volume (Qty)** outputs.
+3.  **Hiring Lag (Feature Roadmap)**: Code currently identifies a 2-month lag requirement for headcount scaling. Implementation must ensure `M(t)` headcount is determined by `M(t-2)` metrics.
+4.  **Synchronization**: Ensure that UI inputs triggering state changes re-invoke the memoized `simulate()` function to maintain "Live" feel.
 
 ---
 
-## 5. Deployment & Execution
-*   **Dev Server**: `npm run dev` (Runs on Port 9981 by default).
-*   **Database**: `npx prisma db push` to synchronize SQLite schema.
-*   **Tests**: `npm test` runs vitest suites covering the mathematical engine.
+## 5. Execution Environment
+*   **Port**: 9981 (Default Dev Port)
+*   **Commands**:
+    - `npm run dev`: Start environment.
+    - `npm run test`: Run Vitest suites for engine verification.
+    - `npx prisma db push`: Synchronize schema changes.
+    - `node scripts/git-auto-sync.mjs`: Mandatory repository synchronization.

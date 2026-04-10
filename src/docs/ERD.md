@@ -1,12 +1,12 @@
-# ERD & Data Schema Reference v4.0 — Developer & AI Guide
+# ERD & Data Schema Reference v4.1 — Developer & AI Guide
 
-This document defines the data architecture of the **AIG v4.0** platform, covering both the relational Prisma schema and the internal JSON state structure. It is optimized for **Vibe Coding**.
+This document defines the data architecture of the **AIG v4.1** platform, covering both the relational Prisma schema and the internal JSON state structure.
 
 ---
 
 ## 1. Relational Schema (Prisma Layer)
 
-The system uses SQLite/PostgreSQL for persistent storage.
+The system uses SQLite for persistent storage. The following diagram illustrates the relationship between core models.
 
 ```mermaid
 erDiagram
@@ -21,34 +21,80 @@ erDiagram
         String id PK
         String email UK
         String password
-        String role
+        String name
+        String role "USER | ADMIN"
+        String status "PENDING | ACTIVE"
+    }
+    
+    Company {
+        String id PK
+        String userId FK
+        String name
     }
     
     Project {
         String id PK
         String companyId FK
-        String stateData "JSON - Single Source of Truth"
+        String name
         String industry
+        String stateData "JSON - Single Source of Truth"
     }
     
     Product {
         String id PK
         String projectId FK
+        String name
         Float fixedBOM
         Float variableBOM
+        Float multiplier
         Int yearlyTargetQty
+        String monthlyDistribution
+        Float salesRatio
+        Int launchYear
+        Int discontinueYear
+    }
+    
+    LaborItem {
+        String id PK
+        String projectId FK
+        String category
+        String title
+        Int count
+        Float avgSalary
+        Float bonusRatio
+        Float benefitsRatio
+        Float severanceRatio
+        Float annualIncreaseRate
+        String headcountByYear
+        String salaryByYear
+    }
+
+    CostItem {
+        String id PK
+        String projectId FK
+        String category
+        String name
+        Float yearlyAmount
+        String monthlyDistribution
+        Boolean isVariable
+        Float variableRatio
+        String amountByYear
     }
     
     FinancialStatement {
         String id PK
+        String projectId FK
         Int year
         String type "IS | BS | CFS"
         String data "JSON Aggregation"
     }
 
     ExchangeRate {
-        String code "USD | KRW | etc"
+        String id PK
+        String code UK "USD | KRW | etc"
         Float rate
+        DateTime benchmarkDate
+        DateTime lastSync
     }
 ```
 
@@ -56,32 +102,32 @@ erDiagram
 
 ## 2. Internal JSON Architecture (`SimulationState`)
 
-The `Project.stateData` field contains a deeply nested JSON object. This is the **actual input** for the simulation engine.
+The `Project.stateData` field contains the deeply nested `SimulationState` object, which is the primary input for the orchestrator.
 
 ### 2.1. Root Object Structure
 ```typescript
 interface SimulationState {
-  config: SimulationConfig;   // Global rules (Inflation, Scaling Rules)
-  products: ProductInfo[];     // Multi-year planning & BOM
-  labor: LaborItem[];         // Salaries & Headcount
+  config: SimulationConfig;   // Global rules (Inflation, Scaling, Accrual cycles)
+  products: ProductInfo[];     // Multi-year planning, BOM & Allocation
+  labor: LaborItem[];         // Salaries, Ratios & Headcount
   expenses: CostItem[];       // Fixed/Variable SGA
-  currency: CurrencyInfo;     // Exchange rates
+  currency: CurrencyInfo;     // Exchange rates & Display logic
 }
 ```
 
-### 2.2. Critical Field Constraints
+### 2.2. Critical Field Constraints (v4.1)
 | Module | Field | Type | Rule |
 |---|---|---|---|
-| **Channel** | `mixRatio` | `0.0 - 1.0` | Sum of all active channels must be exactly 1.0. |
-| **Product** | `yearlyTargetQty` | `Integer` | Base volume for Year 1. |
-| **Labor** | `baseSalary` | `Float` | Monthly base salary (USD/Local). |
-| **Expenses** | `monthlyDistribution` | `number[12]` | Weights per month for SG&A allocation. |
+| **Project** | `accruedExpensesDays` | `Integer` | Used for liability accrual in Cash Flow (Default: 14). |
+| **Product** | `multiplier` | `Float` | MSRP multiplier (Default: 3.5). |
+| **Labor** | `severanceRatio` | `Float` | Monthly severance accrual ratio (Default: 0.083 / 1 month). |
+| **Expenses** | `calcMethod` | `Enum` | `revenue_ratio | per_person | fixed`. |
 
 ---
 
 ## 3. Data Flow Integrity Rules
 
-1.  **Serialization**: Before saving, any circular dependencies in the React state must be scrubbed.
-2.  **Versioning**: The engine detects if `stateData` is from an older version and applies migrations (e.g., adding `launchMonth` if missing).
+1.  **JSON Precedence**: The simulation runs primarily based on `stateData`. Relational tables are often used for efficient querying and dashboard listing.
+2.  **Cascading Deletion**: Deleting a `User` cascades to `Company`, `Project`, and all associated sub-items.
 3.  **Audit Consistency**: Core metadata (Project Name, Industry) in the DB columns MUST match the data inside `stateData` JSON.
-4.  **Exchange Rates**: The `ExchangeRate` table provides the bridge for UI display in local currencies without altering the base USD logic in the engine.
+4.  **Serialization**: Before saving to `stateData`, ensure all circular references are removed and numeric types are validated.
