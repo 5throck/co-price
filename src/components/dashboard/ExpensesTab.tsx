@@ -20,8 +20,8 @@ const FUNCTIONS: LaborFunction[] = ["Sales", "Mfg", "Admin"];
 const HIERARCHIES: LaborHierarchy[] = ["CEO", "Leader", "Member"];
 
 export default function ExpensesTab({ state, onStateChange }: Props) {
-  const { currency, locale, expenses } = state;
-  const { t } = useI18n();
+  const { currency, locale: stateLocale, expenses } = state;
+  const { t, locale } = useI18n();
   const [selectedYear, setSelectedYear] = useState(1);
   const addExpense = useCallback((template?: typeof DEFAULT_SGA_ITEMS[0]) => {
     const newE: CostItem = {
@@ -30,9 +30,9 @@ export default function ExpensesTab({ state, onStateChange }: Props) {
       category: template?.category || "fixed_sga",
       isVariable: template?.isVariable || false, 
       calcMethod: template?.isVariable ? 'revenue_ratio' : 'direct_input',
-      yearlyAmount: 12000000,
+      yearlyAmount: 10000 * currency.exchangeRate, // Default ~$10k scaled
       variableRatio: template?.isVariable ? 0.02 : undefined,
-      perPersonAmount: 120000, // Default ~$100/mo base
+      perPersonAmount: 100 * currency.exchangeRate, // Default ~$100 scaled
       headcountFilter: { functions: ["Sales", "Admin"], hierarchies: ["Member"] },
       monthlyDistribution: Array(12).fill(1),
       monthlyAmounts: [],
@@ -42,7 +42,7 @@ export default function ExpensesTab({ state, onStateChange }: Props) {
       linkedChannelIds: state.config.channels.filter(c => c.enabled).map(c => c.id)
     };
     onStateChange({ ...state, expenses: [...expenses, newE] });
-  }, [state, expenses, onStateChange, currency.exchangeRate, t]);
+  }, [state, expenses, onStateChange, currency.exchangeRate]);
 
   const loadPresets = useCallback(() => {
     // Prevent duplicates by checking name
@@ -59,9 +59,9 @@ export default function ExpensesTab({ state, onStateChange }: Props) {
         category: (p.defaultCategory as ExpenseCategory) || (p.quadrant.includes('Variable') ? 'variable_sga' : 'fixed_sga'),
         isVariable: calcMethod === 'revenue_ratio',
         calcMethod,
-        yearlyAmount: calcMethod === 'direct_input' ? 12000000 : 0,
+        yearlyAmount: calcMethod === 'direct_input' ? 10000 * currency.exchangeRate : 0,
         variableRatio: calcMethod === 'revenue_ratio' ? 0.02 : undefined,
-        perPersonAmount: calcMethod === 'per_person' ? 120000 : 0,
+        perPersonAmount: calcMethod === 'per_person' ? 100 * currency.exchangeRate : 0,
         monthlyDistribution: Array(12).fill(1),
         monthlyAmounts: [],
         amountByYear: {},

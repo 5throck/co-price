@@ -29,8 +29,8 @@ type SubTab = "lifecycle" | "policy" | "channels" | "pricing" | "portfolio";
 type AllocationMode = "top-down" | "bottom-up";
 
 export default function SalesPlanTab({ state, onStateChange, subTab, results }: Props) {
-  const { currency, locale, products, config } = state;
-  const { t } = useI18n();
+  const { currency, locale: stateLocale, products, config } = state;
+  const { t, locale } = useI18n();
   const [activeSubTab, setActiveSubTab] = useState<SubTab>(subTab || "lifecycle");
   const [activeYear, setActiveYear] = useState<number>(1);
   const [selectedMatrixYears, setSelectedMatrixYears] = useState<number[]>([1]);

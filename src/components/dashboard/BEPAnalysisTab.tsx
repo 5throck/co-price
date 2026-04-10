@@ -9,8 +9,8 @@ import { useI18n } from "@/lib/i18n/I18nContext";
 interface Props { state: SimulationState; }
 
 export default function BEPAnalysisTab({ state }: Props) {
-  const { currency, locale, products, config } = state;
-  const { t } = useI18n();
+  const { currency, locale: stateLocale, products, config } = state;
+  const { t, locale } = useI18n();
   const [activeProductId, setActiveProductId] = React.useState<string | null>(products.length > 0 ? products[0].id : null);
   const [selectedYear, setSelectedYear] = React.useState(1);
 

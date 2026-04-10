@@ -3,6 +3,7 @@ import React, { useState, useMemo, useRef, useEffect } from "react";
 import { SimulationState, MonthlyData, VDTDriver } from "@/lib/types";
 import { formatCurrencyShort, formatNumberShort } from "@/lib/i18n/currency";
 import { GitFork, Maximize2, Minimize2, Plus, Minus, X, Divide, FileSpreadsheet, ChevronRight } from "lucide-react";
+import { useI18n } from "@/lib/i18n/I18nContext";
 
 interface Props {
   state: SimulationState;
@@ -76,7 +77,8 @@ function KPICard({
 
 // ── Main Component ─────────────────────────────────────────────────────────
 export default function ValueDriverTree({ state, results, drivers, onExportClick }: Props) {
-  const { currency, locale } = state;
+  const { currency, locale: stateLocale } = state;
+  const { locale } = useI18n();
   const [expandAll, setExpandAll] = useState(true);
   const scrollRef = useRef<HTMLDivElement>(null);
 

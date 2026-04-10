@@ -21,8 +21,8 @@ function sumYear(data: MonthlyData[], year: number, key: keyof MonthlyData): num
 }
 
 export default function DashboardTab({ state, results, viewMode, onViewModeChange }: Props) {
-  const { currency, locale } = state;
-  const { t, direction } = useI18n();
+  const { currency, locale: stateLocale } = state;
+  const { t, direction, locale } = useI18n();
   const fmt = (v: number) => formatCurrencyShort(v, currency, locale, true);
   const fmtPct = (v: number) => formatPercent(v, locale);
 

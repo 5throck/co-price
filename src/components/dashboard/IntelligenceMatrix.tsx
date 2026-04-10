@@ -25,8 +25,8 @@ type Dimension = "product" | "year" | "channel";
 type TabType = "prod_chan" | "chan_year" | "prod_year";
 
 export default function IntelligenceMatrix({ state, selectedYears, onYearsChange, results, yearsArray }: Props) {
-  const { products, config, currency, locale } = state;
-  const { t } = useI18n();
+  const { products, config, currency, locale: stateLocale } = state;
+  const { t, locale } = useI18n();
   const activeChannels = useMemo(() => config.channels.filter(c => c.enabled), [config.channels]);
 
   // --- Multi-Dimensional Filter State ---

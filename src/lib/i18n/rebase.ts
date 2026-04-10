@@ -20,7 +20,7 @@ export function rebaseSimulationState(
   const newState = JSON.parse(JSON.stringify(state)) as SimulationState;
 
   // 1. Config rebasing
-  if (newState.config.capitalStock) {
+  if (newState.config.capitalStock !== undefined && newState.config.capitalStock !== null) {
     newState.config.capitalStock = round(newState.config.capitalStock * ratio);
   }
 
@@ -33,7 +33,9 @@ export function rebaseSimulationState(
         const f = fn as keyof typeof sm;
         Object.keys(sm[f]).forEach(h => {
           const hierarchy = h as keyof typeof sm[typeof f];
-          sm[f][hierarchy] = round(sm[f][hierarchy] * ratio);
+          if (sm[f][hierarchy] !== undefined && sm[f][hierarchy] !== null) {
+            sm[f][hierarchy] = round(sm[f][hierarchy] * ratio);
+          }
         });
       });
     }
@@ -42,7 +44,7 @@ export function rebaseSimulationState(
     const rules = newState.config.laborScaling.rules;
     if (rules) {
       Object.values(rules).forEach(rule => {
-        if (rule.triggerType === 'revenue') {
+        if (rule.triggerType === 'revenue' && rule.triggerThreshold !== undefined && rule.triggerThreshold !== null) {
           rule.triggerThreshold = round(rule.triggerThreshold * ratio);
         }
       });
@@ -52,34 +54,37 @@ export function rebaseSimulationState(
   // 2. Labor rebasing
   newState.labor = newState.labor.map(l => ({
     ...l,
-    baseSalary: round(l.baseSalary * ratio),
+    baseSalary: (l.baseSalary !== undefined && l.baseSalary !== null) ? round(l.baseSalary * ratio) : l.baseSalary,
     salaryByYear: l.salaryByYear 
-      ? Object.fromEntries(Object.entries(l.salaryByYear).map(([y, s]) => [y, round(s * ratio)]))
+      ? Object.fromEntries(Object.entries(l.salaryByYear).map(([y, s]) => [y, (s !== undefined && s !== null) ? round(s * ratio) : s]))
       : undefined
   }));
 
   // 3. Expenses rebasing
   newState.expenses = newState.expenses.map(e => ({
     ...e,
-    yearlyAmount: e.yearlyAmount ? round(e.yearlyAmount * ratio) : undefined,
-    perPersonAmount: e.perPersonAmount ? round(e.perPersonAmount * ratio) : undefined,
+    yearlyAmount: (e.yearlyAmount !== undefined && e.yearlyAmount !== null) ? round(e.yearlyAmount * ratio) : undefined,
+    perPersonAmount: (e.perPersonAmount !== undefined && e.perPersonAmount !== null) ? round(e.perPersonAmount * ratio) : undefined,
     amountByYear: e.amountByYear
-      ? Object.fromEntries(Object.entries(e.amountByYear).map(([y, a]) => [y, round(a * ratio)]))
+      ? Object.fromEntries(Object.entries(e.amountByYear).map(([y, a]) => [y, (a !== undefined && a !== null) ? round(a * ratio) : a]))
+      : undefined,
+    monthlyAmounts: e.monthlyAmounts 
+      ? e.monthlyAmounts.map(a => (a !== undefined && a !== null) ? round(a * ratio) : a)
       : undefined
   }));
 
   // 4. Products rebasing
   newState.products = newState.products.map(p => ({
     ...p,
-    msrp: round(p.msrp * ratio),
-    investment: round((p.investment || 0) * ratio),
+    msrp: (p.msrp !== undefined && p.msrp !== null) ? round(p.msrp * ratio) : p.msrp,
+    investment: (p.investment !== undefined && p.investment !== null) ? round(p.investment * ratio) : p.investment,
     fixedBOM: p.fixedBOM.map(fb => ({
       ...fb,
-      investmentAmount: round(fb.investmentAmount * ratio)
+      investmentAmount: (fb.investmentAmount !== undefined && fb.investmentAmount !== null) ? round(fb.investmentAmount * ratio) : fb.investmentAmount
     })),
     variableBOM: p.variableBOM.map(vb => ({
       ...vb,
-      unitCost: round(vb.unitCost * ratio)
+      unitCost: (vb.unitCost !== undefined && vb.unitCost !== null) ? round(vb.unitCost * ratio) : vb.unitCost
     })),
     channelSales: p.channelSales
       ? Object.fromEntries(Object.entries(p.channelSales).map(([cid, data]) => [
@@ -98,7 +103,7 @@ export function rebaseSimulationState(
           {
             ...plan as any,
             channelMSRP: plan.channelMSRP
-              ? Object.fromEntries(Object.entries(plan.channelMSRP).map(([cid, m]) => [cid, round(m * ratio)]))
+              ? Object.fromEntries(Object.entries(plan.channelMSRP).map(([cid, m]) => [cid, (m !== undefined && m !== null) ? round(m * ratio) : m]))
               : undefined,
             channelSupplyAdjustment: plan.channelSupplyAdjustment
               ? Object.fromEntries(Object.entries(plan.channelSupplyAdjustment).map(([cid, adj]) => {
@@ -106,7 +111,7 @@ export function rebaseSimulationState(
                   return [cid, mode === 'absolute' ? round(adj * ratio) : adj];
                 }))
               : undefined,
-            referencePriceOverride: plan.referencePriceOverride ? round(plan.referencePriceOverride * ratio) : undefined
+            referencePriceOverride: (plan.referencePriceOverride !== undefined && plan.referencePriceOverride !== null) ? round(plan.referencePriceOverride * ratio) : undefined
           }
         ]))
       : undefined

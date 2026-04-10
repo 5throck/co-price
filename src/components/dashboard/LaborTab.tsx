@@ -16,8 +16,8 @@ const HIERARCHIES: LaborHierarchy[] = ['CEO', 'Leader', 'Member'];
 const FUNCTIONS: LaborFunction[] = ['Sales', 'Mfg', 'Admin'];
 
 export default function LaborTab({ state, onStateChange, results }: Props) {
-  const { currency, locale, config } = state;
-  const { t } = useI18n();
+  const { currency, locale: stateLocale, config } = state;
+  const { t, locale } = useI18n();
   const scaling = config.laborScaling;
 
   const [selectedYear, setSelectedYear] = React.useState(1);

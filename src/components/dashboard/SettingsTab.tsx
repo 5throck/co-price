@@ -74,12 +74,21 @@ export default function SettingsTab({ state, onStateChange }: Props) {
                 const newLocale = e.target.value;
                 setLocale(newLocale as any);
                 
-                // Auto-Sync Logic
+                // Auto-Sync & Rebase Logic
                 const mapping = DEFAULT_MAPPINGS[newLocale];
                 if (mapping) {
                   const newCurrency = SUPPORTED_CURRENCIES.find(c => c.code === mapping.currencyCode) || state.currency;
+                  
+                  // Calculate conversion ratio
+                  const oldRate = state.currency.exchangeRate;
+                  const newRate = newCurrency.exchangeRate;
+                  const ratio = newRate / oldRate;
+
+                  // Perform rebasing
+                  const rebasedState = rebaseSimulationState(state, ratio, newCurrency.code);
+                  
                   onStateChange({ 
-                    ...state, 
+                    ...rebasedState, 
                     locale: newLocale as any,
                     region: mapping.region as any,
                     currency: newCurrency

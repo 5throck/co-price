@@ -12,8 +12,8 @@ import { moveItemInArray } from "@/lib/utils/array";
 interface Props { state: SimulationState; onStateChange: (s: SimulationState) => void; }
 
 export default function ProductionCostTab({ state, onStateChange }: Props) {
-  const { currency, locale, products } = state;
-  const { t } = useI18n();
+  const { currency, locale: stateLocale, products } = state;
+  const { t, locale } = useI18n();
   const [selectedYear, setSelectedYear] = React.useState(1);
   const [activeProductId, setActiveProductId] = React.useState<string | null>(products.length > 0 ? products[0].id : null);
 

@@ -16,8 +16,8 @@ interface Props {
 }
 
 export default function FinancialReportTab({ state, type }: Props) {
-  const { currency, locale, project } = state;
-  const { t } = useI18n();
+  const { currency, locale: stateLocale, project } = state;
+  const { t, locale } = useI18n();
   
   const [data, setData] = useState<YearlyFinancials[]>([]);
   const [loading, setLoading] = useState(true);
