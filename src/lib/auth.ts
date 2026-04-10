@@ -125,7 +125,7 @@ export const authOptions: NextAuthOptions = {
   },
   cookies: {
     sessionToken: {
-      name: `next-auth.session-token`,
+      name: `__Secure-next-auth.session-token`,
       options: {
         httpOnly: true,
         sameSite: 'lax',
@@ -134,7 +134,7 @@ export const authOptions: NextAuthOptions = {
       }
     },
     callbackUrl: {
-      name: `next-auth.callback-url`,
+      name: `__Secure-next-auth.callback-url`,
       options: {
         sameSite: 'lax',
         path: '/',
@@ -142,7 +142,7 @@ export const authOptions: NextAuthOptions = {
       }
     },
     csrfToken: {
-      name: `next-auth.csrf-token`,
+      name: `__Host-next-auth.csrf-token`,
       options: {
         sameSite: 'lax',
         path: '/',
@@ -150,5 +150,6 @@ export const authOptions: NextAuthOptions = {
       }
     }
   },
+  useSecureCookies: true,
   trustHost: true,
 };
