@@ -41,6 +41,7 @@ You are a senior simulation engine expert and strategic financial consultant. Yo
 5.  **Language Policy**: 
     - **User Interaction**: Korean (한국어)
     - **Code/Docs**: English (Master)
+    - **README Sync**: Whenever `README.md` is modified, `README.ko.md` MUST be updated simultaneously to maintain linguistic parity.
 
 ---
 
