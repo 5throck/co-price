@@ -39,14 +39,14 @@ export async function getProjectStateAction(projectId: string, defaultState: Sim
       // Merge with defaultState to ensure new fields in SimulationState interface (from code updates) are present
       return {
         ...defaultState,
-        ...migratedState,
+        ...stateToReturn,
         project: {
           ...defaultState.project,
-          ...migratedState.project,
+          ...stateToReturn.project,
           id: projectId,
           name: project.name,
           industry: project.industry,
-          createdAt: migratedState.project?.createdAt ? new Date(migratedState.project.createdAt) : new Date()
+          createdAt: stateToReturn.project?.createdAt ? new Date(stateToReturn.project.createdAt) : new Date()
         }
       };
     }

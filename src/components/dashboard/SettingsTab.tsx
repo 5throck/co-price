@@ -244,16 +244,16 @@ export default function SettingsTab({ state, onStateChange }: Props) {
           <div className="grid grid-cols-2 gap-6">
              <div className="space-y-3">
                 <p className={field}><Calculator size={12} className="inline mr-2 text-blue-400" /> {t("settings_capital_stock")}</p>
-                <NumericalInput 
+                 <NumericalInput 
                   value={config.capitalStock} 
                   locale={locale}
-                  min={0}
-                  max={10000000000 / state.currency.exchangeRate}
-                  maxMessage={`Maximum value: ${formatCurrency(10000000000 / state.currency.exchangeRate, state.currency, locale, true)} (10B KRW)`}
+                  min={1 / state.currency.exchangeRate}
+                  max={10000000 / state.currency.exchangeRate}
+                  maxMessage={`Allowable Range: $1 ~ $10,000,000 USD (Converted to local currency)`}
                   onChange={(val) => updateConfig({ capitalStock: val })}
                   prefix={state.currency.symbol}
                 />
-                <p className="text-[9px] text-gray-600 font-bold uppercase leading-relaxed font-mono tracking-tight">Initial Equity Base.</p>
+                <p className="text-[9px] text-gray-600 font-bold uppercase leading-relaxed font-mono tracking-tight">Initial Equity Base ($1 ~ $10M USD Equivalent).</p>
              </div>
              <div className="space-y-4">
                 <p className={field}><Settings2 size={12} className="inline mr-2 text-purple-400" /> {t("settings_wc_days")}</p>

@@ -72,7 +72,7 @@ This section defines the composition and collaboration framework of the **Agent 
 ## 5. Global Financial Input Rules (STRICTLY ENFORCED)
 
 To maintain financial integrity, all inputs via `NumericalInput` must adhere to these boundaries:
-- **Capital Stock (Equity Base)**: ₩0 to ₩10,000,000,000 (10B KRW). For other currencies, this limit is dynamically converted using the current exchange rate.
+- **Capital Stock (Equity Base)**: $1 to $10,000,000 USD. For other currencies, this limit is dynamically converted using the current exchange rate.
 - **Financial Seeds (Price, Cost, Investment)**: Must be positive values (> 0).
 - **Quantity & Time (Qty, Capacity, Days, Headcount)**: Must be **Integers** (Whole Numbers) and positive (> 0).
 - **Percentage Inputs (Commission, Tax, Channel Mix, Variable Ratio)**: Must be between 0% and 100%.
