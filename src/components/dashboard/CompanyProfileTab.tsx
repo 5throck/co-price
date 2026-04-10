@@ -105,7 +105,7 @@ export default function CompanyProfileTab({ state, onStateChange }: Props) {
                   {t(selectedBenchmark.nameKey)}
                 </p>
                 <p className="text-xs text-gray-400 leading-relaxed font-medium">
-                  {selectedBenchmark.description[locale] || selectedBenchmark.description['en']}
+                  {t(selectedBenchmark.descKey)}
                 </p>
              </div>
              <div className="grid grid-cols-2 gap-4 py-3">
@@ -128,10 +128,10 @@ export default function CompanyProfileTab({ state, onStateChange }: Props) {
                 <CheckCircle2 size={12} className="text-blue-500" /> {t("prof_strategic_tips")}
               </h3>
               <div className="space-y-4">
-                 {(selectedBenchmark.tips[locale] || selectedBenchmark.tips['en']).map((tip, idx) => (
+                 {Array.from({ length: selectedBenchmark.tipsCount }).map((_, idx) => (
                     <div key={idx} className="group relative pl-4 border-l border-white/10 hover:border-blue-500/50 transition-colors">
                        <p className="text-xs font-medium text-gray-400 group-hover:text-gray-200 leading-relaxed transition-colors">
-                          {tip}
+                          {t(`industry_${selectedBenchmark.id}_tip_${idx + 1}`)}
                        </p>
                     </div>
                  ))}
