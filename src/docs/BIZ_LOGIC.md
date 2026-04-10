@@ -1,76 +1,109 @@
-# Strategic Business Logic & Formulas (BIZ_LOGIC.md) v1.0
+# Strategic Business Logic & Formulas (BIZ_LOGIC.md) v2.0
 
 This document is the **Tactical Master Specification** for all business rules, mathematical formulas, and simulation constraints within the AIG platform. It serves as the primary reference for the simulation engine and financial auditors.
 
 ---
 
-## 1. Logic Matrix (Quick Reference)
+## 1. Logic Matrix & Tactical Constraints
 
-### 1.1. Core Mathematical Rules
+### 1.1. Core Calculation Rules
 | Code | Rule Name | Description | Source |
 |---|---|---|---|
 | **MAT-01** | **Precision Retention** | Currency and cost values must keep 4+ decimal places in memory. | `Internal Standard` |
-| **MAT-02** | **Quantity Rounding** | Final unit volumes (Sales, Headcount) must use `Math.round()`. | `PRD.Section_1` |
-| **MAT-03** | **Inflation Anchor** | Inflation factor: `Math.pow(1 + rate, Year - 1)`. Locked at M1 of each year. | `simulation.ts` |
-| **MAT-04** | **YTD Tax Accrual** | Tax expense = `Tax(YTD_OP) - Tax(LastMonth_YTD_OP)`. | `PRD.Section_2.3` |
+| **MAT-02** | **Quantity Rounding** | Final unit volumes (Sales, Headcount) must use `Math.round()`. | `src/lib/simulation.ts` |
+| **MAT-03** | **Inflation Anchor** | Inflation factor: $F_{inf} = (1 + r_{inf})^{Y-1}$. Locked at M1. | `src/lib/engine/formulas.ts` |
+| **MAT-04** | **YTD Tax Accrual** | Tax expense = $Tax(YTD\_OP) - Tax(LastMonth\_YTD\_OP)$. | `src/lib/simulation.ts` |
 
-### 1.2. Business Strategy Rules
-| Code | Rule Name | Description | Source |
-|---|---|---|---|
-| **BUS-01** | **Supply-base Revenue** | Revenue = `SupplyPrice * Qty`. MSRP is for positioning only. | `PRD.Section_2.1` |
-| **BUS-02** | **Channel Mix Sum** | Sum of `EnabledChannel.mixRatio` must be exactly `1.0`. | `ERD.Section_2.2` |
-| **BUS-03** | **Labor Exclusion** | Labor is *excluded* from Contribution Margin; treated as indirect fixed cost. | `PRD.Section_3` |
-| **BUS-04** | **Currency Bridge** | The engine runs in **USD**. Local currency displays use `ExchangeRate` bridge. | `ARCHITECTURE.Section_3` |
-
-### 1.3. Boundary Conditions & Guards
+### 1.2. Boundary Conditions & Guards
 | Code | Rule Name | Constraint | Failure Action |
 |---|---|---|---|
-| **GUA-01** | **Negative Profit** | If `AnnualizedOP < 0`, Tax = `0`. | `simulation.ts` |
-| **GUA-02** | **Launch Timeline** | If `Month < LaunchMonth` or `Month > DiscontinueMonth`, Sales = `0`. | `simulation.ts` |
-| **GUA-03** | **Investment Anchor** | Start-up CAPEX is booked entirely in Month 1 of Year 1. | `simulation.ts` |
-| **GUA-04** | **Div-by-Zero** | Protect `ASP` and `Margin%` if Total Quantity or Total Revenue is 0. | `PRD.Section_4` |
+| **GUA-01** | **Negative Profit** | If $Annualized\_OP < 0$, Tax = 0. | `src/lib/engine/tax.ts` |
+| **GUA-02** | **LifeCycle Filter** | If $m < m_{launch}$ or $m > m_{discontinue}$, $Qty = 0$. | `src/lib/engine/formulas.ts` |
+| **GUA-03** | **Mix Ratio Sum** | Component ratios per product must satisfy $\sum Ratio_{mix} = 1.0$. | `src/lib/types.ts` |
+| **GUA-04** | **Division Stability** | Protect $ASP$ and $Margin\%$ if $Qty = 0$ or $Rev = 0$. | `src/lib/simulation.ts` |
 
 ---
 
-## 2. Detailed Mathematical Engine
+## 2. Revenue & Sales Dynamics
 
-### 2.1. Revenue & Pricing (Supply-Base)
-Revenue is tracked monthly per SKU and per Channel.
+### 2.1. Monthly Sales Quantity Projection
+Sales volume is determined by the interaction of yearly targets, growth modes, and seasonality profiles.
 
-*   **Channel MSRP ($P_{M})$:**
-    $$P_{M} = \text{UnitBOM} \times \text{Multiplier} \times (1 + \text{AdjRatio})$$
-*   **Channel Supply Price ($P_{S}$):**
-    $$P_{S} = P_{M} \times \text{SupplyRate}$$
-*   **Monthly Net Revenue ($R_{net}$):**
-    $$R_{net} = \sum (\text{Qty}_{m,c} \times P_{S,c})$$
+$$Qty_{m,c} = Qty_{yearly} \times (1 + r_{growth})^{Y-1} \times Ratio_{mix,c} \times \frac{W_{m,p}}{\sum_{i=1}^{12} W_{i,p}}$$
 
-### 2.2. Cost Architecture (P&L Components)
+Where:
+- $r_{growth}$: Annual growth rate (or specific yearly absolute targets).
+- $Ratio_{mix,c}$: Channel specific distribution ratio.
+- $W_{m,p}$: Weight of month $m$ for seasonality preset $p$ (e.g., Q4_Peak, Uniform).
 
-*   **Material COGS**: 
-    - **Fixed**: Straight-line depreciation = `Investment / (Years x 12)`.
-    - **Variable**: $\text{UnitBOM} \times \text{Qty} \times (1 + \text{Inflation})^{Year-1}$.
-*   **Labor Scaling Cost ($L$):** 
-    $$L = \text{BaseSalary} \times \text{Headcount} \times (1 + \text{Bonus\%} + \text{Benefits\%} + \text{Severance\%})$$
+### 2.2. Pricing Engine (Supply-Base)
+The engine calculates the realized revenue base from the Bill of Materials (BOM) up to the channel supply price.
 
-### 2.3. Tax Calculation (Cumulative Accrual)
-Ensures mathematically precise monthly tax accrual for time-series data.
+*   **Unit Manufacturing Cost ($C_{unit}$):**
+    $$C_{unit} = \sum (C_{var,i} \times F_{inf,i}) + \sum \frac{I_{fixed,j}}{Capacity_{j}}$$
+*   **Realized Supply Price ($P_{supply,c}$):**
+    $$P_{supply,c} = [C_{unit} \times Multiplier \times Rate_{supply,c}] + Adj_{c}$$
 
-1.  **YTD Tax Liability ($Tax_{YTD}$)** = `CalculateProgressiveTax(Annualized_OP_YTD)`.
-2.  **Monthly Tax Expense ($Tax_{m}$)** = $Tax_{YTD}(M) - Tax_{YTD}(M-1)$.
-
-### 2.4. Working Capital & Cash Flow Bridge
-*   **Accounts Receivable (AR)**: $\sum \text{Revenue} \times (\text{ARDays} / 30)$.
-*   **Inventory (Inv)**: $\text{VariableCOGS} \times (\text{InventoryDays} / 30)$.
-*   **Accounts Payable (AP)**: $\text{VariableCOGS} \times (\text{APDays} / 30)$.
-*   **Accrued Expenses**: $(\text{Labor} + \text{FixedSGA}) \times (\text{AccruedDays} / 30)$.
+Where $Adj_{c}$ is a channel-specific adjustment (either absolute or percentage).
 
 ---
 
-## 3. Implementation Roadmap Features
+## 3. Cost Structure & Labor Scaling
 
-*   **Hiring Lag (RM-LAG)**: A 2-month delay rule for dynamic headcount scaling.
-*   **Global Tax Engines (RM-TAX)**: Region-specific progressive tax bracket algorithms.
-*   **Optimization suggested**: Standardize `accruedPayDays` across all fixed expense modules.
+### 3.1. Material COGS
+- **Variable (BOM)**: $VC_{mat} = \sum_{p} (Qty_{m,p} \times \sum (C_{unit,i} \times F_{inf}))$.
+- **Fixed (Depreciation)**: $FC_{depr} = \sum \frac{Investment}{Years \times 12}$.
+
+### 3.2. Labor Scaling & Hierarchy
+Headcount is dynamically adjusted based on the dominant metric (Revenue or Volume).
+
+*   **Headcount Scaling Rule ($HC_{total}$):**
+    $$HC_{total} = HC_{initial} + \lfloor \frac{Metric_{current}}{Threshold} \rfloor$$
+*   **Hierarchy Breakdown (Span of Control):**
+    - $HC_{ceo} = 1$ (Admin only), $0$ (otherwise).
+    - $HC_{member} = \text{round}(\frac{HC_{total} - HC_{ceo}}{1 + 1/Span_{leader}})$
+    - $HC_{leader} = HC_{total} - HC_{ceo} - HC_{member}$
+
+### 3.3. Total Labor Cost ($C_{labor}$)
+$$C_{labor} = \sum_{hc} (\text{MonthlyBase} \times F_{inf} \times (1 + r_{benefits} + r_{severance}))$$
 
 ---
-*Maintained by Agent Intelligence Group (AIG) v4.1*
+
+## 4. Financial Statement Engineering (P&L to CF)
+
+### 4.1. Progressive Tax Calculation (YTD Accrual)
+The engine implements a 4-tier progressive tax system (KR Standard) plus a 10% local tax.
+
+| Tier | Range | Rate (Base) |
+|---|---|---|
+| Tier 1 | $\le ₩200M$ | 9% |
+| Tier 2 | $₩200M < X \le ₩20B$ | 19% |
+| Tier 3 | $₩20B < X \le ₩300B$ | 21% |
+| Tier 4 | $> ₩300B$ | 24% |
+
+**Formula:** $Tax_{m} = [f_{tax}(OP_{YTD}) \times 1.1] - \sum Tax_{m-1..1}$
+
+### 4.2. Operating Cash Flow Bridge (WC)
+Working capital adjustments are calculated as snapshots of sales and cost velocity.
+
+*   **Accounts Receivable (AR)**: $Revenue \times \frac{Day_{ar}}{30}$.
+*   **Inventory (Inv)**: $VC_{mat} \times \frac{Day_{inv}}{30}$.
+*   **Accounts Payable (AP)**: $VC_{mat} \times \frac{Day_{ap}}{30}$.
+*   **Accrued Expenses**: $(C_{labor\_total} + FC_{overhead}) \times \frac{Day_{accrued}}{30}$.
+
+**Cash from Operations (CFO):**
+$$CFO = NetIncome + Depr - \Delta AR - \Delta Inv + \Delta AP + \Delta Accrued$$
+
+---
+
+## 5. Value Driver Tree (VDT) Analysis
+
+The VDT decomposes Operating Profit into tactical drivers. Sensitivity is calculated as the impact on OP for a 1% change in a specific driver.
+
+*   **Volume Sensitivity**: Impact of 1% Qty change using Contribution Margin ($CM$) delta.
+*   **ASP Sensitivity**: Impact of 1% Supply Price change using Revenue delta.
+*   **Break-Even Point (Static):**
+    $$Qty_{BEP} = \frac{Annual\_Fixed\_Cost}{\text{Weighted\_Supply\_Price} - Unit\_Var\_Cost}$$
+
+---
+*Maintained by Agent Intelligence Group (AIG) v4.1 | Strategic Financial Intelligence*
