@@ -61,7 +61,7 @@ Next to the simulation engine implementation, the following core business logic 
     4. **Core Logic Execution**: Develop actual algorithms and backend logic.
     5. **Visual Implementation**: Build dashboard visualizations and interfaces.
     6. **Integrity Audit**: **Verification of numerical accuracy and data integrity is non-negotiable.** If browser testing is needed, it must be performed **automatically** by the agent.
-    7. **Git Auto-Sync (ALL CHANGES)**: Reflect EVERY change (Code, .md, .json) in the repository via `npm run git-sync` with detailed comments. Mandatory before task closure.
+    7. **Git Auto-Sync (ALL CHANGES)**: Reflect EVERY change (Code, DB Schema/Deletions, .md, .json) in the repository via `npm run git-sync` with detailed comments. Mandatory before task closure.
     8. **Knowledge Distillation**: Summarize changes and document acquired domain knowledge for permanent experience assets.
 
 - **Document-First Principle:** Decisions made at the design stage must be reflected in relevant markdown (`.md`) files before starting implementation.
