@@ -279,6 +279,6 @@ export function getAcmeSampleState(): Omit<SimulationState, 'project' | 'locale'
     products: ACME_PRODUCTS,
     labor: ACME_LABOR,
     expenses: ACME_EXPENSES,
-    region: 'KR',
+    region: 'US',
   };
 }

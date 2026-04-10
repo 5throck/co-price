@@ -76,7 +76,7 @@ export const DEFAULT_STATE: SimulationState = {
     }
   ],
   expenses: [],
-  locale: "ko",
-  region: "KR",
-  currency: SUPPORTED_CURRENCIES.find(c => c.code === 'KRW') ?? SUPPORTED_CURRENCIES[0],
+  locale: "en",
+  region: "US",
+  currency: SUPPORTED_CURRENCIES.find(c => c.code === 'USD') ?? SUPPORTED_CURRENCIES[0],
 };
