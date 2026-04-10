@@ -11,7 +11,10 @@ function createPrismaClient() {
   const sqlite = new Database(dbPath);
   sqlite.pragma("foreign_keys = ON");
   const adapter = new PrismaBetterSqlite3(sqlite);
-  return new PrismaClient({ adapter });
+  return new PrismaClient({ 
+    adapter,
+    datasources: { db: { url: `file:${dbPath}` } }
+  });
 }
 
 export const prisma = globalForPrisma.prisma || createPrismaClient();
