@@ -42,9 +42,11 @@ The engine calculates the realized revenue base from the Bill of Materials (BOM)
 *   **Unit Manufacturing Cost ($C_{unit}$):**
     $$C_{unit} = \sum (C_{var,i} \times F_{inf,i}) + \sum \frac{I_{fixed,j}}{Capacity_{j}}$$
 *   **Realized Supply Price ($P_{supply,c}$):**
-    $$P_{supply,c} = [C_{unit} \times Multiplier \times Rate_{supply,c}] + Adj_{c}$$
-
-Where $Adj_{c}$ is a channel-specific adjustment (either absolute or percentage).
+    $$P_{supply,c} = P_{msrp,active} \times Rate_{supply,c} \times (1 + Adj_{c}) + Adj_{absolute}$$
+    
+    Where:
+    - $P_{msrp,active}$: The active MSRP, prioritizing manual overrides (Reference Price) over cost-plus calculations.
+    - $Adj_{c}$: Percentage or absolute adjustment from product-level `channelSales` or yearly `multiYearPlan`.
 
 ---
 
