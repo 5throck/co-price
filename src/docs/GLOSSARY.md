@@ -1,50 +1,50 @@
-# Business Glossary (AIG 전문 용어집)
+# Business Glossary (AIG Glossary)
 
-본 문서는 **Pricing Management Simulation** 플랫폼에서 사용되는 핵심 비즈니스 및 재무 전문 용어에 대한 표준 정의와 계산 공식을 정의합니다. 모든 용어는 영어(Master)를 기준으로 하며, 한국어 정의는 각 도메인 전문가(Finance, CPA, Cost Lead)의 검토를 거쳐 확정되었습니다.
-
----
-
-## 1. 영업 및 채널 전략 (Sales & Channel Strategy)
-
-| Term | Translation | Definition |
-| :--- | :--- | :--- |
-| **MSRP** | 권장소비자가격 | 시장 포지셔닝을 위해 설정된 명목상의 판매 가격입니다. `[공식: 단위 제조원가 × 목표 배수]` |
-| **Supply Price** | 공급가격 | 유통 채널에 제품을 공급하는 실질 가격입니다. `[공식: MSRP × 공급가율]` |
-| **Supply Rate** | 본사 공급률 | MSRP 대비 본사가 확보하는 가격의 비중입니다. 브랜드 파워 및 D2C 경쟁력의 지표입니다. |
-| **ASP** | 평균판매단가 | 모든 채널과 기간 동안 판매된 제품의 가중 평균 가격입니다. `[공식: 총 매출액 / 총 판매 수량]` |
-| **ROAS** | 광고 효율 | 마케팅 예산 대비 발생한 매출 비율입니다. `[공식: 매출액 / 광고비]` |
-| **Multidimensional Analysis** | 다차원 분석 | 제품, 채널, 기간 등 다양한 차원을 동시에 교차 분석하는 방식입니다. |
-| **Product Portfolio** | 제품 포트폴리오 | 기업이 제공하는 모든 제품 및 서비스의 전략적 집합입니다. |
+This document defines the standard definitions and calculation formulas for key business and financial terminology used in the **Pricing Management Simulation** platform. All terms are based on English (Master), and definitions have been verified by domain experts (Finance, CPA, Cost Lead).
 
 ---
 
-## 2. 생산 및 원가 관리 (Production & Cost Management)
+## 1. Sales & Channel Strategy
 
-| Term | Translation | Definition |
+| Term | KR Translation | Definition |
 | :--- | :--- | :--- |
-| **BOM** | 원자재 명세서 | 제품 한 단위를 생산하는 데 필요한 모든 원부자재 목록과 단가 명세입니다. |
-| **COGS** | 매출원가 | 제품 생산에 직접 소요된 비용의 합계입니다. `[공식: 직접재료비 + 제조노무비 + 제조간접비]` |
-| **Unit Mfg Cost** | 단위 제조원가 | 제품 한 단위당 발생하는 총 제조 원가(변동비 + 배부된 고정비)입니다. |
-| **Mfg Labor** | 제조 노무비 | 생산 공정에 직접 참여하는 인적 자본의 인건비 및 제반 비용입니다. |
-| **CAPEX** | 자본적 지출 | 설비, 금형 등 고정 자산 취득 및 업그레이드를 위한 투자 비용입니다. |
-| **Depreciation** | 감가상각비 | 고정 자산의 가치 감소분을 내용 연수 동안 비용으로 배부하는 것입니다. |
+| **MSRP** | 권장소비자가격 | Manufacturer's Suggested Retail Price. The nominal retail price set for market positioning. `[Formula: Unit Mfg Cost × Target Multiplier]` |
+| **Supply Price** | 공급가격 | The actual price at which products are supplied to distribution channels. `[Formula: MSRP × Supply Rate]` |
+| **Supply Rate** | 본사 공급률 | The percentage of the MSRP that the headquarters (brand owner) secures. An indicator of brand power and D2C competitiveness. |
+| **ASP** | 평균판매단가 | Average Selling Price. The weighted average price of products sold across all channels and periods. `[Formula: Total Revenue / Total Quantity]` |
+| **ROAS** | 광고 효율 | Return on Ad Spend. The ratio of revenue generated to the marketing budget spent. `[Formula: Revenue / Advertising Spend]` |
+| **Multidimensional Analysis** | 다차원 분석 | An analytical approach that cross-analyzes multiple dimensions, such as product, channel, and period, simultaneously. |
+| **Product Portfolio** | 제품 포트폴리오 | The strategic set of all products and services offered by a company. |
 
 ---
 
-## 3. 재무 및 성과 분석 (Finance & Performance)
+## 2. Production & Cost Management
 
-| Term | Translation | Definition |
+| Term | KR Translation | Definition |
 | :--- | :--- | :--- |
-| **CM (Contribution Margin)** | 공헌이익 | 매출액에서 변동비를 차감한 이익으로, 고정비 회수의 원천이 됩니다. |
-| **Gross Margin** | 매출총이익 | 매출액에서 매출원가(COGS)를 차감한 기본적인 사업의 이익입니다. |
-| **Operating Profit** | 영업이익 | 매출총이익에서 판매관리비(SG&A)를 차감한 결과물입니다. |
-| **EBITDA** | EBITDA | 이자, 세금, 감가상각 전 이익으로, 현금 창출 능력을 나타내는 지표입니다. |
-| **BEP** | 손익분기점 | 수익과 비용이 일치하여 이익도 손실도 없는 시점의 수량입니다. |
-| **Working Capital** | 순운전자본 | 기업 운영에 필요한 자본으로, `[공식: 매출채권 + 재고자산 - 매입채무]` 입니다. |
-| **Cost Management** | 비용 관리 | 수익성 확보를 위해 비용을 계획, 추정 및 통제하는 일련의 프로세스입니다. |
-| **Foundational Setup** | 기초 시뮬레이션 환경 | 시뮬레이션의 기반이 되는 핵심 변수 및 환경 요인에 대한 설정입니다. |
+| **BOM** | 원자재 명세서 | Bill of Materials. A list of all raw materials, components, and their unit costs required to produce one unit of a product. |
+| **COGS** | 매출원가 | Cost of Goods Sold. The total costs directly incurred in producing a product. `[Formula: Direct Materials + Mfg Labor + Factory Overhead]` |
+| **Unit Mfg Cost** | 단위 제조원가 | The total manufacturing cost per unit, including both variable costs and allocated fixed costs. |
+| **Mfg Labor** | 제조 노무비 | Personnel costs and related expenses for labor directly participating in the production process. |
+| **CAPEX** | 자본적 지출 | Capital Expenditure. Investment costs for acquiring or upgrading fixed assets such as facilities and molds. |
+| **Depreciation** | 감가상각비 | The allocation of a fixed asset's cost over its useful life as an expense. |
+
+---
+
+## 3. Finance & Performance
+
+| Term | KR Translation | Definition |
+| :--- | :--- | :--- |
+| **CM (Contribution Margin)** | 공헌이익 | Revenue minus variable costs. This serves as the source for recovering fixed costs. |
+| **Gross Margin** | 매출총이익 | The primary profit of a business, calculated by subtracting the Cost of Goods Sold (COGS) from revenue. |
+| **Operating Profit** | 영업이익 | The profit remaining after subtracting Selling, General, and Administrative (SG&A) expenses from Gross Margin. |
+| **EBITDA** | EBITDA | Earnings Before Interest, Taxes, Depreciation, and Amortization. An indicator of a company's cash-generating capability. |
+| **BEP** | 손익분기점 | Break-Even Point. The volume at which revenues equal costs, resulting in neither profit nor loss. |
+| **Working Capital** | 순운전자본 | The capital required for day-to-day operations. `[Formula: Accounts Receivable + Inventory - Accounts Payable]` |
+| **Cost Management** | 비용 관리 | A set of processes for planning, estimating, and controlling costs to ensure profitability. |
+| **Foundational Setup** | 기초 시뮬레이션 환경 | The configuration of key variables and environmental factors that serve as the baseline for the simulation. |
 
 ---
 
 > [!NOTE]
-> 본 용어집은 프로그램 내 `src/locales/glossary.json` 파일과 동기화되어 있으며, 시스템 내 모든 다국어 서비스는 본 정의를 기초로 운영됩니다.
+> This glossary is synchronized with the `src/locales/glossary.json` file in the program. All multilingual services in the system are operated based on these definitions.
