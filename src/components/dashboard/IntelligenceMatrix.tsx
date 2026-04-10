@@ -280,10 +280,10 @@ export default function IntelligenceMatrix({ state, selectedYears, onYearsChange
 
 
       {/* 3. Parallel Analysis Deck: Visualizer & Data Table */}
-      <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-stretch min-h-[480px]">
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-stretch min-h-[520px]">
         
-        {/* Left: Revenue Distribution Visualizer (7/12) */}
-        <div className="xl:col-span-7 card p-6 bg-white/[0.01] border border-white/10 rounded-3xl shadow-2xl flex flex-col backdrop-blur-md">
+        {/* Left: Revenue Distribution Visualizer (5/12) */}
+        <div className="xl:col-span-5 card p-6 bg-white/[0.01] border border-white/10 rounded-3xl shadow-2xl flex flex-col backdrop-blur-md">
           <div className="flex items-center justify-between mb-6">
             <div className="flex items-center gap-3">
               <div className="w-1.5 h-6 bg-gradient-to-b from-purple-500 to-transparent rounded-full" />
@@ -294,7 +294,7 @@ export default function IntelligenceMatrix({ state, selectedYears, onYearsChange
             </div>
           </div>
           
-          <div className="w-full flex-1 min-h-[420px]">
+          <div className="w-full flex-1 min-h-[460px]">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart
                 data={chartData}
@@ -326,15 +326,15 @@ export default function IntelligenceMatrix({ state, selectedYears, onYearsChange
                   wrapperStyle={{fontSize: '9px', fontWeight: 900, textTransform: 'uppercase', paddingBottom: '30px', opacity: 0.6}}
                 />
                 {xItems.map((x, index) => (
-                  <Bar key={x.id} dataKey={x.label} stackId="a" fill={colors[index % colors.length]} radius={[4, 4, 0, 0]} barSize={40} />
+                  <Bar key={x.id} dataKey={x.label} stackId="a" fill={colors[index % colors.length]} radius={[4, 4, 0, 0]} barSize={28} />
                 ))}
               </BarChart>
             </ResponsiveContainer>
           </div>
         </div>
 
-        {/* Right: Detailed Data Sheet (5/12) */}
-        <div className="xl:col-span-5 flex flex-col card rounded-3xl border border-white/10 bg-black/40 shadow-2xl backdrop-blur-md overflow-hidden">
+        {/* Right: Detailed Data Sheet (7/12) */}
+        <div className="xl:col-span-7 flex flex-col card rounded-3xl border border-white/10 bg-black/40 shadow-2xl backdrop-blur-md overflow-hidden">
           <div className="p-6 border-b border-white/5 bg-white/[0.01] flex items-center justify-between">
              <div className="flex items-center gap-3">
                <div className="w-1.5 h-6 bg-gradient-to-b from-blue-500 to-transparent rounded-full" />
@@ -345,7 +345,7 @@ export default function IntelligenceMatrix({ state, selectedYears, onYearsChange
              </p>
           </div>
           
-          <div className="flex-1 overflow-x-auto overflow-y-auto max-h-[500px] flex flex-col items-center justify-start py-4">
+          <div className="flex-1 overflow-x-auto overflow-y-auto max-h-[600px] flex flex-col items-center justify-start py-4">
             <table className="w-full border-collapse">
               <thead>
                 <tr className="bg-white/5">
