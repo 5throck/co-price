@@ -56,7 +56,7 @@ export default function SettingsTab({ state, onStateChange }: Props) {
           </p>
         </div>
         <div className="px-4 py-2 bg-blue-500/10 border border-blue-500/20 rounded-full text-[10px] font-black text-blue-400 uppercase tracking-widest">
-          AIG Control Center v2.3
+          {t("settings_engine_ver") || "AIG Control Center v2.3"}
         </div>
       </div>
 
@@ -115,8 +115,8 @@ export default function SettingsTab({ state, onStateChange }: Props) {
                 onStateChange({ ...state, region: e.target.value as any });
               }}
             >
-              <optgroup label="Global & Continental">
-                <option value="GLOBAL">Global Standards (IFRS)</option>
+              <optgroup label={t("settings_group_global") || "Global & Continental"}>
+                <option value="GLOBAL">{t("country_global") || "Global Standards (IFRS)"}</option>
                 <option value="NORTH_AMERICA">{t("region_north_america")}</option>
                 <option value="SOUTH_AMERICA">{t("region_south_america")}</option>
                 <option value="EUROPE">{t("region_europe")}</option>
@@ -126,29 +126,29 @@ export default function SettingsTab({ state, onStateChange }: Props) {
                 <option value="SOUTH_ASIA">{t("region_south_asia")}</option>
                 <option value="OCEANIA">{t("region_oceania")}</option>
               </optgroup>
-              <optgroup label="Countries/Specific Markets">
-                <option value="US">United States</option>
-                <option value="CA">Canada</option>
-                <option value="UK">United Kingdom</option>
-                <option value="KR">Korea (Republic of)</option>
-                <option value="JP">Japan</option>
-                <option value="CN">China</option>
-                <option value="TW">Taiwan</option>
-                <option value="MY">Malaysia</option>
-                <option value="SG">Singapore</option>
-                <option value="TH">Thailand</option>
-                <option value="VN">Vietnam</option>
-                <option value="ID">Indonesia</option>
-                <option value="AU">Australia</option>
-                <option value="DE">Germany</option>
-                <option value="FR">France</option>
-                <option value="ES">Spain</option>
-                <option value="IT">Italy</option>
-                <option value="PT">Portugal</option>
-                <option value="BR">Brazil (BR)</option>
-                <option value="SA">Saudi Arabia (SA)</option>
-                <option value="AE">United Arab Emirates (AE)</option>
-                <option value="CH">Switzerland (CH)</option>
+              <optgroup label={t("settings_group_countries") || "Countries/Specific Markets"}>
+                <option value="US">{t("country_us")}</option>
+                <option value="CA">{t("country_ca")}</option>
+                <option value="UK">{t("country_uk")}</option>
+                <option value="KR">{t("country_kr")}</option>
+                <option value="JP">{t("country_jp")}</option>
+                <option value="CN">{t("country_cn")}</option>
+                <option value="TW">{t("country_tw")}</option>
+                <option value="MY">{t("country_my")}</option>
+                <option value="SG">{t("country_sg")}</option>
+                <option value="TH">{t("country_th")}</option>
+                <option value="VN">{t("country_vn")}</option>
+                <option value="ID">{t("country_id")}</option>
+                <option value="AU">{t("country_au")}</option>
+                <option value="DE">{t("country_de")}</option>
+                <option value="FR">{t("country_fr")}</option>
+                <option value="ES">{t("country_es")}</option>
+                <option value="IT">{t("country_it")}</option>
+                <option value="PT">{t("country_pt")}</option>
+                <option value="BR">{t("country_br")}</option>
+                <option value="SA">{t("country_sa")}</option>
+                <option value="AE">{t("country_ae")}</option>
+                <option value="CH">{t("country_ch")}</option>
               </optgroup>
             </select>
           </div>
@@ -231,7 +231,7 @@ export default function SettingsTab({ state, onStateChange }: Props) {
                   />
                   <span className="text-sm font-black text-blue-400 min-w-[20px] text-right">{config.simulationPeriodYears || 5}Y</span>
                 </div>
-                <p className="text-[9px] text-gray-600 font-bold uppercase leading-relaxed">Total analysis period (1-10 years).</p>
+                <p className="text-[9px] text-gray-600 font-bold uppercase leading-relaxed">{t("settings_sim_period_hint")}</p>
              </div>
           </div>
         </div>
@@ -249,11 +249,11 @@ export default function SettingsTab({ state, onStateChange }: Props) {
                   locale={locale}
                   min={1 / state.currency.exchangeRate}
                   max={10000000 / state.currency.exchangeRate}
-                  maxMessage={`Allowable Range: $1 ~ $10,000,000 USD (Converted to local currency)`}
+                  maxMessage={t("settings_capital_stock_range") || `Allowable Range: $1 ~ $10,000,000 USD (Converted to local currency)`}
                   onChange={(val) => updateConfig({ capitalStock: val })}
                   prefix={state.currency.symbol}
                 />
-                <p className="text-[9px] text-gray-600 font-bold uppercase leading-relaxed font-mono tracking-tight">Initial Equity Base ($1 ~ $10M USD Equivalent).</p>
+                <p className="text-[9px] text-gray-600 font-bold uppercase leading-relaxed font-mono tracking-tight">{t("settings_capital_stock_hint")}</p>
              </div>
              <div className="space-y-4">
                 <p className={field}><Settings2 size={12} className="inline mr-2 text-purple-400" /> {t("settings_wc_days")}</p>
