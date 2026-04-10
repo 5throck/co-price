@@ -37,26 +37,32 @@ This platform is built and maintained by the **Agent Intelligence Group (AIG)**,
 
 ## 🚀 Rapid Deployment
 
-### **Option A: One-Click (Recommended)**
+### **Step 1: Complete Environment Setup**
 ```bash
+# 한 줄로 모든 설치 및 DB 초기화 완료
 npm run setup
 ```
 
-### **Option B: Manual Execution**
+### **Step 2: Launch Platform**
+```bash
+# 이후 서버 실행
+npm run dev
+```
+*Environment runs on: `http://localhost:9981`*
+
+---
+
+## 🛠️ Manual Configuration (Optional)
 ```bash
 # 1. Install dependencies
 npm install
 
-# 2. Generate Prisma Client (CRITICAL for Custom Output)
+# 2. Generate Prisma Client
 npx prisma generate
 
 # 3. Synchronize Database (SQLite)
 npx prisma db push
-
-# 4. Launch Command Center
-npm run dev
 ```
-*Environment runs on: `http://localhost:9981`*
 
 ---
 
