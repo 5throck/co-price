@@ -7,7 +7,7 @@ import {
 } from "lucide-react";
 import { SimulationState } from "@/lib/types";
 import { useI18n } from "@/lib/i18n/I18nContext";
-import { SUPPORTED_CURRENCIES } from "@/lib/i18n/currency";
+import { SUPPORTED_CURRENCIES, formatCurrency } from "@/lib/i18n/currency";
 import NumericalInput from "@/components/common/NumericalInput";
 import { rebaseSimulationState } from "@/lib/i18n/rebase";
 
