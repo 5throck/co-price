@@ -39,13 +39,13 @@ This platform is built and maintained by the **Agent Intelligence Group (AIG)**,
 
 ### **Step 1: Complete Environment Setup**
 ```bash
-# 한 줄로 모든 설치 및 DB 초기화 완료
+# Environment setup and database initialization
 npm run setup
 ```
 
 ### **Step 2: Launch Platform**
 ```bash
-# 이후 서버 실행
+# Launch the development server
 npm run dev
 ```
 *Environment runs on: `http://localhost:9981`*

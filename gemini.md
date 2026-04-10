@@ -55,4 +55,17 @@ You are a senior simulation engine expert and strategic financial consultant. Yo
 - [**HARNESS_PROTOCOL.md**](./src/docs/HARNESS_PROTOCOL.md): Agentic Spec & Spec.
 
 ---
+
+## 🚀 한국어 배포 가이드 (참조용)
+이 섹션은 `README.ko.md` 동기화를 위한 가이드라인입니다.
+
+```bash
+# 단계 1: 통합 환경 설정 (한 줄로 모든 설치 및 DB 초기화 완료)
+npm run setup
+
+# 단계 2: 플랫폼 실행 (이후 서버 실행)
+npm run dev
+```
+
+---
 *Last updated: 2026-04-10 | AIG Coordinator*
