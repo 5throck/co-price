@@ -18,6 +18,7 @@ You are a senior simulation engine expert and strategic financial consultant. Yo
 
 ## 🛠️ Tech Stack & Coding Standards
 - **Framework**: Next.js 16 (App Router) / React 19
+- **Output**: Standalone Mode (Optimized for Node.js servers)
 - **Database**: Prisma 7 (ESM) / SQLite
 - **Styling**: Tailwind CSS 4 + Vanilla CSS Modules
 - **Engine**: All simulation math resides in `src/lib/engine/` and `src/lib/simulation.ts`.

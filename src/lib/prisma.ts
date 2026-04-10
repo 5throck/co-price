@@ -3,7 +3,10 @@ import { PrismaBetterSqlite3 } from "@prisma/adapter-better-sqlite3";
 import Database from "better-sqlite3";
 import path from "path";
 
-const dbPath = path.resolve(process.cwd(), "prisma", "dev.db");
+const defaultDbPath = path.resolve(process.cwd(), "prisma", "dev.db");
+const dbPath = process.env.DATABASE_URL?.startsWith('file:') 
+  ? process.env.DATABASE_URL.replace('file:', '') 
+  : defaultDbPath;
 
 const globalForPrisma = global as unknown as { prisma: PrismaClient };
 

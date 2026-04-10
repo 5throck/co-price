@@ -69,3 +69,23 @@ The Value Driver Tree (VDT) maps the P&L components into a hierarchical structur
     - `npm run test`: Run Vitest suites for engine verification.
     - `npx prisma db push`: Synchronize schema changes.
     - `node scripts/git-auto-sync.mjs`: Mandatory repository synchronization.
+
+---
+
+## 6. Security & Proxy Architecture
+
+### 6.1. Deployment Configuration
+*   **Listening Address**: `0.0.0.0` is used to allow external interface access, essential for Cloudflare Tunnel or Reverse Proxy environments.
+*   **Standalone Build**: `output: 'standalone'` is enabled in `next.config.ts`, reducing production bundle size and optimizing for Node.js server execution.
+
+### 6.2. Authentication Security (NextAuth)
+The platform implements a strict **Dynamic Cookie Protocol** to ensure session persistence over proxied HTTPS:
+*   **`trustHost: true`**: Mandatory for Next.js 15/16 to trust hostname headers from the proxy.
+*   **`allowedDevOrigins`**: Explicitly defined in the root config to permit HMR and cross-origin requests from the production domain during development/preview phases.
+*   **Cookie Prefixing**: 
+    - Automatically applies `__Secure-` (Session/Callback) and `__Host-` (CSRF) prefixes when `NEXTAUTH_URL` starts with `https`.
+    - `SameSite: 'lax'` is used for balanced security and external callback compatibility.
+
+### 6.3. Environment Isolation & Guarding
+*   **Resolver Integrity**: The application is sensitive to parent-directory `package.json` files. Production environments must ensure the project root is isolated to prevent module resolution hijacking.
+*   **Node/NVM Baseline**: Standardized on Node.js v24+ for performance and App Router efficiency.

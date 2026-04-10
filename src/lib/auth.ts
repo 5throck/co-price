@@ -125,31 +125,31 @@ export const authOptions: NextAuthOptions = {
   },
   cookies: {
     sessionToken: {
-      name: `__Secure-next-auth.session-token`,
+      name: `${process.env.NEXTAUTH_URL?.startsWith('https') ? '__Secure-' : ''}next-auth.session-token`,
       options: {
         httpOnly: true,
         sameSite: 'lax',
         path: '/',
-        secure: true
+        secure: process.env.NEXTAUTH_URL?.startsWith('https')
       }
     },
     callbackUrl: {
-      name: `__Secure-next-auth.callback-url`,
+      name: `${process.env.NEXTAUTH_URL?.startsWith('https') ? '__Secure-' : ''}next-auth.callback-url`,
       options: {
         sameSite: 'lax',
         path: '/',
-        secure: true
+        secure: process.env.NEXTAUTH_URL?.startsWith('https')
       }
     },
     csrfToken: {
-      name: `__Host-next-auth.csrf-token`,
+      name: `${process.env.NEXTAUTH_URL?.startsWith('https') ? '__Host-' : ''}next-auth.csrf-token`,
       options: {
         sameSite: 'lax',
         path: '/',
-        secure: true
+        secure: process.env.NEXTAUTH_URL?.startsWith('https')
       }
     }
   },
-  useSecureCookies: true,
+  useSecureCookies: process.env.NEXTAUTH_URL?.startsWith('https'),
   trustHost: true,
 };

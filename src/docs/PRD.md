@@ -32,5 +32,10 @@ All mathematical formulas, calculation rules, and simulation constraints have be
 *   **Vitest**: Mathematical logic in `formulas.ts` must be covered by unit tests, cross-referenced with `BIZ_LOGIC.md`.
 *   **P&L Auditor**: Final verification of accounting consistency (IS/BS balance) is mandatory for every PRD version.
 
+## 5. Deployment & Environment Standards
+*   **Production Portability**: Standalone output mode enabled for containerized deployment efficiency.
+*   **Security Protocol**: Dynamic cookie prefixing ( __Secure-/__Host-) prioritized for all HTTPS-based production environments.
+*   **Environment Safety**: Project root must be isolated from parent-directory `package.json` configurations to ensure module resolution integrity.
+
 ---
 *Maintained by AIG Product Lead.*

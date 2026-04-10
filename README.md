@@ -45,10 +45,26 @@ npm run setup
 
 ### **Step 2: Launch Platform**
 ```bash
-# Launch the development server
+# Launch the development server (Accessible via external interfaces)
 npm run dev
 ```
-*Environment runs on: `http://localhost:9981`*
+*Environment runs on: `http://localhost:9981` (Local) or `http://0.0.0.0:9981` (Network)*
+
+---
+
+## 🏗️ Production Deployment
+
+### **Standalone Mode**
+The application is configured for `standalone` output in `next.config.ts`. This optimizes the build for containerized environments (Docker/Cloudflare).
+```bash
+npm run build
+```
+
+### **Security & Proxy (Cloudflare)**
+When deploying behind a proxy:
+- **`NEXTAUTH_URL`**: Must match the public HTTPS domain exactly.
+- **Trust Proxy**: The system is engineered to trust `X-Forwarded-*` headers.
+- **Dynamic Cookies**: Security prefixes (`__Secure-`, `__Host-`) are automatically applied when `NEXTAUTH_URL` starts with `https`.
 
 ---
 

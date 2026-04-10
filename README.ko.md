@@ -33,10 +33,26 @@ npm run setup
 
 ### **단계 2: 플랫폼 실행**
 ```bash
-# 이후 서버 실행
+# 서버 실행 (외부 인터페이스 접속 허용)
 npm run dev
 ```
-*접속 주소: `http://localhost:9981`*
+*접속 주소: `http://localhost:9981` (로컬) 또는 `http://0.0.0.0:9981` (네트워크)*
+
+---
+
+## 🏗️ 운영 배포 (Production Deployment)
+
+### **독립형 실행 모드 (Standalone)**
+본 애플리케이션은 `next.config.ts`에서 `standalone` 출력이 설정되어 있습니다. 이는 Docker 또는 Cloudflare와 같은 컨테이너 환경에 최적화된 빌드를 생성합니다.
+```bash
+npm run build
+```
+
+### **보안 및 프록시 설정 (Cloudflare)**
+프록시 서버 뒤에 배치할 경우 다음 사항을 준수해야 합니다:
+- **`NEXTAUTH_URL`**: 공개된 HTTPS 도메인 주소와 정확히 일치해야 합니다.
+- **프록시 신뢰**: 시스템은 `X-Forwarded-*` 헤더를 신뢰하도록 설계되었습니다.
+- **동적 쿠키 정책**: `NEXTAUTH_URL`이 `https`로 시작하는 경우 보안 접두사(`__Secure-`, `__Host-`)가 자동으로 적용됩니다.
 
 ---
 
