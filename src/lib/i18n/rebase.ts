@@ -24,6 +24,31 @@ export function rebaseSimulationState(
     newState.config.capitalStock = round(newState.config.capitalStock * ratio);
   }
 
+  // 1.1 Labor Scaling (Config level)
+  if (newState.config.laborScaling) {
+    // Salary Matrix
+    const sm = newState.config.laborScaling.salaryMatrix;
+    if (sm) {
+      Object.keys(sm).forEach(fn => {
+        const f = fn as keyof typeof sm;
+        Object.keys(sm[f]).forEach(h => {
+          const hierarchy = h as keyof typeof sm[typeof f];
+          sm[f][hierarchy] = round(sm[f][hierarchy] * ratio);
+        });
+      });
+    }
+
+    // Trigger Thresholds (Only for revenue triggers)
+    const rules = newState.config.laborScaling.rules;
+    if (rules) {
+      Object.values(rules).forEach(rule => {
+        if (rule.triggerType === 'revenue') {
+          rule.triggerThreshold = round(rule.triggerThreshold * ratio);
+        }
+      });
+    }
+  }
+
   // 2. Labor rebasing
   newState.labor = newState.labor.map(l => ({
     ...l,
@@ -62,7 +87,7 @@ export function rebaseSimulationState(
           {
             ...data,
             priceAdjustment: data.priceAdjustment
-              ? Object.fromEntries(Object.entries(data.priceAdjustment).map(([k, v]) => [k, round(v * ratio)]))
+              ? { ...data.priceAdjustment } // [FIX] It's a ratio (e.g. 0.1), DO NOT multiply by currency ratio
               : undefined
           }
         ]))
@@ -74,6 +99,12 @@ export function rebaseSimulationState(
             ...plan as any,
             channelMSRP: plan.channelMSRP
               ? Object.fromEntries(Object.entries(plan.channelMSRP).map(([cid, m]) => [cid, round(m * ratio)]))
+              : undefined,
+            channelSupplyAdjustment: plan.channelSupplyAdjustment
+              ? Object.fromEntries(Object.entries(plan.channelSupplyAdjustment).map(([cid, adj]) => {
+                  const mode = plan.channelSupplyAdjustmentMode?.[cid] || 'percent';
+                  return [cid, mode === 'absolute' ? round(adj * ratio) : adj];
+                }))
               : undefined,
             referencePriceOverride: plan.referencePriceOverride ? round(plan.referencePriceOverride * ratio) : undefined
           }
