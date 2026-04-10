@@ -26,7 +26,8 @@ This platform is built and maintained by the **Agent Intelligence Group (AIG)**,
 | Document | Purpose |
 |---|---|
 | [**AGENTS.md**](./AGENTS.md) | Collaboration protocols and agent roles. |
-| [**PRD.md**](./src/docs/PRD.md) | Single Source of Truth for simulation logic and formulas. |
+| [**PRD.md**](./src/docs/PRD.md) | High-level requirements and vision. |
+| [**BIZ_LOGIC.md**](./src/docs/BIZ_LOGIC.md) | Technical formulas and tactical business rules. |
 | [**ARCHITECTURE.md**](./src/docs/ARCHITECTURE.md) | Technical blueprints, loop phases, and data flows. |
 | [**ERD.md**](./src/docs/ERD.md) | Database schema and internal JSON state structures. |
 | [**GLOSSARY.md**](./src/docs/GLOSSARY.md) | Unified business and technical terminology. |

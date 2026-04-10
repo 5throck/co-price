@@ -46,12 +46,12 @@ You are a senior simulation engine expert and strategic financial consultant. Yo
 
 ## 📚 Core Documentation Index
 - [**AGENTS.md**](./AGENTS.md): Organization & Protocol.
-- [**PRD.md**](./src/docs/PRD.md): Simulation Logic & Formulas.
+- [**PRD.md**](./src/docs/PRD.md): High-level requirements and vision.
+- [**BIZ_LOGIC.md**](./src/docs/BIZ_LOGIC.md): Technical formulas and tactical business rules.
 - [**ARCHITECTURE.md**](./src/docs/ARCHITECTURE.md): Loop Phases & Data Flow.
 - [**ERD.md**](./src/docs/ERD.md): Data Schema (Relational & JSON).
 - [**GLOSSARY.md**](./src/docs/GLOSSARY.md): Terminology.
 - [**HARNESS_PROTOCOL.md**](./src/docs/HARNESS_PROTOCOL.md): Agentic Spec & Spec.
-- [**LOGIC_MATRIX.md**](./src/docs/LOGIC_MATRIX.md): Business Rules Index.
 
 ---
 *Last updated: 2026-04-10 | AIG Coordinator*

@@ -24,8 +24,8 @@ Any complex data structure mentioned in `ARCHITECTURE.md` must have a correspond
 The "Harness" connects documentation to test suites.
 
 ### 2.1. Documentation-to-Test Mapping
-Every core logic block in `PRD.md` must be cross-referenced to a unit test file in `src/__tests__`.
-- **Naming Convention**: `[Ref: PRD.Section_2.1]` in the test suite description.
+Every core logic block in `BIZ_LOGIC.md` must be cross-referenced to a unit test file in `src/__tests__`.
+- **Naming Convention**: `[Ref: BIZ_LOGIC.Section_2.1]` in the test suite description.
 
 ### 2.2. Seed-to-Output Verification
 A "Harness Test" is a specific type of test that uses a standard "Baseline Seed" (SimulationState) and verifies that the output matches the "Baseline Result" (P&L snapshot) defined in the documentation.
@@ -44,10 +44,10 @@ Agents must implement runtime validation to protect the simulation's integrity:
 
 ## 4. Agentic Workflow
 When implementing a new feature, a "Harness-First" approach is used:
-1.  **Define Spec**: Write the mathematical formula in `PRD.md`.
-2.  **Create Harness**: Write a Vitest suite based on the PRD formula.
+1.  **Define Spec**: Write the mathematical formula in `BIZ_LOGIC.md`.
+2.  **Create Harness**: Write a Vitest suite based on the BIZ_LOGIC formula.
 3.  **Implement Engine**: Develop the TS code until the Harness test passes.
-4.  **Sync**: Update `LOGIC_MATRIX.md` with the new rule.
+4.  **Sync**: Ensure the new rule is indexed in the Logic Matrix section of `BIZ_LOGIC.md`.
 
 ---
 *Standard established for AIG v4.1+*
