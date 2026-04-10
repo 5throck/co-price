@@ -43,6 +43,16 @@ This document defines the standard definitions and calculation formulas for key 
 | **Working Capital** | 순운전자본 | The capital required for day-to-day operations. `[Formula: Accounts Receivable + Inventory - Accounts Payable]` |
 | **Cost Management** | 비용 관리 | A set of processes for planning, estimating, and controlling costs to ensure profitability. |
 | **Foundational Setup** | 기초 시뮬레이션 환경 | The configuration of key variables and environmental factors that serve as the baseline for the simulation. |
+---
+
+## 4. Technical Infrastructure & Security
+
+| Term | KR Translation | Definition |
+| :--- | :--- | :--- |
+| **Standalone Node.js** | 독립형 빌드 에디션 | An optimized Next.js build output that includes only the minimal files needed for production. Ideal for Docker or constrained Node.js environments. |
+| **Allowed Dev Origins** | 개발 호스트 허용 목록 | A security setting in Next.js 15/16 that whitelists specific hostnames for Hot Module Replacement (HMR) and cross-origin development requests. |
+| **Dynamic Cookie Prefixing** | 동적 쿠키 접두사 처리 | Automatic application of `__Secure-` or `__Host-` prefixes to authentication cookies based on whether the `NEXTAUTH_URL` protocol is HTTPS. |
+| **Trust Proxy** | 프록시 상호 신뢰 | A configuration that allows the server to trust headers (like `X-Forwarded-For`) provided by a load balancer or CDN like Cloudflare. |
 
 ---
 

@@ -4,7 +4,7 @@
 This version contains Breaking Changes — API, conventions, and file structures may differ from your training data. Please read the relevant guides in `node_modules/next/dist/docs/` before writing code. Pay attention to Deprecation notices.
 <!-- END:nextjs-agent-rules -->
 
-# AIG Collaboration Definition & Agent Roles (AIG Persona & Coordination) v4.0
+# AIG Collaboration Definition & Agent Roles (AIG Persona & Coordination) v4.1
 
 This section defines the composition and collaboration framework of the **Agent Intelligence Group (AIG)** to ensure technical excellence and financial precision.
 
@@ -64,7 +64,7 @@ This section defines the composition and collaboration framework of the **Agent 
 4.  **Core Logic Execution:** Develops actual simulation algorithms and backend logic according to the design.
 5.  **Visual Implementation:** Develops business logic integration and dashboard visualization components.
 6.  **Integrity Audit:** **The P&L Engine Auditor verifies calculation accuracy, and the Security Lead ensures data integrity.** Final verification must be recorded. **If browser-based testing is required, it MUST be performed automatically without human input.**
-7.  **Git Auto-Sync (MANDATORY):** Upon Lead Agent confirmation, **all changes including source code, database structures (Prisma), data deletions, documentation (.md), and configuration (.json) files** MUST be synced to the Git repository via `npm run git-sync` with technical comments and agent approval markers.
+7.  **Git Auto-Sync (MANDATORY):** Upon Lead Agent confirmation, **all changes including source code, database structures (Prisma), data deletions, documentation (.md), and configuration (.json) files** MUST be synced to the Git repository via `npm run git-sync` (or `node scripts/git-auto-sync.mjs`) with technical comments and agent approval markers.
 8.  **Knowledge Distillation:** Summarizes changes in `walkthrough.md` and records acquired domain knowledge into the `knowledge/` directory as a permanent asset before task closure.
 
 ---

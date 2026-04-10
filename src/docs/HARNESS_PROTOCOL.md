@@ -1,4 +1,4 @@
-# Harness Engineering Protocol v1.0 — AIG Agentic Standard
+# Harness Engineering Protocol v4.1 — AIG Agentic Standard
 
 The **Harness Engineering Protocol** defines the requirements for making documentation machine-readable and implementation verifiable. This ensures that AI agents can "harness" the documentation to drive autonomous development and validation.
 
@@ -50,4 +50,4 @@ When implementing a new feature, a "Harness-First" approach is used:
 4.  **Sync**: Ensure the new rule is indexed in the Logic Matrix section of `BIZ_LOGIC.md`.
 
 ---
-*Standard established for AIG v4.1+*
+*Standard established for AIG v4.1*

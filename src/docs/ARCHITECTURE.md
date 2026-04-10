@@ -6,6 +6,7 @@ This document describes the technical architecture of the **AIG v4.1** platform.
 
 ## 1. Core Tech Stack
 *   **Framework**: Next.js 16 (App Router, React 19)
+*   **Output**: Standalone Mode (Optimized for Node.js servers)
 *   **Database**: SQLite 3 / Prisma 7 ORM (Relational + JSON Hybrid)
 *   **Logic**: High-Precision Math (TypeScript)
 *   **Aesthetics**: Onyx 2.0 (Glassmorphism + Dark Mode)

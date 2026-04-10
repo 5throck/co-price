@@ -37,43 +37,24 @@ npm run setup
 npm run dev
 ```
 *접속 주소: `http://localhost:9981` (로컬) 또는 `http://0.0.0.0:9981` (네트워크)*
+*상세한 운영 배포 및 Cloudflare 프록시 가이드는 [**DEPLOYMENT.md**](./src/docs/DEPLOYMENT.md)를 참조하세요.*
 
 ---
 
-## 🏗️ 운영 배포 (Production Deployment)
+## 📂 프로젝트 거버넌스 및 문서
 
-### **독립형 실행 모드 (Standalone)**
-본 애플리케이션은 `next.config.ts`에서 `standalone` 출력이 설정되어 있습니다. 이는 Docker 또는 Cloudflare와 같은 컨테이너 환경에 최적화된 빌드를 생성합니다.
-```bash
-npm run build
-```
+모든 아키텍처 결정 사항 및 운영 가이드는 다음 문서에서 정의됩니다:
 
-### **보안 및 프록시 설정 (Cloudflare)**
-프록시 서버 뒤에 배치할 경우 다음 사항을 준수해야 합니다:
-- **`NEXTAUTH_URL`**: 공개된 HTTPS 도메인 주소와 정확히 일치해야 합니다.
-- **프록시 신뢰**: 시스템은 `X-Forwarded-*` 헤더를 신뢰하도록 설계되었습니다.
-- **동적 쿠키 정책**: `NEXTAUTH_URL`이 `https`로 시작하는 경우 보안 접두사(`__Secure-`, `__Host-`)가 자동으로 적용됩니다.
-
----
-
-## 🛠️ 수동 설정 (선택 사항)
-```bash
-# 1. 의존성 설치
-npm install
-
-# 2. Prisma 클라이언트 생성
-npx prisma generate
-
-# 3. 데이터베이스 동기화 (SQLite)
-npx prisma db push
-```
-
-## 📂 프로젝트 거버넌스
-
-모든 아키텍처 결정 사항 및 에이전트 역할은 다음 문서에서 정의됩니다:
-- `AGENTS.md`: 다중 에이전트 협업 프로토콜 (AIG v4.0).
-- `ARCHITECTURE.md`: 기술적 설계 패턴 및 구조.
-- `PRD.md`: 제품 요구사항 및 계산 로직 상세.
+| 문서 | 목적 |
+|---|---|
+| [**AGENTS.md**](./AGENTS.md) | 다중 에이전트 협업 프로토콜 및 역할 정의 |
+| [**PRD.md**](./src/docs/PRD.md) | 제품 요구사항 및 비전 |
+| [**BIZ_LOGIC.md**](./src/docs/BIZ_LOGIC.md) | 핵심 비즈니스 로직 및 수식 명세 |
+| [**ARCHITECTURE.md**](./src/docs/ARCHITECTURE.md) | 기술 설계 패턴 및 데이터 플로우 |
+| [**DEPLOYMENT.md**](./src/docs/DEPLOYMENT.md) | 운영 배포, 프록시 설정 및 트러블슈팅 |
+| [**ERD.md**](./src/docs/ERD.md) | 데이터베이스 스키마 및 JSON 구조 |
+| [**GLOSSARY.md**](./src/docs/GLOSSARY.md) | 통합 비즈니스 및 기술 용어 사전 |
 
 ---
+
 © 2026 AIG Platform — 전략적 재무 지능 그룹(Strategic Financial Intelligence Group).

@@ -49,45 +49,25 @@ npm run setup
 npm run dev
 ```
 *Environment runs on: `http://localhost:9981` (Local) or `http://0.0.0.0:9981` (Network)*
+*For detailed production deployment and Cloudflare proxy guides, see [**DEPLOYMENT.md**](./src/docs/DEPLOYMENT.md).*
 
 ---
 
-## 🏗️ Production Deployment
+## 📂 Documentation & Reference
 
-### **Standalone Mode**
-The application is configured for `standalone` output in `next.config.ts`. This optimizes the build for containerized environments (Docker/Cloudflare).
-```bash
-npm run build
-```
-
-### **Security & Proxy (Cloudflare)**
-When deploying behind a proxy:
-- **`NEXTAUTH_URL`**: Must match the public HTTPS domain exactly.
-- **Trust Proxy**: The system is engineered to trust `X-Forwarded-*` headers.
-- **Dynamic Cookies**: Security prefixes (`__Secure-`, `__Host-`) are automatically applied when `NEXTAUTH_URL` starts with `https`.
+| Document | Purpose |
+|---|---|
+| [**AGENTS.md**](./AGENTS.md) | Collaboration protocols and agent roles. |
+| [**PRD.md**](./src/docs/PRD.md) | High-level requirements and vision. |
+| [**BIZ_LOGIC.md**](./src/docs/BIZ_LOGIC.md) | Technical formulas and tactical business rules. |
+| [**ARCHITECTURE.md**](./src/docs/ARCHITECTURE.md) | Technical blueprints and data flows. |
+| [**DEPLOYMENT.md**](./src/docs/DEPLOYMENT.md) | Production setup, Proxy rules, and Troubleshooting. |
+| [**ERD.md**](./src/docs/ERD.md) | Database schema and JSON structures. |
+| [**GLOSSARY.md**](./src/docs/GLOSSARY.md) | Unified business and technical terminology. |
 
 ---
 
-## 🛠️ Manual Configuration (Optional)
-```bash
-# 1. Install dependencies
-npm install
-
-# 2. Generate Prisma Client
-npx prisma generate
-
-# 3. Synchronize Database (SQLite)
-npx prisma db push
-```
-
----
-
-## 🛠️ Troubleshooting (Windows Users)
-
-If you encounter an `UnauthorizedAccess` error when running `npx` or `npm` in PowerShell:
-1. Run PowerShell as **Administrator**.
-2. Execute: `Set-ExecutionPolicy RemoteSigned -Scope CurrentUser`
-3. Or use **CMD** instead of PowerShell.
+© 2026 AIG — Advanced Agentic Coding Group | Strategic Financial Intelligence Group.
 
 ---
 © 2026 AIG — Advanced Agentic Coding Group | Strategic Financial Intelligence Group.
