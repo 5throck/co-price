@@ -2,8 +2,9 @@
 import React, { useState, useEffect, useMemo } from "react";
 import {
   FileText, TrendingUp, Landmark, Wallet,
-  RefreshCcw, CheckCircle2, Download, Filter, AlertTriangle
+  RefreshCcw, CheckCircle2, Download, Filter, AlertTriangle, Info
 } from "lucide-react";
+import { getTaxTip } from "@/lib/engine/taxTips";
 import { SimulationState, Locale } from "@/lib/types";
 import { formatCurrency, formatNumber } from "@/lib/i18n/currency";
 import { recalculateAndSaveFinancialsAction, getFinancialsFromDbAction, YearlyFinancials } from "@/app/actions/financials";
@@ -133,7 +134,14 @@ export default function FinancialReportTab({ state, type }: Props) {
                       <MetricRow label={t("fin_ebitda")} values={data.map(d => d.ebitda)} growth={data.map(d => d.ebitdaGrowth)} currency={currency} locale={locale} isSubtotal materialityThreshold={0.10} />
 
                       <tr className="bg-white/[0.01]"><td colSpan={data.length + 1} className="p-3 px-8 text-[9px] font-black text-gray-600 uppercase tracking-widest">{t("fin_tax_net_position")}</td></tr>
-                      <MetricRow label={t("fin_income_tax")} values={data.map(d => d.taxExpense)} currency={currency} locale={locale} isNegative />
+                      <MetricRow 
+                        label={t("fin_income_tax")} 
+                        values={data.map(d => d.taxExpense)} 
+                        currency={currency} 
+                        locale={locale} 
+                        isNegative 
+                        tip={getTaxTip(state.region, locale)}
+                      />
                       <MetricRow label={t("fin_net_income")} values={data.map(d => d.netIncome)} growth={data.map(d => d.niGrowth)} currency={currency} locale={locale} isTotal materialityThreshold={0.10} />
                       <MetricRow label={t("fin_net_margin")} values={data.map(d => d.netMargin * 100)} unit="%" locale={locale} isPercent />
                     </>
@@ -205,36 +213,29 @@ function MetricRow({
   growth,
   currency,
   locale,
-  isHeader = false,
-  isNegative = false,
-  isSubtotal = false,
-  isTotal = false,
-  isPercent = false,
-  isQty = false,
-  isWCDelta = false,
-  unit = '',
-  materialityThreshold,
-}: {
-  label: string;
-  values: number[];
-  growth?: (number | undefined)[];
-  currency?: any;
-  locale: Locale;
-  isHeader?: boolean;
-  isNegative?: boolean;
-  isSubtotal?: boolean;
-  isTotal?: boolean;
-  isPercent?: boolean;
-  isQty?: boolean;
   isWCDelta?: boolean;
   unit?: string;
   materialityThreshold?: number;
+  tip?: string;
 }) {
   const { t } = useI18n();
   return (
     <tr className={`group transition-colors ${isHeader ? 'bg-white/5' : 'hover:bg-white/2'}`}>
       <td className={`p-6 px-8 text-sm font-bold tracking-tight ${isHeader ? 'text-white' : 'text-gray-400'} ${isTotal ? 'text-blue-400 underline decoration-blue-500/30 underline-offset-8' : ''}`}>
-        {label}
+        <div className="flex items-center gap-2">
+          {label}
+          {tip && (
+            <div className="group/tip relative flex items-center">
+              <Info size={14} className="text-gray-600 hover:text-blue-400 cursor-help transition-colors" />
+              <div className="absolute left-6 w-64 p-4 bg-gray-900/95 border border-white/10 rounded-2xl backdrop-blur-xl shadow-2xl opacity-0 invisible group-hover/tip:opacity-100 group-hover/tip:visible transition-all duration-300 z-50 pointer-events-none">
+                <p className="text-[10px] font-black uppercase tracking-widest text-blue-400 mb-1">{t("fin_tax_logic_tip") || "Tax Calculation Logic"}</p>
+                <p className="text-[11px] leading-relaxed text-gray-300 font-medium normal-case tracking-normal">
+                  {tip}
+                </p>
+              </div>
+            </div>
+          )}
+        </div>
       </td>
       {values.map((v, i) => {
         const g = growth?.[i];
