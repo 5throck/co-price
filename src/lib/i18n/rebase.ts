@@ -14,7 +14,7 @@ export function rebaseSimulationState(
   const noDecimals = ["KRW", "JPY", "VND", "IDR"].includes(targetCurrencyCode);
   const round = (val: number) => {
     if (noDecimals) return Math.round(val);
-    return Math.round(val * 100) / 100; // Round to 2 decimals
+    return Math.round(val * 1000) / 1000; // Round to 3 decimals (Higher precision for conversion integrity)
   };
 
   const newState = JSON.parse(JSON.stringify(state)) as SimulationState;

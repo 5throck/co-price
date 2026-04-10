@@ -102,4 +102,28 @@ describe('rebaseSimulationState', () => {
     expect(p1.multiYearPlan?.[1].channelSupplyAdjustment?.['d2c']).toBe(7000); // 5 * 1400
     expect(p1.multiYearPlan?.[2].channelSupplyAdjustment?.['d2c']).toBe(0.05); // 5% ratio stays same
   });
+
+  it('verifies round-trip consistency (USD -> KRW -> USD) with 3-decimal precision', () => {
+    // 1. Initial State (USD)
+    const originalState = mockState;
+    const ratio = 1400;
+
+    // 2. Rebase to KRW
+    const krwState = rebaseSimulationState(originalState, ratio, 'KRW');
+    
+    // 3. Inverse Rebase to USD
+    const usdState = rebaseSimulationState(krwState, 1 / ratio, 'USD');
+
+    // Precision Check (USD values should maintain 3-decimal integrity)
+    expect(usdState.config.capitalStock).toBe(originalState.config.capitalStock);
+    expect(usdState.products[0].msrp).toBe(originalState.products[0].msrp);
+    
+    // Test a value that might have floating point drift
+    const driftState: SimulationState = JSON.parse(JSON.stringify(mockState));
+    driftState.products[0].msrp = 33.33; // 33.33 * 1400 = 46662. 46662 / 1400 = 33.33.
+
+    const kState = rebaseSimulationState(driftState, 1400, 'KRW');
+    const uState = rebaseSimulationState(kState, 1 / 1400, 'USD');
+    expect(uState.products[0].msrp).toBe(33.33);
+  });
 });

@@ -6,6 +6,7 @@ import { recalculateAndSaveFinancialsAction } from './financials';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth';
 import { migrateStateFromDb } from '@/lib/utils/stateMigration';
+import { rebaseSimulationState } from '@/lib/i18n/rebase';
 
 /**
  * Fetches the project state from the database.
@@ -26,6 +27,15 @@ export async function getProjectStateAction(projectId: string, defaultState: Sim
       const savedState = JSON.parse(project.stateData) as SimulationState;
       // Migrate: normalize percentage fields that may be stored in 0-100 format (pre-standardization)
       const migratedState = migrateStateFromDb(savedState);
+      
+      // [CANONICAL REBASE]
+      // If the stored data is in USD (Canonical Form) but the user's preferred currency 
+      // (saved in the state object) is NOT USD, rebase numeric values back to that currency.
+      let stateToReturn = migratedState;
+      if (stateToReturn.currency && stateToReturn.currency.code !== 'USD' && stateToReturn.currency.exchangeRate) {
+        stateToReturn = rebaseSimulationState(stateToReturn, stateToReturn.currency.exchangeRate, stateToReturn.currency.code);
+      }
+
       // Merge with defaultState to ensure new fields in SimulationState interface (from code updates) are present
       return {
         ...defaultState,
@@ -75,7 +85,18 @@ export async function saveProjectStateAction(projectId: string, state: Simulatio
         return { success: false, message: 'Project not found or unauthorized' };
     }
 
-    const serializedState = JSON.stringify(state);
+    // [CANONICAL REBASE]
+    // Ensure the database always stores values in USD (Base Currency).
+    // If the active memory state is in another currency, rebase back to USD before saving.
+    let stateToSave = state;
+    if (state.currency && state.currency.code !== 'USD' && state.currency.exchangeRate) {
+        const inverseRatio = 1 / state.currency.exchangeRate;
+        stateToSave = rebaseSimulationState(state, inverseRatio, 'USD');
+        // Keep the currency code in the save object so we know what they PREFER,
+        // but the numeric values in the seeds are now USD-normalized.
+    }
+
+    const serializedState = JSON.stringify(stateToSave);
 
     await prisma.project.update({
       where: { id: projectId },
