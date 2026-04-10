@@ -55,8 +55,11 @@ export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
 
   let cumulativeCash = config.capitalStock || 250000;
   let cumulativeNetIncome = 0;
-  let netFixedAssets = products.reduce((sum, p) => sum + (p.investment || 0), 0);
-  const accruedExpensesDays = config.accruedExpensesDays ?? 14; // 인건비·고정판관비 미지급 사이클 (기본 14일)
+  let netFixedAssets = products.reduce((sum, p) => {
+    const fixedBOMTotal = (p.fixedBOM || []).reduce((acc, fb) => acc + (fb.investmentAmount || 0), 0);
+    return sum + (p.investment || 0) + fixedBOMTotal;
+  }, 0);
+  const accruedExpensesDays = config.accruedExpensesDays ?? 14; 
   
   // 운전자본 계정 초기화
   let currentAR = 0;
