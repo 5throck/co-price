@@ -62,9 +62,10 @@ This document defines the specialized skill sets used by **AIG Agents** and prov
 ### 8. Code Review Skill (`engineering:code-review`)
 - **Purpose**: Structured code quality reviews for security, performance, accuracy, and maintainability.
 - **Key Applications**:
-    - Performing **Step 5 "Quality & Security Review"** of the 8-step mandatory process — producing reviews in the form of structured Critical Issues / Suggestions.
-    - Reviewing complex engine code like `src/lib/simulation.ts` for TypeScript Strict mode compliance, edge cases, and vulnerabilities.
-- **Triggers**: Code review, quality check, TypeScript strict, engine logic review, security audit, performance review.
+    - Performing **Step 5 "Quality & Security Review"** of the 8-step mandatory process.
+    - **Harness Compliance Check**: Ensuring new engine logic matches `BIZ_LOGIC.md` LaTeX formulas.
+    - Reviewing complex engine code like `src/lib/simulation.ts` for TypeScript Strict mode compliance.
+- **Triggers**: Code review, quality check, TypeScript strict, engine logic review, security audit, harness check.
 
 ### 9. Next.js Advanced Development (`engineering:nextjs-master`)
 - **Purpose**: Implementation of high-performance UI/UX and server logic based on Next.js 15/16 App Router.
@@ -77,10 +78,10 @@ This document defines the specialized skill sets used by **AIG Agents** and prov
 ### 10. Financial Engine QA & Testing (`engineering:financial-qa`)
 - **Purpose**: Validation of the mathematical integrity and accounting consistency of the simulation engine.
 - **Key Applications**:
+    - **LaTeX Harness Harvesting**: Extracting formulas from `BIZ_LOGIC.md` to generate Vitest verification suites.
     - Verifying the accounting accuracy of core formulas in `simulation.ts` through **Vitest**-based unit tests.
     - Testing edge case scenarios of time-series data, such as discontinue year processing and inflation reversal.
-    - Reviewing engine computation load and memory leaks through stress testing with bulk data.
-- **Triggers**: Test, Vitest, Engine logic, Math validation, Regression, Edge case.
+- **Triggers**: Test, Vitest, Engine logic, Math validation, Regression, Edge case, LaTeX harness.
 
 ### 11. Context-Aware Global UX & L10N (`global:l10n-context`)
 - **Purpose**: Flexible interface design in multilingual environments and optimization of regional numeric/financial formatting.

@@ -63,9 +63,9 @@ This section defines the composition and collaboration framework of the **Agent 
 3.  **Schema & Guidelines:** For DB changes, Prisma models are finalized first, and UI anatomy/guidelines are established.
 4.  **Core Logic Execution:** Develops actual simulation algorithms and backend logic according to the design.
 5.  **Visual Implementation:** Develops business logic integration and dashboard visualization components.
-6.  **Integrity Audit:** **The P&L Engine Auditor verifies calculation accuracy, and the Security Lead ensures data integrity.** Final verification must be recorded. **If browser-based testing is required, it MUST be performed automatically without human input.**
+6.  **Integrity Audit & Harness Verification:** **The P&L Engine Auditor verifies calculation accuracy against BIZ_LOGIC.md LaTeX specs.** Implementation must provide a "Harness Pass Certificate" (Vitest logs) verifying the core logic. **Security Lead ensures data integrity.** Final verification must be recorded.
 7.  **Git Auto-Sync (MANDATORY):** Upon Lead Agent confirmation, **all changes including source code, database structures (Prisma), data deletions, documentation (.md), and configuration (.json) files** MUST be synced to the Git repository via `npm run git-sync` (or `node scripts/git-auto-sync.mjs`) with technical comments and agent approval markers.
-8.  **Knowledge Distillation:** Summarizes changes in `walkthrough.md` and records acquired domain knowledge into the `knowledge/` directory as a permanent asset before task closure.
+8.  **Knowledge Distillation:** Summarizes changes in `walkthrough.md`, updates the Harness-to-Test index, and records acquired domain knowledge into the `knowledge/` directory before task closure.
 
 ---
 

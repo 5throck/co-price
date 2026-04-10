@@ -60,6 +60,7 @@ The Value Driver Tree (VDT) maps the P&L components into a hierarchical structur
 2.  **Precision Handling**: Use high-precision floats for internal math. Conversion to integers is only permitted for **Volume (Qty)** outputs.
 3.  **Hiring Lag (Feature Roadmap)**: Code currently identifies a 2-month lag requirement for headcount scaling. Implementation must ensure `M(t)` headcount is determined by `M(t-2)` metrics.
 4.  **Synchronization**: Ensure that UI inputs triggering state changes re-invoke the memoized `simulate()` function to maintain "Live" feel.
+5.  **Harness Compliance**: No engine modification is permitted without an accompanying test file tagged with a `[Ref: BIZ_LOGIC]` marker, ensuring traceability between code and mathematical specs.
 
 ---
 

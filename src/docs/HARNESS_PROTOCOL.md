@@ -50,4 +50,29 @@ When implementing a new feature, a "Harness-First" approach is used:
 4.  **Sync**: Ensure the new rule is indexed in the Logic Matrix section of `BIZ_LOGIC.md`.
 
 ---
-*Standard established for AIG v4.1*
+
+## 5. Agentic Verification Handover
+
+To maintain the "Multi-Agent" integrity, the following handover protocol is mandatory:
+
+1.  **Submission**: `Core Engine Developer` submits the code and the corresponding Vitest report.
+2.  **Audit**: `P&L Engine Auditor (CPA)` reviews the Vitest code to ensure the test assertions perfectly match the LaTeX formulas in `BIZ_LOGIC.md`.
+3.  **Certification**: The Auditor issues a "Harness Pass Certificate" (a documented approval marker in the implementation plan or walkthrough).
+
+### 5.1. Precision Verification Checklist
+- [ ] Is `mathjs` used for non-integer calculations?
+- [ ] Does the test use the "Baseline Seed" defined in `HARNESS_PROTOCOL.md` Section 2.2?
+- [ ] Are rounding rules (`Math.round`) only applied at the final output stage in the test expectations?
+
+---
+
+## 6. Spec Self-Healing & Drift Management
+
+In the event of a "Logic Drift" (where code and spec differ):
+1.  **Spec First**: Update `BIZ_LOGIC.md` with the new formula (LaTeX).
+2.  **Harness Update**: Modify the test suite to match the new formula.
+3.  **Implementation**: Adjust the TypeScript engine until the updated harness passes.
+4.  **Audit**: Reconvene the Strategic Council for any formula change that impacts BEP or Contribution Margin.
+
+---
+*Standard established for AIG v4.1.1 | Strategic Multi-Agent Engineering*
