@@ -6,6 +6,7 @@
 export interface IndustryBenchmark {
   id: string;
   name: string;
+  nameKey: string;
   defaultMultiplier: number;
   multiplierRange: [number, number];
   description: Record<string, string>;
@@ -16,6 +17,7 @@ export const INDUSTRY_BENCHMARKS: Record<string, IndustryBenchmark> = {
   fashion: {
     id: "fashion",
     name: "Fashion / Apparel",
+    nameKey: "industry_fashion",
     defaultMultiplier: 4.5,
     multiplierRange: [3.5, 6.5],
     description: {
@@ -38,6 +40,7 @@ export const INDUSTRY_BENCHMARKS: Record<string, IndustryBenchmark> = {
   fmcg: {
     id: "fmcg",
     name: "FMCG / Food",
+    nameKey: "industry_fmcg",
     defaultMultiplier: 2.2,
     multiplierRange: [1.5, 3.5],
     description: {
@@ -60,6 +63,7 @@ export const INDUSTRY_BENCHMARKS: Record<string, IndustryBenchmark> = {
   tech: {
     id: "tech",
     name: "Tech / Electronics",
+    nameKey: "industry_tech",
     defaultMultiplier: 3.0,
     multiplierRange: [2.0, 4.5],
     description: {
@@ -82,6 +86,7 @@ export const INDUSTRY_BENCHMARKS: Record<string, IndustryBenchmark> = {
   mfg: {
     id: "mfg",
     name: "General Mfg / Goods",
+    nameKey: "industry_mfg",
     defaultMultiplier: 2.8,
     multiplierRange: [2.0, 4.0],
     description: {
