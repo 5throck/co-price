@@ -151,5 +151,4 @@ export const authOptions: NextAuthOptions = {
     }
   },
   useSecureCookies: process.env.NEXTAUTH_URL?.startsWith('https'),
-  trustHost: true,
 };

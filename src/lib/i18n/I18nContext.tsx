@@ -9,7 +9,7 @@ export type Locale = SharedLocale;
 
 export interface GlossaryItem {
   term: string;
-  translation: string;
+  translation: Record<string, string>;
   category: "production" | "finance" | "sales" | "general";
   definition: Record<string, string>;
 }

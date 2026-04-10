@@ -1,4 +1,4 @@
-import { PrismaClient } from './src/generated/prisma';
+import { PrismaClient } from '../src/generated/prisma';
 
 async function checkOrphans() {
   const prisma = new PrismaClient();

@@ -9,8 +9,7 @@ async function verifyDeletion() {
     const company = await prisma.company.create({
       data: {
         name: 'DELETION_TEST_CO',
-        industry: 'TEST',
-        userId: 'cmnowtljl00003r1ybt6wxy7k' // Use an existing user ID if possible, or just link to one
+        userId: 'cmnowtljl00003r1ybt6wxy7k' // Use an existing user ID if possible
       }
     });
 
@@ -30,9 +29,9 @@ async function verifyDeletion() {
       data: {
         projectId: project.id,
         name: 'TEST_PRODUCT',
-        fixedBOM: '[]',
-        variableBOM: '[]',
-        channels: '[]'
+        fixedBOM: 0,
+        variableBOM: 0,
+        monthlyDistribution: '[]'
       }
     });
     console.log(`Created Associated Product: ${product.id}`);
