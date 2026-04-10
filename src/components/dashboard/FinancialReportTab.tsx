@@ -213,6 +213,28 @@ function MetricRow({
   growth,
   currency,
   locale,
+  isHeader = false,
+  isNegative = false,
+  isSubtotal = false,
+  isTotal = false,
+  isPercent = false,
+  isQty = false,
+  isWCDelta = false,
+  unit = '',
+  materialityThreshold,
+  tip,
+}: {
+  label: string;
+  values: number[];
+  growth?: (number | undefined)[];
+  currency?: any;
+  locale: Locale;
+  isHeader?: boolean;
+  isNegative?: boolean;
+  isSubtotal?: boolean;
+  isTotal?: boolean;
+  isPercent?: boolean;
+  isQty?: boolean;
   isWCDelta?: boolean;
   unit?: string;
   materialityThreshold?: number;
