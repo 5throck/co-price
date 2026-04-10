@@ -9,7 +9,8 @@
     "lint": "eslint",
     "test": "vitest run",
     "test:watch": "vitest",
-    "git-sync": "node scripts/git-auto-sync.mjs"
+    "git-sync": "node scripts/git-auto-sync.mjs",
+    "setup": "npm install && prisma generate && prisma db push"
   },
   "dependencies": {
     "@prisma/adapter-better-sqlite3": "^7.6.0",
@@ -27,7 +28,6 @@
     "next": "16.2.2",
     "next-auth": "^4.24.13",
     "postcss": "^8.5.8",
-    "prisma": "^7.6.0",
     "react": "19.2.4",
     "react-chartjs-2": "^5.3.1",
     "react-dom": "19.2.4",
@@ -45,6 +45,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.2.2",
     "jsdom": "^29.0.2",
+    "prisma": "^7.6.0",
     "typescript": "^5",
     "vitest": "^4.1.3"
   },

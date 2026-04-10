@@ -37,17 +37,35 @@ This platform is built and maintained by the **Agent Intelligence Group (AIG)**,
 
 ## 🚀 Rapid Deployment
 
+### **Option A: One-Click (Recommended)**
+```bash
+npm run setup
+```
+
+### **Option B: Manual Execution**
 ```bash
 # 1. Install dependencies
 npm install
 
-# 2. Synchronize Database (SQLite)
+# 2. Generate Prisma Client (CRITICAL for Custom Output)
+npx prisma generate
+
+# 3. Synchronize Database (SQLite)
 npx prisma db push
 
-# 3. Launch Command Center
+# 4. Launch Command Center
 npm run dev
 ```
 *Environment runs on: `http://localhost:9981`*
+
+---
+
+## 🛠️ Troubleshooting (Windows Users)
+
+If you encounter an `UnauthorizedAccess` error when running `npx` or `npm` in PowerShell:
+1. Run PowerShell as **Administrator**.
+2. Execute: `Set-ExecutionPolicy RemoteSigned -Scope CurrentUser`
+3. Or use **CMD** instead of PowerShell.
 
 ---
 © 2026 AIG — Advanced Agentic Coding Group | Strategic Financial Intelligence Group.

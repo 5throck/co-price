@@ -25,14 +25,35 @@
 
 ## 🚀 빠른 시작
 
+### **옵션 A: 원클릭 설치 (권장)**
 ```bash
-# 의존성 설치
+npm run setup
+```
+
+### **옵션 B: 수동 설치**
+```bash
+# 1. 의존성 설치
 npm install
 
-# 개발 서버 실행
+# 2. Prisma 클라이언트 생성 (커스텀 경로 필수 단계)
+npx prisma generate
+
+# 3. 데이터베이스 동기화 (SQLite)
+npx prisma db push
+
+# 4. 개발 서버 실행
 npm run dev
-# 접속 주소: http://localhost:9981
 ```
+*접속 주소: `http://localhost:9981`*
+
+---
+
+## 🛠️ 트러블슈팅 (Windows 사용자)
+
+PowerShell에서 `npx` 또는 `npm` 실행 시 `UnauthorizedAccess` 오류가 발생하는 경우:
+1. PowerShell을 **관리자 권한**으로 실행합니다.
+2. `Set-ExecutionPolicy RemoteSigned -Scope CurrentUser` 명령어를 실행합니다.
+3. 또는 PowerShell 대신 **CMD**를 사용하십시오.
 
 ## 📂 프로젝트 거버넌스
 
