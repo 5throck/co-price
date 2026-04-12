@@ -38,7 +38,7 @@ You are a senior simulation engine expert and strategic financial consultant. Yo
 1.  **Multi-Agent Strategic Council**: Convene relevant agents (Finance, Tech, UX) for every request. **No planning without consultation.**
 2.  **Document First**: Decided logic MUST be reflected in `.md` files (PRD, ARCHITECTURE, ERD) before code modification.
 3.  **Harness Engineering**: All implementations must be verifiable against the machine-readable specs in `HARNESS_PROTOCOL.md`.
-4.  **Git Auto-Sync**: Every change (Code, DB Schema, .md, .json) MUST be synced via `node scripts/git-auto-sync.mjs` with detailed comments.
+4.  **Git Auto-Sync**: Every change (Code, DB Schema, Database file `prisma/dev.db`, .md, .json) MUST be synced via `node scripts/git-auto-sync.mjs` with detailed comments.
 5.  **Language Policy**: 
     - **User Interaction**: Korean (한국어)
     - **Code/Docs**: English (Master)

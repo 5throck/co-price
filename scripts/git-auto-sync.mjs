@@ -35,6 +35,8 @@ const runCommand = (command) => {
 console.log('--- AIG Git Auto-Sync Starting ---');
 
 // 1. Git add
+console.log('Staging changes (including database)...');
+runCommand('git add prisma/dev.db');
 runCommand('git add .');
 
 // 2. Git status check (skip if no changes)
