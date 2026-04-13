@@ -64,6 +64,13 @@ To maintain the "Multi-Agent" integrity, the following handover protocol is mand
 - [ ] Does the test use the "Baseline Seed" defined in `HARNESS_PROTOCOL.md` Section 2.2?
 - [ ] Are rounding rules (`Math.round`) only applied at the final output stage in the test expectations?
 
+### 5.2. Security Audit Checklist
+The **Security Auditor & Data Guard** must verify the following before repository synchronization:
+- [ ] **No Secrets Leakage**: Verify `.env` is ignored and no hardcoded API keys/tokens are in the source.
+- [ ] **Data Sanitization**: Ensure all simulation inputs are validated via Zod and no raw SQL is used (Prisma only).
+- [ ] **Access Control**: Verify that all Server Actions use `getUserId()` or `auth()` to validate ownership.
+- [ ] **Asset Integrity**: Check that the `prisma/dev.db` file is tracked correctly and not corrupted.
+
 ---
 
 ## 6. Spec Self-Healing & Drift Management

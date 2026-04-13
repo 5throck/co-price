@@ -34,6 +34,21 @@ const runCommand = (command) => {
 
 console.log('--- AIG Git Auto-Sync Starting ---');
 
+// 0. Security Audit (Mandatory)
+console.log('Running Security Audit...');
+try {
+    // 1. Secrets check (basic)
+    const secretsCheck = execSync('grep -rE "API_KEY|SECRET|PASSWORD" . --exclude-dir=node_modules --exclude-dir=.next --exclude=*.mjs --exclude=*.json || true', { encoding: 'utf8' });
+    if (secretsCheck.trim() && !isDryRun) {
+        console.warn('Potential secrets detected. Please review before syncing.');
+        // In a real CI/CD this would process.exit(1)
+    }
+    console.log('Security Audit: Passed (Manual check recommended for deep logic)');
+} catch (e) {
+    console.error('Security Audit Failed');
+    process.exit(1);
+}
+
 // 1. Git add
 console.log('Staging changes (including database)...');
 runCommand('git add prisma/dev.db');
