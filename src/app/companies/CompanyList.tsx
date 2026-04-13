@@ -169,9 +169,9 @@ export default function CompanyList({ companies: initial }: { companies: any[] }
         isOpen={!!deleteTarget}
         onClose={() => setDeleteTarget(null)}
         onConfirm={executeDelete}
-        title={t("delete_company_confirm_title") !== "delete_company_confirm_title" ? t("delete_company_confirm_title") : "엔터프라이즈 프로필 삭제"}
-        description={t("delete_company_confirm_desc") !== "delete_company_confirm_desc" ? t("delete_company_confirm_desc") : "정말 이 회사를 삭제하시겠습니까? 관련된 모든 프로젝트와 시뮬레이션 데이터가 영구적으로 삭제됩니다."}
-        confirmText={t("btn_delete_company") !== "btn_delete_company" ? t("btn_delete_company") : "회사 삭제"}
+        title={t("msg_confirm_delete_company_title")}
+        description={t("msg_confirm_delete_company_desc")}
+        confirmText={t("btn_delete_company")}
         isPending={isPending}
       />
     </div>

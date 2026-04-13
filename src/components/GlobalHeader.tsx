@@ -5,6 +5,7 @@ import { LogOut } from "lucide-react";
 import { useState } from "react";
 import { usePathname } from "next/navigation";
 import { useI18n } from "@/lib/i18n/I18nContext";
+import ConfirmationModal from "@/components/ConfirmationModal";
 
 export default function GlobalHeader() {
   const { data: session } = useSession();
@@ -59,44 +60,15 @@ export default function GlobalHeader() {
       </div>
 
       {/* Logout Confirmation Modal */}
-      {showConfirm && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center">
-          <div
-            className="absolute inset-0 bg-black/80 backdrop-blur-md"
-            onClick={() => setShowConfirm(false)}
-          />
-          <div className="relative w-full max-w-sm mx-4 bg-[#0f0f12] border border-white/10 rounded-2xl shadow-2xl p-6 animate-fade-in">
-            {/* Icon */}
-            <div className="flex items-center justify-center w-12 h-12 mx-auto mb-4 bg-red-500/10 border border-red-500/20 rounded-xl">
-              <LogOut size={20} className="text-red-400" />
-            </div>
-
-            {/* Title & Description */}
-            <h2 className="text-[13px] font-black text-white uppercase tracking-widest text-center mb-2">
-              {t("logout_confirm_title")}
-            </h2>
-            <p className="text-[11px] text-gray-500 text-center tracking-wide mb-6 uppercase leading-relaxed">
-              {t("logout_confirm_desc")}
-            </p>
-
-            {/* Buttons */}
-            <div className="flex gap-3">
-              <button
-                onClick={() => setShowConfirm(false)}
-                className="flex-1 py-2.5 text-[10px] font-black uppercase tracking-widest text-gray-400 bg-white/5 border border-white/10 rounded-xl hover:bg-white/10 hover:text-white transition-all duration-200"
-              >
-                {t("btn_cancel")}
-              </button>
-              <button
-                onClick={() => signOut({ callbackUrl: "/login" })}
-                className="flex-1 py-2.5 text-[10px] font-black uppercase tracking-widest text-red-400 bg-red-500/10 border border-red-500/20 rounded-xl hover:bg-red-500/20 hover:text-red-300 transition-all duration-200"
-              >
-                {t("nav_logout")}
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      <ConfirmationModal
+        isOpen={showConfirm}
+        onClose={() => setShowConfirm(false)}
+        onConfirm={() => signOut({ callbackUrl: "/login" })}
+        title={t("msg_confirm_logout_title")}
+        description={t("msg_confirm_logout_desc")}
+        confirmText={t("nav_logout")}
+        variant="warning"
+      />
     </>
   );
 }

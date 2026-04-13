@@ -297,9 +297,9 @@ export default function ProjectList({ companyId, initialProjects, defaultState }
         isOpen={!!deleteTarget}
         onClose={() => setDeleteTarget(null)}
         onConfirm={executeDelete}
-        title={t("delete_project_confirm_title") !== "delete_project_confirm_title" ? t("delete_project_confirm_title") : "시뮬레이션 노드 삭제"}
-        description={t("delete_project_confirm_desc") !== "delete_project_confirm_desc" ? t("delete_project_confirm_desc") : "이 프로젝트를 삭제하시겠습니까? 모든 시뮬레이션 설정과 재무 데이터가 소멸됩니다."}
-        confirmText={t("btn_delete_project") !== "btn_delete_project" ? t("btn_delete_project") : "프로젝트 삭제"}
+        title={t("msg_confirm_delete_project_title")}
+        description={t("msg_confirm_delete_project_desc")}
+        confirmText={t("btn_delete_project")}
         isPending={isPending}
       />
     </div>
