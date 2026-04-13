@@ -91,6 +91,14 @@ This document defines the specialized skill sets used by **AIG Agents** and prov
     - Managing translation quality for buttons and menu names based on context (linked with Glossary).
 - **Triggers**: I18N, L10N, Translation, Currency format, Locale, Responsive L10N.
 
+### 12. Automated Security Audit Special Skill (`security-audit`)
+- **Purpose**: Systematic detection of security vulnerabilities, secrets leakage, and access control integrity.
+- **Key Applications**:
+    - Performing the **Mandatory Step 7 (Pre-Sync Security Audit)**.
+    - Detecting hardcoded API keys, tokens, or plaintext secrets in any part of the codebase.
+    - Auditing Server Actions and API Routes for proper RBAC (auth/ownership) guards.
+- **Triggers**: Security audit, Pre-sync check, Secret detection, RBAC verification, Injection audit.
+
 ---
 
 ## 🚀 Agent Collaboration Rules
