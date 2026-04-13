@@ -162,3 +162,32 @@ export async function deleteProjectAction(projectId: string) {
     return { success: false, error: error.message || 'Failed to delete project' };
   }
 }
+export async function deleteCompanyAction(id: string) {
+  try {
+    const userId = await getUserId();
+    
+    // Verify ownership
+    const company = await prisma.company.findUnique({
+      where: { id, userId }
+    });
+
+    if (!company) {
+      return { success: false, error: 'Company not found or unauthorized' };
+    }
+
+    console.log(`[Company Deletion] Starting deletion of company ${id} (Name: ${company.name})`);
+
+    // Delete the company (cascading deletes handle projects, products, etc.)
+    await prisma.company.delete({
+      where: { id }
+    });
+
+    console.log(`[Company Deletion] Successfully deleted company ${id}`);
+
+    revalidatePath('/companies');
+    return { success: true };
+  } catch (error: any) {
+    console.error(`[Company Deletion Error] ${error.message}`);
+    return { success: false, error: error.message || 'Failed to delete company' };
+  }
+}

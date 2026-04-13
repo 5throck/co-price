@@ -5,6 +5,8 @@ import { Plus, Rocket, Trash2, ArrowRight, FlaskConical, Factory, Cpu, ShoppingB
 import { createProjectAction, deleteProjectAction, updateProjectNameAction } from "@/app/actions/management";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import ConfirmationModal from "@/components/ConfirmationModal";
+import { useI18n } from "@/lib/i18n/I18nContext";
 
 const INDUSTRIES = [
   { id: "fashion", name: "Fashion & Apparel", icon: <ShoppingBag size={18} />, color: "text-rose-400" },
@@ -28,6 +30,8 @@ export default function ProjectList({ companyId, initialProjects, defaultState }
 
   const [renamingId, setRenamingId] = useState<string | null>(null);
   const [renameName, setRenameName] = useState("");
+  const [deleteTarget, setDeleteTarget] = useState<any | null>(null);
+  const { t } = useI18n();
 
   const handleCreate = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -71,16 +75,21 @@ export default function ProjectList({ companyId, initialProjects, defaultState }
     });
   };
 
-  const handleDelete = async (e: React.MouseEvent, id: string) => {
+  const handleDelete = (e: React.MouseEvent, project: any) => {
     e.preventDefault();
     e.stopPropagation();
-    if (!confirm("Are you sure you want to delete this project? All simulation data will be lost.")) return;
+    setDeleteTarget(project);
+  };
+
+  const executeDelete = () => {
+    if (!deleteTarget) return;
     
     startTransition(async () => {
       try {
-        const res = await deleteProjectAction(id);
+        const res = await deleteProjectAction(deleteTarget.id);
         if (res.success) {
-          setProjects(projects.filter(p => p.id !== id));
+          setProjects(projects.filter(p => p.id !== deleteTarget.id));
+          setDeleteTarget(null);
         } else {
           alert(`프로젝트 삭제에 실패했습니다: ${res.error}`);
         }
@@ -171,9 +180,9 @@ export default function ProjectList({ companyId, initialProjects, defaultState }
                      <Pencil size={16} />
                   </button>
                   <button
-                    onClick={(e) => handleDelete(e, project.id)}
+                    onClick={(e) => handleDelete(e, project)}
                     className="p-3 text-gray-700 hover:text-red-500 hover:bg-red-500/10 rounded-xl transition-all opacity-0 group-hover:opacity-100"
-                    title="프로젝트 삭제"
+                    title={t("btn_delete_project") || "프로젝트 삭제"}
                   >
                      <Trash2 size={16} />
                   </button>
@@ -282,6 +291,17 @@ export default function ProjectList({ companyId, initialProjects, defaultState }
           </div>
         </div>
       )}
+
+      {/* Confirmation Modal */}
+      <ConfirmationModal
+        isOpen={!!deleteTarget}
+        onClose={() => setDeleteTarget(null)}
+        onConfirm={executeDelete}
+        title={t("delete_project_confirm_title")}
+        description={t("delete_project_confirm_desc")}
+        confirmText={t("btn_delete_project")}
+        isPending={isPending}
+      />
     </div>
   );
 }

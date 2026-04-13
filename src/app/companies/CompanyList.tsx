@@ -1,15 +1,19 @@
 "use client";
 
 import React, { useState, useTransition } from "react";
-import { Building2, Plus, ArrowUpRight, FolderGit2, Globe, Pencil, Check, X } from "lucide-react";
+import { Building2, Plus, ArrowUpRight, FolderGit2, Globe, Pencil, Check, X, Trash2 } from "lucide-react";
 import Link from "next/link";
-import { updateCompanyAction } from "@/app/actions/management";
+import { updateCompanyAction, deleteCompanyAction } from "@/app/actions/management";
+import ConfirmationModal from "@/components/ConfirmationModal";
+import { useI18n } from "@/lib/i18n/I18nContext";
 
 export default function CompanyList({ companies: initial }: { companies: any[] }) {
   const [companies, setCompanies] = useState(initial);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editName, setEditName] = useState("");
+  const [deleteTarget, setDeleteTarget] = useState<any | null>(null);
   const [isPending, startTransition] = useTransition();
+  const { t } = useI18n();
 
   const startEdit = (e: React.MouseEvent, company: any) => {
     e.preventDefault();
@@ -33,6 +37,19 @@ export default function CompanyList({ companies: initial }: { companies: any[] }
       if (res.success) {
         setCompanies(companies.map(c => c.id === id ? { ...c, name: editName.trim() } : c));
         setEditingId(null);
+      }
+    });
+  };
+
+  const executeDelete = () => {
+    if (!deleteTarget) return;
+    startTransition(async () => {
+      const res = await deleteCompanyAction(deleteTarget.id);
+      if (res.success) {
+        setCompanies(companies.filter(c => c.id !== deleteTarget.id));
+        setDeleteTarget(null);
+      } else {
+        alert(res.error || "삭제에 실패했습니다.");
       }
     });
   };
@@ -102,13 +119,26 @@ export default function CompanyList({ companies: initial }: { companies: any[] }
                 </div>
                 <div className="flex items-center gap-2">
                   {!isEditing && (
-                    <button
-                      onClick={e => startEdit(e, company)}
-                      className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all border border-white/10 hover:bg-blue-500/20 hover:border-blue-500/30"
-                      title="회사명 변경"
-                    >
-                      <Pencil size={14} />
-                    </button>
+                    <>
+                      <button
+                        onClick={e => startEdit(e, company)}
+                        className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all border border-white/10 hover:bg-blue-500/20 hover:border-blue-500/30"
+                        title={t("btn_edit") || "회사명 변경"}
+                      >
+                        <Pencil size={14} />
+                      </button>
+                      <button
+                        onClick={e => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          setDeleteTarget(company);
+                        }}
+                        className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all border border-white/10 hover:bg-red-500/20 hover:border-red-500/30 text-gray-500 hover:text-red-400"
+                        title={t("btn_delete_company") || "회사 삭제"}
+                      >
+                        <Trash2 size={14} />
+                      </button>
+                    </>
                   )}
                   {!isEditing && (
                     <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all transform translate-x-4 group-hover:translate-x-0 border border-white/10">
@@ -133,6 +163,17 @@ export default function CompanyList({ companies: initial }: { companies: any[] }
           <p className="text-[10px] font-black uppercase tracking-[0.5em]">Expansion Unit</p>
         </Link>
       )}
+
+      {/* Confirmation Modal */}
+      <ConfirmationModal
+        isOpen={!!deleteTarget}
+        onClose={() => setDeleteTarget(null)}
+        onConfirm={executeDelete}
+        title={t("delete_company_confirm_title")}
+        description={t("delete_company_confirm_desc")}
+        confirmText={t("btn_delete_company")}
+        isPending={isPending}
+      />
     </div>
   );
 }
