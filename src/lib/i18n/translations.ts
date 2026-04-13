@@ -1,3 +1,4 @@
+// AIG Translation Mapping v4.1 - Updated to reflect new deletion keys
 import en from "@/locales/en.json";
 import ko from "@/locales/ko.json";
 import ar from "@/locales/ar.json";
