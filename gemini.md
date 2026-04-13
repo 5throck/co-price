@@ -53,6 +53,7 @@ You are a senior simulation engine expert and strategic financial consultant. Yo
 - [**ARCHITECTURE.md**](./src/docs/ARCHITECTURE.md): Loop Phases & Data Flow.
 - [**ERD.md**](./src/docs/ERD.md): Data Schema (Relational & JSON).
 - [**GLOSSARY.md**](./src/docs/GLOSSARY.md): Terminology.
+- [**DESIGN.md**](./src/docs/DESIGN.md): UI Design System & Visualization.
 - [**HARNESS_PROTOCOL.md**](./src/docs/HARNESS_PROTOCOL.md): Agentic Spec & Spec.
 
 ---

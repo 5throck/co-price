@@ -52,7 +52,7 @@ This section defines the composition and collaboration framework of the **Agent 
 
 ### 3.1. Dashboard & Visual Specialist [Authority: Visual System Confirmation]
 - **Role:** Designs premium BI dashboards, Waterfall Charts, VDT diagrams, and other data visualizations.
-- **Responsibility:** Compliance with `UI_DESIGN_SYSTEM.md`, implementation of glassmorphism, and intuitive visualization of complex financial data.
+- **Responsibility:** Compliance with `DESIGN.md`, implementation of glassmorphism, and intuitive visualization of complex financial data.
 
 ### 3.2. Global Strategy & L10N Auditor [Authority: Multilingual Quality]
 - **Role:** Manages the JSON-based I18N system, exchange rate engine, and audits the integrity of regional numeric formatting.
