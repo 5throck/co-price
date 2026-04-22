@@ -10,12 +10,10 @@ echo "Starting Docker Entrypoint..."
 
 # 2. Sync database schema
 echo "Syncing database schema..."
-if ./node_modules/.bin/prisma db push --accept-data-loss; then
+if prisma db push --accept-data-loss; then
   echo "Database schema sync successful."
 else
   echo "Database schema sync failed! Check logs."
-  # Optional: exit 1 if you want to stop the container on failure
-  # exit 1
 fi
 
 # 3. Start the application
