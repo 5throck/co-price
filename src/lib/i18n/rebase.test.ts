@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { rebaseSimulationState } from './rebase';
 import { SimulationState } from '../types';
 
-describe('rebaseSimulationState', () => {
+describe('[Ref: BIZ_LOGIC.Section_10] rebaseSimulationState', () => {
   const mockState: SimulationState = {
     locale: 'en',
     region: 'US',
@@ -77,7 +77,7 @@ describe('rebaseSimulationState', () => {
     expenses: []
   };
 
-  it('correctly rebases from USD to KRW (ratio 1400)', () => {
+  it('[Ref: BIZ_LOGIC.Section_10.1] correctly rebases from USD to KRW (ratio 1400)', () => {
     const ratio = 1400;
     const rebased = rebaseSimulationState(mockState, ratio, 'KRW');
 
@@ -103,7 +103,7 @@ describe('rebaseSimulationState', () => {
     expect(p1.multiYearPlan?.[2].channelSupplyAdjustment?.['d2c']).toBe(0.05); // 5% ratio stays same
   });
 
-  it('verifies round-trip consistency (USD -> KRW -> USD) with 3-decimal precision', () => {
+  it('[Ref: BIZ_LOGIC.Section_10.2] verifies round-trip consistency (USD -> KRW -> USD) with 3-decimal precision', () => {
     // 1. Initial State (USD)
     const originalState = mockState;
     const ratio = 1400;

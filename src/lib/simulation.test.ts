@@ -3,7 +3,7 @@ import { simulate, calculateTimeToBEP, calculateAnnualUnitCost, getChannelSupply
 import { getAcmeSampleState } from './sampleData';
 import { SimulationState } from './types';
 
-describe('AIG Simulation Engine v3.1 Logic', () => {
+describe('[Ref: BIZ_LOGIC.Section_8] AIG Simulation Engine v3.1 Logic', () => {
   const baseSample = getAcmeSampleState();
   const state: SimulationState = {
     ...baseSample,
@@ -11,7 +11,7 @@ describe('AIG Simulation Engine v3.1 Logic', () => {
     currency: { code: 'USD', symbol: '$', exchangeRate: 1 },
   };
 
-  it('should calculate annual unit cost correctly for Y1', () => {
+  it('[Ref: BIZ_LOGIC.Section_8.1] should calculate annual unit cost correctly for Y1', () => {
     const product = state.products[0];
     const unitCost = calculateAnnualUnitCost(product, state, 1);
     
@@ -22,7 +22,7 @@ describe('AIG Simulation Engine v3.1 Logic', () => {
     expect(unitCost).toBeLessThan(100);
   });
 
-  it('should maintain consistent supply price independent of MSRP overrides', () => {
+  it('[Ref: BIZ_LOGIC.Section_8.2] should maintain consistent supply price independent of MSRP overrides', () => {
     const product = state.products[0];
     const channel = state.config.channels[0]; // D2C
     
@@ -34,7 +34,7 @@ describe('AIG Simulation Engine v3.1 Logic', () => {
     expect(supplyPrice).toBeCloseTo(unitCost * multiplier * supplyRate, 2);
   });
 
-  it('should reach cumulative BEP for ACME sample within 5 years', async () => {
+  it('[Ref: BIZ_LOGIC.Section_8.3] should reach cumulative BEP for ACME sample within 5 years', async () => {
     const results = await simulate(state);
     const timeToBEP = calculateTimeToBEP(results);
     
@@ -43,7 +43,7 @@ describe('AIG Simulation Engine v3.1 Logic', () => {
     expect(timeToBEP).toBeLessThan(60); // within 5 years (60 months)
   });
 
-  it('should handle zero quantity gracefully (Div by Zero protection)', () => {
+  it('[Ref: BIZ_LOGIC.Section_8.4] should handle zero quantity gracefully (Div by Zero protection)', () => {
     const zeroState: SimulationState = {
       ...state,
       products: state.products.map(p => ({ ...p, yearlyTargetQty: 0 }))
@@ -54,7 +54,7 @@ describe('AIG Simulation Engine v3.1 Logic', () => {
     expect(unitCost).toBe(0);
   });
 
-  it('should apply 10% local tax to net income calculation', async () => {
+  it('[Ref: BIZ_LOGIC.Section_8.5] should apply 10% local tax to net income calculation', async () => {
     const results = await simulate(state);
     const m = results[5]; // Month 6
     if (m.operatingProfit > 0) {

@@ -391,14 +391,87 @@ export interface SimulationState {
   currency: CurrencyInfo;
 }
 
-// --- Financial Reports (DB Cache) ---
-export type FinancialType = 'IS' | 'BS' | 'CFS';
+export interface IncomeStatementModel {
+  id: string;
+  financialStatementId: string;
+  revenue: number;
+  cogsVariable: number;
+  cogsFixed: number;
+  grossProfit: number;
+  sgaVariable: number;
+  sgaFixed: number;
+  depreciation: number;
+  amortization: number;
+  ebitda: number;
+  operatingProfit: number;
+  interestExpense: number;
+  interestIncome: number;
+  ebt: number;
+  taxes: number;
+  netIncome: number;
+}
 
-export interface FinancialReport {
+export interface BalanceSheetModel {
+  id: string;
+  financialStatementId: string;
+  cashAndEquivalents: number;
+  accountsReceivable: number;
+  inventory: number;
+  prepaidExpenses: number;
+  totalCurrentAssets: number;
+  grossPPE: number;
+  accumulatedDepreciation: number;
+  netPPE: number;
+  intangibleAssets: number;
+  totalNonCurrentAssets: number;
+  totalAssets: number;
+  accountsPayable: number;
+  accruedExpenses: number;
+  taxesPayable: number;
+  shortTermDebt: number;
+  deferredRevenue: number;
+  totalCurrentLiabs: number;
+  longTermDebt: number;
+  totalNonCurrentLiabs: number;
+  totalLiabilities: number;
+  retainedEarnings: number;
+  capitalStock: number;
+  totalEquity: number;
+}
+
+export interface CashFlowStatementModel {
+  id: string;
+  financialStatementId: string;
+  netIncome: number;
+  depreciationAndAmort: number;
+  changeInAR: number;
+  changeInInventory: number;
+  changeInPrepaid: number;
+  changeInAP: number;
+  changeInAccrued: number;
+  changeInTaxesPayable: number;
+  changeInDeferredRev: number;
+  cashFromOperations: number;
+  capitalExpenditures: number;
+  cashFromInvesting: number;
+  shortTermDebtIssued: number;
+  longTermDebtIssued: number;
+  equityIssued: number;
+  dividendsPaid: number;
+  cashFromFinancing: number;
+  netChangeInCash: number;
+  beginningCashBalance: number;
+  endingCashBalance: number;
+}
+
+export interface FinancialStatementModel {
   id: string;
   projectId: string;
   year: number;
-  type: FinancialType;
-  data: any; // Serialized result for that year
+  month: number;
+  createdAt: Date;
   updatedAt: Date;
+  incomeStatement?: IncomeStatementModel;
+  balanceSheet?: BalanceSheetModel;
+  cashFlow?: CashFlowStatementModel;
 }
