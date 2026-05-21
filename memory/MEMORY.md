@@ -1,0 +1,31 @@
+# Memory Index
+
+This directory stores date-stamped development logs for the **Pricing Mgmt Simulation** project.
+
+---
+
+## When to Read
+
+Do **not** open memory files at session start. Consult the relevant date file only when:
+- A recurring or hard-to-diagnose bug occurs
+- You need to verify a past design decision
+- You are investigating why something was implemented a certain way
+
+## When to Write
+
+After every session in which a feature, fix, or significant change is made,
+append to `memory/YYYY-MM-DD.md` (create the file if it does not exist).
+
+Required fields per entry:
+- Feature/module name and file paths
+- Purpose summary
+- Key technical decisions
+- Issue history (symptom → root cause → resolution)
+- Formula/math changes (must reference PRD.md)
+
+---
+
+## Log Files
+
+| Date | Summary |
+|------|---------|

@@ -20,17 +20,18 @@
     "better-sqlite3": "^12.8.0",
     "chart.js": "^4.5.1",
     "lucide-react": "^1.7.0",
-    "mathjs": "^15.1.1",
+    "mathjs": "^15.2.0",
     "next": "16.2.2",
     "next-auth": "^4.24.13",
     "postcss": "^8.5.8",
+    "prisma": "^7.7.0",
     "react": "19.2.4",
     "react-chartjs-2": "^5.3.1",
     "react-dom": "19.2.4",
     "recharts": "^3.8.1",
     "tailwindcss": "^4.2.2",
     "xlsx": "https://cdn.sheetjs.com/xlsx-latest/xlsx-latest.tgz",
-    "prisma": "^7.7.0"
+    "zod": "^4.4.3"
   },
   "devDependencies": {
     "@types/bcryptjs": "^2.4.6",

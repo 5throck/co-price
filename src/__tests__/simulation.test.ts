@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { getYearlyQty } from '../lib/simulation';
 import { ProductInfo } from '../lib/types';
 
-describe('Simulation Engine - Volume Calculations', () => {
+describe('[Ref: BIZ_LOGIC.Section_3.1] Simulation Engine - Volume Calculations', () => {
   const mockProduct: Partial<ProductInfo> = {
     yearlyTargetQty: 1000,
     volumeGrowth: {
@@ -11,7 +11,7 @@ describe('Simulation Engine - Volume Calculations', () => {
     },
   };
 
-  it('calculates yearly quantity correctly with annual growth rate', () => {
+  it('[Ref: BIZ_LOGIC.Section_3.1.1] calculates yearly quantity correctly with annual growth rate', () => {
     // Year 1: 1000 * (1.1)^0 = 1000
     expect(getYearlyQty(mockProduct as ProductInfo, 1)).toBe(1000);
     // Year 2: 1000 * (1.1)^1 = 1100
@@ -20,7 +20,7 @@ describe('Simulation Engine - Volume Calculations', () => {
     expect(getYearlyQty(mockProduct as ProductInfo, 3)).toBe(1210);
   });
 
-  it('calculates absolute yearly targets correctly', () => {
+  it('[Ref: BIZ_LOGIC.Section_3.1.2] calculates absolute yearly targets correctly', () => {
     const productAbsolute: Partial<ProductInfo> = {
       yearlyTargetQty: 1000,
       volumeGrowth: {
