@@ -9,7 +9,7 @@ echo "--- Documentation Audit ---"
 # 1. Absolute Path Check
 ABS_PATHS=$(grep -rEi "[A-Z]:\\\\|/Users/|/home/" . \
   --include="*.md" \
-  | grep -vE "node_modules|\.git|\.claude|\.next|dist|CLAUDE\.md|gemini\.md")
+  | grep -vE "node_modules|\.git|\.claude|\.gemini|\.next|dist|CLAUDE\.md|GEMINI\.md|gemini\.md")
 if [ -n "$ABS_PATHS" ]; then
   echo "  [!] Absolute paths detected in docs:"
   echo "$ABS_PATHS" | head -n 5

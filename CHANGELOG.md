@@ -10,6 +10,10 @@ Versions follow [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- **Phase 10**: Added `qa-tester.md` and `devops-admin.md` to AIG.
+- **Phase 10**: Overhauled 9 core `agents/*.md` files with unified templates.
+- **Phase 10**: Built `BalanceSheetChart.tsx` (Stacked Bar) and `CashFlowWaterfall.tsx` (Waterfall Chart) UI dashboards.
+- **Phase 9**: Refactored `src/lib/simulation.ts` with `mathjs` for strict double-entry balance roll-forward and automated revolver logic.
 - `LICENSE` — GNU AGPL v3.0 license with custom commercial clauses.
 - `.githooks/pre-commit` — Enforces CHANGELOG.md updates.
 - `.githooks/pre-push` — Enforces PRs by preventing direct pushes to `main`.

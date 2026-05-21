@@ -3,10 +3,10 @@ import { simulate, getChannelMonthlyQty } from './simulation';
 import { getAcmeSampleState } from './sampleData';
 import { SimulationState, ProductInfo } from './types';
 
-describe('AIG Simulation Engine v3.2 - Launch Month Logic', () => {
+describe('[Ref: BIZ_LOGIC.Section_9] AIG Simulation Engine v3.2 - Launch Month Logic', () => {
   const baseSample = getAcmeSampleState();
   
-  it('should return 0 quantity BEFORE launch month', () => {
+  it('[Ref: BIZ_LOGIC.Section_9.1] should return 0 quantity BEFORE launch month', () => {
     const product: ProductInfo = {
       ...baseSample.products[0],
       launchYear: 1,
@@ -28,7 +28,7 @@ describe('AIG Simulation Engine v3.2 - Launch Month Logic', () => {
     expect(juneQty).toBeGreaterThan(0);
   });
 
-  it('should return 0 quantity AFTER discontinue month', () => {
+  it('[Ref: BIZ_LOGIC.Section_9.2] should return 0 quantity AFTER discontinue month', () => {
     const product: ProductInfo = {
         ...baseSample.products[0],
         launchYear: 1,
@@ -51,7 +51,7 @@ describe('AIG Simulation Engine v3.2 - Launch Month Logic', () => {
   });
 });
 
-describe('AIG Simulation Engine v3.2 - Contribution Margin logic', () => {
+describe('[Ref: BIZ_LOGIC.Section_9.3] AIG Simulation Engine v3.2 - Contribution Margin logic', () => {
     const baseSample = getAcmeSampleState();
     const state: SimulationState = {
         ...baseSample,
@@ -59,7 +59,7 @@ describe('AIG Simulation Engine v3.2 - Contribution Margin logic', () => {
         currency: { code: 'USD', symbol: '$', exchangeRate: 1 },
     };
 
-    it('should calculate CM by excluding Mfg labor (CM v3.2 definition)', async () => {
+    it('[Ref: BIZ_LOGIC.Section_9.4] should calculate CM by excluding Mfg labor (CM v3.2 definition)', async () => {
         const results = await simulate(state);
         const m = results[0];
         

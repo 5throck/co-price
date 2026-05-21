@@ -7,7 +7,7 @@ Write-Host "--- Documentation Audit ---" -ForegroundColor Cyan
 
 # 1. Absolute Path Check
 $mdFiles = Get-ChildItem -Path . -Filter *.md -Recurse |
-  Where-Object { $_.FullName -notmatch "node_modules|\.git|\.claude|\.next|dist|CLAUDE\.md|gemini\.md" }
+  Where-Object { $_.FullName -notmatch "node_modules|\.git|\.claude|\.gemini|\.next|dist|CLAUDE\.md|GEMINI\.md|gemini\.md" }
 
 $abs = $mdFiles | Select-String -Pattern "[A-Z]:\\", "/Users/", "/home/"
 if ($abs) {

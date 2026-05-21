@@ -70,11 +70,12 @@ export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
   }, 0);
   const accruedExpensesDays = config.accruedExpensesDays ?? 14; 
   
-  // 운전자본 계정 초기화
+  // Balance Sheet tracking
   let currentAR = 0;
   let currentInventory = 0;
   let currentAP = 0;
-  let currentAccruedExpenses = 0; // 미지급비용 (인건비·고정판관비, AP와 분리)
+  let currentAccruedExpenses = 0;
+  let currentShortTermDebt = 0;
 
   const yearsArray = Array.from({ length: years }, (_, i) => i + 1);
 
@@ -222,7 +223,12 @@ export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
       const totalCost = fSub(totalRevenue, operatingProfit);
       const ebitda = fAdd(operatingProfit, totalCogsMaterialFixed);
 
-      annualOP = fAdd(annualOP, operatingProfit);
+      // [Interest Expense] Short term debt interest
+      const interestRate = (config.wacc || 0.05) / 12; // monthly interest rate
+      const interestExpense = fMul(currentShortTermDebt, interestRate);
+      
+      const ebt = fSub(operatingProfit, interestExpense);
+      annualOP = fAdd(annualOP, ebt);
 
       // [TAX] YTD 누적 세금 기반 월별 accrual — 연간 합산 = calculateTaxKR(연간OP)와 일치
       let taxExpense = 0;
@@ -232,7 +238,7 @@ export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
         cumulativeYearTax = newCumulativeYearTax;
       }
       
-      const netIncome = fSub(operatingProfit, taxExpense);
+      const netIncome = fSub(ebt, taxExpense);
       cumulativeNetIncome = fAdd(cumulativeNetIncome, netIncome);
 
       // [CASH FLOW & BS]
@@ -240,35 +246,60 @@ export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
       const capex = (year === 1 && monthIdx === 0) ? netFixedAssets : 0; // Asset purchase in M1
       
       // Working Capital Deltas
-      const newAR = totalRevenue * (config.arDays / 30);
-      const arDelta = newAR - currentAR;
+      const newAR = fMul(totalRevenue, fDiv(config.arDays, 30));
+      const arDelta = fSub(newAR, currentAR);
       currentAR = newAR;
 
-      const newInv = (totalCogsMaterialVariable) * (config.inventoryDays / 30);
-      const invDelta = newInv - currentInventory;
+      const newInv = fMul(totalCogsMaterialVariable, fDiv(config.inventoryDays, 30));
+      const invDelta = fSub(newInv, currentInventory);
       currentInventory = newInv;
 
       // AP: 매입채무 — 재료비(변동 COGS)에 대한 외상매입금만 포함
-      const newAP = totalCogsMaterialVariable * (config.apDays / 30);
-      const apDelta = newAP - currentAP;
+      const newAP = fMul(totalCogsMaterialVariable, fDiv(config.apDays, 30));
+      const apDelta = fSub(newAP, currentAP);
       currentAP = newAP;
 
       // 미지급비용: 인건비 + 고정판관비 (현금 미지급 발생주의 항목, AP와 별도 사이클)
-      const newAccruedExpenses = (sgaLaborCost + mfgLaborCostTotal + sgaFixed) * (accruedExpensesDays / 30);
-      const accruedDelta = newAccruedExpenses - currentAccruedExpenses;
+      const newAccruedExpenses = fMul(fAdd(sgaLaborCost, fAdd(mfgLaborCostTotal, sgaFixed)), fDiv(accruedExpensesDays, 30));
+      const accruedDelta = fSub(newAccruedExpenses, currentAccruedExpenses);
       currentAccruedExpenses = newAccruedExpenses;
 
-      const cfo = netIncome + depreciation - arDelta - invDelta + apDelta + accruedDelta;
+      // CFO
+      const cfo = fAdd(
+        fAdd(netIncome, depreciation),
+        fAdd(fSub(fSub(apDelta, arDelta), invDelta), accruedDelta)
+      );
+      
       const cfi = -capex;
-      const cff = 0;
-      const netCashFlow = cfo + cfi + cff;
-      cumulativeCash += netCashFlow;
-      netFixedAssets -= depreciation;
+      let cff = 0;
+      
+      // Revolver (Short Term Debt) for Cash Deficits
+      let netCashFlowPreDebt = fAdd(cfo, cfi);
+      let cashBeforeDebt = fAdd(cumulativeCash, netCashFlowPreDebt);
+      
+      let shortTermDebtIssued = 0;
+      let shortTermDebtPaid = 0;
+      
+      if (cashBeforeDebt < 0) {
+        // Issue debt to bring cash to 0
+        shortTermDebtIssued = Math.abs(cashBeforeDebt);
+        currentShortTermDebt = fAdd(currentShortTermDebt, shortTermDebtIssued);
+        cff = fAdd(cff, shortTermDebtIssued);
+      } else if (cashBeforeDebt > 0 && currentShortTermDebt > 0) {
+        // Pay down debt
+        shortTermDebtPaid = Math.min(cashBeforeDebt, currentShortTermDebt);
+        currentShortTermDebt = fSub(currentShortTermDebt, shortTermDebtPaid);
+        cff = fSub(cff, shortTermDebtPaid);
+      }
+      
+      const netCashFlow = fAdd(fAdd(cfo, cfi), cff);
+      cumulativeCash = fAdd(cumulativeCash, netCashFlow);
+      netFixedAssets = fSub(netFixedAssets, depreciation);
 
-      const totalAssets = cumulativeCash + currentAR + currentInventory + netFixedAssets;
-      const totalEquity = (config.capitalStock || 0) + cumulativeNetIncome;
-      // BS 균형: 부채 = AP(매입채무) + 미지급비용
-      const totalLiabilities = currentAP + currentAccruedExpenses;
+      const totalAssets = fAdd(fAdd(fAdd(cumulativeCash, currentAR), currentInventory), netFixedAssets);
+      const totalLiabilities = fAdd(fAdd(currentAP, currentAccruedExpenses), currentShortTermDebt);
+      const capitalStock = config.capitalStock || 250000;
+      const totalEquity = fAdd(capitalStock, cumulativeNetIncome);
 
       results.push({
         month: monthNumber, year, monthName: MONTH_NAMES[monthIdx],
@@ -277,7 +308,7 @@ export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
         cogsMaterialVariable: totalCogsMaterialVariable,
         cogsLabor: mfgLaborCostTotal,
         cogsOverhead: 0,
-        directVariable: 0, // 제조인건비는 고정비(Fixed)로 분류
+        directVariable: 0, 
         directFixed: totalCogsMaterialFixed + mfgLaborCostTotal, 
         indirectVariable: sgaVariable + sgaChannelCommission, 
         indirectFixed: sgaFixed + sgaLaborCost,
@@ -290,8 +321,10 @@ export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
         grossMargin: totalRevenue > 0 ? (grossProfit / totalRevenue) : 0,
         netMargin: totalRevenue > 0 ? (netIncome / totalRevenue) : 0,
         cash: cumulativeCash, accountsReceivable: currentAR, inventory: currentInventory,
-        netFixedAssets, accountsPayable: currentAP, accruedExpenses: currentAccruedExpenses, totalAssets, totalLiabilities,
-        capitalStock: config.capitalStock || 0, retainedEarnings: cumulativeNetIncome, totalEquity,
+        netFixedAssets, accountsPayable: currentAP, accruedExpenses: currentAccruedExpenses, 
+        shortTermDebt: currentShortTermDebt, interestExpense, ebt,
+        totalAssets, totalLiabilities,
+        capitalStock, retainedEarnings: cumulativeNetIncome, totalEquity,
         cfo, cfi, cff, netCashFlow, cumulativeCash, cumulativeNetIncome,
         contributionMargin: totalRevenue - (totalCogsMaterialVariable + sgaChannelCommission + sgaVariable),
         contributionMarginRatio: totalRevenue > 0 ? (totalRevenue - (totalCogsMaterialVariable + sgaChannelCommission + sgaVariable)) / totalRevenue : 0,
@@ -300,7 +333,7 @@ export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
         productRevenue, 
         productChannelRevenue,
         headcount: { Sales: hcSales, Mfg: hcMfg, Admin: hcAdmin, total: hcSales.total + hcMfg.total + hcAdmin.total }
-      });
+      } as any);
     }
   }
 

@@ -12,7 +12,7 @@ All detailed agent personas, prompt guidelines, and constraints are decentralize
 The AIG consists of 4 main groups. Detailed role instructions are located in the `agents/` folder.
 
 - **Lead & Coordination**
-  - [General Manager / Coordinator](file:///c:/git/Pricing-Mgmt-Simulation/agents/coordinator.md)
+  - [General Manager / Coordinator](file:///c:/git/Pricing-Mgmt-Simulation/agents/pm.md)
 
 - **Financial Intelligence Group**
   - [Finance Strategy & Channel Lead](file:///c:/git/Pricing-Mgmt-Simulation/agents/finance-strategy.md)
@@ -39,3 +39,57 @@ To guarantee mathematical precision and translation integrity, the AIG strictly 
 5. **Localization Skill Execution (`skills/i18n-audit.md`)**: The L10N Auditor runs the Vitest I18N harness to ensure `locales/` keys align structurally and linguistically.
 
 *All structural changes must pass the `npm run test` harness suite before Git synchronization.*
+
+## 4. Agent Coordination Workflow (Harness Advanced)
+
+To ensure conflict-free execution and rigorous verification, the PM orchestrates the AIG using a strict 5-phase lifecycle:
+
+1. **Triage & Strategy (Biz Group)**:
+   - PM receives the request and dispatches `finance-strategy-lead` and `cost-asset-mgmt` in **parallel** to analyze business rules and P&L impact.
+2. **Technical Design (Tech Group)**:
+   - `lead-architect` receives the business requirements and designs the technical implementation (Prisma schema, Zod guards, architecture).
+   - *User Approval Required*: For DB schema changes or core logic refactors.
+3. **Implementation Chain (Execution)**:
+   - `core-engine-dev` implements the backend/engine logic.
+   - `ux-specialist` implements the UI/frontend components.
+   - *(These must run sequentially to avoid Git/file locks).*
+4. **Verification & Audit (QA)**:
+   - `cpa-auditor` verifies TypeScript logic against `BIZ_LOGIC.md` LaTeX formulas.
+   - `security-auditor` reviews Zod schemas and security vulnerabilities.
+   - `l10n-auditor` runs the i18n test harness.
+5. **Finalization (Sync)**:
+   - PM logs decisions to `memory/YYYY-MM-DD.md` and executes Git auto-sync.
+
+## 5. PM Subagent Dispatch Protocol & Roster
+
+The PM must adhere to the following parallelization and write-access rules when invoking subagents:
+
+### Parallel Research & Strategy (Read-Only)
+| Subagent | Prompt file | Parallelizable | Write Allowed? |
+|----------|-------------|:--------------:|:--------------:|
+| `finance-strategy` | `agents/finance-strategy-lead.md` | ✅ Always | ❌ No |
+| `cost-asset` | `agents/cost-asset-mgmt.md` | ✅ Always | ❌ No |
+| `lead-architect` (Design) | `agents/lead-architect.md` | ✅ Design only | ❌ No |
+
+### Serial Execution & Verification (Write-Capable)
+| Subagent | Prompt file | Parallelizable | Write Allowed? |
+|----------|-------------|:--------------:|:--------------:|
+| `core-engine-dev` | `agents/core-engine-dev.md` | ❌ Never (Serial) | ✅ Yes |
+| `ux-specialist` | `agents/ux-specialist.md` | ❌ Never (Serial) | ✅ Yes |
+| `cpa-auditor` | `agents/cpa-auditor.md` | ❌ After write | ✅ Yes (Tests) |
+| `security-auditor` | `agents/security-auditor.md` | ❌ After write | ✅ Yes (Tests) |
+| `l10n-auditor` | `agents/l10n-auditor.md` | ❌ After write | ✅ Yes (Tests) |
+
+## 6. Agent Role Boundary Matrix
+
+Use this matrix to resolve ambiguity when dispatching agents:
+
+| Task / Scenario | Use | Do NOT use |
+|-----------------|-----|------------|
+| Design Database Models (Prisma) or overall architecture | `lead-architect` | `core-engine-dev` |
+| Write Next.js UI components or CSS styling | `ux-specialist` | `core-engine-dev` |
+| Implement mathematical logic in TypeScript (`mathjs`) | `core-engine-dev` | `cpa-auditor` |
+| Verify TS logic precisely matches `BIZ_LOGIC.md` formulas | `cpa-auditor` | `security-auditor` |
+| Define P&L strategy, channel logic, or pricing business rules | `finance-strategy-lead` | `lead-architect` |
+| Audit Zod runtime guardrails or API boundary safety | `security-auditor` | `cpa-auditor` |
+| Verify translation keys (`en.json`, `ko.json`) and formatting | `l10n-auditor` | `ux-specialist` |

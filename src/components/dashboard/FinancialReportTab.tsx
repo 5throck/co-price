@@ -9,6 +9,8 @@ import { SimulationState, Locale } from "@/lib/types";
 import { formatCurrency, formatNumber } from "@/lib/i18n/currency";
 import { recalculateAndSaveFinancialsAction, getFinancialsFromDbAction, YearlyFinancials } from "@/app/actions/financials";
 import { useI18n } from "@/lib/i18n/I18nContext";
+import BalanceSheetChart from "./BalanceSheetChart";
+import CashFlowWaterfall from "./CashFlowWaterfall";
 
 interface Props {
   state: SimulationState;
@@ -23,6 +25,13 @@ export default function FinancialReportTab({ state, type }: Props) {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [showSuccess, setShowSuccess] = useState(false);
+  const [selectedWaterfallYear, setSelectedWaterfallYear] = useState<number>(1);
+
+  useEffect(() => {
+    if (data.length > 0) {
+      setSelectedWaterfallYear(data[data.length - 1].year);
+    }
+  }, [data]);
 
   useEffect(() => {
     const autoSync = async () => {
@@ -194,6 +203,28 @@ export default function FinancialReportTab({ state, type }: Props) {
             </div>
           </div>
           
+          {type === 'BS' && data.length > 0 && (
+            <BalanceSheetChart data={data} currency={currency} locale={locale} />
+          )}
+          
+          {type === 'CFS' && data.length > 0 && (
+            <div className="space-y-4 mt-6">
+              <div className="flex items-center gap-2 px-1">
+                <span className="text-xs font-black uppercase text-gray-500">Select Year for Waterfall:</span>
+                <select 
+                  className="bg-white/10 border border-white/20 text-white text-xs font-bold rounded-lg px-2 py-1 outline-none focus:border-blue-500"
+                  value={selectedWaterfallYear}
+                  onChange={e => setSelectedWaterfallYear(Number(e.target.value))}
+                >
+                  {data.map(d => (
+                    <option key={d.year} value={d.year} className="bg-gray-900 text-white">Y{String(d.year).padStart(2, '0')}</option>
+                  ))}
+                </select>
+              </div>
+              <CashFlowWaterfall data={data} currency={currency} locale={locale} year={selectedWaterfallYear} />
+            </div>
+          )}
+
           {type === 'IS' && data.length > 1 && (
             <VarianceSummary data={data} currency={currency} locale={locale} />
           )}

@@ -8,7 +8,7 @@ This file serves as the centralized rulebook for all AIG Agents working on the `
 3. **Schema & Guidelines:** For DB changes, Prisma models are finalized first.
 4. **Integrity Audit & Harness Verification:** Implementations must provide a "Harness Pass Certificate".
 5. **Git Auto-Sync (MANDATORY):** Upon successful Security Audit Pass, all changes MUST be synced via `node scripts/git-auto-sync.mjs`.
-6. **Knowledge Distillation:** Summarize changes in `walkthrough.md`. Any critical business decisions (e.g., threshold overrides, formula changes) MUST be logged permanently in `memory/decision_log.md` to maintain long-term context across AI sessions.
+6. **Knowledge Distillation:** Summarize changes in `walkthrough.md`. Any critical business decisions (e.g., threshold overrides, formula changes) MUST be logged permanently in `memory/YYYY-MM-DD.md` (daily log) to maintain long-term context across AI sessions.
 
 ## 2. Global Financial Input Rules
 - **Capital Stock (Equity Base)**: $1 to $10,000,000 USD.
