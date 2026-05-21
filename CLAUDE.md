@@ -1,23 +1,17 @@
-# Claude Operational Guide (v4.1)
+# Claude Operational Guide
 
-This document is a slim reference for interacting with the **Pricing Mgmt Simulation** repository.
+This document defines specific execution paths when using Claude Code (`.claude/`) to interact with this repository.
 
-## 📌 References
-- **Lead Agent Guidelines**: Refer to [`gemini.md`](./gemini.md) for persona and operational protocols.
-- **Agent Roles**: Refer to [`AGENTS.md`](./AGENTS.md).
-- **Project Structure**: Refer to [`ARCHITECTURE.md`](./src/docs/ARCHITECTURE.md).
+## 📌 Single Source of Truth
+- **Core Rules & Persona**: Do NOT look for complex agent rules here. All operational rules, technology stack definitions, and multi-agent directives are centralized in `docs/context.md`. YOU MUST read `docs/context.md` upon initialization.
+- **Agent Definitions**: See `AGENTS.md` and the `agents/` folder.
+- **Skills**: Verification and audit procedures are in `skills/`.
 
-## 🛠️ Execution Commands
-- **Dev**: `npm run dev` (Runs on port 9981).
-- **Database**: `npx prisma db push`.
-- **Testing**: `npm run test` (Vitest).
-- **Git Sync**: `node scripts/git-auto-sync.mjs "commit message"`.
+## 🛠️ CLI Execution
+- **Dev Server**: `npm run dev`
+- **Testing**: `npm run test` (Vitest test harnesses)
+- **Git Sync**: `node scripts/git-auto-sync.mjs "commit message"`
 
-## 📏 Core Rules
-1.  **Language**: All user communication is in **KOREAN (한국어)**. Documentation is in **ENGLISH**.
-2.  **Document First**: Update `.md` files in `src/docs` before changing code.
-3.  **No Placeholders**: Never use placeholder images or logic. Use code-driven verification.
-4.  **Math Integrity**: All financial formulas must match [`PRD.md`](./src/docs/PRD.md).
-
----
-*Operational Guide for AIG Agents.*
+## ⚠️ Claude Specific Behavior
+- Always map test assertions back to BIZ_LOGIC.md using `[Ref: BIZ_LOGIC.Section_X]`.
+- Respect `.gemini` overrides if operating in a dual-LLM environment.

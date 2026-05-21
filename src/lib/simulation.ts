@@ -23,6 +23,14 @@ import {
 import { 
   calculateTax 
 } from './engine/tax';
+import { ZSimulationState } from './schemas';
+import * as math from 'mathjs';
+
+// Financial precision helpers to prevent IEEE 754 float drift
+const fAdd = (a: number, b: number) => Number(math.add(math.bignumber(a), math.bignumber(b)));
+const fSub = (a: number, b: number) => Number(math.subtract(math.bignumber(a), math.bignumber(b)));
+const fMul = (a: number, b: number) => Number(math.multiply(math.bignumber(a), math.bignumber(b)));
+const fDiv = (a: number, b: number) => b === 0 ? 0 : Number(math.divide(math.bignumber(a), math.bignumber(b)));
 
 const MONTH_NAMES = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 
@@ -49,6 +57,7 @@ export function calculateLaborCostSync(labor: LaborItem, year: number, state: Si
  * $O(N)$ 최적화 및 v3.2 재무 로직 탑재
  */
 export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
+  ZSimulationState.parse(state);
   const { config, products, labor, expenses } = state;
   const years = config.simulationPeriodYears || 5;
   const results: MonthlyData[] = [];
@@ -128,17 +137,17 @@ export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
           const supplyPrice = getChannelSupplyPrice(p, c, year, state);
           const msrpPrice = getChannelMSRP(p, c, year, state);
 
-          const rev = qty * supplyPrice;
-          const comm = rev * (c.commissionRate || 0);
+          const rev = fMul(qty, supplyPrice);
+          const comm = fMul(rev, (c.commissionRate || 0));
 
-          totalQty += qty;
-          pQty += qty;
-          totalRevenue += rev;
-          totalMsrpRevenue += qty * msrpPrice; // MSRP 기준 총 소비자 가격 (채널 할인 전)
-          pRev += rev;
-          sgaChannelCommission += comm;
+          totalQty = Math.round(totalQty + qty); // Volume logic uses Math.round()
+          pQty = Math.round(pQty + qty);
+          totalRevenue = fAdd(totalRevenue, rev);
+          totalMsrpRevenue = fAdd(totalMsrpRevenue, fMul(qty, msrpPrice)); // MSRP 기준 총 소비자 가격 (채널 할인 전)
+          pRev = fAdd(pRev, rev);
+          sgaChannelCommission = fAdd(sgaChannelCommission, comm);
 
-          channelRevenue[c.id] = (channelRevenue[c.id] || 0) + rev;
+          channelRevenue[c.id] = fAdd(channelRevenue[c.id] || 0, rev);
           productChannelRevenue[p.id][c.id] = rev;
         }
 
@@ -208,23 +217,23 @@ export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
       }
 
       // [P&L] Summary
-      const grossProfit = totalRevenue - (totalCogsMaterialFixed + totalCogsMaterialVariable + mfgLaborCostTotal);
-      const operatingProfit = grossProfit - (sgaLaborCost + sgaFixed + sgaVariable + sgaChannelCommission);
-      const totalCost = (totalRevenue - operatingProfit);
-      const ebitda = operatingProfit + totalCogsMaterialFixed;
+      const grossProfit = fSub(totalRevenue, fAdd(fAdd(totalCogsMaterialFixed, totalCogsMaterialVariable), mfgLaborCostTotal));
+      const operatingProfit = fSub(grossProfit, fAdd(fAdd(fAdd(sgaLaborCost, sgaFixed), sgaVariable), sgaChannelCommission));
+      const totalCost = fSub(totalRevenue, operatingProfit);
+      const ebitda = fAdd(operatingProfit, totalCogsMaterialFixed);
 
-      annualOP += operatingProfit;
+      annualOP = fAdd(annualOP, operatingProfit);
 
       // [TAX] YTD 누적 세금 기반 월별 accrual — 연간 합산 = calculateTaxKR(연간OP)와 일치
       let taxExpense = 0;
       if (annualOP > 0) {
         const newCumulativeYearTax = calculateTax(annualOP, state.region); // YTD 실제 OP 기준 누적 세금 (Region-aware)
-        taxExpense = newCumulativeYearTax - cumulativeYearTax;
+        taxExpense = fSub(newCumulativeYearTax, cumulativeYearTax);
         cumulativeYearTax = newCumulativeYearTax;
       }
       
-      const netIncome = operatingProfit - taxExpense;
-      cumulativeNetIncome += netIncome;
+      const netIncome = fSub(operatingProfit, taxExpense);
+      cumulativeNetIncome = fAdd(cumulativeNetIncome, netIncome);
 
       // [CASH FLOW & BS]
       const depreciation = totalCogsMaterialFixed;

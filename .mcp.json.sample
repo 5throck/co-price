@@ -1,0 +1,25 @@
+{
+  "//": "MCP Server configuration for Pricing-Mgmt-Simulation. Copy the block for your OS, rename the key to 'pricing-sim', and save as .mcp.json in the project root.",
+  "mcpServers": {
+    "pricing-sim-windows": {
+      "command": "node",
+      "args": ["scripts/mcp-server.mjs"],
+      "env": {
+        "DB_URL": "file:./prisma/dev.db",
+        "MCP_MODE": "read-only"
+      }
+    },
+    "pricing-sim-macos": {
+      "command": "node",
+      "args": ["scripts/mcp-server.mjs"],
+      "env": {
+        "DB_URL": "file:./prisma/dev.db",
+        "MCP_MODE": "read-only"
+      }
+    },
+    "internal-knowledge-base": {
+      "type": "http",
+      "url": "https://mcp-kb.company.internal/mcp"
+    }
+  }
+}

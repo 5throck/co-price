@@ -1,7 +1,7 @@
 // AIG I18n Context v4.1 - Syncing new translation keys
 import React, { createContext, useContext, useState, useEffect, ReactNode } from "react";
 import { translations } from "./translations";
-import glossaryData from "@/locales/glossary.json";
+import glossaryData from "@locales/glossary.json";
 import { Locale as SharedLocale } from "../types";
 import { getAndSyncExchangeRates } from "@/app/actions/exchange";
 import { SUPPORTED_CURRENCIES } from "./currency";

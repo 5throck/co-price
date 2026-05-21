@@ -3,9 +3,9 @@ import { simulate } from '../lib/simulation';
 import { getAcmeSampleState } from '../lib/sampleData';
 import { SimulationState } from '../lib/types';
 
-describe('Financial Statement Integrity (IS-BS-CFS Integration)', () => {
+describe('[Ref: BIZ_LOGIC.Section_5] Financial Statement Integrity (IS-BS-CFS Integration)', () => {
     
-  it('should maintain Balance Sheet equilibrium (A = L + E) for all 60 months', async () => {
+  it('[Ref: BIZ_LOGIC.Section_5.1] should maintain Balance Sheet equilibrium (A = L + E) for all 60 months', async () => {
     const state = getAcmeSampleState() as SimulationState;
     const results = await simulate(state);
 
@@ -26,7 +26,7 @@ describe('Financial Statement Integrity (IS-BS-CFS Integration)', () => {
     console.log(`✅ Success: All 60 months are perfectly balanced.`);
   });
 
-  it('should synchronize Cash Flow with Balance Sheet (Net Cash Flow vs Cash Delta)', async () => {
+  it('[Ref: BIZ_LOGIC.Section_5.2] should synchronize Cash Flow with Balance Sheet (Net Cash Flow vs Cash Delta)', async () => {
     const state = getAcmeSampleState() as SimulationState;
     const results = await simulate(state);
 
@@ -51,7 +51,7 @@ describe('Financial Statement Integrity (IS-BS-CFS Integration)', () => {
     console.log(`✅ Success: Cash Flow correctly drives Balance Sheet cash.`);
   });
 
-  it('should link Net Income with Retained Earnings (Net Income vs Equity Delta)', async () => {
+  it('[Ref: BIZ_LOGIC.Section_5.3] should link Net Income with Retained Earnings (Net Income vs Equity Delta)', async () => {
     const state = getAcmeSampleState() as SimulationState;
     const results = await simulate(state);
 
@@ -78,7 +78,7 @@ describe('Financial Statement Integrity (IS-BS-CFS Integration)', () => {
     console.log(`✅ Success: Net Income correctly accumulates in Retained Earnings.`);
   });
 
-  it('should correctly classify Mfg Labor as Fixed Cost in P&L', async () => {
+  it('[Ref: BIZ_LOGIC.Section_4.2] should correctly classify Mfg Labor as Fixed Cost in P&L', async () => {
     const state = getAcmeSampleState() as SimulationState;
     const results = await simulate(state);
 
