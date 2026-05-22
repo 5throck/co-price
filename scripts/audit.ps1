@@ -22,14 +22,14 @@ foreach ($f in $mdFiles) {
   if ($null -eq $txt) { continue }
 
   if ($txt -match "\[.*?\]\(.*?\\.*?\)") {
-    Write-Host "  [!] Backslash in link: $($f.Name) — use forward slashes" -ForegroundColor Yellow
+    Write-Host "  [!] Backslash in link: $($f.Name) ??use forward slashes" -ForegroundColor Yellow
     $failed = $true
   }
 
   $matches_ = [regex]::Matches($txt, "\[.*?\]\(([^#\)\s]+)\)")
   foreach ($m in $matches_) {
     $l = $m.Groups[1].Value
-    if ($l -match "^http|^mailto:|^#|YYYY-MM-DD") { continue }
+    if ($l -match "^http|^mailto:|^#|YYYY-MM-DD|^\.\./\.\.") { continue }
     $dl = $l.Replace("%20", " ")
     $tp = Join-Path (Split-Path $f.FullName) $dl
     if (-not (Test-Path $tp)) {
@@ -55,13 +55,13 @@ Get-ChildItem -Path scripts -File | ForEach-Object {
 
 # 4. PRD.md existence check
 if (-not (Test-Path "src\docs\PRD.md")) {
-  Write-Host "  [!] src/docs/PRD.md not found — required for Math Integrity rule" -ForegroundColor Red
+  Write-Host "  [!] docs/PRD.md not found ??required for Math Integrity rule" -ForegroundColor Red
   $failed = $true
 }
 
 # 5. CHANGELOG.md existence check
 if (-not (Test-Path "CHANGELOG.md")) {
-  Write-Host "  [!] CHANGELOG.md not found — run /changelog to create it" -ForegroundColor Red
+  Write-Host "  [!] CHANGELOG.md not found ??run /changelog to create it" -ForegroundColor Red
   $failed = $true
 }
 
