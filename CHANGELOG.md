@@ -9,6 +9,11 @@ Versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed (2026-05-22 Skill Command Wrappers)
+- `.claude/commands/`: New directory with 10 wrappers registering all project skills for Skill tool invocation
+  — `double-entry-reconciliation`, `excel-export`, `financial-statement-prep`, `harness-verification`,
+  `i18n-audit`, `math-function-plotter`, `pdf-export`, `prisma-7`, `sheet-model`, `ui-component-design`
+
 ### Added (2026-05-22)
 - `.claude/settings.json`: PostToolUse hook (Write|Edit → sync-md) for automated audit on file writes
 
