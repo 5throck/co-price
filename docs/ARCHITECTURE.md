@@ -70,7 +70,7 @@ The Value Driver Tree (VDT) maps the P&L components into a hierarchical structur
     - `npm run dev`: Start environment.
     - `npm run test`: Run Vitest suites for engine verification.
     - `npx prisma db push`: Synchronize schema changes.
-    - `node scripts/git-auto-sync.mjs`: Mandatory repository synchronization.
+    - `bash scripts/dev-sync.sh`: Mandatory repository synchronization.
 
 ---
 

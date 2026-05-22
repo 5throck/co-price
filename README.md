@@ -6,16 +6,18 @@ The **AIG Pricing Management Simulation** is a high-fidelity, multidimensional p
 ## 🛡️ AIG Governance (Agent Intelligence Group)
 This platform is built and maintained by the **Agent Intelligence Group (AIG)**, a multi-disciplinary team of AI agents ensuring both technical excellence and financial precision.
 
+- **Lead & Coordination**: Global orchestrator, triage, dispatch, quality gates.
 - **Financial Intelligence Group**: Oversees P&L integrity, BEP analysis, and tax logic auditing.
 - **Technical Architecture Group**: Manages Next.js 16 (App Router) execution and Prisma security.
 - **UX & Visualization Group**: Delivers the "Onyx" premium design system and Intelligence Matrix visualizations.
+- **Quality & Infrastructure Group**: E2E tests, CI/CD, and GitHub Actions.
 
 ---
 
 ## ✨ Strategic Global Features
 - **📊 Time-Series P&L Engine**: High-precision math logic for 60-120 month projections with seed-based expansion.
 - **📈 NYC Monday 9 AM Sync**: Real-time exchange rate updates every Monday at 9:00 AM (EST/EDT) for simulation consistency.
-- **🌍 Universal Localization**: Deep L10N support for 20+ regions including RTL (Arabic), Japanese, and standard western locales.
+- **🌍 Universal Localization**: Deep L10N support for 16 locales including RTL (Arabic), Japanese, and standard western locales.
 - **↔️ RTL Native Layout**: Full Right-to-Left orientation support with automatic chart axis inversion for Middle Eastern markets.
 - **💎 Onyx 2.0 Design System**: Elite glassmorphism BI dashboard optimized for C-level decision making.
 - **🌳 Value Driver Tree (VDT)**: Hierarchical decomposition of profit drivers for sensitivity analysis.
@@ -45,7 +47,7 @@ npm run dev
 ```
 *Accessible via: `http://localhost:9981`*
 
-For advanced configuration (Docker, Cloudflare Proxy, etc.), see [**DEPLOYMENT.md**](./src/docs/DEPLOYMENT.md).
+For advanced configuration (Docker, Cloudflare Proxy, etc.), see [**DEPLOYMENT.md**](./docs/DEPLOYMENT.md).
 
 ---
 
@@ -54,13 +56,13 @@ For advanced configuration (Docker, Cloudflare Proxy, etc.), see [**DEPLOYMENT.m
 | Document | Purpose |
 |---|---|
 | [**AGENTS.md**](./AGENTS.md) | Collaboration protocols and agent roles. |
-| [**PRD.md**](./src/docs/PRD.md) | High-level requirements and vision. |
-| [**BIZ_LOGIC.md**](./src/docs/BIZ_LOGIC.md) | Technical formulas and tactical business rules. |
-| [**ARCHITECTURE.md**](./src/docs/ARCHITECTURE.md) | Technical blueprints, loop phases, and data flows. |
-| [**DEPLOYMENT.md**](./src/docs/DEPLOYMENT.md) | Production setup, Proxy rules, and Troubleshooting. |
-| [**ERD.md**](./src/docs/ERD.md) | Database schema and internal JSON state structures. |
-| [**GLOSSARY.md**](./src/docs/GLOSSARY.md) | Unified business and technical terminology. |
-| [**HARNESS_PROTOCOL.md**](./src/docs/HARNESS_PROTOCOL.md) | Machine-readable specifications for agentic validation. |
+| [**PRD.md**](./docs/PRD.md) | High-level requirements and vision. |
+| [**BIZ_LOGIC.md**](./docs/BIZ_LOGIC.md) | Technical formulas and tactical business rules. |
+| [**ARCHITECTURE.md**](./docs/ARCHITECTURE.md) | Technical blueprints, loop phases, and data flows. |
+| [**DEPLOYMENT.md**](./docs/DEPLOYMENT.md) | Production setup, Proxy rules, and Troubleshooting. |
+| [**ERD.md**](./docs/ERD.md) | Database schema and internal JSON state structures. |
+| [**GLOSSARY.md**](./docs/GLOSSARY.md) | Unified business and technical terminology. |
+| [**HARNESS_PROTOCOL.md**](./docs/HARNESS_PROTOCOL.md) | Machine-readable specifications for agentic validation. |
 
 ---
 

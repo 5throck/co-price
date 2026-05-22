@@ -57,4 +57,4 @@ This document defines the standard definitions and calculation formulas for key 
 ---
 
 > [!NOTE]
-> This glossary is synchronized with the `src/locales/glossary.json` file in the program. All multilingual services in the system are operated based on these definitions.
+> This glossary is synchronized with the `locales/glossary.json` file in the program. All multilingual services in the system are operated based on these definitions.

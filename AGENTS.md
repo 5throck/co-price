@@ -101,3 +101,13 @@ Use this matrix to resolve ambiguity when dispatching agents:
 | Verify translation keys (`en.json`, `ko.json`) and formatting | `l10n-auditor` | `ux-specialist` |
 | Execute E2E UI tests, React component mounting checks | `qa-tester` | `cpa-auditor` |
 | Configure Vercel, Docker, GitHub Actions, or Git Hooks | `devops-admin` | `lead-architect` |
+
+
+## Universal Baseline Behaviors
+
+All agents, regardless of their role, must adhere to the following:
+- **Core Principles**: Always follow SOLID principles and write unit tests when creating functional code.
+- **Security Boundaries**: Never expose or log secrets (API keys, tokens). Do not modify CI/CD pipelines without explicit permission.
+- **Communication Style**: Keep explanations concise and use markdown formatting. Always explain "why", not just "what".
+- **Conflicting Instructions**: If a user request violates project rules (e.g., bypassing tests), warn the user and request explicit confirmation before proceeding.
+- **Anti-Patterns to Avoid**: Do not apply overly restrictive logical rules (e.g., "never use loops") or repeat basic knowledge.

@@ -130,3 +130,8 @@ bash scripts/audit.sh                          # Documentation audit only
 ---
 
 *Last Updated: 2026-05-22*
+
+
+### Optimal Interaction Guidelines
+- **XML Tagging**: Utilize XML tags like `<thought>`, `<plan>`, and `<execution>` to structure complex reasoning and plans before generating final responses.
+- **Tone**: Maintain an objective, highly analytical tone. Focus on systematic execution.

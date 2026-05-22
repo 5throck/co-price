@@ -9,7 +9,7 @@
     "lint": "eslint",
     "test": "vitest run",
     "test:watch": "vitest",
-    "git-sync": "node scripts/git-auto-sync.mjs",
+    "git-sync": "bash scripts/dev-sync.sh",
     "setup": "npm install && prisma generate && prisma db push"
   },
   "dependencies": {
