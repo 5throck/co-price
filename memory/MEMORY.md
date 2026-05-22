@@ -20,7 +20,7 @@ Required fields per entry:
 - Feature/module name and file paths
 - Purpose summary
 - Key technical decisions
-- Issue history (symptom → root cause → resolution)
+- Issue history (symptom ??root cause ??resolution)
 - Formula/math changes (must reference PRD.md)
 
 ---
@@ -29,3 +29,4 @@ Required fields per entry:
 
 | Date | Summary |
 |------|---------|
+| [2026-05-23](2026-05-23.md) | consolidate documentation into docs folder and fix structural path references |

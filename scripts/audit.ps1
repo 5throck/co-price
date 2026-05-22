@@ -54,7 +54,7 @@ Get-ChildItem -Path scripts -File | ForEach-Object {
 }
 
 # 4. PRD.md existence check
-if (-not (Test-Path "src\docs\PRD.md")) {
+if (-not (Test-Path "docs\PRD.md")) {
   Write-Host "  [!] docs/PRD.md not found ??required for Math Integrity rule" -ForegroundColor Red
   $failed = $true
 }

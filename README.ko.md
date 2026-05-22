@@ -6,16 +6,18 @@
 ## 🛡️ AIG 거버넌스 (Agent Intelligence Group)
 이 플랫폼은 기술적 탁월함과 재무적 정밀성을 보장하는 AI 에이전트 다학제 팀인 **AIG(Agent Intelligence Group)**에 의해 구축 및 유지 관리됩니다.
 
+- **Lead & Coordination**: 글로벌 오케스트레이션, 우선순위 지정, 품질 관리.
 - **Financial Intelligence Group**: 손익 무결성, BEP 분석 및 세무 로직 감사를 담당합니다.
 - **Technical Architecture Group**: Next.js 16 (App Router) 실행 및 Prisma 보안을 관리합니다.
 - **UX & Visualization Group**: "Onyx" 프리미엄 디자인 시스템 및 인텔리전스 매트릭스 시각화를 제공합니다.
+- **Quality & Infrastructure Group**: E2E 테스트, CI/CD, GitHub Actions.
 
 ---
 
 ## ✨ 핵심 글로벌 기능
 - **📊 시계열 손익 엔진**: 시드(Seed) 기반 확장을 통한 60-120개월 투영 고정밀 수학 로직.
 - **📈 NYC 월요일 오전 9시 동기화**: 시뮬레이션 일관성을 위해 매주 월요일 오전 9시(EST/EDT) 실시간 환율 업데이트.
-- **🌍 유니버셜 현지화**: RTL(아랍어), 일본어 및 표준 서구 로케일을 포함한 20개 이상의 권역에 대한 깊은 L10N 지원.
+- **🌍 유니버셜 현지화**: RTL(아랍어), 일본어 및 표준 서구 로케일을 포함한 16개 권역에 대한 깊은 L10N 지원.
 - **↔️ RTL 네이티브 레이아웃**: 중동 시장을 위한 완벽한 우측-좌측 방향성 지원 및 차트 축 자동 반전 로직.
 - **💎 Onyx 2.0 디자인 시스템**: C-레벨 의사 결정을 위해 최적화된 엘리트 글래스모피즘 BI 대시보드.
 - **🌳 가치 동인 트리 (VDT)**: 민감도 분석을 위한 수익 동인의 계층적 분해.
@@ -45,7 +47,7 @@ npm run dev
 ```
 *접속 주소: `http://localhost:9981`*
 
-고급 설정(Docker, Cloudflare 프록시 등)에 대한 자세한 내용은 [**DEPLOYMENT.md**](./src/docs/DEPLOYMENT.md)를 참조하세요.
+고급 설정(Docker, Cloudflare 프록시 등)에 대한 자세한 내용은 [**DEPLOYMENT.md**](./docs/DEPLOYMENT.md)를 참조하세요.
 
 ---
 
@@ -54,13 +56,13 @@ npm run dev
 | 문서 | 목적 |
 |---|---|
 | [**AGENTS.md**](./AGENTS.md) | 협업 프로토콜 및 에이전트 역할 |
-| [**PRD.md**](./src/docs/PRD.md) | 제품 요구사항 및 비전 |
-| [**BIZ_LOGIC.md**](./src/docs/BIZ_LOGIC.md) | 핵심 비즈니스 로직 및 수식 명세 |
-| [**ARCHITECTURE.md**](./src/docs/ARCHITECTURE.md) | 기술 설계 패턴 및 데이터 플로우 |
-| [**DEPLOYMENT.md**](./src/docs/DEPLOYMENT.md) | 운영 배포, 프록시 설정 및 트러블슈팅 |
-| [**ERD.md**](./src/docs/ERD.md) | 데이터베이스 스키마 및 JSON 구조 |
-| [**GLOSSARY.md**](./src/docs/GLOSSARY.md) | 통합 비즈니스 및 기술 용어 사전 |
-| [**HARNESS_PROTOCOL.md**](./src/docs/HARNESS_PROTOCOL.md) | 에이전트 검증을 위한 기계 읽기 가능 명세 |
+| [**PRD.md**](./docs/PRD.md) | 제품 요구사항 및 비전 |
+| [**BIZ_LOGIC.md**](./docs/BIZ_LOGIC.md) | 핵심 비즈니스 로직 및 수식 명세 |
+| [**ARCHITECTURE.md**](./docs/ARCHITECTURE.md) | 기술 설계 패턴 및 데이터 플로우 |
+| [**DEPLOYMENT.md**](./docs/DEPLOYMENT.md) | 운영 배포, 프록시 설정 및 트러블슈팅 |
+| [**ERD.md**](./docs/ERD.md) | 데이터베이스 스키마 및 JSON 구조 |
+| [**GLOSSARY.md**](./docs/GLOSSARY.md) | 통합 비즈니스 및 기술 용어 사전 |
+| [**HARNESS_PROTOCOL.md**](./docs/HARNESS_PROTOCOL.md) | 에이전트 검증을 위한 기계 읽기 가능 명세 |
 
 ---
 

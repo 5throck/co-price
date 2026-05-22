@@ -61,8 +61,8 @@ for script in scripts/*; do
 done
 
 # 4. PRD.md existence check (Core Rule: Math Integrity)
-if [ ! -f "src/docs/PRD.md" ]; then
-  echo "  [!] src/docs/PRD.md not found — required for Math Integrity rule"
+if [ ! -f "docs/PRD.md" ]; then
+  echo "  [!] docs/PRD.md not found — required for Math Integrity rule"
   FAILED=1
 fi
 
