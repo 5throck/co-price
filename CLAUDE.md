@@ -14,10 +14,11 @@ At the start of every Claude Code session, run this checklist:
 
 ```
 0. git config core.hooksPath .githooks   # activate hooks (run once per clone)
-1. Read docs/context.md                  # project knowledge — BIZ_LOGIC, agents, workflow
-2. Read AGENTS.md                        # agent roster
-3. Read memory/MEMORY.md                 # recent changes and session history
-4. Load skills listed in docs/context.md ## Session Start Skills
+1. Read ../CONSTITUTION.md               # workspace design standard
+2. Read docs/context.md                  # project knowledge — BIZ_LOGIC, agents, workflow
+3. Read AGENTS.md                        # agent roster
+4. Read memory/MEMORY.md                 # recent changes and session history (skip if absent)
+5. Load skills listed in docs/context.md ## Session Start Skills
 ```
 
 ---
