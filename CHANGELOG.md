@@ -10,6 +10,7 @@ Versions follow [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Changed
+- Fix CLAUDE.md Session Start: add missing `../CONSTITUTION.md` step, renumber steps 1-5, add "(skip if absent)" to memory step
 - Expand GEMINI.md with full Antigravity 2.0 configuration: tool operational guidance, multi-replace offset safeguard, grep 50-match cap safeguard, Planning Mode artifact specifications, Subagent orchestration with Reactive Wakeup, and harness-verification skill in Context Loading
 
 ### Changed
