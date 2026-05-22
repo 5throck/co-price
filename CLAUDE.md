@@ -1,17 +1,132 @@
-# Claude Operational Guide
+# CLAUDE.md — Pricing-Mgmt-Simulation
 
-This document defines specific execution paths when using Claude Code (`.claude/`) to interact with this repository.
+**Claude Code (CLI & Desktop App)** configuration for the Pricing Management Simulation project.
 
-## 📌 Single Source of Truth
-- **Core Rules & Persona**: Do NOT look for complex agent rules here. All operational rules, technology stack definitions, and multi-agent directives are centralized in `docs/context.md`. YOU MUST read `docs/context.md` upon initialization.
-- **Agent Definitions**: See `AGENTS.md` and the `agents/` folder.
-- **Skills**: Verification and audit procedures are in `skills/`.
+> **Doc intent:** This file is Claude Code-specific behavioral configuration.
+> Shared project context (architecture, tech stack, business logic, coding guidelines) lives in [`docs/context.md`](docs/context.md).
+> Agent roles live in [`agents/*.md`](agents/) and [`AGENTS.md`](AGENTS.md).
 
-## 🛠️ CLI Execution
-- **Dev Server**: `npm run dev`
-- **Testing**: `npm run test` (Vitest test harnesses)
-- **Git Sync**: `node scripts/git-auto-sync.mjs "commit message"`
+---
 
-## ⚠️ Claude Specific Behavior
-- Always map test assertions back to BIZ_LOGIC.md using `[Ref: BIZ_LOGIC.Section_X]`.
-- Respect `.gemini` overrides if operating in a dual-LLM environment.
+## Session Start
+
+At the start of every Claude Code session, run this checklist:
+
+```
+0. git config core.hooksPath .githooks   # activate hooks (run once per clone)
+1. Read docs/context.md                  # project knowledge — BIZ_LOGIC, agents, workflow
+2. Read AGENTS.md                        # agent roster
+3. Read memory/MEMORY.md                 # recent changes and session history
+4. Load skills listed in docs/context.md ## Session Start Skills
+```
+
+---
+
+## CLI vs Desktop App
+
+| Environment | PostToolUse hook fires? | Action if not |
+|-------------|:-----------------------:|---------------|
+| Claude Code CLI | ✅ Automatic | — |
+| Claude Code Desktop App | ❌ Never | Run `bash scripts/audit.sh` manually before committing |
+
+> **Recommended split:**
+> - **CLI** — automated workflows, hook-driven audit, multi-agent orchestration.
+> - **Desktop App** — PR monitoring, visual diff review, parallel sessions.
+
+---
+
+## Claude Code Settings
+
+- `.claude/settings.json` — shared team config (committed to repo)
+- `.claude/settings.local.json` — personal git/gh write permissions (gitignored)
+- `.claude/commands/` — slash commands auto-registered as Skills
+
+---
+
+## Slash Commands
+
+| Command | Purpose |
+|---------|---------|
+| `/changelog "description"` | Add entry to `CHANGELOG.md [Unreleased]` |
+| `/sync "feat: ..."` | Full pipeline — memlog → changelog → audit → commit → PR |
+| `/memlog "summary"` | Append session entry to `memory/YYYY-MM-DD.md` only |
+| `/new-task "task name"` | Create task tracking block in today's memory log |
+
+---
+
+## Hooks
+
+A `PostToolUse` hook fires after every `Write` or `Edit` call and runs `scripts/audit.sh`.
+
+`audit.sh` checks: CHANGELOG.md existence · BIZ_LOGIC.md integrity · absolute path detection · broken markdown links · `.sh`/`.ps1` script pairing.
+
+---
+
+## Git Hooks
+
+Install project hooks once per clone:
+
+```bash
+git config core.hooksPath .githooks
+```
+
+| Hook | Trigger | Action |
+|------|---------|--------|
+| `.githooks/pre-commit` | Every commit | Blocks commit if `CHANGELOG.md` not staged (skips `memory/`-only commits) |
+
+---
+
+## Behavioral Rules
+
+### Response Language
+- All **conversational** replies → **Korean (한국어)** by default.
+- All code, config, commit messages, PR titles, branch names → **English only**.
+
+### Plan Mode
+Enter plan mode (`EnterPlanMode`) when:
+- User requests a new feature or significant refactor
+- The change touches more than 2 files
+- DB schema (Prisma) or core simulation logic changes
+
+### Task Tracking
+- Call `TaskCreate` before starting any multi-step work
+- Set status `in_progress` before beginning each atomic step
+- Set status `completed` immediately after verification
+- Never leave tasks `in_progress` at end of session
+
+### Subagent Pattern
+Each implementation task follows a 3-role review cycle:
+1. **Implementation subagent** executes the task
+2. **Spec-compliance subagent** verifies against `docs/BIZ_LOGIC.md` (`[Ref: BIZ_LOGIC.Section_X]`)
+3. **Code-quality subagent** checks for bugs and style issues
+
+### Math Integrity Rule
+- Always map test assertions back to `BIZ_LOGIC.md` using `[Ref: BIZ_LOGIC.Section_X]`
+- Use `mathjs` for all numeric operations — never native JS arithmetic for financial calculations
+
+---
+
+## Git
+
+Follow conventions in [`docs/context.md`](docs/context.md).
+Always append to AI-generated commit messages:
+
+```
+Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>
+```
+
+---
+
+## CLI Commands
+
+```bash
+npm run dev       # Development server at http://localhost:3000
+npm run test      # Vitest harness (36 tests)
+bash scripts/dev-sync.sh "feat: description"   # Full sync pipeline
+.\scripts\dev-sync.ps1 "feat: description"     # Windows
+bash scripts/audit.sh                          # Documentation audit only
+```
+
+---
+
+*Last Updated: 2026-05-22*

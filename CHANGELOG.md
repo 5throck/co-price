@@ -9,6 +9,18 @@ Versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added (2026-05-23 Project Structure Compliance)
+- `SECURITY.md`: Security vulnerability reporting policy (CONSTITUTION §1 required file)
+- `.github/pull_request_template.md`: Standard PR body template (CONSTITUTION §1 required file)
+- `.env.sample`: Environment variable template (CONSTITUTION §1 required file)
+
+### Changed
+- Add ## Environment Setup, rewrite CLAUDE.md and GEMINI.md, fix Git workflow order in docs/context.md
+
+### Changed
+- Fix AGENTS.md absolute paths and broken agent file links
+- Add standard slash commands (changelog/sync/memlog/new-task), smart pre-commit hook (memory/ exclusion), and Coding Guidelines section to docs/context.md
+
 ### Fixed (2026-05-22 Skill Command Wrappers)
 - `.claude/commands/`: New directory with 10 wrappers registering all project skills for Skill tool invocation
   — `double-entry-reconciliation`, `excel-export`, `financial-statement-prep`, `harness-verification`,
@@ -34,6 +46,7 @@ Versions follow [Semantic Versioning](https://semver.org/).
 - `@locales/*` alias in `tsconfig.json` and moved locales to project root.
 
 ### Changed
+- Fix AGENTS.md absolute paths and broken agent file links
 - `AGENTS.md` ??Slimmed down to a directory map with Harness Engineering Workflow.
 - `CLAUDE.md` / `GEMINI.md` ??Updated to point to `docs/context.md` as Single Source of Truth.
 - `docs/context.md` ??Added Knowledge Distillation rules.
@@ -58,6 +71,7 @@ Versions follow [Semantic Versioning](https://semver.org/).
 - `.claude/settings.local.json` ??git/gh/bash auto-approve permissions
 
 ### Changed
+- Fix AGENTS.md absolute paths and broken agent file links
 - `CLAUDE.md` ??added Git & PR Workflow section (auto PR branch on main commit)
 - `CLAUDE.md` ??language rule updated: `KOREAN (?�국??` ??`Korean`
 

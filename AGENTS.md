@@ -12,31 +12,35 @@ All detailed agent personas, prompt guidelines, and constraints are decentralize
 The AIG consists of 4 main groups. Detailed role instructions are located in the `agents/` folder.
 
 - **Lead & Coordination**
-  - [General Manager / Coordinator](file:///c:/git/Pricing-Mgmt-Simulation/agents/pm.md)
+  - [General Manager / Coordinator](agents/pm.md)
 
 - **Financial Intelligence Group**
-  - [Finance Strategy & Channel Lead](file:///c:/git/Pricing-Mgmt-Simulation/agents/finance-strategy.md)
-  - [P&L Engine Auditor (CPA)](file:///c:/git/Pricing-Mgmt-Simulation/agents/cpa-auditor.md)
-  - [Cost & Asset Management](file:///c:/git/Pricing-Mgmt-Simulation/agents/cost-asset.md)
+  - [Finance Strategy & Channel Lead](agents/finance-strategy-lead.md)
+  - [P&L Engine Auditor (CPA)](agents/cpa-auditor.md)
+  - [Cost & Asset Management](agents/cost-asset-mgmt.md)
 
 - **Technical Architecture & Dev Group (TADG)**
-  - [Lead Architect & Data Guard](file:///c:/git/Pricing-Mgmt-Simulation/agents/lead-architect.md)
-  - [Core Engine Developer](file:///c:/git/Pricing-Mgmt-Simulation/agents/core-engine-dev.md)
-  - [Security Auditor](file:///c:/git/Pricing-Mgmt-Simulation/agents/security-auditor.md)
+  - [Lead Architect & Data Guard](agents/lead-architect.md)
+  - [Core Engine Developer](agents/core-engine-dev.md)
+  - [Security Auditor](agents/security-auditor.md)
 
 - **UX & Visualization Group (UXVG)**
-  - [Dashboard & Visual Specialist](file:///c:/git/Pricing-Mgmt-Simulation/agents/ux-specialist.md)
-  - [Global Strategy & L10N Auditor](file:///c:/git/Pricing-Mgmt-Simulation/agents/l10n-auditor.md)
+  - [Dashboard & Visual Specialist](agents/ux-specialist.md)
+  - [Global Strategy & L10N Auditor](agents/l10n-auditor.md)
+
+- **Quality & Infrastructure Group (QIG)**
+  - [End-to-End QA Engineer](agents/qa-tester.md)
+  - [DevOps & CI/CD Admin](agents/devops-admin.md)
 
 ## 3. Harness Engineering Workflow
 
 To guarantee mathematical precision and translation integrity, the AIG strictly adheres to the Harness Engineering workflow:
 
-1. **Specs to LaTeX (`BIZ_LOGIC.md`)**: All business rules and calculations are finalized as mathematical formulas in `src/docs/BIZ_LOGIC.md`.
+1. **Specs to LaTeX (`BIZ_LOGIC.md`)**: All business rules and calculations are finalized as mathematical formulas in `docs/BIZ_LOGIC.md`.
 2. **Code Implementation (`src/lib/*`)**: The Core Engine Developer implements the formulas using precision libraries (`mathjs`).
-3. **Verification Skill Execution (`skills/harness-verification.md`)**: The CPA Auditor executes the predefined skill to verify that the TypeScript logic exactly matches the LaTeX formulas.
+3. **Verification Skill Execution (`skills/harness-verification/SKILL.md`)**: The CPA Auditor executes the predefined skill to verify that the TypeScript logic exactly matches the LaTeX formulas.
 4. **Test Traceability (`[Ref: BIZ_LOGIC.Section_X]`)**: Vitest test descriptions MUST include a tag tracking back to the BIZ_LOGIC section they verify (e.g., `describe('[Ref: BIZ_LOGIC.Section_4.2] ...')`).
-5. **Localization Skill Execution (`skills/i18n-audit.md`)**: The L10N Auditor runs the Vitest I18N harness to ensure `locales/` keys align structurally and linguistically.
+5. **Localization Skill Execution (`skills/i18n-audit/SKILL.md`)**: The L10N Auditor runs the Vitest I18N harness to ensure `locales/` keys align structurally and linguistically.
 
 *All structural changes must pass the `npm run test` harness suite before Git synchronization.*
 
@@ -79,6 +83,8 @@ The PM must adhere to the following parallelization and write-access rules when 
 | `cpa-auditor` | `agents/cpa-auditor.md` | ❌ After write | ✅ Yes (Tests) |
 | `security-auditor` | `agents/security-auditor.md` | ❌ After write | ✅ Yes (Tests) |
 | `l10n-auditor` | `agents/l10n-auditor.md` | ❌ After write | ✅ Yes (Tests) |
+| `qa-tester` | `agents/qa-tester.md` | ❌ After UI write | ✅ Yes (Tests) |
+| `devops-admin` | `agents/devops-admin.md` | ❌ Infrastructure | ✅ Yes (CI/CD) |
 
 ## 6. Agent Role Boundary Matrix
 
@@ -93,3 +99,5 @@ Use this matrix to resolve ambiguity when dispatching agents:
 | Define P&L strategy, channel logic, or pricing business rules | `finance-strategy-lead` | `lead-architect` |
 | Audit Zod runtime guardrails or API boundary safety | `security-auditor` | `cpa-auditor` |
 | Verify translation keys (`en.json`, `ko.json`) and formatting | `l10n-auditor` | `ux-specialist` |
+| Execute E2E UI tests, React component mounting checks | `qa-tester` | `cpa-auditor` |
+| Configure Vercel, Docker, GitHub Actions, or Git Hooks | `devops-admin` | `lead-architect` |

@@ -1,18 +1,104 @@
-# Gemini AI Context
+# GEMINI.md — Pricing-Mgmt-Simulation (Gemini CLI)
 
-This document defines specific execution paths when using Gemini Agent (`.gemini/`) to interact with this repository.
+> **Doc intent:** This file contains Gemini CLI-specific overrides only.
+> Shared project context (architecture, business logic, coding guidelines) lives in [`docs/context.md`](docs/context.md).
+> Agent roles live in [`agents/*.md`](agents/) and [`AGENTS.md`](AGENTS.md).
 
-## 📌 Single Source of Truth
-- **Core Rules & Persona**: Do NOT look for complex agent rules here. All operational rules, technology stack definitions, and multi-agent directives are centralized in `docs/context.md`. YOU MUST read `docs/context.md` upon initialization.
-- **Agent Definitions**: See `AGENTS.md` and the `agents/` folder.
-- **Skills**: Verification and audit procedures are in `skills/`.
+---
 
-## 🤖 Gemini Specific Workflow
-- **Planning Mode**: Use the `implementation_plan.md` artifact to present major changes before proceeding.
-- **Subagent Instantiation**: Use `define_subagent` and `invoke_subagent` tools to dynamically spawn the personas listed in `agents/` for concurrent background processing.
-- **Artifacts**: Leverage `task.md` for check-lists and `walkthrough.md` for final summaries.
+## Context Loading
 
-## 🛠️ CLI Execution
-- **Dev Server**: `npm run dev`
-- **Testing**: `npm run test` (Vitest test harnesses)
-- **Git Sync**: `node scripts/git-auto-sync.mjs "commit message"`
+Load project files at session start using the `@` syntax:
+
+```
+@../CONSTITUTION.md      # workspace design standard
+@docs/context.md         # project knowledge (BIZ_LOGIC, agents, workflow)
+@AGENTS.md               # canonical agent roster
+@memory/MEMORY.md        # recent changes (skip if file does not exist)
+```
+
+For financial logic work, also load:
+```
+@docs/BIZ_LOGIC.md       # LaTeX formulas and business rules (source of truth)
+```
+
+---
+
+## Tool Name Mapping
+
+Gemini CLI uses different tool names from Claude Code:
+
+| Claude Code | Gemini CLI | Notes |
+|-------------|-----------|-------|
+| `Read` | `read_file` | |
+| `Edit` | `edit` | Always `read_file` before editing |
+| `Write` | `write_file` | For new files only |
+| `Bash` | `shell` | |
+| `Grep` | `grep` | |
+| `Glob` | `find_files` | |
+| `Agent` | `invoke_subagent` | Pass agent role from `agents/<name>.md` |
+
+---
+
+## Response Language
+- All **conversational** replies → **Korean (한국어)** by default.
+- All code, config, commit messages → **English only**.
+
+---
+
+## Git Commit Policy
+
+**Auto-commits and PostToolUse hooks are disabled in Gemini CLI.**
+
+After completing a task, manually run the sync pipeline:
+
+```bash
+bash scripts/dev-sync.sh "feat: description"    # macOS/Linux
+.\scripts\dev-sync.ps1 "feat: description"      # Windows
+```
+
+Always append to AI-generated commit messages:
+```
+Co-Authored-By: Gemini <noreply@google.com>
+```
+
+---
+
+## Math Integrity Rule
+
+Always map test assertions back to `BIZ_LOGIC.md` using `[Ref: BIZ_LOGIC.Section_X]`.
+Use `mathjs` for all numeric operations — never native JS arithmetic for financial calculations.
+
+---
+
+## Executing Project Commands
+
+| Equivalent to | Run instead |
+|---------------|------------|
+| `/sync "feat: ..."` | `bash scripts/dev-sync.sh "feat: ..."` |
+| `/memlog "summary"` | Manually append `## Session — summary` to `memory/YYYY-MM-DD.md` |
+| `/changelog "..."` | Manually add entry to `CHANGELOG.md [Unreleased]` |
+
+---
+
+## Coexistence with `.claude/`
+
+- **Absolute Precedence**: `.gemini/` always takes precedence over `.claude/` if both exist.
+- **Fallback**: If no `.gemini/` directory exists, Gemini may read `.claude/settings.json` and `.claude/commands/` as a fallback.
+- **Command Emulation**: Slash commands in `.claude/commands/*.md` can be emulated — read the file and execute the described script via `shell`.
+
+---
+
+## Gemini-Specific Workflows
+
+### Planning Mode
+For complex tasks or architectural modifications:
+1. Create a detailed technical design and obtain explicit user approval before modifying code.
+2. Document changes in `memory/YYYY-MM-DD.md` and update `CHANGELOG.md`.
+
+### Subagent Instantiation
+Gemini can instantiate roles defined in `agents/*.md` using `define_subagent` and `invoke_subagent`.
+
+---
+
+*Last Updated: 2026-05-22*
