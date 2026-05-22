@@ -49,7 +49,7 @@ fi
 
 # 4. Commit message
 if [ -z "$MESSAGE" ]; then
-  echo -n "Enter commit message (e.g., feat: add pricing formula): "
+  echo -n "Enter commit message (e.g., feat: add new feature): "
   read -r MESSAGE
 fi
 if [ -z "$MESSAGE" ]; then

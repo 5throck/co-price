@@ -47,7 +47,7 @@ if ((Test-Path $indexFile) -and -not (Select-String -Path $indexFile -Pattern "\
 
 # 4. Commit message
 if ([string]::IsNullOrWhiteSpace($Message)) {
-  $Message = Read-Host "Enter commit message (e.g., feat: add pricing formula)"
+  $Message = Read-Host "Enter commit message (e.g., feat: add new feature)"
 }
 if ([string]::IsNullOrWhiteSpace($Message)) {
   Write-Host "Error: Commit message is required." -ForegroundColor Red
