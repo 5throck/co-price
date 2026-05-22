@@ -10,6 +10,8 @@ Versions follow [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Changed
+- Update `GEMINI.md` with Antigravity 2.0 native tool mappings and slash command / artifact features.
+### Changed
 - Consolidate documentation into `docs/` (removed duplicated `src/docs/`) and resolve path links. Update metrics (16 locales, 5 AIG groups). Fix legacy git sync script paths.
 ### Fixed (2026-05-23 Audit Script — Relative Link Filter)
 - `scripts/audit.sh` / `audit.ps1`: Add `../../` relative-path exclusion to markdown link checker — GitHub Security Advisory links (`../../security/advisories/new`) are cross-repo relative URLs, not local file paths, and must be excluded from broken-link validation
