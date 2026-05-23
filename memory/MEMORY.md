@@ -30,3 +30,4 @@ Required fields per entry:
 | Date | Summary |
 |------|---------|
 | [2026-05-23](2026-05-23.md) | consolidate documentation into docs folder and fix structural path references |
+| [2026-05-23](2026-05-23.md) | feat: backport security governance and auto-dating hooks |
