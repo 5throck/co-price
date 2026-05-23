@@ -1,4 +1,4 @@
-# Changelog
+﻿# Changelog
 
 All notable changes to **Pricing-Mgmt-Simulation** are documented here.
 
@@ -19,21 +19,21 @@ Versions follow [Semantic Versioning](https://semver.org/).
 
 
 ### Changed
-- **[2026-05-23]**: Fix CLAUDE.md Session Start: add missing `../CONSTITUTION.md` step, renumber steps 1-5, add "(skip if absent)" to memory step
+- **[2026-05-23]**: Fix CLAUDE.md Session Start: add missing `https://raw.githubusercontent.com/5throck/ai-workspace-standards/main/CONSTITUTION.md` step, renumber steps 1-5, add "(skip if absent)" to memory step
 - **[2026-05-23]**: Expand GEMINI.md with full Antigravity 2.0 configuration: tool operational guidance, multi-replace offset safeguard, grep 50-match cap safeguard, Planning Mode artifact specifications, Subagent orchestration with Reactive Wakeup, and harness-verification skill in Context Loading
 
 ### Changed
 - **[2026-05-23]**: Update `GEMINI.md` with Antigravity 2.0 native tool mappings and slash command / artifact features.
 ### Changed
 - **[2026-05-23]**: Consolidate documentation into `docs/` (removed duplicated `src/docs/`) and resolve path links. Update metrics (16 locales, 5 AIG groups). Fix legacy git sync script paths.
-### Fixed (2026-05-23 Audit Script — Relative Link Filter)
-- **[2026-05-23]**: `scripts/audit.sh` / `audit.ps1`: Add `../../` relative-path exclusion to markdown link checker — GitHub Security Advisory links (`../../security/advisories/new`) are cross-repo relative URLs, not local file paths, and must be excluded from broken-link validation
+### Fixed (2026-05-23 Audit Script ??Relative Link Filter)
+- **[2026-05-23]**: `scripts/audit.sh` / `audit.ps1`: Add `../../` relative-path exclusion to markdown link checker ??GitHub Security Advisory links (`../../security/advisories/new`) are cross-repo relative URLs, not local file paths, and must be excluded from broken-link validation
 
 
 ### Added (2026-05-23 Project Structure Compliance)
-- **[2026-05-23]**: `SECURITY.md`: Security vulnerability reporting policy (CONSTITUTION §1 required file)
-- **[2026-05-23]**: `.github/pull_request_template.md`: Standard PR body template (CONSTITUTION §1 required file)
-- **[2026-05-23]**: `.env.sample`: Environment variable template (CONSTITUTION §1 required file)
+- **[2026-05-23]**: `SECURITY.md`: Security vulnerability reporting policy (CONSTITUTION 짠1 required file)
+- **[2026-05-23]**: `.github/pull_request_template.md`: Standard PR body template (CONSTITUTION 짠1 required file)
+- **[2026-05-23]**: `.env.sample`: Environment variable template (CONSTITUTION 짠1 required file)
 
 ### Changed
 - **[2026-05-23]**: Add ## Environment Setup, rewrite CLAUDE.md and GEMINI.md, fix Git workflow order in docs/context.md
@@ -44,11 +44,11 @@ Versions follow [Semantic Versioning](https://semver.org/).
 
 ### Fixed (2026-05-22 Skill Command Wrappers)
 - **[2026-05-23]**: `.claude/commands/`: New directory with 10 wrappers registering all project skills for Skill tool invocation
-  — `double-entry-reconciliation`, `excel-export`, `financial-statement-prep`, `harness-verification`,
+  ??`double-entry-reconciliation`, `excel-export`, `financial-statement-prep`, `harness-verification`,
   `i18n-audit`, `math-function-plotter`, `pdf-export`, `prisma-7`, `sheet-model`, `ui-component-design`
 
 ### Added (2026-05-22)
-- **[2026-05-23]**: `.claude/settings.json`: PostToolUse hook (Write|Edit → sync-md) for automated audit on file writes
+- **[2026-05-23]**: `.claude/settings.json`: PostToolUse hook (Write|Edit ??sync-md) for automated audit on file writes
 
 ### Fixed (2026-05-22)
 - **[2026-05-23]**: `scripts/sync-md.sh` / `sync-md.ps1`: Skip audit hook for temporary/generated MD files (`scratch/`, `memory/`, `docs/superpowers/`) via `CLAUDE_FILE_PATHS` env var check
@@ -112,3 +112,4 @@ Versions follow [Semantic Versioning](https://semver.org/).
 - `CLAUDE.md` ??initial Claude Code operational guide
 - `docs/` ??documentation directory
 - `scripts/git-auto-sync.mjs` ??legacy git sync script
+

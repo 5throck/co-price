@@ -1,4 +1,4 @@
-# CLAUDE.md — Pricing-Mgmt-Simulation
+﻿# CLAUDE.md ??Pricing-Mgmt-Simulation
 
 **Claude Code (CLI & Desktop App)** configuration for the Pricing Management Simulation project.
 
@@ -14,8 +14,8 @@ At the start of every Claude Code session, run this checklist:
 
 ```
 0. git config core.hooksPath .githooks   # activate hooks (run once per clone)
-1. Read ../CONSTITUTION.md               # workspace design standard
-2. Read docs/context.md                  # project knowledge — BIZ_LOGIC, agents, workflow
+1. Read https://raw.githubusercontent.com/5throck/ai-workspace-standards/main/CONSTITUTION.md               # workspace design standard
+2. Read docs/context.md                  # project knowledge ??BIZ_LOGIC, agents, workflow
 3. Read AGENTS.md                        # agent roster
 4. Read memory/MEMORY.md                 # recent changes and session history (skip if absent)
 5. Load skills listed in docs/context.md ## Session Start Skills
@@ -27,20 +27,20 @@ At the start of every Claude Code session, run this checklist:
 
 | Environment | PostToolUse hook fires? | Action if not |
 |-------------|:-----------------------:|---------------|
-| Claude Code CLI | ✅ Automatic | — |
-| Claude Code Desktop App | ❌ Never | Run `bash scripts/audit.sh` manually before committing |
+| Claude Code CLI | ??Automatic | ??|
+| Claude Code Desktop App | ??Never | Run `bash scripts/audit.sh` manually before committing |
 
 > **Recommended split:**
-> - **CLI** — automated workflows, hook-driven audit, multi-agent orchestration.
-> - **Desktop App** — PR monitoring, visual diff review, parallel sessions.
+> - **CLI** ??automated workflows, hook-driven audit, multi-agent orchestration.
+> - **Desktop App** ??PR monitoring, visual diff review, parallel sessions.
 
 ---
 
 ## Claude Code Settings
 
-- `.claude/settings.json` — shared team config (committed to repo)
-- `.claude/settings.local.json` — personal git/gh write permissions (gitignored)
-- `.claude/commands/` — slash commands auto-registered as Skills
+- `.claude/settings.json` ??shared team config (committed to repo)
+- `.claude/settings.local.json` ??personal git/gh write permissions (gitignored)
+- `.claude/commands/` ??slash commands auto-registered as Skills
 
 ---
 
@@ -49,7 +49,7 @@ At the start of every Claude Code session, run this checklist:
 | Command | Purpose |
 |---------|---------|
 | `/changelog "description"` | Add entry to `CHANGELOG.md [Unreleased]` |
-| `/sync "feat: ..."` | Full pipeline — memlog → changelog → audit → commit → PR |
+| `/sync "feat: ..."` | Full pipeline ??memlog ??changelog ??audit ??commit ??PR |
 | `/memlog "summary"` | Append session entry to `memory/YYYY-MM-DD.md` only |
 | `/new-task "task name"` | Create task tracking block in today's memory log |
 
@@ -59,7 +59,7 @@ At the start of every Claude Code session, run this checklist:
 
 A `PostToolUse` hook fires after every `Write` or `Edit` call and runs `scripts/audit.sh`.
 
-`audit.sh` checks: CHANGELOG.md existence · BIZ_LOGIC.md integrity · absolute path detection · broken markdown links · `.sh`/`.ps1` script pairing.
+`audit.sh` checks: CHANGELOG.md existence 쨌 BIZ_LOGIC.md integrity 쨌 absolute path detection 쨌 broken markdown links 쨌 `.sh`/`.ps1` script pairing.
 
 ---
 
@@ -80,8 +80,8 @@ git config core.hooksPath .githooks
 ## Behavioral Rules
 
 ### Response Language
-- All **conversational** replies → **Korean (한국어)** by default.
-- All code, config, commit messages, PR titles, branch names → **English only**.
+- All **conversational** replies ??**Korean (?쒓뎅??** by default.
+- All code, config, commit messages, PR titles, branch names ??**English only**.
 
 ### Plan Mode
 Enter plan mode (`EnterPlanMode`) when:
@@ -103,7 +103,7 @@ Each implementation task follows a 3-role review cycle:
 
 ### Math Integrity Rule
 - Always map test assertions back to `BIZ_LOGIC.md` using `[Ref: BIZ_LOGIC.Section_X]`
-- Use `mathjs` for all numeric operations — never native JS arithmetic for financial calculations
+- Use `mathjs` for all numeric operations ??never native JS arithmetic for financial calculations
 
 ---
 
@@ -130,9 +130,10 @@ bash scripts/audit.sh                          # Documentation audit only
 
 ---
 
-*Last Updated: 2026-05-22*
+*Last Updated: 2026-05-23*
 
 
 ### Optimal Interaction Guidelines
 - **XML Tagging**: Utilize XML tags like `<thought>`, `<plan>`, and `<execution>` to structure complex reasoning and plans before generating final responses.
 - **Tone**: Maintain an objective, highly analytical tone. Focus on systematic execution.
+

@@ -1,4 +1,4 @@
-# Project-Wide Rules & Context
+﻿# Project-Wide Rules & Context
 
 This file serves as the centralized rulebook and **Single Source of Truth** for all AIG Agents working on the `Pricing-Mgmt-Simulation` project. All AI tools (Gemini, Claude, Codex) must read this file upon initialization.
 
@@ -43,8 +43,8 @@ npm run test      # Vitest harness (36 tests)
 ```
 
 Required env keys (see `.env.sample`):
-- N/A — no external API keys required for local development
-- `DATABASE_URL` — SQLite path (default: `file:./prisma/dev.db`)
+- N/A ??no external API keys required for local development
+- `DATABASE_URL` ??SQLite path (default: `file:./prisma/dev.db`)
 
 ---
 
@@ -52,30 +52,30 @@ Required env keys (see `.env.sample`):
 
 ```
 pricing-mgmt-simulation/
-├── src/
-│   ├── app/               # Next.js App Router pages & API routes
-│   ├── components/        # React UI components (dashboard, charts)
-│   ├── lib/
-│   │   ├── engine/        # Math primitives (formulas.ts, labor.ts, tax.ts)
-│   │   ├── simulation.ts  # Main orchestrator — simulate() entry point
-│   │   ├── schemas.ts     # Zod runtime validators
-│   │   ├── types.ts       # TypeScript type definitions
-│   │   └── sampleData.ts  # ACME Baseline Seed (Harness reference)
-│   └── __tests__/         # Vitest harness test suite
-├── docs/
-│   ├── context.md         # ← This file (SSOT)
-│   ├── BIZ_LOGIC.md       # LaTeX formula spec (immutable reference)
-│   ├── ARCHITECTURE.md    # System design (Section 1-3 only)
-│   ├── ERD.md             # DB schema & JSON structure
-│   ├── PRD.md             # Product vision & roadmap
-│   ├── DESIGN.md          # Onyx 2.0 design tokens
-│   └── GLOSSARY.md        # Business terminology
-├── agents/                # Role-based agent definitions (AIG)
-├── skills/                # Reusable workflow skill definitions
-├── scripts/               # dev-sync.ps1/.sh, audit.ps1/.sh
-├── memory/                # Session development logs
-├── locales/               # i18n translation files
-└── prisma/schema.prisma   # Database schema
+?쒋?? src/
+??  ?쒋?? app/               # Next.js App Router pages & API routes
+??  ?쒋?? components/        # React UI components (dashboard, charts)
+??  ?쒋?? lib/
+??  ??  ?쒋?? engine/        # Math primitives (formulas.ts, labor.ts, tax.ts)
+??  ??  ?쒋?? simulation.ts  # Main orchestrator ??simulate() entry point
+??  ??  ?쒋?? schemas.ts     # Zod runtime validators
+??  ??  ?쒋?? types.ts       # TypeScript type definitions
+??  ??  ?붴?? sampleData.ts  # ACME Baseline Seed (Harness reference)
+??  ?붴?? __tests__/         # Vitest harness test suite
+?쒋?? docs/
+??  ?쒋?? context.md         # ??This file (SSOT)
+??  ?쒋?? BIZ_LOGIC.md       # LaTeX formula spec (immutable reference)
+??  ?쒋?? ARCHITECTURE.md    # System design (Section 1-3 only)
+??  ?쒋?? ERD.md             # DB schema & JSON structure
+??  ?쒋?? PRD.md             # Product vision & roadmap
+??  ?쒋?? DESIGN.md          # Onyx 2.0 design tokens
+??  ?붴?? GLOSSARY.md        # Business terminology
+?쒋?? agents/                # Role-based agent definitions (AIG)
+?쒋?? skills/                # Reusable workflow skill definitions
+?쒋?? scripts/               # dev-sync.ps1/.sh, audit.ps1/.sh
+?쒋?? memory/                # Session development logs
+?쒋?? locales/               # i18n translation files
+?붴?? prisma/schema.prisma   # Database schema
 ```
 
 ---
@@ -84,7 +84,7 @@ pricing-mgmt-simulation/
 
 | Agent | Color | Role |
 |---|---|---|
-| `pm` | magenta | Global orchestrator — triage, dispatch, quality gates, finalization |
+| `pm` | magenta | Global orchestrator ??triage, dispatch, quality gates, finalization |
 | `lead-architect` | cyan | DB schema (Prisma), API design, system architecture |
 | `core-engine-dev` | blue | Math engine implementation (simulation.ts, engine/) |
 | `cpa-auditor` | green | Double-entry audit, Vitest harness, A=L+E verification |
@@ -102,9 +102,9 @@ pricing-mgmt-simulation/
 
 | Skill | Trigger Condition |
 |---|---|
-| `harness-verification` | After any write to `simulation.ts` or `engine/*` — runs 5-gate PASS/FAIL |
-| `double-entry-reconciliation` | After BS/IS/CF changes — verifies A=L+E per month |
-| `i18n-audit` | After locale key changes — verifies 16-language parity |
+| `harness-verification` | After any write to `simulation.ts` or `engine/*` ??runs 5-gate PASS/FAIL |
+| `double-entry-reconciliation` | After BS/IS/CF changes ??verifies A=L+E per month |
+| `i18n-audit` | After locale key changes ??verifies 16-language parity |
 | `excel-export` | When user requests `.xlsx` financial export |
 | `pdf-export` | When user requests PDF report or investor document |
 | `financial-statement-prep` | When preparing IS, BS, or CF statements |
@@ -121,7 +121,7 @@ pricing-mgmt-simulation/
 1. **Strategic Council:** Upon receiving a user request, the Lead Agent MUST convene relevant business and technical agents.
 2. **Document First:** Creates or updates `implementation_plan.md` based on consultations.
 3. **Schema & Guidelines:** For DB changes, Prisma models are finalized first.
-4. **Harness Engineering Workflow:** Enforce the strict sequence: **Spec (`BIZ_LOGIC.md`) ➡️ Test (Harness) ➡️ Engine Implementation**.
+4. **Harness Engineering Workflow:** Enforce the strict sequence: **Spec (`BIZ_LOGIC.md`) ?∽툘 Test (Harness) ?∽툘 Engine Implementation**.
 5. **Integrity Audit & Harness Verification:** Implementations must provide a "Harness Pass Certificate".
 6. **Deployment & Proxy Standard**: Enforce Cloudflare Tunnel rules and Standalone Next.js builds as global contexts. All proxies require `trustHost: true` and `NEXTAUTH_URL` validation.
 7. **Git Auto-Sync (MANDATORY):** Upon successful Security Audit Pass, all changes MUST be synced via `scripts/dev-sync.ps1` (or `.sh`).
@@ -131,18 +131,18 @@ pricing-mgmt-simulation/
 
 ```
 /sync "feat: description"
-  ↓
+  ??
   1. memory/YYYY-MM-DD.md append (memlog)
   2. memory/MEMORY.md index update (sync-md)
   3. CHANGELOG.md [Unreleased] auto-add
-  4. audit.sh                    ← must exit 0
+  4. audit.sh                    ??must exit 0
   5. git checkout -b pr/<date>-<slug>
   6. git commit + push
-  7. gh pr create → GitHub PR
+  7. gh pr create ??GitHub PR
 ```
 
 > Run `/changelog "description"` before `/sync` to pre-populate the changelog entry.
-> **Rule: All changes reach `main` via PR only — never direct push.**
+> **Rule: All changes reach `main` via PR only ??never direct push.**
 
 ---
 
@@ -158,7 +158,7 @@ pricing-mgmt-simulation/
 
 ## Language Policy
 
-- **User Interaction**: Korean (한국어)
+- **User Interaction**: Korean (?쒓뎅??
 - **Code/Docs**: English (Master)
 - **README Sync**: Whenever `README.md` is modified, `README.ko.md` MUST be updated simultaneously.
 
@@ -168,12 +168,12 @@ pricing-mgmt-simulation/
 
 | File | Purpose |
 |---|---|
-| `docs/BIZ_LOGIC.md` | **Constitution** — LaTeX formulas, GUA guards, Baseline Seed P&L |
+| `docs/BIZ_LOGIC.md` | **Constitution** ??LaTeX formulas, GUA guards, Baseline Seed P&L |
 | `docs/ERD.md` | DB schema (Prisma) + SimulationState JSON structure |
 | `docs/DESIGN.md` | Onyx 2.0 color tokens, typography, component specs |
 | `src/lib/simulation.ts` | Main simulation orchestrator (`simulate()` function) |
 | `src/lib/schemas.ts` | Zod runtime validators for all inputs |
-| `src/lib/sampleData.ts` | ACME Baseline Seed — Harness reference state |
+| `src/lib/sampleData.ts` | ACME Baseline Seed ??Harness reference state |
 | `src/__tests__/` | Vitest harness suite (36 tests) |
 | `skills/harness-verification/SKILL.md` | 5-gate validation protocol |
 | `scripts/dev-sync.ps1` | Full git sync pipeline (Windows) |
@@ -186,18 +186,18 @@ pricing-mgmt-simulation/
 ## Session Start Skills
 <!-- Skills listed here are loaded at the start of EVERY session by ALL AI tools. -->
 <!-- NOTE: This list may be dynamically expanded by the PM during the Kickoff Phase.-->
-<!-- Format: `skills/<name>/SKILL.md` — reason / trigger                          -->
-- `skills/harness-verification/SKILL.md` — always load for simulation integrity tasks
+<!-- Format: `skills/<name>/SKILL.md` ??reason / trigger                          -->
+- `skills/harness-verification/SKILL.md` ??always load for simulation integrity tasks
 
 ---
 
 ## Coding Guidelines
 
 > These rules apply to every AI tool working in this project.
-> Full rationale: [CONSTITUTION.md §8](../../CONSTITUTION.md#8-coding-behavior-guidelines)
+> Full rationale: [CONSTITUTION.md 짠8](../https://raw.githubusercontent.com/5throck/ai-workspace-standards/main/CONSTITUTION.md#8-coding-behavior-guidelines)
 
 ### 1. Think Before Coding
-- State assumptions explicitly before implementing. If uncertain, ask — don't guess silently.
+- State assumptions explicitly before implementing. If uncertain, ask ??don't guess silently.
 - **Secrets**: Never hardcode passwords, API tokens, or keys. Always use env vars / `.env.sample`.
 
 ### 2. Simplicity First
@@ -210,8 +210,8 @@ pricing-mgmt-simulation/
 - Convert every task into a verifiable goal before starting.
 
 ### 5. Response Language
-- All **conversational** replies → **Korean (한국어)** by default.
-- All code, config, commit messages, PR titles, branch names, **CHANGELOG.md**, and **memory/ logs** → **English only**.
+- All **conversational** replies ??**Korean (?쒓뎅??** by default.
+- All code, config, commit messages, PR titles, branch names, **CHANGELOG.md**, and **memory/ logs** ??**English only**.
 
 
 ### Tracking Management: CHANGELOG vs. Memory
@@ -225,3 +225,4 @@ pricing-mgmt-simulation/
 
 ## Dynamic Roster & Skills Note
 **Note:** The agent and skills lists in this project may be dynamically expanded by the PM orchestrator during the Kickoff Phase based on emerging requirements.
+

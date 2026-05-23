@@ -1,4 +1,4 @@
-# GEMINI.md — Pricing-Mgmt-Simulation (Gemini CLI)
+﻿# GEMINI.md ??Pricing-Mgmt-Simulation (Gemini CLI)
 
 > **Doc intent:** This file contains Gemini CLI-specific overrides only.
 > Shared project context (architecture, business logic, coding guidelines) lives in [`docs/context.md`](docs/context.md).
@@ -11,7 +11,7 @@
 Load project files at session start using the `@` syntax:
 
 ```
-@../CONSTITUTION.md                          # workspace design standard
+@https://raw.githubusercontent.com/5throck/ai-workspace-standards/main/CONSTITUTION.md                          # workspace design standard
 @docs/context.md                             # project knowledge (BIZ_LOGIC, agents, workflow)
 @AGENTS.md                                   # canonical agent roster
 @memory/MEMORY.md                            # recent changes (skip if file does not exist)
@@ -39,11 +39,11 @@ Gemini CLI uses different tool names from Claude Code:
 | **Command Execution** | `run_command` | Execute PowerShell/Bash shell commands. Returns task process IDs. NEVER use `cd` commands. |
 | **Agent** | `invoke_subagent` | Pass agent role from `agents/<name>.md` |
 
-#### ⚠️ Surgical Multi-Replace Offset Safeguard
+#### ?좑툘 Surgical Multi-Replace Offset Safeguard
 When calling `multi_replace_file_content` with multiple `ReplacementChunks`, the line numbers of subsequent target blocks will shift if previous edits change the line count.
 - **Rule**: Sort and process `ReplacementChunks` from the **bottom of the file to the top** (descending order of line numbers: largest `StartLine` first).
 
-#### ⚠️ Grep Search 50-Match Cap Safeguard
+#### ?좑툘 Grep Search 50-Match Cap Safeguard
 The `grep_search` tool silently truncates results at exactly **50 matches**.
 - **Rule**: If a search yields 50 results, do **NOT** assume you have all occurrences.
 - **Remediation**: Partition the search by targeting specific subdirectories or applying restrictive file glob filters via the `Includes` parameter (e.g., `["*.ts"]`).
@@ -60,8 +60,8 @@ Antigravity 2.0 introduces new native features that should be leveraged:
 ---
 
 ## Response Language
-- All **conversational** replies → **Korean (한국어)** by default.
-- All code, config, commit messages → **English only**.
+- All **conversational** replies ??**Korean (?쒓뎅??** by default.
+- All code, config, commit messages ??**English only**.
 
 ---
 
@@ -88,7 +88,7 @@ Co-Authored-By: Gemini <noreply@google.com>
 ## Math Integrity Rule
 
 Always map test assertions back to `BIZ_LOGIC.md` using `[Ref: BIZ_LOGIC.Section_X]`.
-Use `mathjs` for all numeric operations — never native JS arithmetic for financial calculations.
+Use `mathjs` for all numeric operations ??never native JS arithmetic for financial calculations.
 
 ---
 
@@ -97,7 +97,7 @@ Use `mathjs` for all numeric operations — never native JS arithmetic for finan
 | Equivalent to | Run instead |
 |---------------|------------|
 | `/sync "feat: ..."` | `bash scripts/dev-sync.sh "feat: ..."` |
-| `/memlog "summary"` | Manually append `## Session — summary` to `memory/YYYY-MM-DD.md` |
+| `/memlog "summary"` | Manually append `## Session ??summary` to `memory/YYYY-MM-DD.md` |
 | `/changelog "..."` | Manually add entry to `CHANGELOG.md [Unreleased]` |
 
 ---
@@ -106,7 +106,7 @@ Use `mathjs` for all numeric operations — never native JS arithmetic for finan
 
 - **Absolute Precedence**: `.gemini/` always takes precedence over `.claude/` if both exist.
 - **Fallback**: If no `.gemini/` directory exists, Gemini may read `.claude/settings.json` and `.claude/commands/` as a fallback.
-- **Command Emulation**: Slash commands in `.claude/commands/*.md` can be emulated — read the file and execute the described script via `shell`.
+- **Command Emulation**: Slash commands in `.claude/commands/*.md` can be emulated ??read the file and execute the described script via `shell`.
 
 ---
 
@@ -126,7 +126,7 @@ Enter Planning Mode for complex tasks or architectural modifications. Leverage t
 *Path: `<appDataDir>\brain\<session-id>\task.md`*
 - **Purpose**: Running TODO list to track development progress dynamically.
 - **Metadata**: `ArtifactType: "task"`.
-- **Syntax**: `- [ ]` uncompleted · `- [/]` in progress · `- [x]` completed.
+- **Syntax**: `- [ ]` uncompleted 쨌 `- [/]` in progress 쨌 `- [x]` completed.
 
 #### 3. `walkthrough.md`
 *Path: `<appDataDir>\brain\<session-id>\walkthrough.md`*
@@ -163,7 +163,7 @@ After changes are verified, summarize outcomes in `memory/YYYY-MM-DD.md` and upd
 
 #### Communication (`send_message`)
 Interact with spawned agents via their unique `conversationID`.
-**Reactive Wakeup**: Do not poll in a loop — simply yield execution and the platform wakes you automatically when an agent replies or a background task completes.
+**Reactive Wakeup**: Do not poll in a loop ??simply yield execution and the platform wakes you automatically when an agent replies or a background task completes.
 
 ---
 
@@ -174,3 +174,4 @@ Interact with spawned agents via their unique `conversationID`.
 ---
 
 *Last Updated: 2026-05-23*
+
