@@ -29,6 +29,7 @@ The AIG consists of 4 main groups. Detailed role instructions are located in the
   - [Global Strategy & L10N Auditor](agents/l10n-auditor.md)
 
 - **Quality & Infrastructure Group (QIG)**
+  - [Security Monitor](agents/security-monitor.md)
   - [End-to-End QA Engineer](agents/qa-tester.md)
   - [DevOps & CI/CD Admin](agents/devops-admin.md)
 
@@ -80,6 +81,7 @@ The PM must adhere to the following parallelization and write-access rules when 
 |----------|-------------|:--------------:|:--------------:|
 | `core-engine-dev` | `agents/core-engine-dev.md` | ❌ Never (Serial) | ✅ Yes |
 | `ux-specialist` | `agents/ux-specialist.md` | ❌ Never (Serial) | ✅ Yes |
+| `security-monitor` | `agents/security-monitor.md` | ❌ After write | ✅ Yes (Tests) |
 | `cpa-auditor` | `agents/cpa-auditor.md` | ❌ After write | ✅ Yes (Tests) |
 | `security-auditor` | `agents/security-auditor.md` | ❌ After write | ✅ Yes (Tests) |
 | `l10n-auditor` | `agents/l10n-auditor.md` | ❌ After write | ✅ Yes (Tests) |
@@ -98,6 +100,7 @@ Use this matrix to resolve ambiguity when dispatching agents:
 | Verify TS logic precisely matches `BIZ_LOGIC.md` formulas | `cpa-auditor` | `security-auditor` |
 | Define P&L strategy, channel logic, or pricing business rules | `finance-strategy-lead` | `lead-architect` |
 | Audit Zod runtime guardrails or API boundary safety | `security-auditor` | `cpa-auditor` |
+| Prevent secrets leaks and enforce package policies | `security-monitor` | `security-auditor` |
 | Verify translation keys (`en.json`, `ko.json`) and formatting | `l10n-auditor` | `ux-specialist` |
 | Execute E2E UI tests, React component mounting checks | `qa-tester` | `cpa-auditor` |
 | Configure Vercel, Docker, GitHub Actions, or Git Hooks | `devops-admin` | `lead-architect` |
