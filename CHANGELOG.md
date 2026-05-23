@@ -9,60 +9,69 @@ Versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
-### Changed
-- Fix CLAUDE.md Session Start: add missing `../CONSTITUTION.md` step, renumber steps 1-5, add "(skip if absent)" to memory step
-- Expand GEMINI.md with full Antigravity 2.0 configuration: tool operational guidance, multi-replace offset safeguard, grep 50-match cap safeguard, Planning Mode artifact specifications, Subagent orchestration with Reactive Wakeup, and harness-verification skill in Context Loading
+### Added
+- **[2026-05-23]**: `.githooks/pre-commit`: Markdown date auto-bumper 및 CHANGELOG auto-dating 로직 추가. 커밋 시 스테이징된 `.md` 파일의 `Last Updated:` 날짜를 자동으로 갱신하며, `CHANGELOG.md`의 미기재 항목에 날짜를 주입.
+- **[2026-05-23]**: `docs/context.md`: Agents 테이블에 `security-monitor` (Security group) 추가.
+- **[2026-05-23]**: `AGENTS.md`: 전체 Agent Roster에 `security-monitor` 요원 정식 등록.
+
+### Removed
+- **[2026-05-23]**: `README.md` / `README_ko.md`: 더 이상 필요 없는 수동 킥오프 안내 문구 일괄 제거.
+
 
 ### Changed
-- Update `GEMINI.md` with Antigravity 2.0 native tool mappings and slash command / artifact features.
+- **[2026-05-23]**: Fix CLAUDE.md Session Start: add missing `../CONSTITUTION.md` step, renumber steps 1-5, add "(skip if absent)" to memory step
+- **[2026-05-23]**: Expand GEMINI.md with full Antigravity 2.0 configuration: tool operational guidance, multi-replace offset safeguard, grep 50-match cap safeguard, Planning Mode artifact specifications, Subagent orchestration with Reactive Wakeup, and harness-verification skill in Context Loading
+
 ### Changed
-- Consolidate documentation into `docs/` (removed duplicated `src/docs/`) and resolve path links. Update metrics (16 locales, 5 AIG groups). Fix legacy git sync script paths.
+- **[2026-05-23]**: Update `GEMINI.md` with Antigravity 2.0 native tool mappings and slash command / artifact features.
+### Changed
+- **[2026-05-23]**: Consolidate documentation into `docs/` (removed duplicated `src/docs/`) and resolve path links. Update metrics (16 locales, 5 AIG groups). Fix legacy git sync script paths.
 ### Fixed (2026-05-23 Audit Script — Relative Link Filter)
-- `scripts/audit.sh` / `audit.ps1`: Add `../../` relative-path exclusion to markdown link checker — GitHub Security Advisory links (`../../security/advisories/new`) are cross-repo relative URLs, not local file paths, and must be excluded from broken-link validation
+- **[2026-05-23]**: `scripts/audit.sh` / `audit.ps1`: Add `../../` relative-path exclusion to markdown link checker — GitHub Security Advisory links (`../../security/advisories/new`) are cross-repo relative URLs, not local file paths, and must be excluded from broken-link validation
 
 
 ### Added (2026-05-23 Project Structure Compliance)
-- `SECURITY.md`: Security vulnerability reporting policy (CONSTITUTION §1 required file)
-- `.github/pull_request_template.md`: Standard PR body template (CONSTITUTION §1 required file)
-- `.env.sample`: Environment variable template (CONSTITUTION §1 required file)
+- **[2026-05-23]**: `SECURITY.md`: Security vulnerability reporting policy (CONSTITUTION §1 required file)
+- **[2026-05-23]**: `.github/pull_request_template.md`: Standard PR body template (CONSTITUTION §1 required file)
+- **[2026-05-23]**: `.env.sample`: Environment variable template (CONSTITUTION §1 required file)
 
 ### Changed
-- Add ## Environment Setup, rewrite CLAUDE.md and GEMINI.md, fix Git workflow order in docs/context.md
+- **[2026-05-23]**: Add ## Environment Setup, rewrite CLAUDE.md and GEMINI.md, fix Git workflow order in docs/context.md
 
 ### Changed
-- Fix AGENTS.md absolute paths and broken agent file links
-- Add standard slash commands (changelog/sync/memlog/new-task), smart pre-commit hook (memory/ exclusion), and Coding Guidelines section to docs/context.md
+- **[2026-05-23]**: Fix AGENTS.md absolute paths and broken agent file links
+- **[2026-05-23]**: Add standard slash commands (changelog/sync/memlog/new-task), smart pre-commit hook (memory/ exclusion), and Coding Guidelines section to docs/context.md
 
 ### Fixed (2026-05-22 Skill Command Wrappers)
-- `.claude/commands/`: New directory with 10 wrappers registering all project skills for Skill tool invocation
+- **[2026-05-23]**: `.claude/commands/`: New directory with 10 wrappers registering all project skills for Skill tool invocation
   — `double-entry-reconciliation`, `excel-export`, `financial-statement-prep`, `harness-verification`,
   `i18n-audit`, `math-function-plotter`, `pdf-export`, `prisma-7`, `sheet-model`, `ui-component-design`
 
 ### Added (2026-05-22)
-- `.claude/settings.json`: PostToolUse hook (Write|Edit → sync-md) for automated audit on file writes
+- **[2026-05-23]**: `.claude/settings.json`: PostToolUse hook (Write|Edit → sync-md) for automated audit on file writes
 
 ### Fixed (2026-05-22)
-- `scripts/sync-md.sh` / `sync-md.ps1`: Skip audit hook for temporary/generated MD files (`scratch/`, `memory/`, `docs/superpowers/`) via `CLAUDE_FILE_PATHS` env var check
+- **[2026-05-23]**: `scripts/sync-md.sh` / `sync-md.ps1`: Skip audit hook for temporary/generated MD files (`scratch/`, `memory/`, `docs/superpowers/`) via `CLAUDE_FILE_PATHS` env var check
 
 ### Added
-- **Phase 10**: Added `qa-tester.md` and `devops-admin.md` to AIG.
-- **Phase 10**: Overhauled 9 core `agents/*.md` files with unified templates.
-- **Phase 10**: Built `BalanceSheetChart.tsx` (Stacked Bar) and `CashFlowWaterfall.tsx` (Waterfall Chart) UI dashboards.
-- **Phase 9**: Refactored `src/lib/simulation.ts` with `mathjs` for strict double-entry balance roll-forward and automated revolver logic.
-- `LICENSE` ??GNU AGPL v3.0 license with custom commercial clauses.
-- `.githooks/pre-commit` ??Enforces CHANGELOG.md updates.
-- `.githooks/pre-push` ??Enforces PRs by preventing direct pushes to `main`.
-- `.mcp.json.sample` ??MCP server template for local DB and KB.
-- `memory/decision_log.md` ??Long-term AIG decision tracking.
-- `CONTRIBUTING.md` ??Guide for Human-AI Vibe Coding collaboration.
-- `@locales/*` alias in `tsconfig.json` and moved locales to project root.
+- **[2026-05-23]**: **Phase 10**: Added `qa-tester.md` and `devops-admin.md` to AIG.
+- **[2026-05-23]**: **Phase 10**: Overhauled 9 core `agents/*.md` files with unified templates.
+- **[2026-05-23]**: **Phase 10**: Built `BalanceSheetChart.tsx` (Stacked Bar) and `CashFlowWaterfall.tsx` (Waterfall Chart) UI dashboards.
+- **[2026-05-23]**: **Phase 9**: Refactored `src/lib/simulation.ts` with `mathjs` for strict double-entry balance roll-forward and automated revolver logic.
+- **[2026-05-23]**: `LICENSE` ??GNU AGPL v3.0 license with custom commercial clauses.
+- **[2026-05-23]**: `.githooks/pre-commit` ??Enforces CHANGELOG.md updates.
+- **[2026-05-23]**: `.githooks/pre-push` ??Enforces PRs by preventing direct pushes to `main`.
+- **[2026-05-23]**: `.mcp.json.sample` ??MCP server template for local DB and KB.
+- **[2026-05-23]**: `memory/decision_log.md` ??Long-term AIG decision tracking.
+- **[2026-05-23]**: `CONTRIBUTING.md` ??Guide for Human-AI Vibe Coding collaboration.
+- **[2026-05-23]**: `@locales/*` alias in `tsconfig.json` and moved locales to project root.
 
 ### Changed
-- Fix AGENTS.md absolute paths and broken agent file links
-- `AGENTS.md` ??Slimmed down to a directory map with Harness Engineering Workflow.
-- `CLAUDE.md` / `GEMINI.md` ??Updated to point to `docs/context.md` as Single Source of Truth.
-- `docs/context.md` ??Added Knowledge Distillation rules.
-- Test imports updated to support root locales path.
+- **[2026-05-23]**: Fix AGENTS.md absolute paths and broken agent file links
+- **[2026-05-23]**: `AGENTS.md` ??Slimmed down to a directory map with Harness Engineering Workflow.
+- **[2026-05-23]**: `CLAUDE.md` / `GEMINI.md` ??Updated to point to `docs/context.md` as Single Source of Truth.
+- **[2026-05-23]**: `docs/context.md` ??Added Knowledge Distillation rules.
+- **[2026-05-23]**: Test imports updated to support root locales path.
 
 ---
 
