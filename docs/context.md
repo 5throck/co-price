@@ -211,7 +211,7 @@ pricing-mgmt-simulation/
 
 ### 5. Response Language
 - All **conversational** replies → **Korean (한국어)** by default.
-- All code, config, commit messages, PR titles, branch names → **English only**.
+- All code, config, commit messages, PR titles, branch names, **CHANGELOG.md**, and **memory/ logs** → **English only**.
 
 
 ### Tracking Management: CHANGELOG vs. Memory
