@@ -1,104 +1,59 @@
-#!/bin/bash
-# scripts/dev-sync.sh
-# Usage: ./scripts/dev-sync.sh "type: summary"
-# Full sync pipeline: audit → memory log → git commit → push → GitHub PR
+#!/usr/bin/env bash
+# dev-sync.sh — Full pipeline: memlog → sync-md → changelog → audit → commit → PR
+# Usage: bash scripts/dev-sync.sh "feat: description"
+set -euo pipefail
 
-MESSAGE=$1
+MSG="${1:-chore: update}"
 DATE=$(date +%Y-%m-%d)
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-MEMORY_DIR="$SCRIPT_DIR/../memory"
-MEMORY_FILE="$MEMORY_DIR/$DATE.md"
-INDEX_FILE="$MEMORY_DIR/MEMORY.md"
 
-echo "--- Dev Sync ---"
-
-# 1. Run audit — abort on failure
-bash "$SCRIPT_DIR/audit.sh" || exit 1
-
-# 2. Check/create today's memory log
-if [ ! -f "$MEMORY_FILE" ]; then
-  echo "Memory log for today not found. Auto-creating $DATE.md..."
-  mkdir -p "$MEMORY_DIR"
-  {
-    echo "# Development Log — $DATE"
-    echo ""
-    echo "<!-- Auto-created by dev-sync.sh. Add entries below. -->"
-    echo ""
-    echo "## $(date '+%H:%M') — Session"
-    echo ""
-    echo "<!-- Describe what was done today -->"
-  } > "$MEMORY_FILE"
-  echo "Created: $MEMORY_FILE"
+# ── 1. Write daily session log ─────────────────────────────────────────────────
+mkdir -p memory
+GIT_STATUS=$(git status --short 2>/dev/null || true)
+FILE_LIST=""
+if [ -n "$GIT_STATUS" ]; then
+  # Extract just file names, join with commas
+  FILE_LIST=$(echo "$GIT_STATUS" | sed -E 's/^.{2}[[:space:]]+//' | paste -sd ", " -)
 fi
 
-# 3. Update MEMORY.md index if entry for today is missing
-if [ -f "$INDEX_FILE" ] && ! grep -q "\[$DATE\]($DATE.md)" "$INDEX_FILE"; then
-  echo "Updating memory index..."
+SEPARATOR=""
+if [ -f "memory/$DATE.md" ]; then
+  SEPARATOR="\n---\n\n"
+fi
 
-  SUMMARY="Development update"
-  if [[ $MESSAGE =~ :[[:space:]]*(.*) ]]; then
-    SUMMARY="${BASH_REMATCH[1]}"
+printf "${SEPARATOR}## $MSG\n- **Files**: $FILE_LIST\n- **Purpose**: \n- **Decisions**: \n- **Issues**: None\n" >> "memory/$DATE.md"
+
+
+# ── 2. Update MEMORY.md index ─────────────────────────────────────────────────
+bash scripts/sync-md.sh "$DATE" "$MSG"
+
+# ── 3. Auto-add to CHANGELOG.md [Unreleased] if the section has no entries ────
+if [ -f "CHANGELOG.md" ]; then
+  SECTION=$(awk '/\[Unreleased\]/{f=1;next} f && /^## /{exit} f{print}' CHANGELOG.md)
+  if ! echo "$SECTION" | grep -qE "^[[:space:]]*[-*]|^### "; then
+    perl -pi -e 'BEGIN{$m=shift} s/## \[Unreleased\]/## [Unreleased]\n\n- $m/' "$MSG" CHANGELOG.md
+    echo "📝 Auto-added changelog entry: $MSG"
   fi
-
-  NEW_ENTRY="| [$DATE]($DATE.md) | $SUMMARY |"
-  awk -v entry="$NEW_ENTRY" '
-    /^\|---/ { print; print entry; next }
-    { print }
-  ' "$INDEX_FILE" > "$INDEX_FILE.tmp" && mv "$INDEX_FILE.tmp" "$INDEX_FILE"
 fi
 
-# 4. Commit message
-if [ -z "$MESSAGE" ]; then
-  echo -n "Enter commit message (e.g., feat: add new feature): "
-  read -r MESSAGE
-fi
-if [ -z "$MESSAGE" ]; then
-  echo "Error: Commit message is required."
-  exit 1
-fi
+# ── 4. Audit gate ──────────────────────────────────────────────────────────────
+bash scripts/audit.sh
 
-# 5. Git commit
-echo "Committing..."
-git add -A
-git commit -m "$MESSAGE"
-
-# 6. Push
-BRANCH=$(git branch --show-current)
-BASE_BRANCH="$BRANCH"
-
-if [ "$BRANCH" = "main" ] || [ "$BRANCH" = "master" ]; then
-  COMMIT_HASH=$(git rev-parse HEAD)
-  SLUG=$(echo "$MESSAGE" | sed 's/\[.*\]//g' | tr '[:upper:]' '[:lower:]' | sed 's/[^a-z0-9]/-/g' | sed 's/--*/-/g' | sed 's/^-//;s/-$//' | cut -c1-40)
-  PR_BRANCH="pr/$(date +%Y%m%d-%H%M%S)-${SLUG:-update}"
-
-  echo "→ Creating PR branch: $PR_BRANCH"
-  git checkout -b "$PR_BRANCH" "$COMMIT_HASH"
-  git checkout "$BASE_BRANCH"
-  git reset --hard HEAD~1
-  git checkout "$PR_BRANCH"
-  BRANCH="$PR_BRANCH"
-fi
-
-echo "→ Pushing $BRANCH to origin"
-git push -u origin "$BRANCH" 2>&1
-
-# 7. Create GitHub PR (skip if already exists)
-EXISTING_PR=$(gh pr view --json number -q '.number' 2>/dev/null)
-if [ -n "$EXISTING_PR" ]; then
-  echo "PR #$EXISTING_PR already exists."
+# ── 5. Branch → commit → push → PR ────────────────────────────────────────────
+CURRENT_BRANCH=$(git rev-parse --abbrev-ref HEAD)
+if [[ "$CURRENT_BRANCH" == "main" || "$CURRENT_BRANCH" == "master" ]]; then
+  BRANCH="pr/$(date +%Y%m%d-%H%M%S)-$(echo "$MSG" | sed 's/[^a-z0-9]/-/g' | sed 's/--*/-/g' | cut -c1-40)"
+  git checkout -b "$BRANCH"
 else
-  TITLE=$(git log -1 --pretty=format:"%s")
-  COMMITS=$(git log "${BASE_BRANCH}..HEAD" --pretty=format:"- %s" 2>/dev/null | head -20)
-  BODY="## Summary
-
-${COMMITS:-$(git log -1 --pretty=format:"- %s")}
-
-## Branch
-\`$BRANCH\` → \`$BASE_BRANCH\`"
-
-  echo "→ Creating GitHub PR: $TITLE"
-  gh pr create --title "$TITLE" --body "$BODY" --base "$BASE_BRANCH" --head "$BRANCH" 2>&1 \
-    && echo "✓ PR created" || echo "PR creation failed — check: gh auth status"
+  BRANCH="$CURRENT_BRANCH"
+  echo "ℹ️  Already on branch '$BRANCH' — committing here without creating a new branch."
 fi
-
-echo "Sync complete!"
+git add -A
+# NOTE: This is a template script. Update the commit message or AI Co-Author below as needed for your specific project.
+git commit -m "$MSG"
+git push -u origin "$BRANCH"
+# Use PR template if present; fall back to --fill
+if [ -f ".github/pull_request_template.md" ]; then
+  gh pr create --title "$MSG" --body "$(cat .github/pull_request_template.md)"
+else
+  gh pr create --fill
+fi
