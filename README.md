@@ -68,6 +68,3 @@ For advanced configuration (Docker, Cloudflare Proxy, etc.), see [**DEPLOYMENT.m
 
 © 2026 AIG Platform — Strategic Financial Intelligence Group | Advanced Agentic Coding Group.
 
-
-
-This will trigger the Phase 0 Dynamic Team Assembly process to align roles and skills.

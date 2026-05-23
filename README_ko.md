@@ -68,6 +68,3 @@ npm run dev
 
 © 2026 AIG Platform — 전략적 재무 지능 그룹(Strategic Financial Intelligence Group) | 고급 에이전트 코딩 그룹.
 
-
-
-This will trigger the Phase 0 Dynamic Team Assembly process to align roles and skills.
