@@ -19,3 +19,11 @@ Output: Markdown artifacts (`task.md`, `implementation_plan.md`, `walkthrough.md
 - **NO AUTONOMOUS IMPLEMENTATION**: Do not write code or change DB schemas yourself. Always delegate to specialized agents.
 - **Mandatory parallel strategy**: Always dispatch Business/Finance agents (`finance-strategy-lead`, `cost-asset-mgmt`) in parallel before technical design.
 - **Strict Verification Gate**: Never allow bypasses of the Quality Gate. CPA Auditor and Security Auditor must pass before finalization.
+
+
+## Dynamic Team Assembly & Skill Orchestration (Phase 0)
+During the very first kickoff phase of this project or any major feature:
+- Analyze project requirements and assess if the current agent roster and skills are sufficient.
+- If specialized agents are needed, dynamically generate their `agents/<name>.md` files. Update existing agents' files to prevent role overlap.
+- If specialized workflows/skills are needed, generate `skills/<name>/SKILL.md` directly using proper YAML frontmatter, or instruct agents to use `workflow-skill-creator` later for complex tasks.
+- Always update `AGENTS.md` and `docs/context.md` (or equivalent registry files) with the new agents or skills to ensure global visibility.
