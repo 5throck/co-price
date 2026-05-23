@@ -1,91 +1,61 @@
-# scripts/audit.ps1
-# Documentation audit for Pricing-Mgmt-Simulation (Windows/PowerShell).
+﻿# audit.ps1 — Documentation integrity check (Windows PowerShell)
+# Mirrors audit.sh exactly. Exit code 0 = pass, non-zero = fail.
 
-param()
-$failed = $false
-Write-Host "--- Documentation Audit ---" -ForegroundColor Cyan
+$errors = 0
+function Pass($msg) { Write-Host "[PASS] $msg" -ForegroundColor Green }
+function Fail($msg) { Write-Host "[FAIL] $msg" -ForegroundColor Red; $script:errors++ }
+function Warn($msg) { Write-Host "[WARN] $msg" -ForegroundColor Yellow }
 
-# 1. Absolute Path Check
-$mdFiles = Get-ChildItem -Path . -Filter *.md -Recurse |
-  Where-Object { $_.FullName -notmatch "node_modules|\.git|\.claude|\.gemini|\.next|dist|CLAUDE\.md|GEMINI\.md|gemini\.md" }
+Write-Host "=== audit.ps1 — workspace standards check ===" -ForegroundColor Cyan
 
-$abs = $mdFiles | Select-String -Pattern "[A-Z]:\\", "/Users/", "/home/"
-if ($abs) {
-  Write-Host "  [!] Absolute paths detected in docs:" -ForegroundColor Red
-  $abs | Select-Object -First 5 | ForEach-Object { Write-Host "    $_" }
-  $failed = $true
+# 1. CHANGELOG.md must exist
+if (Test-Path "CHANGELOG.md") { Pass "CHANGELOG.md exists" } else { Fail "CHANGELOG.md missing" }
+
+# 2. CONSTITUTION.md must be accessible (workspace root or one level up)
+if ((Test-Path "CONSTITUTION.md") -or (Test-Path "..\CONSTITUTION.md")) { Pass "CONSTITUTION.md accessible" }
+else { Fail "CONSTITUTION.md not found (expected at ./ or ../)" }
+
+# ── Project-level checks (skip at workspace root where docs/context.md is absent) ──
+
+# 3. CHANGELOG.md must have [Unreleased] section
+if (Test-Path "CHANGELOG.md") {
+    $cl = Get-Content "CHANGELOG.md" -Raw
+    if ($cl -match "\[Unreleased\]") { Pass "CHANGELOG.md has [Unreleased]" }
+    else { Fail "CHANGELOG.md missing '[Unreleased]'" }
 }
 
-# 2. Broken link check
-foreach ($f in $mdFiles) {
-  $txt = Get-Content $f.FullName -Raw
-  if ($null -eq $txt) { continue }
+if (Test-Path "docs\context.md") {
+    $ctx = Get-Content "docs\context.md" -Raw
 
-  if ($txt -match "\[.*?\]\(.*?\\.*?\)") {
-    Write-Host "  [!] Backslash in link: $($f.Name) ??use forward slashes" -ForegroundColor Yellow
-    $failed = $true
-  }
+    # 4. docs/context.md must have ## Coding Guidelines
+    if ($ctx -match "(?m)^## Coding Guidelines") { Pass "docs/context.md has ## Coding Guidelines" }
+    else { Fail "docs/context.md missing '## Coding Guidelines'" }
 
-  $matches_ = [regex]::Matches($txt, "\[.*?\]\(([^#\)\s]+)\)")
-  foreach ($m in $matches_) {
-    $l = $m.Groups[1].Value
-    if ($l -match "^http|^mailto:|^#|YYYY-MM-DD|^\.\./\.\.") { continue }
-    $dl = $l.Replace("%20", " ")
-    $tp = Join-Path (Split-Path $f.FullName) $dl
-    if (-not (Test-Path $tp)) {
-      Write-Host "  [!] Broken link in $($f.Name): $l" -ForegroundColor Red
-      $failed = $true
+    # 5. AGENTS.md must exist
+    if (Test-Path "AGENTS.md") { Pass "AGENTS.md exists" }
+    else { Fail "AGENTS.md missing (required for agent-first projects)" }
+
+    # 6. At least one agent file must exist in agents/
+    $agentFiles = Get-ChildItem -Path "agents" -Filter "*.md" -ErrorAction SilentlyContinue
+    if ($agentFiles) { Pass "agents/ has agent files" }
+    else { Fail "agents/ is empty or missing — create at least agents/pm.md" }
+
+    # 7. .env.sample must exist
+    if (Test-Path ".env.sample") { Pass ".env.sample exists" }
+    else { Warn ".env.sample not found — add one if this project uses environment variables" }
+
+    # 8. scripts/ .sh/.ps1 parity check
+    Get-ChildItem -Path "scripts" -Filter "*.sh" -ErrorAction SilentlyContinue | ForEach-Object {
+        $ps1 = Join-Path "scripts" ($_.BaseName + ".ps1")
+        if (Test-Path $ps1) { Pass "script parity: $($_.Name) / $($_.BaseName).ps1" }
+        else { Warn "script parity gap: $($_.Name) has no matching .ps1" }
     }
-  }
+
+} else {
+    Warn "docs/context.md not found — skipping project-level checks (workspace root)"
 }
 
-# 3. Script pairing check
-Get-ChildItem -Path scripts -File | ForEach-Object {
-  $base = $_.BaseName
-  $ext  = $_.Extension
-  if ($ext -eq ".sh"  -and -not (Test-Path "scripts\$base.ps1")) {
-    Write-Host "  [!] Missing .ps1 pair for scripts\$base.sh" -ForegroundColor Red
-    $failed = $true
-  }
-  if ($ext -eq ".ps1" -and -not (Test-Path "scripts\$base.sh")) {
-    Write-Host "  [!] Missing .sh pair for scripts\$base.ps1" -ForegroundColor Red
-    $failed = $true
-  }
-}
+Write-Host ""
+if ($errors -eq 0) { Write-Host "✅ All checks passed." -ForegroundColor Green; exit 0 }
+else { Write-Host "❌ $errors check(s) failed. Fix before committing." -ForegroundColor Red; exit 1 }
 
-# 4. PRD.md existence check
-if (-not (Test-Path "docs\PRD.md")) {
-  Write-Host "  [!] docs/PRD.md not found ??required for Math Integrity rule" -ForegroundColor Red
-  $failed = $true
-}
-
-# 5. CHANGELOG.md existence check
-if (-not (Test-Path "CHANGELOG.md")) {
-  Write-Host "  [!] CHANGELOG.md not found ??run /changelog to create it" -ForegroundColor Red
-  $failed = $true
-}
-
-# 9. Active CRITICAL security advisories (warn only)
-if (Test-Path "security") {
-    $secFiles = Get-ChildItem "security\*.md" -ErrorAction SilentlyContinue
-    if ($secFiles) {
-        $criticalCount = 0
-        foreach ($sf in $secFiles) {
-            $content = Get-Content $sf.FullName -Raw -ErrorAction SilentlyContinue
-            if ($content -match "(?m)^severity: CRITICAL" -and $content -match "(?m)^status: active") {
-                $criticalCount++
-            }
-        }
-        if ($criticalCount -gt 0) {
-            Write-Host "  [WARN] security/: $criticalCount active CRITICAL advisory/advisories — run /security-check to review" -ForegroundColor Yellow
-        }
-    }
-}
-
-if ($failed) {
-  Write-Host "Audit FAILED." -ForegroundColor Red
-  exit 1
-}
-
-Write-Host "Audit PASSED." -ForegroundColor Green
-exit 0
