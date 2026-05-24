@@ -26,8 +26,8 @@ Versions follow [Semantic Versioning](https://semver.org/).
 - **[2026-05-23]**: Update `GEMINI.md` with Antigravity 2.0 native tool mappings and slash command / artifact features.
 ### Changed
 - **[2026-05-23]**: Consolidate documentation into `docs/` (removed duplicated `src/docs/`) and resolve path links. Update metrics (16 locales, 5 AIG groups). Fix legacy git sync script paths.
-### Fixed (2026-05-23 Audit Script ??Relative Link Filter)
-- **[2026-05-23]**: `scripts/audit.sh` / `audit.ps1`: Add `../../` relative-path exclusion to markdown link checker ??GitHub Security Advisory links (`../../security/advisories/new`) are cross-repo relative URLs, not local file paths, and must be excluded from broken-link validation
+### Fixed (2026-05-23 Audit Script —Relative Link Filter)
+- **[2026-05-23]**: `scripts/audit.sh` / `audit.ps1`: Add `../../` relative-path exclusion to markdown link checker —GitHub Security Advisory links (`../../security/advisories/new`) are cross-repo relative URLs, not local file paths, and must be excluded from broken-link validation
 
 
 ### Added (2026-05-23 Project Structure Compliance)
@@ -44,11 +44,11 @@ Versions follow [Semantic Versioning](https://semver.org/).
 
 ### Fixed (2026-05-22 Skill Command Wrappers)
 - **[2026-05-23]**: `.claude/commands/`: New directory with 10 wrappers registering all project skills for Skill tool invocation
-  ??`double-entry-reconciliation`, `excel-export`, `financial-statement-prep`, `harness-verification`,
+  —`double-entry-reconciliation`, `excel-export`, `financial-statement-prep`, `harness-verification`,
   `i18n-audit`, `math-function-plotter`, `pdf-export`, `prisma-7`, `sheet-model`, `ui-component-design`
 
 ### Added (2026-05-22)
-- **[2026-05-23]**: `.claude/settings.json`: PostToolUse hook (Write|Edit ??sync-md) for automated audit on file writes
+- **[2026-05-23]**: `.claude/settings.json`: PostToolUse hook (Write|Edit —sync-md) for automated audit on file writes
 
 ### Fixed (2026-05-22)
 - **[2026-05-23]**: `scripts/sync-md.sh` / `sync-md.ps1`: Skip audit hook for temporary/generated MD files (`scratch/`, `memory/`, `docs/superpowers/`) via `CLAUDE_FILE_PATHS` env var check
@@ -58,58 +58,58 @@ Versions follow [Semantic Versioning](https://semver.org/).
 - **[2026-05-23]**: **Phase 10**: Overhauled 9 core `agents/*.md` files with unified templates.
 - **[2026-05-23]**: **Phase 10**: Built `BalanceSheetChart.tsx` (Stacked Bar) and `CashFlowWaterfall.tsx` (Waterfall Chart) UI dashboards.
 - **[2026-05-23]**: **Phase 9**: Refactored `src/lib/simulation.ts` with `mathjs` for strict double-entry balance roll-forward and automated revolver logic.
-- **[2026-05-23]**: `LICENSE` ??GNU AGPL v3.0 license with custom commercial clauses.
-- **[2026-05-23]**: `.githooks/pre-commit` ??Enforces CHANGELOG.md updates.
-- **[2026-05-23]**: `.githooks/pre-push` ??Enforces PRs by preventing direct pushes to `main`.
-- **[2026-05-23]**: `.mcp.json.sample` ??MCP server template for local DB and KB.
-- **[2026-05-23]**: `memory/decision_log.md` ??Long-term AIG decision tracking.
-- **[2026-05-23]**: `CONTRIBUTING.md` ??Guide for Human-AI Vibe Coding collaboration.
+- **[2026-05-23]**: `LICENSE` —GNU AGPL v3.0 license with custom commercial clauses.
+- **[2026-05-23]**: `.githooks/pre-commit` —Enforces CHANGELOG.md updates.
+- **[2026-05-23]**: `.githooks/pre-push` —Enforces PRs by preventing direct pushes to `main`.
+- **[2026-05-23]**: `.mcp.json.sample` —MCP server template for local DB and KB.
+- **[2026-05-23]**: `memory/decision_log.md` —Long-term AIG decision tracking.
+- **[2026-05-23]**: `CONTRIBUTING.md` —Guide for Human-AI Vibe Coding collaboration.
 - **[2026-05-23]**: `@locales/*` alias in `tsconfig.json` and moved locales to project root.
 
 ### Changed
 - **[2026-05-23]**: Fix AGENTS.md absolute paths and broken agent file links
-- **[2026-05-23]**: `AGENTS.md` ??Slimmed down to a directory map with Harness Engineering Workflow.
-- **[2026-05-23]**: `CLAUDE.md` / `GEMINI.md` ??Updated to point to `docs/context.md` as Single Source of Truth.
-- **[2026-05-23]**: `docs/context.md` ??Added Knowledge Distillation rules.
+- **[2026-05-23]**: `AGENTS.md` —Slimmed down to a directory map with Harness Engineering Workflow.
+- **[2026-05-23]**: `CLAUDE.md` / `GEMINI.md` —Updated to point to `docs/context.md` as Single Source of Truth.
+- **[2026-05-23]**: `docs/context.md` —Added Knowledge Distillation rules.
 - **[2026-05-23]**: Test imports updated to support root locales path.
 
 ---
 
-## [0.3.0] ??2026-05-21
+## [0.3.0] —2026-05-21
 
 ### Added
-- `CHANGELOG.md` (this file) ??project change history
-- `scripts/audit.sh` / `audit.ps1` ??documentation audit (absolute paths, broken links, script pairing, PRD.md existence, CHANGELOG existence)
-- `scripts/dev-sync.sh` / `dev-sync.ps1` ??full sync pipeline (audit ??memory ??commit ??PR branch ??push ??gh pr create)
-- `scripts/git-sync.sh` / `git-sync.ps1` ??lightweight commit + push without audit
-- `scripts/sync-md.sh` / `sync-md.ps1` ??PostToolUse hook wrapper calling audit
-- `memory/MEMORY.md` ??development log index
-- `.claude/commands/sync.md` ??`/sync` slash command
-- `.claude/commands/memlog.md` ??`/memlog` slash command
-- `.claude/commands/new-task.md` ??`/new-task` slash command
-- `.claude/commands/celebrate.md` ??`/celebrate` slash command
-- `.claude/settings.json` ??PostToolUse Write|Edit hook ??`scripts/audit.sh`
-- `.claude/settings.local.json` ??git/gh/bash auto-approve permissions
+- `CHANGELOG.md` (this file) —project change history
+- `scripts/audit.sh` / `audit.ps1` —documentation audit (absolute paths, broken links, script pairing, PRD.md existence, CHANGELOG existence)
+- `scripts/dev-sync.sh` / `dev-sync.ps1` —full sync pipeline (audit —memory —commit —PR branch —push —gh pr create)
+- `scripts/git-sync.sh` / `git-sync.ps1` —lightweight commit + push without audit
+- `scripts/sync-md.sh` / `sync-md.ps1` —PostToolUse hook wrapper calling audit
+- `memory/MEMORY.md` —development log index
+- `.claude/commands/sync.md` —`/sync` slash command
+- `.claude/commands/memlog.md` —`/memlog` slash command
+- `.claude/commands/new-task.md` —`/new-task` slash command
+- `.claude/commands/celebrate.md` —`/celebrate` slash command
+- `.claude/settings.json` —PostToolUse Write|Edit hook —`scripts/audit.sh`
+- `.claude/settings.local.json` —git/gh/bash auto-approve permissions
 
 ### Changed
 - Fix AGENTS.md absolute paths and broken agent file links
-- `CLAUDE.md` ??added Git & PR Workflow section (auto PR branch on main commit)
+- `CLAUDE.md` —added Git & PR Workflow section (auto PR branch on main commit)
 - `CLAUDE.md` language rule updated: KOREAN -> Korean
 
 ---
 
-## [0.2.0] ??2026-05-21
+## [0.2.0] —2026-05-21
 
 ### Added
-- `~/.claude/scripts/auto-pr.sh` ??automatic push + GitHub PR creation after git commit (later superseded by `dev-sync.sh`)
+- `~/.claude/scripts/auto-pr.sh` —automatic push + GitHub PR creation after git commit (later superseded by `dev-sync.sh`)
 
 ---
 
-## [0.1.0] ??2026-05-21
+## [0.1.0] —2026-05-21
 
 ### Added
 - Initial project scaffold: Next.js + TypeScript + Prisma
-- `CLAUDE.md` ??initial Claude Code operational guide
-- `docs/` ??documentation directory
-- `scripts/git-auto-sync.mjs` ??legacy git sync script
+- `CLAUDE.md` —initial Claude Code operational guide
+- `docs/` —documentation directory
+- `scripts/git-auto-sync.mjs` —legacy git sync script
 

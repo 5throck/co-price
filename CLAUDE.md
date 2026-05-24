@@ -1,4 +1,4 @@
-﻿# CLAUDE.md ??Pricing-Mgmt-Simulation
+﻿# CLAUDE.md —Pricing-Mgmt-Simulation
 
 **Claude Code (CLI & Desktop App)** configuration for the Pricing Management Simulation project.
 
@@ -27,20 +27,20 @@ At the start of every Claude Code session, run this checklist:
 
 | Environment | PostToolUse hook fires? | Action if not |
 |-------------|:-----------------------:|---------------|
-| Claude Code CLI | ??Automatic | ??|
-| Claude Code Desktop App | ??Never | Run `bash scripts/audit.sh` manually before committing |
+| Claude Code CLI | —Automatic | —|
+| Claude Code Desktop App | —Never | Run `bash scripts/audit.sh` manually before committing |
 
 > **Recommended split:**
-> - **CLI** ??automated workflows, hook-driven audit, multi-agent orchestration.
-> - **Desktop App** ??PR monitoring, visual diff review, parallel sessions.
+> - **CLI** —automated workflows, hook-driven audit, multi-agent orchestration.
+> - **Desktop App** —PR monitoring, visual diff review, parallel sessions.
 
 ---
 
 ## Claude Code Settings
 
-- `.claude/settings.json` ??shared team config (committed to repo)
-- `.claude/settings.local.json` ??personal git/gh write permissions (gitignored)
-- `.claude/commands/` ??slash commands auto-registered as Skills
+- `.claude/settings.json` —shared team config (committed to repo)
+- `.claude/settings.local.json` —personal git/gh write permissions (gitignored)
+- `.claude/commands/` —slash commands auto-registered as Skills
 
 ---
 
@@ -49,7 +49,7 @@ At the start of every Claude Code session, run this checklist:
 | Command | Purpose |
 |---------|---------|
 | `/changelog "description"` | Add entry to `CHANGELOG.md [Unreleased]` |
-| `/sync "feat: ..."` | Full pipeline ??memlog ??changelog ??audit ??commit ??PR |
+| `/sync "feat: ..."` | Full pipeline —memlog —changelog —audit —commit —PR |
 | `/memlog "summary"` | Append session entry to `memory/YYYY-MM-DD.md` only |
 | `/new-task "task name"` | Create task tracking block in today's memory log |
 
@@ -80,8 +80,8 @@ git config core.hooksPath .githooks
 ## Behavioral Rules
 
 ### Response Language
-- All **conversational** replies ??**Korean (?쒓뎅??** by default.
-- All code, config, commit messages, PR titles, branch names ??**English only**.
+- All **conversational** replies —**Korean (?쒓뎅—** by default.
+- All code, config, commit messages, PR titles, branch names —**English only**.
 
 ### Plan Mode
 Enter plan mode (`EnterPlanMode`) when:
@@ -103,7 +103,7 @@ Each implementation task follows a 3-role review cycle:
 
 ### Math Integrity Rule
 - Always map test assertions back to `BIZ_LOGIC.md` using `[Ref: BIZ_LOGIC.Section_X]`
-- Use `mathjs` for all numeric operations ??never native JS arithmetic for financial calculations
+- Use `mathjs` for all numeric operations —never native JS arithmetic for financial calculations
 
 ---
 
@@ -130,7 +130,7 @@ bash scripts/audit.sh                          # Documentation audit only
 
 ---
 
-*Last Updated: 2026-05-23*
+*Last Updated: 2026-05-24*
 
 
 ### Optimal Interaction Guidelines

@@ -1,0 +1,226 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model User {
+  id                 String    @id @default(cuid())
+  email              String    @unique
+  password           String?
+  name               String?
+  image              String?
+  role               String    @default("USER")
+  status             String    @default("PENDING")
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+  mustChangePassword Boolean   @default(false)
+  companies          Company[]
+}
+
+model Company {
+  id        String    @id @default(cuid())
+  userId    String
+  name      String
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  projects  Project[]
+}
+
+model Project {
+  id                  String               @id @default(cuid())
+  companyId           String
+  name                String
+  industry            String
+  stateData           String?
+  createdAt           DateTime             @default(now())
+  updatedAt           DateTime             @updatedAt
+  costItems           CostItem[]
+  financialStatements FinancialStatement[]
+  laborItems          LaborItem[]
+  products            Product[]
+  company             Company              @relation(fields: [companyId], references: [id], onDelete: Cascade)
+}
+
+model Product {
+  id                  String   @id @default(cuid())
+  projectId           String
+  name                String
+  fixedBOM            Float    @default(0)
+  variableBOM         Float    @default(0)
+  multiplier          Float    @default(3.5)
+  yearlyTargetQty     Int      @default(0)
+  monthlyDistribution String
+  salesRatio          Float    @default(0)
+  launchYear          Int      @default(1)
+  discontinueYear     Int      @default(5)
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+  project             Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId])
+}
+
+model FinancialStatement {
+  id        String   @id @default(cuid())
+  projectId String
+  year      Int
+  month     Int      @default(0) // 0 for yearly summary, 1-12 for monthly
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  incomeStatement IncomeStatement?
+  balanceSheet    BalanceSheet?
+  cashFlow        CashFlowStatement?
+
+  @@unique([projectId, year, month])
+  @@index([projectId, year])
+}
+
+model IncomeStatement {
+  id                   String @id @default(cuid())
+  financialStatementId String @unique
+
+  revenue      Float @default(0)
+  cogsVariable Float @default(0)
+  cogsFixed    Float @default(0)
+  grossProfit  Float @default(0)
+  sgaVariable  Float @default(0)
+  sgaFixed     Float @default(0)
+  depreciation Float @default(0)
+  amortization Float @default(0)
+
+  ebitda          Float @default(0)
+  operatingProfit Float @default(0)
+  interestExpense Float @default(0)
+  interestIncome  Float @default(0)
+  ebt             Float @default(0)
+  taxes           Float @default(0)
+  netIncome       Float @default(0)
+
+  statement FinancialStatement @relation(fields: [financialStatementId], references: [id], onDelete: Cascade)
+}
+
+model BalanceSheet {
+  id                   String @id @default(cuid())
+  financialStatementId String @unique
+
+  // Assets
+  cashAndEquivalents Float @default(0)
+  accountsReceivable Float @default(0)
+  inventory          Float @default(0)
+  prepaidExpenses    Float @default(0)
+  totalCurrentAssets Float @default(0)
+
+  grossPPE                Float @default(0)
+  accumulatedDepreciation Float @default(0)
+  netPPE                  Float @default(0)
+  intangibleAssets        Float @default(0)
+  totalNonCurrentAssets   Float @default(0)
+
+  totalAssets Float @default(0)
+
+  // Liabilities
+  accountsPayable   Float @default(0)
+  accruedExpenses   Float @default(0)
+  taxesPayable      Float @default(0)
+  shortTermDebt     Float @default(0)
+  deferredRevenue   Float @default(0)
+  totalCurrentLiabs Float @default(0)
+
+  longTermDebt         Float @default(0)
+  totalNonCurrentLiabs Float @default(0)
+
+  totalLiabilities Float @default(0)
+
+  // Equity
+  retainedEarnings Float @default(0)
+  capitalStock     Float @default(0)
+  totalEquity      Float @default(0)
+
+  statement FinancialStatement @relation(fields: [financialStatementId], references: [id], onDelete: Cascade)
+}
+
+model CashFlowStatement {
+  id                   String @id @default(cuid())
+  financialStatementId String @unique
+
+  netIncome            Float @default(0)
+  depreciationAndAmort Float @default(0)
+  changeInAR           Float @default(0)
+  changeInInventory    Float @default(0)
+  changeInPrepaid      Float @default(0)
+  changeInAP           Float @default(0)
+  changeInAccrued      Float @default(0)
+  changeInTaxesPayable Float @default(0)
+  changeInDeferredRev  Float @default(0)
+  cashFromOperations   Float @default(0)
+
+  capitalExpenditures Float @default(0)
+  cashFromInvesting   Float @default(0)
+
+  shortTermDebtIssued Float @default(0)
+  longTermDebtIssued  Float @default(0)
+  equityIssued        Float @default(0)
+  dividendsPaid       Float @default(0)
+  cashFromFinancing   Float @default(0)
+
+  netChangeInCash      Float @default(0)
+  beginningCashBalance Float @default(0)
+  endingCashBalance    Float @default(0)
+
+  statement FinancialStatement @relation(fields: [financialStatementId], references: [id], onDelete: Cascade)
+}
+
+model LaborItem {
+  id                 String   @id @default(cuid())
+  projectId          String
+  category           String
+  title              String   @default("Staff")
+  count              Int      @default(1)
+  avgSalary          Float    @default(0)
+  bonusRatio         Float    @default(0)
+  benefitsRatio      Float    @default(0)
+  severanceRatio     Float    @default(0)
+  annualIncreaseRate Float    @default(0)
+  headcountByYear    String?
+  salaryByYear       String?
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+  project            Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId])
+}
+
+model CostItem {
+  id                  String   @id @default(cuid())
+  projectId           String
+  category            String
+  name                String
+  yearlyAmount        Float    @default(0)
+  monthlyDistribution String
+  isVariable          Boolean  @default(false)
+  variableRatio       Float?
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+  amountByYear        String?
+  project             Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId])
+}
+
+model ExchangeRate {
+  id            String   @id @default(cuid())
+  code          String   @unique
+  rate          Float
+  benchmarkDate DateTime
+  lastSync      DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([code])
+}
