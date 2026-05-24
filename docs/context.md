@@ -1,4 +1,4 @@
-﻿# Project-Wide Rules & Context
+# Project-Wide Rules & Context
 
 This file serves as the centralized rulebook and **Single Source of Truth** for all AIG Agents working on the `Pricing-Mgmt-Simulation` project. All AI tools (Gemini, Claude, Codex) must read this file upon initialization.
 
@@ -194,7 +194,7 @@ pricing-mgmt-simulation/
 ## Coding Guidelines
 
 > These rules apply to every AI tool working in this project.
-> Full rationale: [CONSTITUTION.md 吏?](../https://raw.githubusercontent.com/5throck/ai-workspace-standards/main/CONSTITUTION.md#8-coding-behavior-guidelines)
+> Full rationale: [CONSTITUTION.md §8](https://raw.githubusercontent.com/5throck/ai-workspace-standards/main/CONSTITUTION.md#8-coding-behavior-guidelines)
 
 ### 1. Think Before Coding
 - State assumptions explicitly before implementing. If uncertain, ask —don't guess silently.
@@ -214,6 +214,7 @@ pricing-mgmt-simulation/
 - All code, config, commit messages, PR titles, branch names, **CHANGELOG.md**, and **memory/ logs** —**English only**.
 
 
+<!-- AUTO-APPENDED FOR DEPLOYMENT -->
 ### Tracking Management: CHANGELOG vs. Memory
 - **`CHANGELOG.md`**: For end-users and release notes. Record *what* changed (features, fixes) using structured categories.
 - **`memory/` logs**: For developers and AI agents. Record *how* and *why* changes were made, including architectural decisions and debugging context.
