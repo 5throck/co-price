@@ -38,10 +38,6 @@ COPY --from=builder --chown=nextjs:nodejs /app/prisma ./prisma
 # Install prisma globally to ensure all dependencies are present for the CLI
 RUN npm install -g prisma@7.7.0
 
-# Copy entrypoint script
-COPY docker-entrypoint.sh ./
-RUN chmod +x docker-entrypoint.sh
-
 USER nextjs
 
 EXPOSE 9981
@@ -50,4 +46,5 @@ ENV PORT 9981
 ENV HOSTNAME "0.0.0.0"
 
 # server.js is created by next build in standalone mode
-ENTRYPOINT ["./docker-entrypoint.sh"]
+COPY --from=oven/bun:1 /usr/local/bin/bun /usr/local/bin/bun
+ENTRYPOINT ["bun", "scripts/docker-entrypoint.ts"]

@@ -23,7 +23,7 @@ Your role as a human developer is to act as the **Product Owner & Reviewer**.
    - The AIG will ensure that TypeScript code maps strictly to the mathematical specs defined in `docs/biz_logic.md`.
    - **Note:** Our Git hooks (`.githooks/pre-commit` and `pre-push`) strictly enforce valid CHANGELOG updates and prevent direct pushes to `main`.
 5. **Git Auto-Sync**:
-   - Once verified, the AI or you can run `bash scripts/dev-sync.sh` (or `.\scripts\dev-sync.ps1` on Windows) to commit the changes.
+   - Once verified, the AI or you can run `bun scripts/dev-sync.ts` to commit the changes.
    - Alternatively, open a Pull Request.
 
 ## 📚 Core Documentation

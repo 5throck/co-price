@@ -37,7 +37,7 @@ All mathematical formulas, calculation rules, and simulation constraints are syn
 - **[PLANNED] Market Research Modules**: Van Westendorp PSM + Gabor-Granger demand analytics.
 - **[PLANNED] Cost Shock Analysis**: Raw-material sensitivity tornado, margin-neutral repricing, FX bands.
 - **[PLANNED] Trade-line Management**: Wholesale/retail tiers, partner P&L simulation, scorecard, domestic–export dual pricing.
-- **[PLANNED] Pricing Strategy Playbook**: High-Low promo cycles, lifecycle Markdown step-downs, rule-based Dynamic pricing — modeled as monthly multiplier paths and analyzed through scenario comparison (integrated into the 3-F-4 discount engine per ADR backlog decision 2026-08-25).
+- **[PLANNED] Pricing Strategy Playbook (two-layer)**: **Wholesale layer** (quantity tiers, revenue rebates vs trade lines) and **Consumer layer** (High-Low cycles, lifecycle Markdown, rule-based Dynamic pricing per channel) — modeled as separate policy paths over supply and shelf prices respectively, analyzed solo & combined via double-waterfall scenario comparison (integrated into 3-F-4 per decisions 2026-08-25).
 - **[PLANNED] Hiring Lag**: 2-month delay between headcount threshold crossing and onboarding ($M_{t}$ depends on $Metric_{t-2}$).
 
 ### **Backlog**

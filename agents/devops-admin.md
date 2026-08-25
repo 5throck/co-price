@@ -37,7 +37,7 @@ the hook gauntlet green.
   lockfile installs in CI/Docker, cache behavior on Windows dev machines.
 - Own the Dockerfile contract: deps stage uses oven/bun binary on node:22-alpine;
   builder/runner remain Node for Next standalone (`node .next/standalone/server.js`).
-- Operate git hooks: `core.hooksPath .githooks` with audit.sh + gitleaks secret scan on
+- Operate git hooks: `core.hooksPath .githooks` with audit.ts + gitleaks secret scan on
   commit/push; keep `.sh`/`.ps1` script parity green.
 - Manage deployments (Docker/Vercel/Cloudflare Tunnel) with `NEXTAUTH_URL` validation
   rules; verify builds locally before any pipeline change.

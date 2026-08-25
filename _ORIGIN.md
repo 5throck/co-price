@@ -15,9 +15,9 @@ workspace common. Do **not** assume reconcile pruning rules apply to them.
 | Path | Source | Status |
 |------|--------|--------|
 | `.githooks/` | workspace `templates/common/.githooks/` | common-synced |
-| `scripts/dev-sync.ps1` / `.sh` | workspace common scripts | common-synced |
-| `scripts/audit.ps1` / `.sh` | workspace common scripts | common-synced |
-| `scripts/sync-md.ps1` / `.sh` | workspace common scripts | common-synced |
+| `scripts/{dev-sync,audit,sync-md,gen-pr-body,setup}.ts` | TS ports of former ps1/sh pairs (retired 2026-08-25) | diverged - must survive reconcile |
+| `scripts/audit.ts` | TS port (retired ps1/sh 2026-08-25) | diverged - must survive reconcile |
+| `scripts/sync-md.ts` | TS port (retired ps1/sh 2026-08-25) | diverged - must survive reconcile |
 | `CLAUDE.md`, `GEMINI.md` | workspace structure + variant context | diverged (must survive reconcile) |
 | `CONSTITUTION.md` | project-local adaptation of master standards | variant-owned |
 | `agents/*.md` (12) | variant-authored (AIG roster) | variant-owned |

@@ -57,8 +57,9 @@ At the start of every Claude Code session, run this checklist:
 ```
 0. git config core.hooksPath .githooks   # activate hooks (run once per clone)
 1. Read CONSTITUTION.md                   # project-local governance (AIG variant, standalone)
-2. Read docs/context.md                  # project knowledge ??BIZ_LOGIC, agents, workflow
-3. Read AGENTS.md                        # agent roster
+2. Read docs/context.md                  # immutable identity (architecture, standards) ??BIZ_LOGIC, agents, workflow
+3. Read docs/co-price.context.md         # variant config (agents, skills, workflow)
+   Read AGENTS.md                        # canonical roster & dispatch
 4. Read memory/MEMORY.md                 # recent changes and session history (skip if absent)
 5. Load skills listed in docs/context.md ## Session Start Skills
 ```
@@ -70,7 +71,7 @@ At the start of every Claude Code session, run this checklist:
 | Environment | PostToolUse hook fires? | Action if not |
 |-------------|:-----------------------:|---------------|
 | Claude Code CLI | ?볾utomatic | ??
-| Claude Code Desktop App | ?봏ever | Run `bash scripts/audit.sh` manually before committing |
+| Claude Code Desktop App | ?봏ever | Run `bun scripts/audit.ts` manually before committing |
 
 > **Recommended split:**
 > - **CLI** ?봞utomated workflows, hook-driven audit, multi-agent orchestration.
@@ -99,9 +100,9 @@ At the start of every Claude Code session, run this checklist:
 
 ## Hooks
 
-A `PostToolUse` hook fires after every `Write` or `Edit` call and runs `scripts/audit.sh`.
+A `PostToolUse` hook fires after every `Write` or `Edit` call and runs `scripts/audit.ts`.
 
-`audit.sh` checks: CHANGELOG.md existence 夷?biz_logic.md integrity 夷?absolute path detection 夷?broken markdown links 夷?`.sh`/`.ps1` script pairing.
+`audit.ts` checks: CHANGELOG.md existence 夷?biz_logic.md integrity 夷?absolute path detection 夷?broken markdown links 夷?`.sh`/`.ps1` script pairing.
 
 ---
 
@@ -166,9 +167,9 @@ Co-Authored-By: Gemini <noreply@google.com>
 ```bash
 bun run dev       # Development server at http://localhost:9981
 bun run test      # Vitest harness (40 tests)
-bash scripts/dev-sync.sh "feat: description"   # Full sync pipeline
-.\scripts\dev-sync.ps1 "feat: description"     # Windows
-bash scripts/audit.sh                          # Documentation audit only
+bun scripts/dev-sync.ts "feat: description"    # Full sync pipeline
+bun scripts/audit.ts                            # Documentation audit only
+
 ```
 
 ---
