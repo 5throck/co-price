@@ -12,6 +12,10 @@ Versions follow [Semantic Versioning](https://semver.org/).
 ### Added (2026-08-25 Governance Variant)
 - **[2026-08-25]**: `CONSTITUTION.md`: Project-local standalone governance document (AIG workspace-independent variant). Replaces all external `ai-workspace-standards` references in `CLAUDE.md`, `GEMINI.md`, and `docs/context.md`; also satisfies the audit script CONSTITUTION gate without external dependency
 
+### Added (2026-08-25 Phase 3-A Diagnostics + Consulting Schema)
+- **[2026-08-25]**: `src/lib/engine/diagnostics.ts`: Benchmark diagnostics engine — multiplier gap scoring, mix-weighted price-waterfall realization, Good/Better/Best inversion detection, Floor/Target/Stretch corridor (spec: `biz_logic.md` §6; 10 new `[Ref:]` tests, suite now 50/50)
+- **[2026-08-25]**: `prisma/schema.prisma`: Consulting persistence batch — `ScenarioSnapshot`, `SurveyResponse(vw|gg)`, `CompetitorPrice`, `TradeLine(market)`, `DiscountPolicy(recognitionLagMonths)` + `Project` back-relations (additive push, zero data loss)
+
 ### Added (2026-08-25 Variant Conversion — Phase 2)
 - **[2026-08-25]**: `agents/`: all 12 agents normalized to `agent.schema.json` frontmatter + golden seven-section structure; `pm.md` adopts the `extends:` override pattern; new agents `pricing-strategist`, `market-intelligence-analyst`, `engagement-director`
 - **[2026-08-25]**: `skills/`: 10 SKILL.md files registered with schema-compliant frontmatter (owner/type/triggers); catalog moved to `skills/SKILLS.md` with bilingual README index

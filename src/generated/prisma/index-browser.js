@@ -286,6 +286,67 @@ exports.Prisma.ExchangeRateScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.ScenarioSnapshotScalarFieldEnum = {
+  id: 'id',
+  projectId: 'projectId',
+  label: 'label',
+  stateData: 'stateData',
+  shockParams: 'shockParams',
+  note: 'note',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.SurveyResponseScalarFieldEnum = {
+  id: 'id',
+  projectId: 'projectId',
+  productName: 'productName',
+  method: 'method',
+  payload: 'payload',
+  source: 'source',
+  respondentId: 'respondentId',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.CompetitorPriceScalarFieldEnum = {
+  id: 'id',
+  projectId: 'projectId',
+  productName: 'productName',
+  channelName: 'channelName',
+  region: 'region',
+  price: 'price',
+  currency: 'currency',
+  observedAt: 'observedAt',
+  source: 'source',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.TradeLineScalarFieldEnum = {
+  id: 'id',
+  projectId: 'projectId',
+  name: 'name',
+  market: 'market',
+  tier: 'tier',
+  relationshipStart: 'relationshipStart',
+  paymentTermsDays: 'paymentTermsDays',
+  supplyPrices: 'supplyPrices',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.DiscountPolicyScalarFieldEnum = {
+  id: 'id',
+  projectId: 'projectId',
+  tradeLineId: 'tradeLineId',
+  kind: 'kind',
+  params: 'params',
+  effectiveFrom: 'effectiveFrom',
+  recognitionLagMonths: 'recognitionLagMonths',
+  active: 'active',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -308,7 +369,12 @@ exports.Prisma.ModelName = {
   CashFlowStatement: 'CashFlowStatement',
   LaborItem: 'LaborItem',
   CostItem: 'CostItem',
-  ExchangeRate: 'ExchangeRate'
+  ExchangeRate: 'ExchangeRate',
+  ScenarioSnapshot: 'ScenarioSnapshot',
+  SurveyResponse: 'SurveyResponse',
+  CompetitorPrice: 'CompetitorPrice',
+  TradeLine: 'TradeLine',
+  DiscountPolicy: 'DiscountPolicy'
 };
 
 /**

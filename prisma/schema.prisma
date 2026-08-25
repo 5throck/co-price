@@ -43,6 +43,11 @@ model Project {
   financialStatements FinancialStatement[]
   laborItems          LaborItem[]
   products            Product[]
+  scenarioSnapshots   ScenarioSnapshot[]
+  surveyResponses     SurveyResponse[]
+  competitorPrices    CompetitorPrice[]
+  tradeLines          TradeLine[]
+  discountPolicies    DiscountPolicy[]
   company             Company              @relation(fields: [companyId], references: [id], onDelete: Cascade)
 }
 
@@ -223,4 +228,84 @@ model ExchangeRate {
   updatedAt     DateTime @updatedAt
 
   @@index([code])
+}
+
+// ── v10.1 Consulting Layer (ADR-0004; batch design approved 2026-08-25) ──
+
+model ScenarioSnapshot {
+  id          String   @id @default(cuid())
+  projectId   String
+  label       String
+  stateData   String // frozen SimulationState JSON
+  shockParams String? // JSON: cost-shock bands per material group (Phase 3-E)
+  note        String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  project     Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId, createdAt])
+}
+
+model SurveyResponse {
+  id           String   @id @default(cuid())
+  projectId    String
+  productName  String? // optional: per-product survey
+  method       String // "vw" | "gg"
+  payload      String // JSON — vw: four-question thresholds[]; gg: {pricePoint, wouldBuy}[]
+  source       String   @default("manual") // manual | csv
+  respondentId String? // dedupe key within an import batch
+  createdAt    DateTime @default(now())
+  project      Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId, method])
+}
+
+model CompetitorPrice {
+  id          String   @id @default(cuid())
+  projectId   String
+  productName String
+  channelName String
+  region      String   @default("KR")
+  price       Float
+  currency    String   @default("USD")
+  observedAt  DateTime
+  source      String   @default("manual") // manual | csv | url
+  createdAt   DateTime @default(now())
+  project     Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId, productName])
+}
+
+model TradeLine {
+  id                String           @id @default(cuid())
+  projectId         String
+  name              String
+  market            String           @default("domestic") // domestic | export
+  tier              String           @default("B") // scorecard grade A|B|C (mutable)
+  relationshipStart DateTime?
+  paymentTermsDays  Int              @default(30)
+  supplyPrices      String // JSON: { [productName]: agreedSupplyPrice }
+  createdAt         DateTime         @default(now())
+  updatedAt         DateTime         @updatedAt
+  project           Project          @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  discountPolicies  DiscountPolicy[]
+
+  @@index([projectId])
+}
+
+model DiscountPolicy {
+  id                   String     @id @default(cuid())
+  projectId            String
+  tradeLineId          String?
+  kind                 String // quantity_tier | revenue_rebate | promotion
+  params               String // JSON: tiers[{minQty,pct}] | [{minRevenue,pct}] | {startMonth,endMonth,pct}
+  effectiveFrom        Int? // month index (1..60) — current/next-month/next-quarter deferral
+  recognitionLagMonths Int        @default(0) // IS recognition vs CF settlement lag
+  active               Boolean    @default(true)
+  createdAt            DateTime   @default(now())
+  updatedAt            DateTime   @updatedAt
+  project              Project    @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  tradeLine            TradeLine? @relation(fields: [tradeLineId], references: [id], onDelete: Cascade)
+
+  @@index([projectId])
 }
