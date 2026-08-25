@@ -1,28 +1,32 @@
-## feat: phase 3-F part 2 - partner pnl, scorecard, dual pricing
+## feat: H-1 reliability and security hardening (CI, xlsx pin, origin guard)
 
 ### Changed Files
+- .github/workflows/ci.yml
 - CHANGELOG.md
-- docs/biz_logic.md
+- bun.lock
 - memory/2026-08-25.md
-- src/__tests__/trade-line.test.ts
-- src/app/actions/policies.ts
-- src/lib/engine/export-pricing.ts
-- src/lib/engine/partner-pnl.ts
-- tmp/pr-body-phase3f.md
+- package.json
+- src/app/api/copilot/chat/route.ts
+- src/app/error.tsx
+- src/app/loading.tsx
+- src/lib/security/origin.ts
+- tmp/pr-body-phase3f2.md
 - tsconfig.tsbuildinfo
 
 ### Diff Stat
 ```
-CHANGELOG.md                     |   7 ++
- docs/biz_logic.md                |  38 +++++++++++
- memory/2026-08-25.md             |  43 +++++++++++++
- src/__tests__/trade-line.test.ts | 134 +++++++++++++++++++++++++++++++++++++++
- src/app/actions/policies.ts      | 114 +++++++++++++++++++++++++++++++++
- src/lib/engine/export-pricing.ts |  76 ++++++++++++++++++++++
- src/lib/engine/partner-pnl.ts    | 132 ++++++++++++++++++++++++++++++++++++++
- tmp/pr-body-phase3f.md           |  57 +++++++++++++++++
- tsconfig.tsbuildinfo             |   2 +-
- 9 files changed, 602 insertions(+), 1 deletion(-)
+.github/workflows/ci.yml          | 40 ++++++++++++++++++++++++++++++++++
+ CHANGELOG.md                      |  8 +++++++
+ bun.lock                          |  4 ++--
+ memory/2026-08-25.md              | 40 ++++++++++++++++++++++++++++++++++
+ package.json                      |  2 +-
+ src/app/api/copilot/chat/route.ts | 30 +++++++++++++++++++++++++-
+ src/app/error.tsx                 | 33 ++++++++++++++++++++++++++++
+ src/app/loading.tsx               |  8 +++++++
+ src/lib/security/origin.ts        | 42 ++++++++++++++++++++++++++++++++++++
+ tmp/pr-body-phase3f2.md           | 45 +++++++++++++++++++++++++++++++++++++++
+ tsconfig.tsbuildinfo              |  2 +-
+ 11 files changed, 249 insertions(+), 5 deletions(-)
 ```
 
 ### Test Plan
