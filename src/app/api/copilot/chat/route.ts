@@ -7,6 +7,7 @@ import { NextResponse } from 'next/server';
 import { getServerSession } from 'next-auth/next';
 import { z } from 'zod';
 import { authOptions } from '@/lib/auth';
+import { isAllowedOrigin } from '@/lib/security/origin';
 import { prisma } from '@/lib/prisma';
 import { migrateStateFromDb } from '@/lib/utils/stateMigration';
 import { parsePriceAiEnv, type AiMessage, type LedgerItem } from '@/lib/ai/types';
@@ -39,6 +40,18 @@ const bodySchema = z.object({
 const WINDOW_MS = 60_000;
 const MAX_REQ = 20;
 const hits = new Map<string, number[]>();
+
+// Periodic sweep so long-running processes don't grow the map unbounded.
+const SWEEP_MS = 5 * 60_000;
+const sweep = setInterval(() => {
+  const now = Date.now();
+  for (const [k, list] of hits) {
+    const alive = list.filter((t) => now - t < WINDOW_MS);
+    if (alive.length === 0) hits.delete(k);
+    else hits.set(k, alive);
+  }
+}, SWEEP_MS);
+sweep.unref?.();
 
 function rateLimited(key: string): boolean {
   const now = Date.now();
@@ -75,6 +88,11 @@ function buildLedgerFromDiagnostics(state: any, industryId: string, year: number
 }
 
 export async function POST(req: Request) {
+  // CSRF defense-in-depth (OWASP): SameSite=Lax alone does not cover all
+  // cross-site POST paths — verify the Origin against the allowlist.
+  if (!isAllowedOrigin(req)) {
+    return NextResponse.json({ error: 'Forbidden origin' }, { status: 403 });
+  }
   try {
     const session = await getServerSession(authOptions);
     if (!session || !session.user) {
@@ -82,7 +100,17 @@ export async function POST(req: Request) {
     }
     const userId = String((session.user as { id?: string }).id ?? session.user.email ?? 'anon');
     if (rateLimited(userId)) {
-      return NextResponse.json({ error: 'Rate limit exceeded' }, { status: 429 });
+      return NextResponse.json(
+        { error: 'Rate limit exceeded' },
+        {
+          status: 429,
+          headers: {
+            'retry-after': String(Math.ceil(WINDOW_MS / 1000)),
+            'x-ratelimit-limit': String(MAX_REQ),
+            'x-ratelimit-remaining': '0',
+          },
+        },
+      );
     }
 
     const parsed = bodySchema.safeParse(await req.json());

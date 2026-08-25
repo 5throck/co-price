@@ -10,6 +10,9 @@ Versions follow [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- **[2026-08-25]**: feat: H-1 reliability and security hardening (CI, xlsx pin, origin guard)
+
+### Added
 - **[2026-08-25]**: feat: phase 3-F part 2 - partner pnl, scorecard, dual pricing
 
 ### Added
@@ -33,6 +36,11 @@ Versions follow [Semantic Versioning](https://semver.org/).
 - **[2026-08-25]**: `src/lib/engine/pricing-policy.ts`: Two-layer policy engine (`biz_logic.md` §9) — Layer 1 Wholesale stack (quantity tiers/revenue rebates/promo allowances, 40% cap GUA-PW2, unit-cost floor GUA-PW1) and Layer 2 Consumer shelf paths (EDLP/High-Low deepest-window/lifecycle Markdown/rule-based Dynamic with clamp band); channel & trade-line scope selectors (+12 tests, suite now 92/92)
 - **[2026-08-25]**: `prisma/schema.prisma`: `DiscountPolicy` generalized to `PricingPolicy(layer)` with scope JSON and recognition-lag timing
 - **[2026-08-25]**: New skill `pricing-playbook` (owner: pricing-strategist) — registry now 13 active; plan amendment recorded (per-channel strategy scopes, two-layer split)
+### Added (2026-08-25 H-1 Reliability & Security Hardening)
+- **[2026-08-25]**: `.github/workflows/ci.yml`: CI pipeline — frozen bun install, prisma generate, tsc, Vitest harness, workspace audit, production build on every PR/main push
+- **[2026-08-25]**: `xlsx` pinned to `xlsx-0.20.3` tarball (floating `latest` was a reproducibility/supply-chain risk)
+- **[2026-08-25]**: `src/lib/security/origin.ts` + `/api/copilot/chat`: Origin allowlist validation as CSRF defense-in-depth; rate-limit responses now carry `Retry-After`/`X-RateLimit-*`; periodic sweep prevents unbounded map growth
+- **[2026-08-25]**: Root `error.tsx`/`loading.tsx` route boundaries
 ### Added (2026-08-25 Phase 3-F Part 2 — Trade-Line Economics & Dual Pricing)
 - **[2026-08-25]**: `src/lib/engine/partner-pnl.ts`: Partner (distributor/retailer) P&L with portfolio assortment effect + weighted A/B/C trade-line scorecard (max-normalized revenue/OP/volume, absolute tenure & promo components; weights sum guard) (`biz_logic.md` §10.1–10.2; 6 tests)
 - **[2026-08-25]**: `src/lib/engine/export-pricing.ts`: Domestic–export dual pricing — Incoterm stacks EXW⊂FOB⊂CIF, export VAT refund on cost base, USD quote at FX, domestic-margin comparison (+4 tests, suite now 102/102)
