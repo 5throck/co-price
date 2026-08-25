@@ -1,4 +1,5 @@
 import { Region } from "../types";
+import { fAdd, fMul, fSub } from "./precision";
 
 /**
  * AIG Simulation Engine — Global Multi-Regional Tax Engine (v4.5)
@@ -67,29 +68,29 @@ export function calculateTaxKR(annualOperatingProfit: number): number {
 
   // 1: Under 200M KRW (9%)
   const tier1 = Math.min(remaining, 200_000_000);
-  tax += tier1 * 0.09;
-  remaining -= tier1;
+  tax = fAdd(tax, fMul(tier1, 0.09));
+  remaining = fSub(remaining, tier1);
 
   if (remaining > 0) {
     // 2: 200M ~ 20B KRW (19%)
     const tier2 = Math.min(remaining, 19_800_000_000);
-    tax += tier2 * 0.19;
-    remaining -= tier2;
+    tax = fAdd(tax, fMul(tier2, 0.19));
+    remaining = fSub(remaining, tier2);
   }
 
   if (remaining > 0) {
     // 3: 20B ~ 300B KRW (21%)
     const tier3 = Math.min(remaining, 280_000_000_000);
-    tax += tier3 * 0.21;
-    remaining -= tier3;
+    tax = fAdd(tax, fMul(tier3, 0.21));
+    remaining = fSub(remaining, tier3);
   }
 
   if (remaining > 0) {
     // 4: Over 300B KRW (24%)
-    tax += remaining * 0.24;
+    tax = fAdd(tax, fMul(remaining, 0.24));
   }
 
-  return tax * 1.1; // Add 10% local tax
+  return fMul(tax, 1.1); // Add 10% local tax
 }
 
 /**
@@ -100,9 +101,9 @@ export function calculateTaxUS_CA(ebt: number): number {
   const minTax = 800; // CA Minimum Franchise Tax
   if (ebt <= 0) return minTax;
 
-  const stateTax = ebt * 0.0884;
-  const federalTax = (ebt - stateTax) * 0.21;
-  return Math.max(minTax, stateTax + federalTax);
+  const stateTax = fMul(ebt, 0.0884);
+  const federalTax = fMul(fSub(ebt, stateTax), 0.21);
+  return Math.max(minTax, fAdd(stateTax, federalTax));
 }
 
 /**
@@ -114,9 +115,9 @@ export function calculateTaxJP(profit: number): number {
   
   if (profit <= 0) return 0;
   if (profit <= smeThreshold) {
-    return profit * 0.15;
+    return fMul(profit, 0.15);
   }
-  return (smeThreshold * 0.15) + (profit - smeThreshold) * effectiveRate;
+  return fAdd(fMul(smeThreshold, 0.15), fMul(fSub(profit, smeThreshold), effectiveRate));
 }
 
 /**
@@ -146,7 +147,7 @@ export function calculateTaxUK(profit: number): number {
   if (profit <= 50_000) return profit * 0.19;
   if (profit >= 250_000) return profit * 0.25;
   // Simplified marginal relief interpolation
-  return 50_000 * 0.19 + (profit - 50_000) * 0.265; 
+  return fAdd(fMul(50_000, 0.19), fMul(fSub(profit, 50_000), 0.265));
 }
 
 /**
@@ -201,17 +202,17 @@ export function calculateTaxPT(profit: number): number {
  * [SG] Singapore — Partial Exemption (Effective ~17%)
  */
 export function calculateTaxSG(profit: number): number {
+  // GUA-01: Negative profit must yield zero tax
+  if (profit <= 0) return 0;
   // Simplified Startup Exemption: 75% on first 100k, 50% on next 100k
   let exemptAmount = 0;
-  if (profit > 0) {
-    const tier1 = Math.min(profit, 100_000);
-    exemptAmount += tier1 * 0.75;
-    if (profit > 100_000) {
-      const tier2 = Math.min(profit - 100_000, 100_000);
-      exemptAmount += tier2 * 0.50;
-    }
+  const tier1 = Math.min(profit, 100_000);
+  exemptAmount = fAdd(exemptAmount, fMul(tier1, 0.75));
+  if (profit > 100_000) {
+    const tier2 = Math.min(profit - 100_000, 100_000);
+    exemptAmount = fAdd(exemptAmount, fMul(tier2, 0.50));
   }
-  return (profit - exemptAmount) * 0.17;
+  return fMul(fSub(profit, exemptAmount), 0.17);
 }
 
 export function calculateTaxTH(profit: number): number { return profit > 0 ? profit * 0.20 : 0; }
@@ -224,8 +225,8 @@ export function calculateTaxVN(profit: number): number { return profit > 0 ? pro
 export function calculateTaxMY(profit: number): number {
   if (profit <= 0) return 0;
   const smeThreshold = 150_000; // MYR
-  if (profit <= smeThreshold) return profit * 0.15;
-  return (smeThreshold * 0.15) + (profit - smeThreshold) * 0.24;
+  if (profit <= smeThreshold) return fMul(profit, 0.15);
+  return fAdd(fMul(smeThreshold, 0.15), fMul(fSub(profit, smeThreshold), 0.24));
 }
 
 export function calculateTaxSA(profit: number): number { return profit > 0 ? profit * 0.20 : 0; }
@@ -235,7 +236,7 @@ export function calculateTaxSA(profit: number): number { return profit > 0 ? pro
  */
 export function calculateTaxAE(profit: number): number {
   if (profit <= 375_000) return 0;
-  return (profit - 375_000) * 0.09;
+  return fMul(fSub(profit, 375_000), 0.09);
 }
 
 /**

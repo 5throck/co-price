@@ -32,3 +32,5 @@ Required fields per entry:
 | [2026-05-23](2026-05-23.md) | consolidate documentation into docs folder and fix structural path references |
 | [2026-05-23](2026-05-23.md) | feat: backport security governance and auto-dating hooks |
 | [2026-05-24](2026-05-24.md) | revert: restore codegraph MCP config to global .mcp.json |
+| [2026-05-25](2026-05-25.md) | refactor: sync hybrid scripting settings and remove cmd files |
+| [2026-08-25](2026-08-25.md) | fix: docs-vs-code audit remediation (GUA-01/03, BEP, precision, financials persistence, currency.ts encoding) |

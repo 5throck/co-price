@@ -46,7 +46,7 @@ async function main() {
   console.log(`M1 Net Income:       $${m1.netIncome.toFixed(2)}`);
 
   // BEP check
-  const m1Qty = results[0].totalQty ?? results[0].qty;
+  const m1Qty = results[0].qty;
   console.log(`M1 Total Qty:        ${m1Qty}`);
 
   // GUA check

@@ -16,14 +16,19 @@ erDiagram
     Project ||--o{ LaborItem : "calculates"
     Project ||--o{ CostItem : "tracks"
     Project ||--o{ FinancialStatement : "reports"
+    FinancialStatement ||--o| IncomeStatement : "1:1"
+    FinancialStatement ||--o| BalanceSheet : "1:1"
+    FinancialStatement ||--o| CashFlowStatement : "1:1"
     
     User {
         String id PK
         String email UK
-        String password
-        String name
+        String password "Nullable - OAuth users"
+        String name "Nullable"
+        String image "Nullable"
         String role "USER | ADMIN"
         String status "PENDING | ACTIVE"
+        Boolean mustChangePassword "Default false"
     }
     
     Company {
@@ -85,8 +90,80 @@ erDiagram
         String id PK
         String projectId FK
         Int year
-        String type "IS | BS | CFS"
-        String data "JSON Aggregation"
+        Int month "0 = yearly summary, 1-12 = monthly"
+    }
+
+    IncomeStatement {
+        String id PK
+        String financialStatementId FK "Unique"
+        Float revenue
+        Float cogsVariable
+        Float cogsFixed
+        Float grossProfit
+        Float sgaVariable
+        Float sgaFixed
+        Float depreciation
+        Float amortization
+        Float ebitda
+        Float operatingProfit
+        Float interestExpense
+        Float interestIncome
+        Float ebt
+        Float taxes
+        Float netIncome
+    }
+
+    BalanceSheet {
+        String id PK
+        String financialStatementId FK "Unique"
+        Float cashAndEquivalents
+        Float accountsReceivable
+        Float inventory
+        Float prepaidExpenses
+        Float totalCurrentAssets
+        Float grossPPE
+        Float accumulatedDepreciation
+        Float netPPE
+        Float intangibleAssets
+        Float totalNonCurrentAssets
+        Float totalAssets
+        Float accountsPayable
+        Float accruedExpenses
+        Float taxesPayable
+        Float shortTermDebt
+        Float deferredRevenue
+        Float totalCurrentLiabs
+        Float longTermDebt
+        Float totalNonCurrentLiabs
+        Float totalLiabilities
+        Float retainedEarnings
+        Float capitalStock
+        Float totalEquity
+    }
+
+    CashFlowStatement {
+        String id PK
+        String financialStatementId FK "Unique"
+        Float netIncome
+        Float depreciationAndAmort
+        Float changeInAR
+        Float changeInInventory
+        Float changeInPrepaid
+        Float changeInAP
+        Float changeInAccrued
+        Float changeInTaxesPayable
+        Float changeInDeferredRev
+        Float cashFromOperations
+        Float capitalExpenditures
+        Float cashFromInvesting
+        Float shortTermDebtIssued
+        Float longTermDebtIssued
+        Float equityIssued
+        Float dividendsPaid
+        Float cashFromFinancing
+        Float netChangeInCash
+        Float beginningCashBalance
+        Float endingCashBalance
     }
 
     ExchangeRate {
@@ -118,10 +195,10 @@ interface SimulationState {
 ### 2.2. Critical Field Constraints (v4.1)
 | Module | Field | Type | Rule |
 |---|---|---|---|
-| **Project** | `accruedExpensesDays` | `Integer` | Used for liability accrual in Cash Flow (Default: 14). |
+| **Config** | `accruedExpensesDays` | `Integer` | Used for liability accrual in Cash Flow (Default: 14). Lives in `stateData.config`, not a Prisma column. |
 | **Product** | `multiplier` | `Float` | MSRP multiplier (Default: 3.5). |
 | **Labor** | `severanceRatio` | `Float` | Monthly severance accrual ratio (Default: 0.083 / 1 month). |
-| **Expenses** | `calcMethod` | `Enum` | `revenue_ratio | per_person | fixed`. |
+| **Expenses** | `calcMethod` | `Enum` | `revenue_ratio \| per_person \| direct_input`. Lives in the CostItem state type (`src/lib/types.ts`), not a Prisma column. |
 
 ---
 

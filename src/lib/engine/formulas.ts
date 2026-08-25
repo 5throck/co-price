@@ -3,6 +3,7 @@
  * Audited by: P&L Engine Auditor
  */
 import { ProductInfo, SimulationState, ChannelConfig, SEASONALITY_PROFILES } from "../types";
+import { fAdd, fMul, fPow, fDiv } from "./precision";
 
 /**
  * MSRP 산출을 위한 기준 단위 원가 계산 (BOM + 인건비 + 배부 경비)
@@ -16,17 +17,17 @@ export function calculateAnnualUnitCost(product: ProductInfo, state: SimulationS
   const globalInflation = state.config?.globalInflationRate ?? 0.03;
   const varBOMTotal = (product.variableBOM || []).reduce((sum, item) => {
     const annualIncrease = item.annualIncreaseRate ?? globalInflation;
-    const yearAdj = Math.pow(1 + annualIncrease, year - 1);
-    return sum + (item.unitCost * yearAdj);
+    const yearAdj = fPow(fAdd(1, annualIncrease), year - 1);
+    return fAdd(sum, fMul(item.unitCost, yearAdj));
   }, 0);
 
   // 2. Fixed BOM (Depreciation per Unit)
   const fixedBOMTotal = (product.fixedBOM || []).reduce((sum, item) => {
     // Standard cost = Investment / Total capacity (PRD definition)
-    const unitStdCost = item.totalProductionCapacity > 0 
-      ? item.investmentAmount / item.totalProductionCapacity 
+    const unitStdCost = item.totalProductionCapacity > 0
+      ? fDiv(item.investmentAmount, item.totalProductionCapacity)
       : 0;
-    return sum + unitStdCost;
+    return fAdd(sum, unitStdCost);
   }, 0);
 
   // 3. Mfg Labor Allocation (Estimated)
@@ -34,7 +35,7 @@ export function calculateAnnualUnitCost(product: ProductInfo, state: SimulationS
   // Here we use a simplified allocation placeholder or base labor if available.
   const mfgLaborBase = 0; // In a real scenario, this would look up the salary matrix
 
-  return varBOMTotal + fixedBOMTotal + mfgLaborBase;
+  return fAdd(varBOMTotal, fAdd(fixedBOMTotal, mfgLaborBase));
 }
 
 /**
@@ -47,7 +48,7 @@ export function getChannelMSRP(product: ProductInfo, channel: ChannelConfig, yea
     ?? state.config.targetMultiplier
     ?? 5.0;
 
-  const baseMSRP = unitCost * multiplier;
+  const baseMSRP = fMul(unitCost, multiplier);
   const plan = product.multiYearPlan?.[year];
   if (plan?.referencePriceOverride !== undefined) {
     return plan.referencePriceOverride;
@@ -66,7 +67,7 @@ export function getChannelSupplyPrice(product: ProductInfo, channel: ChannelConf
 
   // 2. Standard Channel Supply Price
   // Manufacturer receives a percentage of the MSRP defined by the supplyRate
-  let supplyPrice = msrp * (channel.supplyRate || 1.0);
+  let supplyPrice = fMul(msrp, channel.supplyRate || 1.0);
 
   // 3. Product-Channel Specific Price Adjustment (from channelSales)
   // e.g. D2C might have 0.1 (+10%) premium adjustment
@@ -74,7 +75,7 @@ export function getChannelSupplyPrice(product: ProductInfo, channel: ChannelConf
   if (channelSaleConfig?.priceAdjustment) {
     // Note: rebase logic ensures this is a ratio (0.1, -0.05 etc)
     const adj = channelSaleConfig.priceAdjustment[channel.id] ?? 0;
-    supplyPrice *= (1 + adj);
+    supplyPrice = fMul(supplyPrice, fAdd(1, adj));
   }
 
   // 4. Multi-Year Strategy Adjustment (Manual fine-tuning per year)
@@ -84,10 +85,10 @@ export function getChannelSupplyPrice(product: ProductInfo, channel: ChannelConf
     const planAdjMode = plan.channelSupplyAdjustmentMode?.[channel.id] ?? 'percent';
 
     if (planAdjMode === 'percent') {
-      supplyPrice *= (1 + planAdj);
+      supplyPrice = fMul(supplyPrice, fAdd(1, planAdj));
     } else {
       // Currency context: absolute adjustment should be in the current local currency
-      supplyPrice += planAdj;
+      supplyPrice = fAdd(supplyPrice, planAdj);
     }
   }
 

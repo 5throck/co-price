@@ -24,13 +24,7 @@ import {
   calculateTax 
 } from './engine/tax';
 import { ZSimulationState } from './schemas';
-import * as math from 'mathjs';
-
-// Financial precision helpers to prevent IEEE 754 float drift
-const fAdd = (a: number, b: number) => Number(math.add(math.bignumber(a), math.bignumber(b)));
-const fSub = (a: number, b: number) => Number(math.subtract(math.bignumber(a), math.bignumber(b)));
-const fMul = (a: number, b: number) => Number(math.multiply(math.bignumber(a), math.bignumber(b)));
-const fDiv = (a: number, b: number) => b === 0 ? 0 : Number(math.divide(math.bignumber(a), math.bignumber(b)));
+import { fAdd, fSub, fMul, fDiv } from './engine/precision';
 
 const MONTH_NAMES = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 
@@ -57,8 +51,10 @@ export function calculateLaborCostSync(labor: LaborItem, year: number, state: Si
  * $O(N)$ 최적화 및 v3.2 재무 로직 탑재
  */
 export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
-  ZSimulationState.parse(state);
-  const { config, products, labor, expenses } = state;
+  // [Ref: ARCHITECTURE.Section_4.1] Immutability: never mutate the caller's SimulationState
+  const workingState = structuredClone(state);
+  ZSimulationState.parse(workingState);
+  const { config, products, labor, expenses } = workingState;
   const years = config.simulationPeriodYears || 5;
   const results: MonthlyData[] = [];
 
@@ -97,7 +93,7 @@ export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
   }
 
   // Headcount 상태 추적
-  let currentStaff = {
+  const currentStaff = {
     Sales: config.laborScaling.rules.Sales.initialCount,
     Mfg: config.laborScaling.rules.Mfg.initialCount,
     Admin: config.laborScaling.rules.Admin.initialCount
@@ -233,7 +229,7 @@ export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
       // [TAX] YTD 누적 세금 기반 월별 accrual — 연간 합산 = calculateTaxKR(연간OP)와 일치
       let taxExpense = 0;
       if (annualOP > 0) {
-        const newCumulativeYearTax = calculateTax(annualOP, state.region); // YTD 실제 OP 기준 누적 세금 (Region-aware)
+        const newCumulativeYearTax = calculateTax(annualOP, workingState.region); // YTD 실제 OP 기준 누적 세금 (Region-aware)
         taxExpense = fSub(newCumulativeYearTax, cumulativeYearTax);
         cumulativeYearTax = newCumulativeYearTax;
       }
@@ -274,8 +270,8 @@ export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
       let cff = 0;
       
       // Revolver (Short Term Debt) for Cash Deficits
-      let netCashFlowPreDebt = fAdd(cfo, cfi);
-      let cashBeforeDebt = fAdd(cumulativeCash, netCashFlowPreDebt);
+      const netCashFlowPreDebt = fAdd(cfo, cfi);
+      const cashBeforeDebt = fAdd(cumulativeCash, netCashFlowPreDebt);
       
       let shortTermDebtIssued = 0;
       let shortTermDebtPaid = 0;
@@ -333,7 +329,7 @@ export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
         productRevenue, 
         productChannelRevenue,
         headcount: { Sales: hcSales, Mfg: hcMfg, Admin: hcAdmin, total: hcSales.total + hcMfg.total + hcAdmin.total }
-      } as any);
+      });
     }
   }
 
@@ -484,36 +480,76 @@ export async function generateVDTData(state: SimulationState): Promise<VDTDriver
 }
 
 /**
- * 정적 BEP 수량 계산 (Single Product / 단일 연도 기준)
- * Formula: Fixed Cost / (Weighted Supply Price - Unit Var Cost)
+ * 정적 BEP 수량 계산 (Single Product / Year-1 기준)
+ * Formula [Ref: BIZ_LOGIC.Section_5]:
+ *   Qty_BEP = Annual_Fixed_Cost / (Weighted_Supply_Price - Unit_Var_Cost)
+ * Annual_Fixed_Cost = 제품 감가상각비 + (연간 인건비 + 연간 고정 SG&A)의
+ *   Y1 매출 비중 배분액 (Shared fixed costs allocated by Y1 revenue mix)
  */
 export function calculateBEP(product: ProductInfo, state: SimulationState): number {
     if (!product || !product.yearlyTargetQty) return 0;
 
-    // 1. 연간 감가상각비 (Fixed Cost)
+    // 1. 연간 감가상각비 (Product-direct Fixed Cost)
     const annualDepreciation = product.fixedBOM.length > 0
-      ? product.fixedBOM.reduce((acc, fb) => acc + (fb.investmentAmount ?? 0) / Math.max(fb.depreciationYears, 1), 0)
-      : (product.investment ?? 0) / Math.max(product.depreciationYears, 1);
+      ? product.fixedBOM.reduce((acc, fb) => fAdd(acc, fDiv(fb.investmentAmount ?? 0, Math.max(fb.depreciationYears, 1))), 0)
+      : fDiv(product.investment ?? 0, Math.max(product.depreciationYears, 1));
 
-    // 2. 단위당 변동비 (Unit Variable Cost)
-    const unitVarCost = product.variableBOM.reduce((acc, v) => acc + (v.unitCost ?? 0), 0);
+    // 2. 단위당 변동비 (Unit Variable Cost, Year-1 base — inflation factor = 1)
+    const unitVarCost = product.variableBOM.reduce((acc, v) => fAdd(acc, v.unitCost ?? 0), 0);
 
-    // 3. 가중 평균 공급가 (Weighted Supply Price)
-    const activeChannels = product.useGlobalChannels ? state.config.channels : (product.channels ?? state.config.channels);
-    const effectiveChannels = activeChannels.filter(c => c.enabled);
-    const totalMix = effectiveChannels.reduce((s, x) => s + x.mixRatio, 0) || 1;
-    
-    const weightedSupply = effectiveChannels.length > 0
-      ? effectiveChannels.reduce((acc, c) => {
-          const supplyPrice = getChannelSupplyPrice(product, c, 1, state); // Year 1 기준, simulation과 동일 공급가 기준
-          return acc + (supplyPrice * (c.mixRatio / totalMix));
-        }, 0)
-      : (product.msrp ?? 0);
+    // 3. 가중 평균 공급가 (Weighted Supply Price, Year 1 — simulation과 동일 기준)
+    const weightedSupplyOf = (p: ProductInfo): number => {
+      const activeChannels = p.useGlobalChannels ? state.config.channels : (p.channels ?? state.config.channels);
+      const effectiveChannels = activeChannels.filter(c => c.enabled);
+      const totalMix = effectiveChannels.reduce((s, x) => fAdd(s, x.mixRatio), 0) || 1;
+      return effectiveChannels.length > 0
+        ? effectiveChannels.reduce((acc, c) =>
+            fAdd(acc, fMul(getChannelSupplyPrice(p, c, 1, state), fDiv(c.mixRatio, totalMix))), 0)
+        : (p.msrp ?? 0);
+    };
 
-    const marginPerUnit = weightedSupply - unitVarCost;
+    const weightedSupply = weightedSupplyOf(product);
+
+    // 4. 공용 고정비 (인건비 + 고정 SG&A) — Y1 스냅샷 (simulation 루프와 동일 모델)
+    const config = state.config;
+    let annualLabor = 0;
+    if (config?.laborScaling?.enabled) {
+      const loadFactor = 1 + (config.defaultBenefitsRatio ?? 0) + (config.defaultSeveranceRatio ?? 0);
+      (['Sales', 'Mfg', 'Admin'] as LaborFunction[]).forEach(fn => {
+        const rule = config.laborScaling.rules[fn];
+        if (!rule) return;
+        const hc = calculateHeadcountBreakdown(fn, rule.initialCount, config);
+        const salary = config.laborScaling.salaryMatrix[fn];
+        annualLabor += (hc.CEO * salary.CEO + hc.Leader * salary.Leader + hc.Member * salary.Member) * loadFactor;
+      });
+    }
+
+    const sgaFixedAnnual = state.expenses.reduce((sum, exp) => {
+      if (exp.isLaborManaged) return sum;
+      if (exp.calcMethod === 'revenue_ratio') return sum;
+      if (exp.calcMethod === 'per_person') {
+        const initialHC = (['Sales', 'Mfg', 'Admin'] as LaborFunction[])
+          .reduce((s, fn) => s + (config?.laborScaling?.rules[fn]?.initialCount ?? 0), 0);
+        return fAdd(sum, fMul(initialHC * 12, exp.perPersonAmount ?? 0));
+      }
+      return fAdd(sum, exp.amountByYear?.[1] ?? exp.yearlyAmount ?? 0);
+    }, 0);
+    const sharedFixedCost = annualLabor + sgaFixedAnnual;
+
+    // 5. 배분 비중: 제품별 Y1 예상 매출 (Qty × Weighted Supply) 비율
+    const ownRevenueEstimate = fMul(getYearlyQty(product, 1), weightedSupply);
+    const totalRevenueEstimate = state.products.reduce(
+      (s, p) => fAdd(s, fMul(getYearlyQty(p, 1), weightedSupplyOf(p))), 0);
+    const revenueShare = totalRevenueEstimate > 0
+      ? fDiv(ownRevenueEstimate, totalRevenueEstimate)
+      : (state.products.length === 1 ? 1 : 0);
+
+    const annualFixedCost = fAdd(annualDepreciation, fMul(sharedFixedCost, revenueShare));
+
+    const marginPerUnit = fSub(weightedSupply, unitVarCost);
     if (marginPerUnit <= 0) return 0;
 
-    return Math.round(annualDepreciation / marginPerUnit);
+    return Math.round(fDiv(annualFixedCost, marginPerUnit));
 }
 
 // Backward compatibility aliases

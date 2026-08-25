@@ -47,7 +47,7 @@ The `NEXTAUTH_URL` environment variable MUST match the public HTTPS address exac
 - **Incorrect**: `http://localhost:9981`
 
 ### **3.2. Proxy Header Trust**
-The system is built on Next.js 16 and NextAuth v4, requiring `trustHost: true` in `authOptions` to correctly identify the hostname provided by Cloudflare's `X-Forwarded-Host` header.
+The system is built on Next.js 16 and NextAuth v4. NextAuth v4 has no `trustHost` option (that is a NextAuth v5 concept); trusted hosts are instead derived from the `NEXTAUTH_URL` environment variable, which must be set to the public HTTPS origin so Cloudflare's forwarded hostname (`X-Forwarded-Host`) resolves correctly.
 
 ### **3.3. Dynamic Cookie Protocol**
 The authentication engine automatically switches to a high-security cookie protocol when HTTPS is detected:

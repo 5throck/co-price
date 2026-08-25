@@ -4,15 +4,15 @@ export type Locale = SharedLocale;
 
 export const SUPPORTED_CURRENCIES: CurrencyInfo[] = [
   { code: "USD", symbol: "$",  exchangeRate: 1.0    },
-  { code: "KRW", symbol: "??, exchangeRate: 1400.0 },
-  { code: "EUR", symbol: "??, exchangeRate: 0.95   },
+  { code: "KRW", symbol: "₩", exchangeRate: 1400.0 },
+  { code: "EUR", symbol: "€", exchangeRate: 0.95   },
   { code: "JPY", symbol: "¥", exchangeRate: 154.0  },
   { code: "GBP", symbol: "£", exchangeRate: 0.79   },
   { code: "CNY", symbol: "¥", exchangeRate: 7.25   },
   { code: "SAR", symbol: "SR", exchangeRate: 3.75  },
   { code: "AED", symbol: "د.إ", exchangeRate: 3.67 },
   { code: "SGD", symbol: "S$", exchangeRate: 1.35  },
-  { code: "THB", symbol: "�?, exchangeRate: 35.0   },
+  { code: "THB", symbol: "฿", exchangeRate: 35.0   },
   { code: "BRL", symbol: "R$", exchangeRate: 5.2   },
   { code: "AUD", symbol: "A$", exchangeRate: 1.55  },
   { code: "CAD", symbol: "$",  exchangeRate: 1.37  },
@@ -94,7 +94,7 @@ export function formatCurrency(
 
 /**
  * Formats a raw number into a short string with units.
- * KO: 1.5?? 1,500�? |  EN: 1.5M, 150K
+ * KO: 1.5억, 1,500만 |  EN: 1.5M, 150K
  */
 export function formatNumberShort(
   value: number,
@@ -104,8 +104,8 @@ export function formatNumberShort(
   
   // Korean Specific Unit Logic
   if (locale === 'ko') {
-    if (absValue >= 100_000_000) return `${(value / 100_000_000).toFixed(1)}??;
-    if (absValue >= 10_000) return `${(value / 10_000).toFixed(0)}�?;
+    if (absValue >= 100_000_000) return `${(value / 100_000_000).toFixed(1)}억`;
+    if (absValue >= 10_000) return `${(value / 10_000).toFixed(0)}만`;
     return formatNumber(value, locale, 0);
   }
 
