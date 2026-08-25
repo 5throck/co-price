@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to **Pricing-Mgmt-Simulation** are documented here.
+All notable changes to **co-price** are documented here.
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 Versions follow [Semantic Versioning](https://semver.org/).
@@ -11,6 +11,19 @@ Versions follow [Semantic Versioning](https://semver.org/).
 
 ### Added (2026-08-25 Governance Variant)
 - **[2026-08-25]**: `CONSTITUTION.md`: Project-local standalone governance document (AIG workspace-independent variant). Replaces all external `ai-workspace-standards` references in `CLAUDE.md`, `GEMINI.md`, and `docs/context.md`; also satisfies the audit script CONSTITUTION gate without external dependency
+
+### Added (2026-08-25 Variant Conversion — Phase 1)
+- **[2026-08-25]**: `variant.json`, `_ORIGIN.md`, `_COMMON_VERSION.md`, `.claude/template-version.txt`: Workspace variant marker files (Scenario B governance conversion, `variant_type: consulting`)
+- **[2026-08-25]**: `memory/co-price-plan.md`: v10.1 variant execution plan (simulation → pricing consulting platform roadmap)
+- **[2026-08-25]**: `docs/user-guide.md` + `docs/user-guide_ko.md`: End-user guides (WS-11 requirement)
+
+### Changed (2026-08-25 Variant Conversion — Phase 1)
+- **[2026-08-25]**: Project identity unified as `co-price` — package.json name (`temp-app`), doc titles in CLAUDE/GEMINI/CONSTITUTION/CONTRIBUTING/CHANGELOG/context, stale `.gemini/settings.local.json` paths
+- **[2026-08-25]**: Package manager migrated npm → bun — `package-lock.json` removed, `bun.lock` is the single lock source; `setup` script now runs `bun install`; Dockerfile deps stage installs via `bun install --frozen-lockfile` (builder/runner remain Node 22 for standalone runtime)
+- **[2026-08-25]**: `next.config.ts`: Pin `outputFileTracingRoot` to project dir (parent workspace bun.lock caused wrong root inference)
+
+### Fixed (2026-08-25 Variant Conversion — Phase 1)
+- **[2026-08-25]**: `locales/ru.json`: Strip stray UTF-8 BOM from empty stub that blocked Turbopack JSON parsing (`next build` failed). Russian translations remain a backlog item; runtime falls back to `en`
 
 ### Fixed (2026-08-25 Docs-vs-Code Audit Remediation)
 - **[2026-08-25]**: `src/lib/engine/tax.ts`: Enforce GUA-01 in `calculateTaxSG` — zero tax on non-positive profit (previously returned negative tax on losses)

@@ -1,4 +1,4 @@
-# Project Constitution — Pricing-Mgmt-Simulation (AIG Variant)
+# Project Constitution — co-price (AIG Variant)
 
 > **Status**: Standalone project-local governance document.
 > This project is **self-governing**: it does not depend on any external workspace

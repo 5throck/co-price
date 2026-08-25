@@ -1,3 +1,4 @@
+$OutputEncoding = [Console]::OutputEncoding = [System.Text.Encoding]::UTF8;
 # sync-md.ps1 — Update memory/MEMORY.md index (Windows)
 # Usage: .\scripts\sync-md.ps1 "YYYY-MM-DD" "summary"
 param(

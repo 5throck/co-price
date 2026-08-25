@@ -36,14 +36,14 @@
 
 ### **단계 1: 환경 설정**
 ```bash
-# 환경 설정 및 데이터베이스 초기화
-npm run setup
+# 환경 설정 및 데이터베이스 초기화 (Bun 1.1+ 필요)
+bun run setup
 ```
 
 ### **단계 2: 플랫폼 실행**
 ```bash
 # 개발 서버 실행
-npm run dev
+bun run dev
 ```
 *접속 주소: `http://localhost:9981`*
 

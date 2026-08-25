@@ -1,3 +1,4 @@
+$OutputEncoding = [Console]::OutputEncoding = [System.Text.Encoding]::UTF8;
 # gen-pr-body.ps1 — Generate a structured PR body from commit message + diff
 # Usage: .\scripts\gen-pr-body.ps1 "commit message"
 # Output: PR body markdown (stdout)

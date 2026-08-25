@@ -1,10 +1,11 @@
 # --- Stage 1: Dependencies ---
 FROM node:22-alpine AS deps
 RUN apk add --no-cache libc6-compat
+COPY --from=oven/bun:1 /usr/local/bin/bun /usr/local/bin/bun
 WORKDIR /app
 
-COPY package.json package-lock.json ./
-RUN npm ci
+COPY package.json bun.lock ./
+RUN bun install --frozen-lockfile
 
 # --- Stage 2: Builder ---
 FROM node:22-alpine AS builder
