@@ -3,6 +3,7 @@
 import { prisma } from '@/lib/prisma';
 import { SimulationState } from '@/lib/types';
 import { recalculateAndSaveFinancialsAction } from './financials';
+import { consumerParamsSchema, consumerMultiplierPath } from '@/lib/engine/price-path';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth';
 import { migrateStateFromDb } from '@/lib/utils/stateMigration';
@@ -37,7 +38,7 @@ export async function getProjectStateAction(projectId: string, defaultState: Sim
       }
 
       // Merge with defaultState to ensure new fields in SimulationState interface (from code updates) are present
-      return {
+      const merged = {
         ...defaultState,
         ...stateToReturn,
         project: {
@@ -49,6 +50,39 @@ export async function getProjectStateAction(projectId: string, defaultState: Sim
           createdAt: stateToReturn.project?.createdAt ? new Date(stateToReturn.project.createdAt) : new Date()
         }
       };
+
+      // PRICE track injection (§9.2): fold active ConsumerPricePlans into
+      // per-product yearly shelf factors. January-sampled annual factor;
+      // channel-scoped plan injection is a documented roadmap item.
+      try {
+        const plans = await prisma.consumerPricePlan.findMany({
+          where: { projectId, active: true },
+          select: { kind: true, params: true },
+        });
+        if (plans.length > 0) {
+          const years = merged.config.simulationPeriodYears ?? 5;
+          const map: Record<string, number[]> = {};
+          for (const p of (merged.products ?? [])) map[p.id] = Array(years).fill(1);
+          for (const plan of plans) {
+            const raw = JSON.parse(plan.params || '{}') as Record<string, unknown>;
+            const parsed = consumerParamsSchema.safeParse({ ...raw, kind: plan.kind });
+            if (!parsed.success) continue;
+            const path = consumerMultiplierPath(1, parsed.data, years * 12);
+            for (const pid of Object.keys(map)) {
+              for (let y = 0; y < years; y++) {
+                map[pid][y] *= path[y * 12] ?? 1; // January-sampled annual factor
+              }
+            }
+          }
+          if (Object.keys(map).length > 0) {
+            merged.config.shelfPathByProduct = map;
+          }
+        }
+      } catch {
+        // Injection is best-effort — engine stays at factor 1 on failure.
+      }
+
+      return merged;
     }
   } catch (error) {
     console.error('Failed to fetch project state:', error);

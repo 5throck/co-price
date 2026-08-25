@@ -484,4 +484,14 @@
   "mk_ph_product": "Nama produk",
   "mk_ph_channel": "Nama saluran",
   "mk_ph_price": "Harga"
+,
+  "nav_pricing": "Polisi harga",
+  "pol_title": "Polisi harga — trek PRICE & TERMS",
+  "pol_plan_title": "Pelan harga pengguna (PRICE)",
+  "pol_term_title": "Terma dagang (PRICING)",
+  "pol_effective_from": "Berkuat kuasa dari bulan #",
+  "pol_lag": "Lewat penyelesaian (bulan)",
+  "pol_add_btn": "Tambah polisi",
+  "pol_scope_all": "Skop: semua saluran",
+  "mk_imported_x": "{n} baris diimport"
 }

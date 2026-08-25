@@ -233,6 +233,9 @@ export interface CostItem {
 // --- Global Simulation Configuration ---
 export interface SimulationConfig {
   channels: ChannelConfig[];                     // Global channel mix (can be overridden per product)
+  /// PRICE track injection (§9.2): productId → per-year shelf factors (index = year−1).
+  /// Built from active ConsumerPricePlans at state-load time; absent ⇒ no-op.
+  shelfPathByProduct?: Record<string, number[]>;
   volumeGrowthMode: VolumeGrowthMode;            // Default growth mode for new products
   defaultAnnualGrowthRate: number;               // Default annual growth rate (e.g., 1.0 = 100% = doubling)
   seasonalityPreset: SeasonalityPreset;

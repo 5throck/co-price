@@ -484,4 +484,14 @@
   "mk_ph_product": "اسم المنتج",
   "mk_ph_channel": "اسم القناة",
   "mk_ph_price": "السعر"
+,
+  "nav_pricing": "سياسات التسعير",
+  "pol_title": "سياسات التسعير — مسارا PRICE وTERMS",
+  "pol_plan_title": "خطة أسعار المستهلك (PRICE)",
+  "pol_term_title": "شروط التجارة (PRICING)",
+  "pol_effective_from": "سارٍ من الشهر #",
+  "pol_lag": "تأخر التسوية (أشهر)",
+  "pol_add_btn": "إضافة سياسة",
+  "pol_scope_all": "النطاق: كل القنوات",
+  "mk_imported_x": "تم استيراد {n} صفًا"
 }

@@ -10,6 +10,9 @@ Versions follow [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- **[2026-08-25]**: feat: pricing policies UI + simulate path injection
+
+### Added
 - **[2026-08-25]**: feat: phase 3-E cost shock sensitivity engine
 
 ### Added
@@ -57,6 +60,10 @@ Versions follow [Semantic Versioning](https://semver.org/).
 ### Added (2026-08-25 Phase 3-E Cost Shock Sensitivity)
 - **[2026-08-25]**: `src/lib/engine/sensitivity.ts`: raw-material shock engine (`biz_logic.md` §12) — COGS-share-weighted shocked unit cost, Year-1 profit-erosion tornado ranking, margin-neutral repricing under two policies (absolute_profit / ratio_preserving), FX-band overlay on export quotes via Incoterm re-quoting (+10 tests, suite now **139/139**)
 - **[2026-08-25]**: New skill `cost-shock-analysis` (owner cost-asset-mgmt) — registry now **19 active**
+### Added (2026-08-25 Pricing Policies UI + Path Injection)
+- **[2026-08-25]**: `features/pricing` + new **Pricing Policies** dashboard tab — two-track authoring (ConsumerPricePlan / TradeTerm) with toggle & delete over ownership-guarded actions
+- **[2026-08-25]**: PRICE track injection into the engine — active plans fold into per-product yearly shelf factors (`config.shelfPathByProduct`) applied after reference-price override; unbound products byte-identical (+2 injection tests, suite now **141/141**)
+- **[2026-08-25]**: i18n `nav_pricing`/`pol_*` keys across all 16 locales
 ### Added (2026-08-25 Phase 3-G Promotion Analytics)
 - **[2026-08-25]**: `src/lib/engine/promotion-analytics.ts`: TPM/TPO stage-8 measurement loop (`biz_logic.md` §11) — counterfactual-baseline increment & lift, mandatory 8-month post-promo dip correction, brand-level cannibalization adjustment, gross/net ROI + ROMI on contribution-rate basis, outcome classifier (true_incremental/post_dip/forward_buying_suspected) and PROMO-TOO-GOOD re-audit guard (+8 tests, suite now **129/129**)
 - **[2026-08-25]**: New skill `trade-promotion-roi` (owner market-intelligence-analyst) — stage-8 evaluation procedure incl. deduction reconciliation rules and repeat-or-kill boundaries

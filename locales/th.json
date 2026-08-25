@@ -497,4 +497,14 @@
   "mk_ph_product": "ชื่อผลิตภัณฑ์",
   "mk_ph_channel": "ชื่อช่องทาง",
   "mk_ph_price": "ราคา"
+,
+  "nav_pricing": "นโยบายราคา",
+  "pol_title": "นโยบายราคา — เส้นทาง PRICE และ TERMS",
+  "pol_plan_title": "แผนราคาผู้บริโภค (PRICE)",
+  "pol_term_title": "เงื่อนไขการค้า (PRICING)",
+  "pol_effective_from": "มีผลตั้งแต่เดือนที่ #",
+  "pol_lag": "ความล่าช้าในการชำระ (เดือน)",
+  "pol_add_btn": "เพิ่มนโยบาย",
+  "pol_scope_all": "ขอบเขต: ทุกช่องทาง",
+  "mk_imported_x": "นำเข้า {n} แถว"
 }

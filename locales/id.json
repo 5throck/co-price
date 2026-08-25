@@ -497,4 +497,14 @@
   "mk_ph_product": "Nama produk",
   "mk_ph_channel": "Nama kanal",
   "mk_ph_price": "Harga"
+,
+  "nav_pricing": "Kebijakan harga",
+  "pol_title": "Kebijakan harga — jalur PRICE & TERMS",
+  "pol_plan_title": "Rencana harga konsumen (PRICE)",
+  "pol_term_title": "Syarat dagang (PRICING)",
+  "pol_effective_from": "Berlaku dari bulan #",
+  "pol_lag": "Keterlambatan penyelesaian (bulan)",
+  "pol_add_btn": "Tambah kebijakan",
+  "pol_scope_all": "Cakupan: semua kanal",
+  "mk_imported_x": "{n} baris diimpor"
 }
