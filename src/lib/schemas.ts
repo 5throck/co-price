@@ -25,6 +25,16 @@ export const ZChannelConfig = z.object({
   enabled: z.boolean(),
 });
 
+// [Ref: BIZ_LOGIC.GUA-03] Component mix ratios per product must satisfy Σ Ratio = 1.0
+const MIX_RATIO_TOLERANCE = 0.001;
+export const isChannelMixValid = (channels: { mixRatio: number }[]): boolean =>
+  channels.length === 0 ||
+  Math.abs(channels.reduce((sum, c) => sum + c.mixRatio, 0) - 1) <= MIX_RATIO_TOLERANCE;
+
+export const ZChannelConfigList = ZChannelConfig.array().refine(isChannelMixValid, {
+  message: `GUA-03: Channel mix ratios must sum to 1.0 (±${MIX_RATIO_TOLERANCE})`,
+});
+
 export const ZVolumeGrowthMode = z.enum(['annual_rate', 'annual_absolute', 'half_year', 'quarterly', 'monthly']);
 
 export const ZVolumeGrowthConfig = z.object({
@@ -100,7 +110,7 @@ export const ZProductInfo = z.object({
   customSeasonality: z.array(z.number()),
 
   useGlobalChannels: z.boolean(),
-  channels: z.array(ZChannelConfig).optional(),
+  channels: ZChannelConfigList.optional(),
   
   channelSales: z.record(
     z.string(),
@@ -195,7 +205,7 @@ export const ZCostItem = z.object({
 });
 
 export const ZSimulationConfig = z.object({
-  channels: z.array(ZChannelConfig),
+  channels: ZChannelConfigList,
   volumeGrowthMode: ZVolumeGrowthMode,
   defaultAnnualGrowthRate: z.number(),
   seasonalityPreset: ZSeasonalityPreset,

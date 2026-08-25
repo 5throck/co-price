@@ -1,4 +1,4 @@
-﻿# GEMINI.md —Pricing-Mgmt-Simulation (Gemini CLI)
+﻿# GEMINI.md ?봒ricing-Mgmt-Simulation (Gemini CLI)
 
 > **Doc intent:** This file contains Gemini CLI-specific overrides only.
 > Shared project context (architecture, business logic, coding guidelines) lives in [`docs/context.md`](docs/context.md).
@@ -11,7 +11,7 @@
 Load project files at session start using the `@` syntax:
 
 ```
-@https://raw.githubusercontent.com/5throck/ai-workspace-standards/main/CONSTITUTION.md                          # workspace design standard
+@CONSTITUTION.md                              # project-local governance (AIG variant, standalone)
 @docs/context.md                             # project knowledge (BIZ_LOGIC, agents, workflow)
 @AGENTS.md                                   # canonical agent roster
 @memory/MEMORY.md                            # recent changes (skip if file does not exist)
@@ -39,11 +39,11 @@ Gemini CLI uses different tool names from Claude Code:
 | **Command Execution** | `run_command` | Execute PowerShell/Bash shell commands. Returns task process IDs. NEVER use `cd` commands. |
 | **Agent** | `invoke_subagent` | Pass agent role from `agents/<name>.md` |
 
-#### 🚨 Surgical Multi-Replace Offset Safeguard
+#### ?슚 Surgical Multi-Replace Offset Safeguard
 When calling `multi_replace_file_content` with multiple `ReplacementChunks`, the line numbers of subsequent target blocks will shift if previous edits change the line count.
 - **Rule**: Sort and process `ReplacementChunks` from the **bottom of the file to the top** (descending order of line numbers: largest `StartLine` first).
 
-#### 🚨 Grep Search 50-Match Cap Safeguard
+#### ?슚 Grep Search 50-Match Cap Safeguard
 The `grep_search` tool silently truncates results at exactly **50 matches**.
 - **Rule**: If a search yields 50 results, do **NOT** assume you have all occurrences.
 - **Remediation**: Partition the search by targeting specific subdirectories or applying restrictive file glob filters via the `Includes` parameter (e.g., `["*.ts"]`).
@@ -60,8 +60,8 @@ Antigravity 2.0 introduces new native features that should be leveraged:
 ---
 
 ## Response Language
-- All **conversational** replies —**Korean (?쒓뎅—** by default.
-- All code, config, commit messages —**English only**.
+- All **conversational** replies ??*Korean (??볥럢??* by default.
+- All code, config, commit messages ??*English only**.
 
 ---
 
@@ -89,7 +89,7 @@ Co-Authored-By: Gemini <noreply@google.com>
 ## Math Integrity Rule
 
 Always map test assertions back to `BIZ_LOGIC.md` using `[Ref: BIZ_LOGIC.Section_X]`.
-Use `mathjs` for all numeric operations —never native JS arithmetic for financial calculations.
+Use `mathjs` for all numeric operations ?봭ever native JS arithmetic for financial calculations.
 
 ---
 
@@ -107,7 +107,7 @@ Use `mathjs` for all numeric operations —never native JS arithmetic for financ
 
 - **Absolute Precedence**: `.gemini/` always takes precedence over `.claude/` if both exist.
 - **Fallback**: If no `.gemini/` directory exists, Gemini may read `.claude/settings.json` and `.claude/commands/` as a fallback.
-- **Command Emulation**: Slash commands in `.claude/commands/*.md` can be emulated —read the file and execute the described script via `shell`.
+- **Command Emulation**: Slash commands in `.claude/commands/*.md` can be emulated ?봱ead the file and execute the described script via `shell`.
 
 ---
 
@@ -127,7 +127,7 @@ Enter Planning Mode for complex tasks or architectural modifications. Leverage t
 *Path: `<appDataDir>\brain\<session-id>\task.md`*
 - **Purpose**: Running TODO list to track development progress dynamically.
 - **Metadata**: `ArtifactType: "task"`.
-- **Syntax**: `- [ ]` uncompleted 쨌 `- [/]` in progress 쨌 `- [x]` completed.
+- **Syntax**: `- [ ]` uncompleted 夷?`- [/]` in progress 夷?`- [x]` completed.
 
 #### 3. `walkthrough.md`
 *Path: `<appDataDir>\brain\<session-id>\walkthrough.md`*
@@ -164,15 +164,15 @@ After changes are verified, summarize outcomes in `memory/YYYY-MM-DD.md` and upd
 
 #### Communication (`send_message`)
 Interact with spawned agents via their unique `conversationID`.
-**Reactive Wakeup**: Do not poll in a loop —simply yield execution and the platform wakes you automatically when an agent replies or a background task completes.
+**Reactive Wakeup**: Do not poll in a loop ?봲imply yield execution and the platform wakes you automatically when an agent replies or a background task completes.
 
 
 #### Superpowers Plugin & Cost Optimization (3-Tier Strategy)
 The PM agent MUST leverage the **`superpowers`** plugin (e.g., `subagent-driven-development`, `dispatching-parallel-agents`) for multi-agent harness engineering using a 3-tier model strategy:
 **Model Selection Overrides** (overridden per subagent invocation when appropriate):
-- **High-tier (Design/Planning)** → `gemini-3.1-pro` (Parameter: `thinking_level="medium"`): Complex reasoning, architectural design, planning, and PM orchestration.
-- **Medium-tier (Review/QA)** → `gemini-3.5-flash` (Parameter: `thinking_level="medium"`): Code review, testing, PR review, and quality gates (`verification-before-completion`). Supervises the Low-tier.
-- **Low-tier (Execution/Coding)** → `gemini-3.5-flash` (Parameter: `thinking_level="low"`): Fast, repetitive coding, boilerplate generation, or strictly scoped sub-agent tasks.
+- **High-tier (Design/Planning)** ??`gemini-3.1-pro` (Parameter: `thinking_level="medium"`): Complex reasoning, architectural design, planning, and PM orchestration.
+- **Medium-tier (Review/QA)** ??`gemini-3.5-flash` (Parameter: `thinking_level="medium"`): Code review, testing, PR review, and quality gates (`verification-before-completion`). Supervises the Low-tier.
+- **Low-tier (Execution/Coding)** ??`gemini-3.5-flash` (Parameter: `thinking_level="low"`): Fast, repetitive coding, boilerplate generation, or strictly scoped sub-agent tasks.
 
 ---
 
@@ -182,6 +182,7 @@ The PM agent MUST leverage the **`superpowers`** plugin (e.g., `subagent-driven-
 
 ---
 
-*Last Updated: 2026-05-24*
+*Last Updated: 2026-08-25*
+
 
 

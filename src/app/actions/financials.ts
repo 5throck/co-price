@@ -30,7 +30,8 @@ export interface YearlyFinancials {
   netFixedAssets: number;
   ap: number;
   accruedExpenses: number;       // 미지급비용 (인건비, 고정판관비)
-  totalLiabilities: number;      // AP + AccruedExpenses
+  shortTermDebt: number;         // 단기차입금 (Revolver)
+  totalLiabilities: number;      // AP + AccruedExpenses + ShortTermDebt
   totalAssets: number;
   totalEquity: number;
   capitalStock: number;
@@ -83,8 +84,6 @@ export async function recalculateAndSaveFinancialsAction(projectId: string, stat
   // 2. Aggregate by Year
   const years = state.config.simulationPeriodYears || 5;
   const yearlyData: YearlyFinancials[] = [];
-  
-  let runningCash = 0; 
 
   for (let y = 1; y <= years; y++) {
     const yearMonths = monthlyResults.filter(m => m.year === y);
@@ -162,6 +161,7 @@ export async function recalculateAndSaveFinancialsAction(projectId: string, stat
       netFixedAssets: lastMonth.netFixedAssets,
       ap: lastMonth.accountsPayable,
       accruedExpenses: lastMonth.accruedExpenses,
+      shortTermDebt: lastMonth.shortTermDebt ?? 0,
       totalLiabilities: lastMonth.totalLiabilities,
       totalAssets: lastMonth.totalAssets,
       totalEquity: lastMonth.totalEquity,
@@ -193,21 +193,180 @@ export async function recalculateAndSaveFinancialsAction(projectId: string, stat
     });
   }
 
-  // 3. Save to Database (Skip if projectId is a non-DB sample/init ID or project not found)
+  // 3. Save to Database (normalized IS/BS/CFS per year, month=0 = yearly summary)
   if (projectId && !projectId.startsWith("p_") && !projectId.startsWith("acme")) {
     const project = await prisma.project.findUnique({ where: { id: projectId } });
     if (project) {
       for (const data of yearlyData) {
-        const serializedData = JSON.stringify(data);
-        const types: ('IS' | 'BS' | 'CFS')[] = ['IS', 'BS', 'CFS'];
-        
-        for (const type of types) {
-           await prisma.financialStatement.upsert({
-             where: { projectId_year_type: { projectId, year: data.year, type } },
-             update: { data: serializedData },
-             create: { projectId, year: data.year, type, data: serializedData }
-           });
-        }
+        const yearMonths = monthlyResults.filter(m => m.year === data.year);
+
+        // Month-over-month working capital deltas (CFS indirect method detail)
+        const wcDelta = (key: 'accountsReceivable' | 'inventory' | 'accountsPayable' | 'accruedExpenses') =>
+          yearMonths.reduce((s, m, i) => s + ((m[key] as number) - (i > 0 ? (yearMonths[i - 1][key] as number) : 0)), 0);
+        const stdIssued = yearMonths.reduce((s, m, i) => {
+          const delta = ((m.shortTermDebt ?? 0) as number) - (i > 0 ? ((yearMonths[i - 1].shortTermDebt ?? 0) as number) : 0);
+          return s + Math.max(0, delta);
+        }, 0);
+
+        const cumDepr = monthlyResults
+          .filter(m => m.month <= data.year * 12)
+          .reduce((s, m) => s + m.cogsMaterialFixed, 0);
+        const grossPPE = data.netFixedAssets + cumDepr;
+
+        const interestExpenseSum = yearMonths.reduce((s, m) => s + ((m.interestExpense ?? 0) as number), 0);
+        const ebtValue = data.operatingProfit - interestExpenseSum;
+        const sgaVariableTotal = sum(yearMonths, 'sgaVariable') + sum(yearMonths, 'sgaChannelCommission');
+        const sgaFixedTotal = sum(yearMonths, 'sgaFixed') + sum(yearMonths, 'sgaLabor');
+
+        const fs = await prisma.financialStatement.upsert({
+          where: { projectId_year_month: { projectId, year: data.year, month: 0 } },
+          update: {},
+          create: { projectId, year: data.year, month: 0 }
+        });
+
+        await prisma.incomeStatement.upsert({
+          where: { financialStatementId: fs.id },
+          update: {
+            revenue: data.revenue,
+            cogsVariable: data.variableCogs,
+            cogsFixed: data.fixedCogs,
+            grossProfit: data.grossProfit,
+            sgaVariable: sgaVariableTotal,
+            sgaFixed: sgaFixedTotal,
+            depreciation: data.depreciationAddback,
+            amortization: 0,
+            ebitda: data.ebitda,
+            operatingProfit: data.operatingProfit,
+            interestExpense: interestExpenseSum,
+            interestIncome: 0,
+            ebt: ebtValue,
+            taxes: data.taxExpense,
+            netIncome: data.netIncome
+          },
+          create: {
+            financialStatementId: fs.id,
+            revenue: data.revenue,
+            cogsVariable: data.variableCogs,
+            cogsFixed: data.fixedCogs,
+            grossProfit: data.grossProfit,
+            sgaVariable: sgaVariableTotal,
+            sgaFixed: sgaFixedTotal,
+            depreciation: data.depreciationAddback,
+            amortization: 0,
+            ebitda: data.ebitda,
+            operatingProfit: data.operatingProfit,
+            interestExpense: interestExpenseSum,
+            interestIncome: 0,
+            ebt: ebtValue,
+            taxes: data.taxExpense,
+            netIncome: data.netIncome
+          }
+        });
+
+        const prepaidExpenses = 0;
+        await prisma.balanceSheet.upsert({
+          where: { financialStatementId: fs.id },
+          update: {
+            cashAndEquivalents: data.cash,
+            accountsReceivable: data.ar,
+            inventory: data.inventory,
+            prepaidExpenses,
+            totalCurrentAssets: data.cash + data.ar + data.inventory + prepaidExpenses,
+            grossPPE,
+            accumulatedDepreciation: cumDepr,
+            netPPE: data.netFixedAssets,
+            intangibleAssets: 0,
+            totalNonCurrentAssets: data.netFixedAssets,
+            totalAssets: data.totalAssets,
+            accountsPayable: data.ap,
+            accruedExpenses: data.accruedExpenses,
+            taxesPayable: 0,
+            shortTermDebt: data.shortTermDebt,
+            deferredRevenue: 0,
+            totalCurrentLiabs: data.ap + data.accruedExpenses + data.shortTermDebt,
+            longTermDebt: 0,
+            totalNonCurrentLiabs: 0,
+            totalLiabilities: data.totalLiabilities,
+            retainedEarnings: data.retainedEarnings,
+            capitalStock: data.capitalStock,
+            totalEquity: data.totalEquity
+          },
+          create: {
+            financialStatementId: fs.id,
+            cashAndEquivalents: data.cash,
+            accountsReceivable: data.ar,
+            inventory: data.inventory,
+            prepaidExpenses,
+            totalCurrentAssets: data.cash + data.ar + data.inventory + prepaidExpenses,
+            grossPPE,
+            accumulatedDepreciation: cumDepr,
+            netPPE: data.netFixedAssets,
+            intangibleAssets: 0,
+            totalNonCurrentAssets: data.netFixedAssets,
+            totalAssets: data.totalAssets,
+            accountsPayable: data.ap,
+            accruedExpenses: data.accruedExpenses,
+            taxesPayable: 0,
+            shortTermDebt: data.shortTermDebt,
+            deferredRevenue: 0,
+            totalCurrentLiabs: data.ap + data.accruedExpenses + data.shortTermDebt,
+            longTermDebt: 0,
+            totalNonCurrentLiabs: 0,
+            totalLiabilities: data.totalLiabilities,
+            retainedEarnings: data.retainedEarnings,
+            capitalStock: data.capitalStock,
+            totalEquity: data.totalEquity
+          }
+        });
+
+        await prisma.cashFlowStatement.upsert({
+          where: { financialStatementId: fs.id },
+          update: {
+            netIncome: data.netIncome,
+            depreciationAndAmort: data.depreciationAddback,
+            changeInAR: wcDelta('accountsReceivable'),
+            changeInInventory: wcDelta('inventory'),
+            changeInPrepaid: 0,
+            changeInAP: wcDelta('accountsPayable'),
+            changeInAccrued: wcDelta('accruedExpenses'),
+            changeInTaxesPayable: 0,
+            changeInDeferredRev: 0,
+            cashFromOperations: data.cfo,
+            capitalExpenditures: data.capexSpend,
+            cashFromInvesting: data.cfi,
+            shortTermDebtIssued: stdIssued,
+            longTermDebtIssued: 0,
+            equityIssued: 0,
+            dividendsPaid: 0,
+            cashFromFinancing: data.cff,
+            netChangeInCash: data.netCashFlow,
+            beginningCashBalance: data.cash - data.netCashFlow,
+            endingCashBalance: data.cash
+          },
+          create: {
+            financialStatementId: fs.id,
+            netIncome: data.netIncome,
+            depreciationAndAmort: data.depreciationAddback,
+            changeInAR: wcDelta('accountsReceivable'),
+            changeInInventory: wcDelta('inventory'),
+            changeInPrepaid: 0,
+            changeInAP: wcDelta('accountsPayable'),
+            changeInAccrued: wcDelta('accruedExpenses'),
+            changeInTaxesPayable: 0,
+            changeInDeferredRev: 0,
+            cashFromOperations: data.cfo,
+            capitalExpenditures: data.capexSpend,
+            cashFromInvesting: data.cfi,
+            shortTermDebtIssued: stdIssued,
+            longTermDebtIssued: 0,
+            equityIssued: 0,
+            dividendsPaid: 0,
+            cashFromFinancing: data.cff,
+            netChangeInCash: data.netCashFlow,
+            beginningCashBalance: data.cash - data.netCashFlow,
+            endingCashBalance: data.cash
+          }
+        });
       }
     } else {
       console.warn(`Project ${projectId} not found in DB. Skipping persistent save.`);
@@ -233,12 +392,15 @@ export async function getFinancialsFromDbAction(projectId: string) {
   }
 
   const records = await prisma.financialStatement.findMany({
-    where: { projectId },
-    orderBy: [{ year: 'asc' }, { type: 'asc' }]
+    where: { projectId, month: 0 },
+    orderBy: [{ year: 'asc' }],
+    include: { incomeStatement: true, balanceSheet: true, cashFlow: true }
   });
-  
+
   return records.map(r => ({
-    ...r,
-    data: JSON.parse(r.data) as YearlyFinancials
+    year: r.year,
+    incomeStatement: r.incomeStatement,
+    balanceSheet: r.balanceSheet,
+    cashFlow: r.cashFlow
   }));
 }

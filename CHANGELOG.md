@@ -1,4 +1,4 @@
-﻿# Changelog
+# Changelog
 
 All notable changes to **Pricing-Mgmt-Simulation** are documented here.
 
@@ -8,6 +8,25 @@ Versions follow [Semantic Versioning](https://semver.org/).
 ---
 
 ## [Unreleased]
+
+### Added (2026-08-25 Governance Variant)
+- **[2026-08-25]**: `CONSTITUTION.md`: Project-local standalone governance document (AIG workspace-independent variant). Replaces all external `ai-workspace-standards` references in `CLAUDE.md`, `GEMINI.md`, and `docs/context.md`; also satisfies the audit script CONSTITUTION gate without external dependency
+
+### Fixed (2026-08-25 Docs-vs-Code Audit Remediation)
+- **[2026-08-25]**: `src/lib/engine/tax.ts`: Enforce GUA-01 in `calculateTaxSG` — zero tax on non-positive profit (previously returned negative tax on losses)
+- **[2026-08-25]**: `src/lib/schemas.ts`: Add GUA-03 Zod refinement (`ZChannelConfigList`) — channel `mixRatio` sums must equal 1.0 within ±0.001 for global and per-product channel lists
+- **[2026-08-25]**: `src/lib/simulation.ts`: `calculateBEP` now uses full Annual_Fixed_Cost (depreciation + Y1 labor + fixed SG&A allocated by revenue share) per BIZ_LOGIC Section_5; orchestrator runs on `structuredClone(state)` to enforce immutability
+- **[2026-08-25]**: `src/app/actions/financials.ts`: Rewrite persistence against normalized Prisma schema (FinancialStatement month=0 + IncomeStatement/BalanceSheet/CashFlowStatement upserts); old code targeted removed JSON-aggregation columns
+- **[2026-08-25]**: `src/lib/i18n/currency.ts`: Restore corrupted UTF-8 currency symbols (₩/€/฿) and Korean unit suffixes (억/만) that broke TypeScript compilation
+
+### Added (2026-08-25 Engine Precision & Tests)
+- **[2026-08-25]**: `src/lib/engine/precision.ts`: mathjs BigNumber helpers (fAdd/fSub/fMul/fDiv/fPow) enforcing MAT-01; adopted by formulas, tax accumulations, and orchestrator
+- **[2026-08-25]**: 4 new harness tests — GUA-01 SG loss guard, GUA-03 mix-ratio reject/tolerance, BEP allocation monotonicity (40 tests total)
+
+### Changed (2026-08-25 Documentation Sync)
+- **[2026-08-25]**: `docs/ERD.md`: FinancialStatement normalized IS/BS/CFS models with `month` field; User extras (`image`, `mustChangePassword`); calcMethod enum `fixed` → `direct_input`
+- **[2026-08-25]**: `docs/ARCHITECTURE.md` / `DEPLOYMENT.md` / `context.md`: Correct stale references — dev port 9981, `CashFlowWaterfall.tsx`, NextAuth v4 host trust via `NEXTAUTH_URL` (no v5-style `trustHost`)
+- **[2026-08-25]**: `src/app/globals.css`: Load JetBrains Mono per DESIGN.md spec (was Roboto Mono)
 
 ### Added
 - **[2026-05-23]**: `.githooks/pre-commit`: Add Markdown date auto-bumper and CHANGELOG auto-dating logic. Automatically updates `Last Updated:` date in staged `.md` files upon commit, and injects date into undated `CHANGELOG.md` entries.

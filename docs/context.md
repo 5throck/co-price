@@ -36,10 +36,10 @@ npm install
 git config core.hooksPath .githooks
 
 # Development server
-npm run dev       # http://localhost:3000
+npm run dev       # http://localhost:9981
 
 # Run tests
-npm run test      # Vitest harness (36 tests)
+npm run test      # Vitest harness (40 tests)
 ```
 
 Required env keys (see `.env.sample`):
@@ -123,7 +123,7 @@ pricing-mgmt-simulation/
 3. **Schema & Guidelines:** For DB changes, Prisma models are finalized first.
 4. **Harness Engineering Workflow:** Enforce the strict sequence: **Spec (`BIZ_LOGIC.md`) —쏀닔 Test (Harness) —쏀닔 Engine Implementation**.
 5. **Integrity Audit & Harness Verification:** Implementations must provide a "Harness Pass Certificate".
-6. **Deployment & Proxy Standard**: Enforce Cloudflare Tunnel rules and Standalone Next.js builds as global contexts. All proxies require `trustHost: true` and `NEXTAUTH_URL` validation.
+6. **Deployment & Proxy Standard**: Enforce Cloudflare Tunnel rules and Standalone Next.js builds as global contexts. All proxies require `NEXTAUTH_URL` validation (NextAuth v4 derives trusted hosts from it).
 7. **Git Auto-Sync (MANDATORY):** Upon successful Security Audit Pass, all changes MUST be synced via `scripts/dev-sync.ps1` (or `.sh`).
 8. **Knowledge Distillation:** Summarize changes in `walkthrough.md`. Any critical business decisions MUST be logged in `memory/YYYY-MM-DD.md`.
 
@@ -174,7 +174,7 @@ pricing-mgmt-simulation/
 | `src/lib/simulation.ts` | Main simulation orchestrator (`simulate()` function) |
 | `src/lib/schemas.ts` | Zod runtime validators for all inputs |
 | `src/lib/sampleData.ts` | ACME Baseline Seed —Harness reference state |
-| `src/__tests__/` | Vitest harness suite (36 tests) |
+| `src/__tests__/` | Vitest harness suite (40 tests) |
 | `skills/harness-verification/SKILL.md` | 5-gate validation protocol |
 | `scripts/dev-sync.ps1` | Full git sync pipeline (Windows) |
 | `scripts/dev-sync.sh` | Full git sync pipeline (bash) |
@@ -194,7 +194,7 @@ pricing-mgmt-simulation/
 ## Coding Guidelines
 
 > These rules apply to every AI tool working in this project.
-> Full rationale: [CONSTITUTION.md §8](https://raw.githubusercontent.com/5throck/ai-workspace-standards/main/CONSTITUTION.md#8-coding-behavior-guidelines)
+> Full rationale: [CONSTITUTION.md §8](../CONSTITUTION.md#8-coding-behavior-guidelines) (project-local variant, standalone)
 
 ### 1. Think Before Coding
 - State assumptions explicitly before implementing. If uncertain, ask —don't guess silently.

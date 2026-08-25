@@ -118,17 +118,26 @@ export default function SimulationDashboard({ initialProjectId }: { initialProje
 
   useEffect(() => {
     let active = true;
-    simulate(state).then(res => {
-      if (active) setResults(res);
-    });
+    simulate(state)
+      .then(res => {
+        if (active) setResults(res);
+      })
+      .catch(err => {
+        // GUA-03 or other Zod guard violation: keep last valid results visible
+        console.error('Simulation skipped — invalid state:', err instanceof Error ? err.message : err);
+      });
     return () => { active = false; };
   }, [state]);
 
   useEffect(() => {
     if (activeTab === "vdt" && results.length > 0) {
-      calculateVDT(state).then(res => {
-        setVdtDrivers(res);
-      });
+      calculateVDT(state)
+        .then(res => {
+          setVdtDrivers(res);
+        })
+        .catch(err => {
+          console.error('VDT skipped — invalid state:', err instanceof Error ? err.message : err);
+        });
     }
   }, [activeTab, state, results]);
 

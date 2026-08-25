@@ -42,8 +42,8 @@ export const getTaxTip = (region: Region, locale: Locale): string => {
       ko: "독일: 법인세, 영업세, 연대세를 포함한 통합 실효세율 약 30% 적용."
     },
     FR: {
-      en: "France: Standard 25%. SME tier (15%) usually applied to first 42.5k€.",
-      ko: "프랑스: 표준세율 25% 및 중소기업 저율 과세(15%) 로직 반영."
+      en: "France: Combined rate (~25.8%) — standard 25% corporate rate plus social surcharges.",
+      ko: "프랑스: 표준 법인세율 25%에 사회적 부담금을 포함한 통합 약 25.8% 적용."
     },
     ES: {
       en: "Spain: Standard 25% corporate tax rate.",

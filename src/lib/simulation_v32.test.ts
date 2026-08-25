@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+﻿import { describe, it, expect } from 'vitest';
 import { simulate, getChannelMonthlyQty } from './simulation';
 import { getAcmeSampleState } from './sampleData';
 import { SimulationState, ProductInfo } from './types';
@@ -19,12 +19,12 @@ describe('[Ref: BIZ_LOGIC.Section_9] AIG Simulation Engine v3.2 - Launch Month L
     
     // Jan to May (monthIdx 0 to 4) should be 0
     for (let i = 0; i < 5; i++) {
-        const qty = getChannelMonthlyQty(product, channel, 1, i);
+        const qty = getChannelMonthlyQty(product, channel, 1, i, baseSample.config);
         expect(qty).toBe(0);
     }
     
     // June (monthIdx 5) should be > 0
-    const juneQty = getChannelMonthlyQty(product, channel, 1, 5);
+    const juneQty = getChannelMonthlyQty(product, channel, 1, 5, baseSample.config);
     expect(juneQty).toBeGreaterThan(0);
   });
 
@@ -41,12 +41,12 @@ describe('[Ref: BIZ_LOGIC.Section_9] AIG Simulation Engine v3.2 - Launch Month L
       
       // Jan to Mar (monthIdx 0 to 2) should be > 0
       for (let i = 0; i < 3; i++) {
-          const qty = getChannelMonthlyQty(product, channel, 1, i);
+          const qty = getChannelMonthlyQty(product, channel, 1, i, baseSample.config);
           expect(qty).toBeGreaterThan(0);
       }
       
       // April (monthIdx 3) should be 0
-      const aprilQty = getChannelMonthlyQty(product, channel, 1, 3);
+      const aprilQty = getChannelMonthlyQty(product, channel, 1, 3, baseSample.config);
       expect(aprilQty).toBe(0);
   });
 });

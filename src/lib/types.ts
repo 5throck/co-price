@@ -317,6 +317,9 @@ export interface MonthlyData {
   netFixedAssets: number;
   accountsPayable: number;
   accruedExpenses: number;       // 미지급비용 (인건비, 임대료 등 비현금 미지급 항목)
+  shortTermDebt: number;         // 단기차입금 (Revolver)
+  interestExpense: number;       // 월 이자비용
+  ebt: number;                   // 세전이익 (EBT)
   totalAssets: number;
   totalLiabilities: number;
   capitalStock: number;

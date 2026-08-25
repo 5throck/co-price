@@ -54,4 +54,9 @@ describe('[Ref: BIZ_LOGIC.Section_7] Global Tax Engine', () => {
     // AE (Threshold 375k): 400k profit. Tax = (400k-375k)*0.09 = 25k*0.09 = 2250
     expect(calculateTax(400_000, 'AE')).toBe(2250);
   });
+
+  it('[Ref: BIZ_LOGIC.Section_1.2 GUA-01] returns zero tax for SG losses (no negative tax)', () => {
+    expect(calculateTax(-1_000, 'SG')).toBe(0);
+    expect(calculateTax(0, 'SG')).toBe(0);
+  });
 });

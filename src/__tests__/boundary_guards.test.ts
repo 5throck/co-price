@@ -113,4 +113,54 @@ describe('[Ref: BIZ_LOGIC.Section_1.2] Boundary Conditions & Guards (GUA Rules)'
     expect(isFinite(bepQty)).toBe(true);
     expect(isNaN(bepQty)).toBe(false);
   });
+
+  it('[Ref: BIZ_LOGIC.GUA-03] should reject SimulationState whose channel mix ratios do not sum to 1.0', async () => {
+    const state = getAcmeSampleState() as SimulationState;
+    // 0.50 + 0.50 + 0.30 = 1.30 → GUA-03 violation
+    const invalidState: SimulationState = {
+      ...state,
+      config: {
+        ...state.config,
+        channels: state.config.channels.map((c, i) =>
+          i === 0 ? { ...c, mixRatio: 0.5 } : c
+        ),
+      },
+    };
+    await expect(simulate(invalidState)).rejects.toThrow();
+  });
+
+  it('[Ref: BIZ_LOGIC.GUA-03] should accept channel mixes within floating-point tolerance of 1.0', async () => {
+    const state = getAcmeSampleState() as SimulationState;
+    // 0.20 + 0.4999 + 0.30 = 0.9999 — within ±0.001 tolerance
+    const tolerantState: SimulationState = {
+      ...state,
+      config: {
+        ...state.config,
+        channels: state.config.channels.map((c, i) =>
+          i === 1 ? { ...c, mixRatio: 0.4999 } : c
+        ),
+      },
+    };
+    await expect(simulate(tolerantState)).resolves.toBeDefined();
+  });
+
+  it('[Ref: BIZ_LOGIC.Section_5] calculateBEP should include allocated shared fixed costs (labor + fixed SG&A)', () => {
+    const state = getAcmeSampleState() as SimulationState;
+    const product = state.products[0];
+    const bepWithLabor = calculateBEP(product, state);
+
+    // Disabling labor scaling removes the labor portion of allocated fixed cost,
+    // so BEP must not increase
+    const noLaborState: SimulationState = {
+      ...state,
+      config: {
+        ...state.config,
+        laborScaling: { ...state.config.laborScaling, enabled: false },
+      },
+    };
+    const bepNoLabor = calculateBEP(product, noLaborState);
+
+    expect(bepWithLabor).toBeGreaterThanOrEqual(bepNoLabor);
+    expect(bepNoLabor).toBeGreaterThan(0);
+  });
 });

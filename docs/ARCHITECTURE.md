@@ -19,7 +19,8 @@ This document describes the technical architecture of the **AIG v4.1** platform.
 Isolated logic for unit-level calculations.
 *   `formulas.ts`: Monthly quantity projection, Supply/MSRP pricing, Unit cost inflation.
 *   `labor.ts`: Headcount scaling thresholds and hierarchy breakdown (CEO/Leader/Member).
-*   `tax.ts`: Progressive tax bracket logic (KR-focused currently).
+*   `tax.ts`: Multi-regional progressive tax bracket logic (21 region codes).
+*   `precision.ts`: mathjs BigNumber helpers (`fAdd/fSub/fMul/fDiv/fPow`) enforcing MAT-01 precision retention.
 
 ### 2.2. `src/lib/simulation.ts` — The Orchestrator
 The main entry point for generating time-series data.
@@ -30,7 +31,7 @@ The main entry point for generating time-series data.
 ### 2.3. `src/components/dashboard` — BI Layers
 *   `SimulationDashboard.tsx`: Root state manager for simulation results.
 *   `IntelligenceMatrix.tsx`: High-density visualization of multi-dimensional financial data.
-*   `WaterfallChart.tsx`: Visual bridge for P&L variance analysis.
+*   `CashFlowWaterfall.tsx`: Visual bridge for P&L variance analysis.
 
 ---
 
@@ -82,7 +83,7 @@ The Value Driver Tree (VDT) maps the P&L components into a hierarchical structur
 
 ### 6.2. Authentication Security (NextAuth)
 The platform implements a strict **Dynamic Cookie Protocol** to ensure session persistence over proxied HTTPS:
-*   **`trustHost: true`**: Mandatory for Next.js 15/16 to trust hostname headers from the proxy.
+*   **Host Trust**: NextAuth v4 derives trusted hosts from the validated `NEXTAUTH_URL` environment variable (no `trustHost` option exists in v4).
 *   **`allowedDevOrigins`**: Explicitly defined in the root config to permit HMR and cross-origin requests from the production domain during development/preview phases.
 *   **Cookie Prefixing**: 
     - Automatically applies `__Secure-` (Session/Callback) and `__Host-` (CSRF) prefixes when `NEXTAUTH_URL` starts with `https`.
