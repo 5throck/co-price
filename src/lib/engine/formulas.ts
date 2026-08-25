@@ -48,12 +48,16 @@ export function getChannelMSRP(product: ProductInfo, channel: ChannelConfig, yea
     ?? state.config.targetMultiplier
     ?? 5.0;
 
-  const baseMSRP = fMul(unitCost, multiplier);
+  let baseMSRP = fMul(unitCost, multiplier);
+
   const plan = product.multiYearPlan?.[year];
-  if (plan?.referencePriceOverride !== undefined) {
-    return plan.referencePriceOverride;
-  }
-  return baseMSRP;
+  let msrp = plan?.referencePriceOverride !== undefined ? plan.referencePriceOverride : baseMSRP;
+
+  // PRICE track injection (§9.2): per-year shelf factor from active plans,
+  // applied AFTER the reference-price override so it shapes realized pricing
+  // uniformly across channels. Absent ⇒ factor 1 (no-op invariant).
+  const shelfFactor = state.config.shelfPathByProduct?.[product.id]?.[year - 1] ?? 1;
+  return fMul(msrp, shelfFactor);
 }
 
 /**

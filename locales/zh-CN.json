@@ -484,4 +484,14 @@
   "mk_ph_product": "产品名称",
   "mk_ph_channel": "渠道名称",
   "mk_ph_price": "价格"
+,
+  "nav_pricing": "定价策略",
+  "pol_title": "定价策略 — 价格与条款轨道",
+  "pol_plan_title": "消费者价格方案（PRICE）",
+  "pol_term_title": "交易条款（PRICING）",
+  "pol_effective_from": "生效月#",
+  "pol_lag": "结算延迟（月）",
+  "pol_add_btn": "添加",
+  "pol_scope_all": "范围：全部渠道",
+  "mk_imported_x": "已导入 {n} 行"
 }

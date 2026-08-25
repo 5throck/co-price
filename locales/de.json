@@ -484,4 +484,14 @@
   "mk_ph_product": "Produktname",
   "mk_ph_channel": "Kanalname",
   "mk_ph_price": "Preis"
+,
+  "nav_pricing": "Preisrichtlinien",
+  "pol_title": "Preisrichtlinien — PRICE- & TERMS-Spur",
+  "pol_plan_title": "Verbraucherpreisplan (PRICE)",
+  "pol_term_title": "Handelskonditionen (PRICING)",
+  "pol_effective_from": "wirksam ab Monat #",
+  "pol_lag": "Abrechnungsverzug (Monate)",
+  "pol_add_btn": "Hinzufügen",
+  "pol_scope_all": "Geltung: alle Kanäle",
+  "mk_imported_x": "{n} Zeilen importiert"
 }

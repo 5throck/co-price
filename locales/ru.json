@@ -43,4 +43,14 @@
   "mk_ph_product": "Название продукта",
   "mk_ph_channel": "Название канала",
   "mk_ph_price": "Цена"
+,
+  "nav_pricing": "Ценовые политики",
+  "pol_title": "Ценовые политики — треки PRICE и TERMS",
+  "pol_plan_title": "План потребительских цен (PRICE)",
+  "pol_term_title": "Торговые условия (PRICING)",
+  "pol_effective_from": "Действует с месяца №",
+  "pol_lag": "Задержка расчёта (мес.)",
+  "pol_add_btn": "Добавить политику",
+  "pol_scope_all": "Охват: все каналы",
+  "mk_imported_x": "Импортировано строк: {n}"
 }

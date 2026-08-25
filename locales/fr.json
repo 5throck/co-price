@@ -497,4 +497,14 @@
   "mk_ph_product": "Nom du produit",
   "mk_ph_channel": "Nom du canal",
   "mk_ph_price": "Prix"
+,
+  "nav_pricing": "Politiques de prix",
+  "pol_title": "Politiques de prix — voies PRICE et TERMS",
+  "pol_plan_title": "Plan de prix consommateur (PRICE)",
+  "pol_term_title": "Conditions commerciales (PRICING)",
+  "pol_effective_from": "Effectif à partir du mois #",
+  "pol_lag": "Décalage de règlement (mois)",
+  "pol_add_btn": "Ajouter une politique",
+  "pol_scope_all": "Portée : tous les canaux",
+  "mk_imported_x": "{n} lignes importées"
 }

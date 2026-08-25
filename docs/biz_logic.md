@@ -243,6 +243,16 @@ With base multiplier $M_0$ (§2.2 precedence) and scope-resolved channels:
 
 Conflicting consumer policies on an identical scope ⇒ configuration error.
 
+**Policy injection (execution, cycle stage 7):** at save time each plan resolves
+its path into **per-year shelf factors** $f_{p,Y}$ (year-average of the monthly path,
+base 1.0). The effective multiplier becomes:
+
+$$M_{eff}(p,Y)=M_{precedence}\times f_{p,Y}\qquad f\equiv 1\ \text{when unbound}$$
+
+applied AFTER the reference-price override so the shelf factor shapes realized
+pricing uniformly across channels. Unbound products are byte-identical to the
+pre-injection engine (no-op invariant, tested).
+
 ### 9.3 Combined Double Waterfall & Analysis
 Per month/channel: `List(M_m) → Shelf → ×supplyRate(+adj) → GrossSupply →
 ×(1−r_tot) → NetSupply`. Analysis freezes policies into

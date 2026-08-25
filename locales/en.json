@@ -536,4 +536,14 @@
   "mk_ph_product": "Product name",
   "mk_ph_channel": "Channel name",
   "mk_ph_price": "Price"
+,
+  "nav_pricing": "Pricing Policies",
+  "pol_title": "Pricing Policies — PRICE & TERMS tracks",
+  "pol_plan_title": "Consumer price plan (PRICE track)",
+  "pol_term_title": "Trade terms (PRICING track)",
+  "pol_effective_from": "Effective from month #",
+  "pol_lag": "Settlement lag (months)",
+  "pol_add_btn": "Add policy",
+  "pol_scope_all": "Scope: all channels",
+  "mk_imported_x": "{n} rows imported"
 }

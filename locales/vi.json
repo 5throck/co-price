@@ -497,4 +497,14 @@
   "mk_ph_product": "Tên sản phẩm",
   "mk_ph_channel": "Tên kênh",
   "mk_ph_price": "Giá"
+,
+  "nav_pricing": "Chính sách giá",
+  "pol_title": "Chính sách giá — hai luồng PRICE và TERMS",
+  "pol_plan_title": "Kế hoạch giá tiêu dùng (PRICE)",
+  "pol_term_title": "Điều khoản thương mại (PRICING)",
+  "pol_effective_from": "Hiệu lực từ tháng #",
+  "pol_lag": "Trễ tất toán (tháng)",
+  "pol_add_btn": "Thêm chính sách",
+  "pol_scope_all": "Phạm vi: mọi kênh",
+  "mk_imported_x": "Đã nhập {n} dòng"
 }

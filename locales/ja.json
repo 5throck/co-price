@@ -497,4 +497,14 @@
   "mk_ph_product": "製品名",
   "mk_ph_channel": "チャネル名",
   "mk_ph_price": "価格"
+,
+  "nav_pricing": "価格ポリシー",
+  "pol_title": "価格ポリシー — PRICE・TERMSトラック",
+  "pol_plan_title": "消費者価格プラン（PRICE）",
+  "pol_term_title": "取引条件（PRICING）",
+  "pol_effective_from": "適用開始月#",
+  "pol_lag": "精算ラグ（月）",
+  "pol_add_btn": "追加",
+  "pol_scope_all": "対象: 全チャネル",
+  "mk_imported_x": "{n}件取り込み"
 }

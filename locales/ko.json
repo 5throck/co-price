@@ -536,4 +536,14 @@
   "mk_ph_product": "제품명",
   "mk_ph_channel": "채널명",
   "mk_ph_price": "가격"
+,
+  "nav_pricing": "가격 정책",
+  "pol_title": "가격 정책 — PRICE · TERMS 트랙",
+  "pol_plan_title": "소비자가 플랜 (PRICE 트랙)",
+  "pol_term_title": "거래 조건 (PRICING 트랙)",
+  "pol_effective_from": "적용 시작 월 #",
+  "pol_lag": "정산 지연 (개월)",
+  "pol_add_btn": "정책 추가",
+  "pol_scope_all": "범위: 전체 채널",
+  "mk_imported_x": "{n}행 가져옴"
 }
