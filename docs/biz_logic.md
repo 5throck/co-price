@@ -321,5 +321,34 @@ the paths). Hurdle policy: **1.2–1.5** per trade dollar (caller-configured).
 
 `VW`-style suspicion rule: net ROI > 2.5 ⇒ re-audit warning (`PROMO-TOO-GOOD`).
 
+## 12. Cost Shock Sensitivity Engine (v4.3, Phase 3-E)
+
+Raw-material price shocks (±% bands per material group) applied to the BOM cost
+base; outputs a tornado ranking and margin-neutral repricing guidance. Pure
+functions over explicit numbers — wiring into snapshots rides §6.5.
+
+### 12.1 Shocked Unit Cost & Tornado Ranking
+With shock $s_k$ on material $k$ (share $\omega_{k}=C_{k}/C_{u}$):
+
+$$C'_{u}=C_{u}\times\Big(1+\textstyle\sum_{k}s_{k}\,\omega_{k}\Big)\qquad \Delta\Pi_{p}=Qty_{Y1}\times\big(\Pi_{0,p}-\Pi'_{0,p}\big)$$
+
+$\Pi_{0}=P_{S}-C_{u}$ (per-unit profit at unchanged supply price). Tornado rows sort
+products by $|\Delta\Pi|$ descending — the ranking answers "which product bleeds most".
+
+### 12.2 Margin-Neutral Repricing
+Two documented policies:
+
+| Policy | Required supply uplift | Meaning |
+|---|---|---|
+| `absolute_profit` | $uplift=\dfrac{C'_{u}}{P_{S}}-1\;\Rightarrow\;P_{S}'=C'_{u}+\Pi_{0}$ | holds the original per-unit profit |
+| `ratio_preserving` | $uplift=s^{tot}\cdot\omega_{COGS}$ | keeps margin % (cost-plus multiplier unchanged) |
+
+Guard: uplift is reported, never auto-applied; GG elasticity (§8) decides feasibility.
+
+### 12.3 FX Band Overlay (export path)
+Export quotes (§10.3) re-evaluated at $f'=f\times(1+b)$ for band $b\in\{-0.2,-0.1,0.1,0.2\}$;
+KPI = export-margin % shift vs neutral. Positive state-currency appreciation ($b>0$)
+must reduce export margin — sign asserted in tests.
+
 ---
 *Maintained by Agent Intelligence Group (AIG) v4.3 | Strategic Financial Intelligence*
