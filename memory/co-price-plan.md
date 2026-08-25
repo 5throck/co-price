@@ -30,7 +30,7 @@ sponsor requires:
 
 ## 3. How (Architecture & Strategy)
 
-- **Harness Engineering**: every formula lands in `docs/BIZ_LOGIC.md`
+- **Harness Engineering**: every formula lands in `docs/biz_logic.md`
   (LaTeX) → Vitest `[Ref:]` tests → mathjs implementation. No exceptions.
 - **On-Rails Copilot**: LLM never computes. Engine outputs are ledgered
   (`calc_id`); critic blocks untraceable numbers; structured Zod outputs;

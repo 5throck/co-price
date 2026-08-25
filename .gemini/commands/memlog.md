@@ -30,7 +30,7 @@ Open (or create) today's memory log and display its contents.
 - **Files**: src/...
 - **Purpose**: <one-line summary>
 - **Decisions**: <key technical decisions>
-- **Formula changes**: <reference PRD.md section if applicable>
+- **Formula changes**: <reference prd.md section if applicable>
 - **Issues**: <symptom → root cause → resolution>
 ```
 

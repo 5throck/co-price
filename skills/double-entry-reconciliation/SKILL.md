@@ -1,3 +1,22 @@
+---
+name: double-entry-reconciliation
+description: >-
+  Enforces Assets = Liabilities + Equity every simulated month with retained-earnings
+  roll-forward and cash-flow articulation checks; mandatory after any BS/IS/CF math change.
+version: "2.0.0"
+last_reviewed: "2026-08-25"
+status: active
+scope: co-price
+owner: cpa-auditor
+prerequisites: simulation output with MonthlyData series available
+metadata:
+  type: quality
+  triggers:
+    - "A=L+E check"
+    - "balance sheet drift"
+    - "reconcile statements"
+---
+
 # Skill: Double-Entry Reconciliation
 **Role**: CPA Auditor (`cpa-auditor`)
 **Frequency**: Mandatory on every pull request that modifies `src/lib/simulation.ts`

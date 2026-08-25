@@ -1,8 +1,20 @@
 ---
-name: Sheet Model Validation
-description: >
-  Use when: cross-validating spreadsheet model outputs against simulation engine results, or verifying BEP calculations.
-version: 1.0.0
+name: sheet-model
+description: >-
+  Cross-validates spreadsheet model outputs against the simulation engine results,
+  including BEP calculation verification and scenario parity checks.
+version: "2.0.0"
+last_reviewed: "2026-08-25"
+status: active
+scope: co-price
+owner: cpa-auditor
+prerequisites: exported workbook plus engine output for the same state snapshot
+metadata:
+  type: quality
+  triggers:
+    - "cross-validate spreadsheet"
+    - "sheet vs engine"
+    - "verify BEP externally"
 ---
 
 # Financial Sheet Modeling Skill (`sheet-model`)

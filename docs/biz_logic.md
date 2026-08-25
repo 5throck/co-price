@@ -1,4 +1,4 @@
-# Strategic Business Logic & Formulas (BIZ_LOGIC.md) v4.1
+# Strategic Business Logic & Formulas (biz_logic.md) v4.1
 
 This document is the **Tactical Master Specification** for all business rules, mathematical formulas, and simulation constraints within the AIG platform. It serves as the primary reference for the simulation engine and financial auditors.
 

@@ -47,7 +47,7 @@ bun run dev
 ```
 *Accessible via: `http://localhost:9981`*
 
-For advanced configuration (Docker, Cloudflare Proxy, etc.), see [**DEPLOYMENT.md**](./docs/DEPLOYMENT.md).
+For advanced configuration (Docker, Cloudflare Proxy, etc.), see [**architecture.md**](./docs/architecture.md).
 
 ---
 
@@ -56,13 +56,13 @@ For advanced configuration (Docker, Cloudflare Proxy, etc.), see [**DEPLOYMENT.m
 | Document | Purpose |
 |---|---|
 | [**AGENTS.md**](./AGENTS.md) | Collaboration protocols and agent roles. |
-| [**PRD.md**](./docs/PRD.md) | High-level requirements and vision. |
-| [**BIZ_LOGIC.md**](./docs/BIZ_LOGIC.md) | Technical formulas and tactical business rules. |
-| [**ARCHITECTURE.md**](./docs/ARCHITECTURE.md) | Technical blueprints, loop phases, and data flows. |
-| [**DEPLOYMENT.md**](./docs/DEPLOYMENT.md) | Production setup, Proxy rules, and Troubleshooting. |
-| [**ERD.md**](./docs/ERD.md) | Database schema and internal JSON state structures. |
-| [**GLOSSARY.md**](./docs/GLOSSARY.md) | Unified business and technical terminology. |
-| [**HARNESS_PROTOCOL.md**](./docs/HARNESS_PROTOCOL.md) | Machine-readable specifications for agentic validation. |
+| [**prd.md**](./docs/prd.md) | High-level requirements and vision. |
+| [**biz_logic.md**](./docs/biz_logic.md) | Technical formulas and tactical business rules. |
+| [**architecture.md**](./docs/architecture.md) | Technical blueprints, loop phases, and data flows. |
+| [**architecture.md**](./docs/architecture.md) | Production setup, Proxy rules, and Troubleshooting. |
+| [**erd.md**](./docs/erd.md) | Database schema and internal JSON state structures. |
+| [**glossary.md**](./docs/glossary.md) | Unified business and technical terminology. |
+| [**../skills/harness-verification/SKILL.md**](./docs/../skills/harness-verification/SKILL.md) | Machine-readable specifications for agentic validation. |
 
 ---
 

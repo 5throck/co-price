@@ -12,6 +12,18 @@ Versions follow [Semantic Versioning](https://semver.org/).
 ### Added (2026-08-25 Governance Variant)
 - **[2026-08-25]**: `CONSTITUTION.md`: Project-local standalone governance document (AIG workspace-independent variant). Replaces all external `ai-workspace-standards` references in `CLAUDE.md`, `GEMINI.md`, and `docs/context.md`; also satisfies the audit script CONSTITUTION gate without external dependency
 
+### Added (2026-08-25 Variant Conversion — Phase 2)
+- **[2026-08-25]**: `agents/`: all 12 agents normalized to `agent.schema.json` frontmatter + golden seven-section structure; `pm.md` adopts the `extends:` override pattern; new agents `pricing-strategist`, `market-intelligence-analyst`, `engagement-director`
+- **[2026-08-25]**: `skills/`: 10 SKILL.md files registered with schema-compliant frontmatter (owner/type/triggers); catalog moved to `skills/SKILLS.md` with bilingual README index
+- **[2026-08-25]**: `AGENTS.md` rebuilt as a variant registry (six VARIANT marker sections); `CLAUDE.md`/`GEMINI.md` gained heading-parity `## Co Price Context` sections; engagement lifecycle phase gates added
+- **[2026-08-25]**: `docs/lifecycle/{agents,skills}/`: 25 governance records
+- **[2026-08-25]**: `docs/adr/`: ADR-0001..0005 (bun migration, scenario-B conversion, on-rails multi-provider copilot, deterministic consulting engine, docs consolidation)
+
+### Changed (2026-08-25 Docs Consolidation)
+- **[2026-08-25]**: All uppercase doc filenames lowercased (`BIZ_LOGIC.md`→`biz_logic.md`, `PRD.md`→`prd.md`, …); 29 referencing files updated including `[Ref:]` test tags
+- **[2026-08-25]**: `deployment.md` merged into `architecture.md` §5–§6 (stale npm commands fixed to bun); `harness_protocol.md` absorbed into `skills/harness-verification/SKILL.md` v2.1.0; both source files removed — `docs/` reduced 13→11 files
+- **[2026-08-25]**: `prd.md` roadmap synced with the v10.1 consulting evolution plan
+
 ### Added (2026-08-25 Variant Conversion — Phase 1)
 - **[2026-08-25]**: `variant.json`, `_ORIGIN.md`, `_COMMON_VERSION.md`, `.claude/template-version.txt`: Workspace variant marker files (Scenario B governance conversion, `variant_type: consulting`)
 - **[2026-08-25]**: `memory/co-price-plan.md`: v10.1 variant execution plan (simulation → pricing consulting platform roadmap)
@@ -37,9 +49,9 @@ Versions follow [Semantic Versioning](https://semver.org/).
 - **[2026-08-25]**: 4 new harness tests — GUA-01 SG loss guard, GUA-03 mix-ratio reject/tolerance, BEP allocation monotonicity (40 tests total)
 
 ### Changed (2026-08-25 Documentation Sync)
-- **[2026-08-25]**: `docs/ERD.md`: FinancialStatement normalized IS/BS/CFS models with `month` field; User extras (`image`, `mustChangePassword`); calcMethod enum `fixed` → `direct_input`
-- **[2026-08-25]**: `docs/ARCHITECTURE.md` / `DEPLOYMENT.md` / `context.md`: Correct stale references — dev port 9981, `CashFlowWaterfall.tsx`, NextAuth v4 host trust via `NEXTAUTH_URL` (no v5-style `trustHost`)
-- **[2026-08-25]**: `src/app/globals.css`: Load JetBrains Mono per DESIGN.md spec (was Roboto Mono)
+- **[2026-08-25]**: `docs/erd.md`: FinancialStatement normalized IS/BS/CFS models with `month` field; User extras (`image`, `mustChangePassword`); calcMethod enum `fixed` → `direct_input`
+- **[2026-08-25]**: `docs/architecture.md` / `architecture.md` / `context.md`: Correct stale references — dev port 9981, `CashFlowWaterfall.tsx`, NextAuth v4 host trust via `NEXTAUTH_URL` (no v5-style `trustHost`)
+- **[2026-08-25]**: `src/app/globals.css`: Load JetBrains Mono per design.md spec (was Roboto Mono)
 
 ### Added
 - **[2026-05-23]**: `.githooks/pre-commit`: Add Markdown date auto-bumper and CHANGELOG auto-dating logic. Automatically updates `Last Updated:` date in staged `.md` files upon commit, and injects date into undated `CHANGELOG.md` entries.
@@ -111,7 +123,7 @@ Versions follow [Semantic Versioning](https://semver.org/).
 
 ### Added
 - `CHANGELOG.md` (this file) —project change history
-- `scripts/audit.sh` / `audit.ps1` —documentation audit (absolute paths, broken links, script pairing, PRD.md existence, CHANGELOG existence)
+- `scripts/audit.sh` / `audit.ps1` —documentation audit (absolute paths, broken links, script pairing, prd.md existence, CHANGELOG existence)
 - `scripts/dev-sync.sh` / `dev-sync.ps1` —full sync pipeline (audit —memory —commit —PR branch —push —gh pr create)
 - `scripts/git-sync.sh` / `git-sync.ps1` —lightweight commit + push without audit
 - `scripts/sync-md.sh` / `sync-md.ps1` —PostToolUse hook wrapper calling audit

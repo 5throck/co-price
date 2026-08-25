@@ -1,8 +1,20 @@
 ---
-name: Math Function Plotter
-description: >
-  Use when: visualizing LaTeX formulas, plotting BIZ_LOGIC math functions, or generating formula graphs.
-version: 1.0.0
+name: math-function-plotter
+description: >-
+  Visualizes LaTeX formulas from biz_logic.md as interactive function graphs to expose
+  correlations between business metrics.
+version: "2.0.0"
+last_reviewed: "2026-08-25"
+status: active
+scope: co-price
+owner: core-engine-dev
+prerequisites: formula section anchor in docs/biz_logic.md
+metadata:
+  type: process
+  triggers:
+    - "plot formula"
+    - "visualize BIZ_LOGIC"
+    - "function graph"
 ---
 
 # Math Formula Visualization (`math-function-plotter-plotly`)

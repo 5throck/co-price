@@ -6,6 +6,48 @@
 
 ---
 
+## Co Price Context
+
+### Role Override
+The workspace PM role is specialized here as **Pricing Consulting Orchestrator**:
+it runs the AIG 5-phase build lifecycle and a consulting engagement lifecycle
+(Diagnose → Design → Validate → Deliver). The flat PM Gateway is preserved — PM
+remains the only dispatcher; specialists accept work exclusively via PM.
+
+### Domain
+Financial simulation and pricing consulting for multi-product, multi-channel
+businesses: double-entry P&L projection, benchmark diagnostics, market research
+(Van Westendorp / Gabor-Granger), cost-shock sensitivity, distribution trade-line
+management, and an on-rails AI copilot (the LLM cites engine-computed figures only,
+never computes its own).
+
+### Non-Negotiable Boundaries
+1. Harness order is immutable: BIZ_LOGIC LaTeX → `[Ref:]` tests → engine code.
+2. Currency math via mathjs wrappers only (`fAdd/fSub/fMul/fDiv`); quantities are integers.
+3. All changes reach `main` via PR only; the audit gate must exit 0.
+4. `PRICE_*` keys and all secrets never leave env files.
+5. Client-facing deliverables require human approval before export.
+6. Every user-facing string exists in all 16 locales within the same PR.
+
+### Review Model
+Three-stage review everywhere: AI 1st (formal) → AI 2nd (cross-domain AI) →
+human final. A same-domain second review is void. Silence is never approval.
+Per-PR verification chain: `cpa-auditor` · `security-auditor` · `security-monitor` ·
+`l10n-auditor` (+ `qa-tester` after UI; `copilot-onrails-audit` after AI-layer writes).
+
+### Lifecycle Rules
+
+| Modified file | Required follow-up |
+|---|---|
+| `docs/biz_logic.md` | new/updated `[Ref:]` tests before implementation |
+| `prisma/schema.prisma` | Zod sync via `security-auditor`; user approval pre-required |
+| `src/lib/simulation.ts`, `engine/*` | run `harness-verification` skill |
+| `src/lib/ai/**` | run `copilot-onrails-audit` skill |
+| `locales/*.json` | run `i18n-audit` skill |
+| UI components | `qa-tester` mounting checks; update user guides if flows changed |
+
+---
+
 ## Context Loading
 
 Load project files at session start using the `@` syntax:
@@ -20,7 +62,7 @@ Load project files at session start using the `@` syntax:
 
 For financial logic work, also load:
 ```
-@docs/BIZ_LOGIC.md       # LaTeX formulas and business rules (source of truth)
+@docs/biz_logic.md       # LaTeX formulas and business rules (source of truth)
 ```
 
 ---
@@ -88,7 +130,7 @@ Co-Authored-By: Gemini <noreply@google.com>
 
 ## Math Integrity Rule
 
-Always map test assertions back to `BIZ_LOGIC.md` using `[Ref: BIZ_LOGIC.Section_X]`.
+Always map test assertions back to `biz_logic.md` using `[Ref: BIZ_LOGIC.Section_X]`.
 Use `mathjs` for all numeric operations ?봭ever native JS arithmetic for financial calculations.
 
 ---
@@ -142,7 +184,7 @@ After changes are verified, summarize outcomes in `memory/YYYY-MM-DD.md` and upd
 ```json
 {
   "name": "spec-compliance",
-  "description": "Verifies implementation against BIZ_LOGIC.md formulas",
+  "description": "Verifies implementation against biz_logic.md formulas",
   "system_prompt": "You are a spec-compliance reviewer...",
   "enable_write_tools": false,
   "enable_subagent_tools": false
@@ -156,7 +198,7 @@ After changes are verified, summarize outcomes in `memory/YYYY-MM-DD.md` and upd
     {
       "TypeName": "spec-compliance",
       "Role": "Spec Compliance Reviewer",
-      "Prompt": "Verify src/ changes against BIZ_LOGIC.md using [Ref: BIZ_LOGIC.Section_X] notation"
+      "Prompt": "Verify src/ changes against biz_logic.md using [Ref: BIZ_LOGIC.Section_X] notation"
     }
   ]
 }

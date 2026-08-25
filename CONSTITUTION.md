@@ -4,7 +4,7 @@
 > This project is **self-governing**: it does not depend on any external workspace
 > constitution or remote standards file. All rules below are derived from and kept
 > in sync with this repository's own Single Source of Truth documents
-> (`docs/context.md`, `AGENTS.md`, `docs/BIZ_LOGIC.md`).
+> (`docs/context.md`, `AGENTS.md`, `docs/biz_logic.md`).
 >
 > If a rule here conflicts with `docs/context.md`, the more specific project
 > document wins, and this file must be updated to match.
@@ -22,13 +22,13 @@
 | Document | Authority |
 |---|---|
 | `docs/context.md` | Project-wide rules, tech stack, workflow |
-| `docs/BIZ_LOGIC.md` | Mathematical formulas & business rules (**Constitution** for engine logic) |
-| `docs/ERD.md` | Data architecture (Prisma + SimulationState JSON) |
+| `docs/biz_logic.md` | Mathematical formulas & business rules (**Constitution** for engine logic) |
+| `docs/erd.md` | Data architecture (Prisma + SimulationState JSON) |
 | `AGENTS.md` | Agent roster, dispatch protocol, role boundaries |
 
 ## 3. Harness Engineering Workflow
 
-1. **Specs first**: business rules are finalized as LaTeX formulas in `docs/BIZ_LOGIC.md`.
+1. **Specs first**: business rules are finalized as LaTeX formulas in `docs/biz_logic.md`.
 2. **Implementation**: engine code uses precision libraries (`mathjs`) per MAT rules.
 3. **Verification**: the CPA Auditor runs `skills/harness-verification/SKILL.md` (5-gate PASS/FAIL).
 4. **Traceability**: Vitest descriptions MUST carry `[Ref: BIZ_LOGIC.Section_X]` tags.
@@ -38,7 +38,7 @@
 
 - Double-entry invariant: Assets = Liabilities + Equity must hold per month.
 - Global input guards: capital stock $1–$10M USD; seeds positive; quantities integers > 0; percentages 0–100% (growth/inflation exempt).
-- Boundary guards GUA-01…GUA-04 (`BIZ_LOGIC.md §1.2`) are enforced at engine level.
+- Boundary guards GUA-01…GUA-04 (`biz_logic.md §1.2`) are enforced at engine level.
 
 ## 5. Security Boundaries
 

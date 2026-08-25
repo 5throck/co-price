@@ -41,13 +41,13 @@ Create a new task file in `scratch/tasks/` for the given work item.
 
 ## 3. Implementation Notes
 
-<!-- Key decisions, trade-offs, formula references (link PRD.md sections) -->
+<!-- Key decisions, trade-offs, formula references (link prd.md sections) -->
 
 ## 4. Verification
 
 - [ ] Unit tests pass (`npm run test`)
 - [ ] Audit passes (`bash scripts/audit.sh`)
-- [ ] Math formulas verified against PRD.md
+- [ ] Math formulas verified against prd.md
 
 ## 5. Sync
 

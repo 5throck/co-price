@@ -1,8 +1,20 @@
 ---
-name: Excel Export Workflow
-description: >
-  Use when: user requests spreadsheet download, financial data export to .xlsx, or Excel report generation.
-version: 1.0.0
+name: excel-export
+description: >-
+  Generates professional investor-grade Excel workbooks with cell styling, currency and
+  percentage formats, column sizing, and header treatment for scenario exports.
+version: "2.0.0"
+last_reviewed: "2026-08-25"
+status: active
+scope: co-price
+owner: core-engine-dev
+prerequisites: simulation state loaded; Korean business-plan templates in src/templates
+metadata:
+  type: process
+  triggers:
+    - "Export to xlsx"
+    - "Excel download"
+    - "spreadsheet report"
 ---
 
 # Advanced Excel Export Skill (`anthropic-skills:xlsx`)

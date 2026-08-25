@@ -1,14 +1,26 @@
 ---
-name: UI Component Design
-description: >
-  Use when: creating React components, applying Onyx 2.0 design tokens, styling dashboard cards, or building financial UI.
-version: 1.0.0
+name: ui-component-design
+description: >-
+  Applies the Onyx 2.0 Strategic Financial Aesthetics design system to React components:
+  tokens, typography, glassmorphism, and dashboard card standards per docs/design.md.
+version: "2.0.0"
+last_reviewed: "2026-08-25"
+status: active
+scope: co-price
+owner: ux-specialist
+prerequisites: docs/design.md token sheet; i18n keys prepared for new strings
+metadata:
+  type: process
+  triggers:
+    - "create component"
+    - "Onyx tokens"
+    - "dashboard card design"
 ---
 
 # UI Component Design Skill (`ui-component-design`)
 
 ## 1. Description
-Applies the **Onyx 2.0 Strategic Financial Aesthetics (SFA)** design system to React components. Ensures all UI elements conform to the design tokens, typography, and component standards defined in `docs/DESIGN.md`.
+Applies the **Onyx 2.0 Strategic Financial Aesthetics (SFA)** design system to React components. Ensures all UI elements conform to the design tokens, typography, and component standards defined in `docs/design.md`.
 
 ## 2. Trigger Criteria
 - "Create a new UI component"
@@ -19,9 +31,9 @@ Applies the **Onyx 2.0 Strategic Financial Aesthetics (SFA)** design system to R
 
 ## 3. Allowed Tools
 - `write_to_file` & `replace_file_content`: To create or edit `.tsx` and `.css` files.
-- `view_file`: To read `docs/DESIGN.md` for token reference.
+- `view_file`: To read `docs/design.md` for token reference.
 
-## 4. Design Token Reference (`docs/DESIGN.md`)
+## 4. Design Token Reference (`docs/design.md`)
 
 ### Color System (HSL)
 | Token | Value |
