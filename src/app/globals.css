@@ -315,3 +315,16 @@
     -webkit-text-fill-color: transparent;
   }
 }
+
+/* ── Print pipeline (H-3): dependency-free PDF via browser print ── */
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+  main {
+    overflow: visible !important;
+    height: auto !important;
+  }
+}

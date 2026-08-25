@@ -10,6 +10,9 @@ Versions follow [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- **[2026-08-25]**: feat: H-3 feature structure, chart consolidation, print-pipeline PDF
+
+### Added
 - **[2026-08-25]**: feat: H-2 test deepening + operating cycle formalization + pricing domain split
 
 ### Added
@@ -45,6 +48,14 @@ Versions follow [Semantic Versioning](https://semver.org/).
 - **[2026-08-25]**: PRICE vs PRICING domain separation completed — engines split (`price-path.ts`, `trade-terms.ts`, shared `policy-scope.ts`); Prisma models `ConsumerPricePlan` + `TradeTerm` replace `PricingPolicy`; `actions/policies.ts` two-track CRUD
 - **[2026-08-25]**: New skills `competitive-intelligence` (cycle stage 1) and `scenario-comparison` (stage 6) — registry now **15 active**; market-intelligence-analyst responsibilities extended (segment structure & competitive intensity)
 - **[2026-08-25]**: Contract fix — `MonthlyData.margin` stores a decimal RATIO (types comment previously said '%')
+### Added (2026-08-25 H-3 Structure Refactor + Executive PDF)
+- **[2026-08-25]**: `src/features/{copilot,scenario,market}/`: feature-folder structure (ui + index.ts public API) for the three new surfaces; `SimulationDashboard` imports via `@/features/*`
+- **[2026-08-25]**: Executive PDF report via dependency-free browser print pipeline — header/sidebar `print:hidden`, `@media print` white-background block, dashboard Print action; `pdf-export` SKILL v1.1 supersedes jspdf/pdfmake guidance with rationale
+- **[2026-08-25]**: New skills `insight-synthesis` (cycle 8→next 0–2 memo) and `executive-presentation` (A4 skeleton, ledger-cited KPI strip, dark-screenshot ban) — registry now **17 active**
+
+### Changed (2026-08-25 H-3 Chart Consolidation & Dead Code)
+- **[2026-08-25]**: Single chart library — DashboardTab Line migrated to recharts (RTL parity kept); `chart.js`/`react-chartjs-2` removed from dependencies
+- **[2026-08-25]**: Dead code removed — `SalesTab.tsx.bak`, orphan `ProductionCostTabV2.tsx`
 ### Added (2026-08-25 H-1 Reliability & Security Hardening)
 - **[2026-08-25]**: `.github/workflows/ci.yml`: CI pipeline — frozen bun install, prisma generate, tsc, Vitest harness, workspace audit, production build on every PR/main push
 - **[2026-08-25]**: `xlsx` pinned to `xlsx-0.20.3` tarball (floating `latest` was a reproducibility/supply-chain risk)

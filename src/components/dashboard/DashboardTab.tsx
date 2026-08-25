@@ -1,13 +1,11 @@
 "use client";
 import React, { useMemo } from "react";
-import { Line } from "react-chartjs-2";
-import { Chart as ChartJS, CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend, Filler } from "chart.js";
+import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from "recharts";
+
 import { TrendingUp, TrendingDown, Activity, Target, Percent, Zap } from "lucide-react";
 import { SimulationState, MonthlyData } from "@/lib/types";
 import { formatCurrencyShort, formatPercent, formatNumber, formatNumberShort } from "@/lib/i18n/currency";
 import { useI18n } from "@/lib/i18n/I18nContext";
-
-ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend, Filler);
 
 interface Props {
   state: SimulationState;
@@ -47,33 +45,11 @@ export default function DashboardTab({ state, results, viewMode, onViewModeChang
 
   const chartLabels = viewMode === "yearly" ? [1, 2, 3, 4, 5].map(yr => `${t("view_annual")} ${yr}`) : results.map(m => `${m.monthName} Y${m.year}`);
 
-  const chartData = {
-    labels: chartLabels,
-    datasets: [
-      { label: t("dash_legend_revenue"), data: (viewMode === "yearly" ? yearSummaries : results).map(d => (viewMode === "yearly" ? (d as typeof yearSummaries[0]).revenue : (d as MonthlyData).revenue)), borderColor: "#3b82f6", backgroundColor: "rgba(59,130,246,0.08)", fill: true, tension: 0.4, pointRadius: 3, borderWidth: 2 },
-      { label: t("dash_legend_op"), data: (viewMode === "yearly" ? yearSummaries : results).map(d => (viewMode === "yearly" ? (d as typeof yearSummaries[0]).opProfit : (d as MonthlyData).operatingProfit)), borderColor: "#10b981", backgroundColor: "rgba(16,185,129,0.06)", fill: true, tension: 0.4, pointRadius: 3, borderWidth: 2 },
-    ],
-  };
-
-  const chartOptions = {
-    responsive: true, maintainAspectRatio: false,
-    plugins: { 
-      legend: { 
-        rtl: direction === "rtl",
-        labels: { color: "#6b7280", font: { size: 11, weight: 700 as const }, boxWidth: 12 } 
-      }, 
-      tooltip: { backgroundColor: "#1c1c1d", borderColor: "#3b82f6", borderWidth: 1, rtl: direction === "rtl" } 
-    },
-    scales: {
-      x: { ticks: { color: "#4b5563", font: { size: 10 } }, grid: { color: "rgba(255,255,255,0.03)" } },
-      y: { 
-        position: direction === "rtl" ? ("right" as const) : ("left" as const),
-        ticks: { color: "#4b5563", font: { size: 10 }, callback: (v: number | string) => `${currency.symbol}${formatNumberShort(typeof v === 'number' ? v : 0, locale)}` }, 
-        grid: { color: "rgba(255,255,255,0.03)" } 
-      },
-    },
-  };
-
+  const chartRows = (viewMode === "yearly" ? yearSummaries : results).map((d, i) => ({
+    label: chartLabels[i],
+    revenue: viewMode === "yearly" ? (d as (typeof yearSummaries)[0]).revenue : (d as MonthlyData).revenue,
+    opProfit: viewMode === "yearly" ? (d as (typeof yearSummaries)[0]).opProfit : (d as MonthlyData).operatingProfit,
+  }));
   const y1 = yearSummaries[0];
   const opMargin = y1.revenue > 0 ? (y1.opProfit / y1.revenue) * 100 : 0;
   const grossMargin = y1.revenue > 0 ? (y1.grossProfit / y1.revenue) * 100 : 0;
@@ -168,7 +144,25 @@ export default function DashboardTab({ state, results, viewMode, onViewModeChang
           </div>
         </div>
         <div style={{ height: 220 }}>
-          <Line data={chartData} options={chartOptions} />
+          <ResponsiveContainer width="100%" height="100%">
+            <LineChart data={chartRows} margin={{ top: 6, right: 8, bottom: 0, left: 0 }}>
+              <CartesianGrid stroke="rgba(255,255,255,0.03)" />
+              <XAxis dataKey="label" reversed={direction === "rtl"} tick={{ fill: "#4b5563", fontSize: 10 }} />
+              <YAxis
+                orientation={direction === "rtl" ? "right" : "left"}
+                tickFormatter={(v: number) => `${currency.symbol}${formatNumberShort(v, locale)}`}
+                tick={{ fill: "#4b5563", fontSize: 10 }}
+                width={72}
+              />
+              <Tooltip
+                contentStyle={{ background: "#1c1c1d", border: "1px solid #3b82f6", borderRadius: 8 }}
+                labelStyle={{ color: "#e5e7eb" }}
+              />
+              <Legend wrapperStyle={{ color: "#6b7280", fontSize: 11 }} />
+              <Line type="monotone" dataKey="revenue" name={t("dash_legend_revenue")} stroke="#3b82f6" strokeWidth={2} dot={{ r: 3 }} />
+              <Line type="monotone" dataKey="opProfit" name={t("dash_legend_op")} stroke="#10b981" strokeWidth={2} dot={{ r: 3 }} />
+            </LineChart>
+          </ResponsiveContainer>
         </div>
       </div>
     </div>
