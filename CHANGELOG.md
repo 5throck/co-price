@@ -10,6 +10,9 @@ Versions follow [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- **[2026-08-25]**: feat: phase 3-E cost shock sensitivity engine
+
+### Added
 - **[2026-08-25]**: feat: phase 3-G promotion analytics engine + trade-promotion-roi skill
 
 ### Added
@@ -51,6 +54,9 @@ Versions follow [Semantic Versioning](https://semver.org/).
 - **[2026-08-25]**: PRICE vs PRICING domain separation completed — engines split (`price-path.ts`, `trade-terms.ts`, shared `policy-scope.ts`); Prisma models `ConsumerPricePlan` + `TradeTerm` replace `PricingPolicy`; `actions/policies.ts` two-track CRUD
 - **[2026-08-25]**: New skills `competitive-intelligence` (cycle stage 1) and `scenario-comparison` (stage 6) — registry now **15 active**; market-intelligence-analyst responsibilities extended (segment structure & competitive intensity)
 - **[2026-08-25]**: Contract fix — `MonthlyData.margin` stores a decimal RATIO (types comment previously said '%')
+### Added (2026-08-25 Phase 3-E Cost Shock Sensitivity)
+- **[2026-08-25]**: `src/lib/engine/sensitivity.ts`: raw-material shock engine (`biz_logic.md` §12) — COGS-share-weighted shocked unit cost, Year-1 profit-erosion tornado ranking, margin-neutral repricing under two policies (absolute_profit / ratio_preserving), FX-band overlay on export quotes via Incoterm re-quoting (+10 tests, suite now **139/139**)
+- **[2026-08-25]**: New skill `cost-shock-analysis` (owner cost-asset-mgmt) — registry now **19 active**
 ### Added (2026-08-25 Phase 3-G Promotion Analytics)
 - **[2026-08-25]**: `src/lib/engine/promotion-analytics.ts`: TPM/TPO stage-8 measurement loop (`biz_logic.md` §11) — counterfactual-baseline increment & lift, mandatory 8-month post-promo dip correction, brand-level cannibalization adjustment, gross/net ROI + ROMI on contribution-rate basis, outcome classifier (true_incremental/post_dip/forward_buying_suspected) and PROMO-TOO-GOOD re-audit guard (+8 tests, suite now **129/129**)
 - **[2026-08-25]**: New skill `trade-promotion-roi` (owner market-intelligence-analyst) — stage-8 evaluation procedure incl. deduction reconciliation rules and repeat-or-kill boundaries
