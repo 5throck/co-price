@@ -26,7 +26,7 @@ sponsor requires:
 | 3-C | Scenario comparison (margin/revenue/volume tri-view), CSV import UI, PDF reports |
 | 3-D | Van Westendorp PSM + Gabor-Granger modules |
 | 3-E | Cost shock: sensitivity tornado, margin-neutral repricing, pass-through, FX bands |
-| 3-F | Distribution trade-line mgmt: wholesale/retail tiers, partner P&L sim, discount/promotion engine with deferred timing, scorecard, domestic–export dual pricing (Incoterms, VAT refund) |
+| 3-F | Distribution trade-line mgmt: wholesale/retail tiers, partner P&L sim, **discount/promotion engine expanded into a Pricing Strategy Playbook** (quantity tiers, revenue rebates, promotion windows with deferred timing **plus EDLP baseline / High-Low promo cycles / lifecycle Markdown step-downs / rule-based Dynamic pricing** — monthly multiplier paths injected into the MSRP precedence chain, analyzed via the snapshot tri-view; `ScenarioSnapshot.strategyParams` JSON column; **each strategy carries `scope: all \| channelIds[]` so different channels can run different strategy types simultaneously**), scorecard, domestic–export dual pricing (Incoterms, VAT refund) |
 
 ## 3. How (Architecture & Strategy)
 

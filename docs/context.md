@@ -116,10 +116,8 @@ co-price/
 | `prisma-7` | When modifying `prisma/schema.prisma` or running migrations |
 | `ui-component-design` | When creating React components with Onyx 2.0 tokens |
 
-**Planned skills (v10.1 — created alongside their feature phases):**
-`pricing-diagnostic`, `scenario-comparison`, `competitive-intelligence`,
-`insight-synthesis`, `executive-presentation`, `van-westendorp-psm`,
-`gabor-granger`, `cost-shock-analysis`, `copilot-onrails-audit`.
+Active additions (v10.1): `van-westendorp-psm`, `gabor-granger`.
+Planned: `pricing-diagnostic`, `scenario-comparison`, `competitive-intelligence`, `insight-synthesis`, `executive-presentation`, `cost-shock-analysis`, `copilot-onrails-audit`, `pricing-playbook`.
 
 ---
 
