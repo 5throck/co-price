@@ -12,6 +12,10 @@ Versions follow [Semantic Versioning](https://semver.org/).
 ### Added (2026-08-25 Governance Variant)
 - **[2026-08-25]**: `CONSTITUTION.md`: Project-local standalone governance document (AIG workspace-independent variant). Replaces all external `ai-workspace-standards` references in `CLAUDE.md`, `GEMINI.md`, and `docs/context.md`; also satisfies the audit script CONSTITUTION gate without external dependency
 
+### Added (2026-08-25 Phase 3-C Snapshots + Market Tabs)
+- **[2026-08-25]**: Scenario snapshots — freeze current state, list/delete, and A→B comparison re-simulating both frozen states into a yearly revenue/margin/units tri-view (`biz_logic.md` §6.5; 4 new tests)
+- **[2026-08-25]**: New dashboard tabs `Scenario Compare` and `Market Data` (snapshot management, VW/GG CSV imports, competitor manual entry) with full 16-locale strings
+
 ### Added (2026-08-25 Phase 3-C Market Data + Copilot UI)
 - **[2026-08-25]**: `src/lib/market-data.ts` + `actions/market.ts`: Van Westendorp / Gabor-Granger survey ingestion and competitor-price registry — RFC-4180 CSV parsers, Zod row guards, ownership-checked server actions with line-level import error reporting
 - **[2026-08-25]**: `CopilotPanel` dashboard widget: streaming chat with servedBy fallback badge, ledger-citation hints, advisory disclaimer; mounted globally on the simulation dashboard
