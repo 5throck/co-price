@@ -4,7 +4,7 @@ import React, { useState, useMemo, useCallback, useRef } from "react";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { signOut } from "next-auth/react";
-import { LayoutDashboard, TrendingUp, Users, Receipt, Settings, LogOut, Building2, Languages, Banknote, GitFork, FlaskConical, Factory, CreditCard, GitGraph, Settings2, Package, Layers, ShoppingCart, LayoutGrid, Landmark, Wallet, Globe, BookOpen, ShieldCheck, Database } from "lucide-react";
+import { LayoutDashboard, TrendingUp, Users, Receipt, Settings, LogOut, Building2, Languages, Banknote, GitFork, FlaskConical, Factory, CreditCard, GitGraph, Settings2, Package, Layers, ShoppingCart, LayoutGrid, Landmark, Wallet, Globe, BookOpen, ShieldCheck, Database, Printer } from "lucide-react";
 import Link from "next/link";
 import { simulate, calculateVDT } from "@/lib/simulation";
 import { SimulationState, CurrencyInfo, MonthlyData, VDTDriver } from "@/lib/types";
@@ -23,9 +23,9 @@ import FinancialReportTab from "./dashboard/FinancialReportTab";
 import PriceMatrixTab from "./dashboard/IntelligenceMatrix";
 import GlossaryTab from "./dashboard/GlossaryTab";
 import BEPAnalysisTab from "./dashboard/BEPAnalysisTab";
-import CopilotPanel from "./dashboard/CopilotPanel";
-import ScenarioTab from "./dashboard/ScenarioTab";
-import MarketDataTab from "./dashboard/MarketDataTab";
+import CopilotPanel from "@/features/copilot";
+import ScenarioTab from "@/features/scenario";
+import MarketDataTab from "@/features/market";
 import { useEffect } from "react";
 import { getProjectStateAction, saveProjectStateAction } from "@/app/actions/project";
 import { DEFAULT_STATE } from "@/lib/constants";
@@ -233,13 +233,21 @@ export default function SimulationDashboard({ initialProjectId }: { initialProje
             <LogOut size={13} />
           </button>
         </div>
+        <button
+          type="button"
+          onClick={() => window.print()}
+          className="hidden print:hidden items-center gap-1 px-3 py-1.5 text-xs rounded-md border border-white/15 text-gray-300 hover:text-white hover:border-white/30 md:flex"
+          title="Print / Save as PDF (Ctrl+P)"
+        >
+          <Printer size={14} /> Print
+        </button>
       </header>
 
       {/* ── Body (below fixed header) ───────────────────── */}
       <section className="flex flex-1 pt-16 overflow-hidden h-[calc(100vh-4rem)]">
 
       {/* ── Sidebar ────────────────────────────────────── */}
-      <aside className="w-64 shrink-0 border-r border-white/5 flex flex-col h-full bg-background/30 backdrop-blur-sm">
+      <aside className="w-64 shrink-0 border-r border-white/5 flex flex-col h-full bg-background/30 backdrop-blur-sm print:hidden">
         {/* Logo */}
         <div className="p-5 border-b border-white/5">
           <div className="flex items-center gap-3">

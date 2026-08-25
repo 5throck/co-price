@@ -37,14 +37,15 @@
       { "name": "gabor-granger", "file": "skills/gabor-granger/SKILL.md" },
       { "name": "competitive-intelligence", "file": "skills/competitive-intelligence/SKILL.md" },
       { "name": "scenario-comparison", "file": "skills/scenario-comparison/SKILL.md" },
+      { "name": "insight-synthesis", "file": "skills/insight-synthesis/SKILL.md" },
+      { "name": "executive-presentation", "file": "skills/executive-presentation/SKILL.md" },
       { "name": "pricing-playbook", "file": "skills/pricing-playbook/SKILL.md" }
     ],
     "planned_v10_1": [
       "pricing-diagnostic",
-      "insight-synthesis",
-      "executive-presentation",
       "cost-shock-analysis",
       "copilot-onrails-audit"
+
     ]
   },
   "agent_manifest": {
