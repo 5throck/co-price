@@ -127,7 +127,7 @@ Stage 8 output **feeds back into stages 0–2** of the next cycle — the loop i
 | 5 | 소비자가 경로 설계 [PRICE] | `finance-strategy-lead` → `pricing-strategist` | ConsumerPricePlan(price path) | consumerParamsSchema 통과 |
 | 6 | 사전검증 (Validate) | `cpa-auditor` + **사용자 게이트** | ScenarioSnapshot 삼중뷰 비교 | 승인 스냅샷 기록 |
 | 7 | 집행 (Execute) | `core-engine-dev` | 경로 주입 + 정산(on/off-invoice) | 활성 정책 배치 완료 |
-| 8 | 평가 (Review) | `engagement-director` | promotion-analytics netROI · outcome 분류 · scorecard 재산정 | 리뷰 메모 → 다음 사이클 0~2 입력 |
+| 8 | 평가 (Review) | `engagement-director` | **`promotion-analytics` netROI(8주 창)** · outcome 분류 · scorecard 재산정 → `trade-promotion-roi` 스킬 | 리뷰 메모 → 다음 사이클 0~2 입력 |
 
 Two-track persistence: **PRICE track = `ConsumerPricePlan`**(§9.2 shelf paths) ·
 **PRICING track = `TradeTerm`**(§9.1 terms stack, settlement on/off-invoice).
