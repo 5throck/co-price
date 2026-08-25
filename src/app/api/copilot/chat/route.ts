@@ -1,0 +1,159 @@
+/**
+ * On-rails copilot endpoint (ADR-0003).
+ * POST /api/copilot/chat — auth-gated, rate-limited, Zod-guarded SSE stream.
+ * Figures come ONLY from the computation ledger built off engine/diagnostics.
+ */
+import { NextResponse } from 'next/server';
+import { getServerSession } from 'next-auth/next';
+import { z } from 'zod';
+import { authOptions } from '@/lib/auth';
+import { parsePriceAiEnv, type AiMessage, type LedgerItem } from '@/lib/ai/types';
+import { createLedger } from '@/lib/ai/ledger';
+import { buildCopilotSystemPrompt, wrapDataBlock } from '@/lib/ai/critic';
+import { chatWithFallback } from '@/lib/ai/providers';
+import {
+  runBenchmarkDiagnostics,
+  computeFTSCorridor,
+} from '@/lib/engine/diagnostics';
+import { INDUSTRY_BENCHMARKS } from '@/lib/constants/benchmarks';
+
+// ── Request contract ────────────────────────────────────────────────────────
+const bodySchema = z.object({
+  messages: z
+    .array(
+      z.object({
+        role: z.enum(['user', 'assistant']),
+        content: z.string().min(1).max(8_000),
+      }),
+    )
+    .min(1)
+    .max(24),
+  industryId: z.enum(Object.keys(INDUSTRY_BENCHMARKS) as [string, ...string[]]).default('mfg'),
+  year: z.number().int().min(1).max(10).default(1),
+});
+
+// ── Rate limit (sliding window, in-memory) ──────────────────────────────────
+const WINDOW_MS = 60_000;
+const MAX_REQ = 20;
+const hits = new Map<string, number[]>();
+
+function rateLimited(key: string): boolean {
+  const now = Date.now();
+  const list = (hits.get(key) ?? []).filter((t) => now - t < WINDOW_MS);
+  if (list.length >= MAX_REQ) {
+    hits.set(key, list);
+    return true;
+  }
+  list.push(now);
+  hits.set(key, list);
+  return false;
+}
+
+// ── Ledger construction (engine figures only) ───────────────────────────────
+function buildLedgerFromDiagnostics(state: any, industryId: string, year: number) {
+  const report = runBenchmarkDiagnostics(state, industryId, year);
+  const items: LedgerItem[] = [];
+
+  for (const g of report.gaps) {
+    items.push({ label: `${g.productName} effective multiplier`, value: g.effectiveMultiplier });
+    items.push({ label: `${g.productName} benchmark gap %`, value: g.gapPct });
+  }
+  for (const w of report.waterfall) {
+    items.push({ label: `${w.productId} Y${w.year} price realization`, value: w.realization });
+  }
+  for (const c of report.corridors) {
+    items.push(
+      { label: `${c.productName} floor price`, value: c.floor },
+      { label: `${c.productName} target price`, value: c.target },
+      { label: `${c.productName} stretch price`, value: c.stretch },
+    );
+  }
+  return { ledger: createLedger(items.slice(0, 40)), report };
+}
+
+export async function POST(req: Request) {
+  try {
+    const session = await getServerSession(authOptions);
+    if (!session || !session.user) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+    const userId = String((session.user as { id?: string }).id ?? session.user.email ?? 'anon');
+    if (rateLimited(userId)) {
+      return NextResponse.json({ error: 'Rate limit exceeded' }, { status: 429 });
+    }
+
+    const parsed = bodySchema.safeParse(await req.json());
+    if (!parsed.success) {
+      return NextResponse.json(
+        { error: 'Invalid request', details: parsed.error.flatten().fieldErrors },
+        { status: 400 },
+      );
+    }
+    const { messages, industryId, year } = parsed.data;
+
+    // Env gate — misconfiguration is a 503, never a provider leak.
+    let env;
+    try {
+      env = parsePriceAiEnv(process.env as Record<string, string | undefined>);
+    } catch {
+      return NextResponse.json({ error: 'Copilot is not configured' }, { status: 503 });
+    }
+
+    // Ledger from deterministic diagnostics — the model's only source of numbers.
+    // NOTE(3-C): wire Project.stateData here so ledger reflects the active project.
+    const stateLike = {
+      config: { channels: [], targetMultiplier: undefined },
+      products: [],
+      labor: [],
+      expenses: [],
+      region: 'US',
+    };
+    const { ledger, report } = buildLedgerFromDiagnostics(stateLike, industryId, year);
+
+    const system = [
+      buildCopilotSystemPrompt(ledger.menuText()),
+      wrapDataBlock(
+        JSON.stringify({
+          industryId,
+          gaps: report.gaps.map((g) => ({ product: g.productName, status: g.status })),
+          violations: report.gbbViolations,
+        }),
+      ),
+    ].join('\n\n');
+
+    const aiMessages: AiMessage[] = [{ role: 'system', content: system }, ...messages];
+
+    const encoder = new TextEncoder();
+    const stream = new ReadableStream<Uint8Array>({
+      async start(controller) {
+        const send = (event: string, data: unknown) =>
+          controller.enqueue(encoder.encode(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`));
+        try {
+          const result = await chatWithFallback(env, aiMessages, {
+            signal: req.signal,
+            deadlineMs: 60_000,
+          });
+          send('meta', { servedBy: result.meta.servedBy, model: result.meta.model });
+          for await (const d of result.deltas) {
+            send('delta', { t: d });
+          }
+          send('done', {});
+        } catch (err) {
+          send('error', { message: 'Copilot stream failed' }); // generic — no internals leaked
+        } finally {
+          controller.close();
+        }
+      },
+    });
+
+    return new Response(stream, {
+      headers: {
+        'content-type': 'text/event-stream; charset=utf-8',
+        'cache-control': 'no-cache, no-transform',
+        connection: 'keep-alive',
+      },
+    });
+  } catch {
+    return NextResponse.json({ error: 'Bad request' }, { status: 400 });
+  }
+}

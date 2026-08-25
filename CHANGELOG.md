@@ -12,6 +12,11 @@ Versions follow [Semantic Versioning](https://semver.org/).
 ### Added (2026-08-25 Governance Variant)
 - **[2026-08-25]**: `CONSTITUTION.md`: Project-local standalone governance document (AIG workspace-independent variant). Replaces all external `ai-workspace-standards` references in `CLAUDE.md`, `GEMINI.md`, and `docs/context.md`; also satisfies the audit script CONSTITUTION gate without external dependency
 
+### Added (2026-08-25 Phase 3-B Copilot Transport)
+- **[2026-08-25]**: `src/lib/ai/*`: On-rails multi-provider copilot backend per ADR-0003 — provider registry (claude/gemini/codex/zai/deepseek, zero LLM SDKs), ordered failover with per-provider circuit breaker, computation ledger (`calc_id` menu), critic gate (untraceable-number + certainty-language blocking), SSE parsing, and `PRICE_*` Zod env contract
+- **[2026-08-25]**: `/api/copilot/chat`: auth-gated, rate-limited SSE endpoint; figures sourced exclusively from engine diagnostics ledger; generic error surfaces (no provider internals leaked)
+- **[2026-08-25]**: `.env.sample`: PRICE_* placeholder block with per-provider key/model/base-url layout
+
 ### Added (2026-08-25 Phase 3-A Diagnostics + Consulting Schema)
 - **[2026-08-25]**: `src/lib/engine/diagnostics.ts`: Benchmark diagnostics engine — multiplier gap scoring, mix-weighted price-waterfall realization, Good/Better/Best inversion detection, Floor/Target/Stretch corridor (spec: `biz_logic.md` §6; 10 new `[Ref:]` tests, suite now 50/50)
 - **[2026-08-25]**: `prisma/schema.prisma`: Consulting persistence batch — `ScenarioSnapshot`, `SurveyResponse(vw|gg)`, `CompetitorPrice`, `TradeLine(market)`, `DiscountPolicy(recognitionLagMonths)` + `Project` back-relations (additive push, zero data loss)

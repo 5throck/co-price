@@ -52,9 +52,15 @@ function makeState(products: ProductInfo[], channels: ChannelConfig[]): Simulati
   } as SimulationState;
 }
 
+
+// MultiYearPlan year entries require channelMix/channelMSRP records; tests only
+// exercise multiplier/override fields.
+function y1Plan(over: { targetMultiplierOverride?: number; referencePriceOverride?: number } = {}) {
+  return { channelMix: {}, channelMSRP: {}, ...over };
+}
 const ALPHA: ProductInfo = {
   ...makeProduct({ id: 'alpha', name: 'Alpha' }),
-  multiYearPlan: { 1: { targetMultiplierOverride: 4.0 } },
+  multiYearPlan: { 1: y1Plan({ targetMultiplierOverride: 4.0 }) },
 };
 
 // ── [Ref: biz_logic.Section_6.1] Multiplier Gap Score ───────────────────────
@@ -69,8 +75,8 @@ describe('[Ref: biz_logic.Section_6.1] Multiplier gap scoring', () => {
   });
 
   it('flags below when M < Lo and above when M > Hi', () => {
-    const low = { ...ALPHA, multiYearPlan: { 1: { targetMultiplierOverride: 3.0 } } };
-    const high = { ...ALPHA, multiYearPlan: { 1: { targetMultiplierOverride: 7.0 } } };
+    const low = { ...ALPHA, multiYearPlan: { 1: y1Plan({ targetMultiplierOverride: 3.0 }) } };
+    const high = { ...ALPHA, multiYearPlan: { 1: y1Plan({ targetMultiplierOverride: 7.0 }) } };
     const s = makeState([low, high], [makeChannel('d2c')]);
     expect(scoreMultiplierGap(low, s, FASHION).status).toBe('below');
     expect(scoreMultiplierGap(high, s, FASHION).status).toBe('above');
@@ -113,7 +119,7 @@ describe('[Ref: biz_logic.Section_6.3] Good/Better/Best inversion check', () => 
     const beta = makeProduct({
       id: 'beta',
       name: 'Beta',
-      multiYearPlan: { 1: { targetMultiplierOverride: 1.5 } },
+      multiYearPlan: { 1: y1Plan({ targetMultiplierOverride: 1.5 }) },
     });
     beta.variableBOM = [
       { id: 'vb-beta', name: 'Premium Mat', unitCost: 20, annualIncreaseRate: 0, costQuadrant: 'directVariable' },
@@ -131,7 +137,7 @@ describe('[Ref: biz_logic.Section_6.3] Good/Better/Best inversion check', () => 
     const better = makeProduct({
       id: 'better',
       name: 'Better',
-      multiYearPlan: { 1: { targetMultiplierOverride: 6.0 } }, // MSRP 60 > 40, cost equal → fine
+      multiYearPlan: { 1: y1Plan({ targetMultiplierOverride: 6.0 }) }, // MSRP 60 > 40, cost equal → fine
     });
     const s = makeState([ALPHA, better], [makeChannel('d2c')]);
     expect(findGBBInversions([ALPHA, better], s, 1)).toHaveLength(0);
@@ -152,7 +158,7 @@ describe('[Ref: biz_logic.Section_6.4] Floor/Target/Stretch corridor', () => {
   });
 
   it('marks outside-corridor targets as not within corridor', () => {
-    const high = { ...ALPHA, multiYearPlan: { 1: { targetMultiplierOverride: 7.0 } } };
+    const high = { ...ALPHA, multiYearPlan: { 1: y1Plan({ targetMultiplierOverride: 7.0 }) } };
     const s = makeState([high], [makeChannel('d2c')]);
     const c = computeFTSCorridor(high, s, FASHION);
     expect(c.withinCorridor).toBe(false);
