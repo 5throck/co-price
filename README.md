@@ -36,14 +36,14 @@ This platform is built and maintained by the **Agent Intelligence Group (AIG)**,
 
 ### **Step 1: Complete Environment Setup**
 ```bash
-# Environment setup and database initialization
-npm run setup
+# Environment setup and database initialization (requires Bun 1.1+)
+bun run setup
 ```
 
 ### **Step 2: Launch Platform**
 ```bash
 # Launch the development server
-npm run dev
+bun run dev
 ```
 *Accessible via: `http://localhost:9981`*
 

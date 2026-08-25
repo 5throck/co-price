@@ -1,6 +1,6 @@
-﻿# CLAUDE.md ?봒ricing-Mgmt-Simulation
+# CLAUDE.md - co-price
 
-**Claude Code (CLI & Desktop App)** configuration for the Pricing Management Simulation project.
+**Claude Code (CLI & Desktop App)** configuration for the co-price project.
 
 > **Doc intent:** This file is Claude Code-specific behavioral configuration.
 > Shared project context (architecture, tech stack, business logic, coding guidelines) lives in [`docs/context.md`](docs/context.md).
@@ -122,8 +122,8 @@ Co-Authored-By: Gemini <noreply@google.com>
 ## CLI Commands
 
 ```bash
-npm run dev       # Development server at http://localhost:3000
-npm run test      # Vitest harness (36 tests)
+bun run dev       # Development server at http://localhost:9981
+bun run test      # Vitest harness (40 tests)
 bash scripts/dev-sync.sh "feat: description"   # Full sync pipeline
 .\scripts\dev-sync.ps1 "feat: description"     # Windows
 bash scripts/audit.sh                          # Documentation audit only

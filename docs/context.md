@@ -1,6 +1,6 @@
 # Project-Wide Rules & Context
 
-This file serves as the centralized rulebook and **Single Source of Truth** for all AIG Agents working on the `Pricing-Mgmt-Simulation` project. All AI tools (Gemini, Claude, Codex) must read this file upon initialization.
+This file serves as the centralized rulebook and **Single Source of Truth** for all AIG Agents working on the `co-price` project. All AI tools (Gemini, Claude, Codex) must read this file upon initialization.
 
 ---
 
@@ -29,17 +29,17 @@ A **Next.js 16 (App Router)** financial simulation platform for multi-product, m
 ## Environment Setup
 
 ```bash
-# Node.js (requires Node 18+)
-npm install
+# Bun 1.1+ required (workspace standard package manager)
+bun install
 
 # Activate git hooks
 git config core.hooksPath .githooks
 
 # Development server
-npm run dev       # http://localhost:9981
+bun run dev       # http://localhost:9981
 
 # Run tests
-npm run test      # Vitest harness (40 tests)
+bun run test      # Vitest harness (40 tests)
 ```
 
 Required env keys (see `.env.sample`):
@@ -51,7 +51,7 @@ Required env keys (see `.env.sample`):
 ## Architecture
 
 ```
-pricing-mgmt-simulation/
+co-price/
 ????? src/
 ??  ????? app/               # Next.js App Router pages & API routes
 ??  ????? components/        # React UI components (dashboard, charts)

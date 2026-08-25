@@ -1,4 +1,4 @@
-﻿# GEMINI.md ?봒ricing-Mgmt-Simulation (Gemini CLI)
+# GEMINI.md - co-price
 
 > **Doc intent:** This file contains Gemini CLI-specific overrides only.
 > Shared project context (architecture, business logic, coding guidelines) lives in [`docs/context.md`](docs/context.md).

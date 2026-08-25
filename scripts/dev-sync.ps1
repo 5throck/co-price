@@ -1,6 +1,9 @@
-﻿# dev-sync.ps1 — Full pipeline: memlog → sync-md → changelog → audit → commit → PR (Windows)
+# dev-sync.ps1 — Full pipeline: memlog → sync-md → changelog → audit → commit → PR (Windows)
 # Usage: .\scripts\dev-sync.ps1 "feat: description"
+# NOTE: param() MUST be the first executable statement in a PowerShell script.
 param([string]$Msg = "chore: update")
+
+$OutputEncoding = [Console]::OutputEncoding = [System.Text.Encoding]::UTF8;
 
 $Date = Get-Date -Format "yyyy-MM-dd"
 

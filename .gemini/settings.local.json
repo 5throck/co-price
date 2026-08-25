@@ -3,7 +3,8 @@
     "allow": [
       "Bash(node -e \"console.log\\(require\\('crypto'\\).randomBytes\\(32\\).toString\\('base64'\\)\\)\")",
       "Bash(npm run:*)",
-      "Read(//c/Users/USER/AppData/Local/Temp/claude/C--git-Pricing-Mgmt-Simulation/8e20f62a-0e2e-4887-ab7a-15f24da64e6d/tasks/**)",
+      "Bash(bun run:*)",
+      "Read(//c/Users/USER/AppData/Local/Temp/claude/C--git-ai_workspace-Projects-co-price/8e20f62a-0e2e-4887-ab7a-15f24da64e6d/tasks/**)",
       "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:9981)",
       "Bash(node -e ':*)",
       "Bash(npx tsc:*)",
@@ -36,8 +37,8 @@
       "Skill(superpowers:verification-before-completion:*)",
       "Bash(node -e ' *)",
       "Bash(xargs -I{} basename {})",
-      "Bash(bash -n /c/git/Pricing-Mgmt-Simulation/scripts/audit.sh)",
-      "Bash(bash /c/git/Pricing-Mgmt-Simulation/scripts/audit.sh)",
+      "Bash(bash -n /c/git/ai_workspace/Projects/co-price/scripts/audit.sh)",
+      "Bash(bash /c/git/ai_workspace/Projects/co-price/scripts/audit.sh)",
       "Bash(node -e \"const s=require\\('/c/Users/USER/.claude/settings.json'\\); const b=s.hooks.PostToolUse.find\\(h=>h.matcher==='Bash'\\); console.log\\('Global Bash PR hook:', b ? 'EXISTS \\(problem\\)' : 'REMOVED \\(correct\\)'\\);\")",
       "Bash(mkdir -p ~/.claude/commands && echo \"ok\")"
     ]

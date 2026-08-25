@@ -1,6 +1,6 @@
-# Contributing to Pricing-Mgmt-Simulation
+# Contributing to co-price
 
-Welcome to the `Pricing-Mgmt-Simulation` project! This project operates under an advanced **Vibe Coding & Multi-Agent Architecture**.
+Welcome to the `co-price` project! This project operates under an advanced **Vibe Coding & Multi-Agent Architecture**.
 
 ## 🧠 What is Vibe Coding?
 
@@ -19,7 +19,7 @@ Your role as a human developer is to act as the **Product Owner & Reviewer**.
    - The AI will generate an `implementation_plan.md` artifact.
    - Review it carefully. Approve or request changes.
 4. **Harness Verification**:
-   - All changes MUST pass the test suites (`npm run test`).
+   - All changes MUST pass the test suites (`bun run test`).
    - The AIG will ensure that TypeScript code maps strictly to the mathematical specs defined in `docs/BIZ_LOGIC.md`.
    - **Note:** Our Git hooks (`.githooks/pre-commit` and `pre-push`) strictly enforce valid CHANGELOG updates and prevent direct pushes to `main`.
 5. **Git Auto-Sync**:
