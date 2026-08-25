@@ -4,7 +4,7 @@ import React, { useState, useMemo, useCallback, useRef } from "react";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { signOut } from "next-auth/react";
-import { LayoutDashboard, TrendingUp, Users, Receipt, Settings, LogOut, Building2, Languages, Banknote, GitFork, FlaskConical, Factory, CreditCard, GitGraph, Settings2, Package, Layers, ShoppingCart, LayoutGrid, Landmark, Wallet, Globe, BookOpen, ShieldCheck } from "lucide-react";
+import { LayoutDashboard, TrendingUp, Users, Receipt, Settings, LogOut, Building2, Languages, Banknote, GitFork, FlaskConical, Factory, CreditCard, GitGraph, Settings2, Package, Layers, ShoppingCart, LayoutGrid, Landmark, Wallet, Globe, BookOpen, ShieldCheck, Database } from "lucide-react";
 import Link from "next/link";
 import { simulate, calculateVDT } from "@/lib/simulation";
 import { SimulationState, CurrencyInfo, MonthlyData, VDTDriver } from "@/lib/types";
@@ -24,6 +24,8 @@ import PriceMatrixTab from "./dashboard/IntelligenceMatrix";
 import GlossaryTab from "./dashboard/GlossaryTab";
 import BEPAnalysisTab from "./dashboard/BEPAnalysisTab";
 import CopilotPanel from "./dashboard/CopilotPanel";
+import ScenarioTab from "./dashboard/ScenarioTab";
+import MarketDataTab from "./dashboard/MarketDataTab";
 import { useEffect } from "react";
 import { getProjectStateAction, saveProjectStateAction } from "@/app/actions/project";
 import { DEFAULT_STATE } from "@/lib/constants";
@@ -35,7 +37,7 @@ type TabId =
   | "sales_lifecycle" | "sales_policy" | "sales_allocation" | "sales_pricing" | "sales_matrix"
   | "cost_production" | "cost_labor" | "cost_expenses" | "cost_bep"
   | "fin_is" | "fin_bs" | "fin_cfs"
-  | "vdt" | "settings" | "company" | "glossary";
+  | "vdt" | "settings" | "company" | "glossary" | "scenario" | "market";
 
 const TABS: { id: TabId; labelKey: string; icon: React.ReactNode; groupKey?: string }[] = [
   { id: "dashboard", labelKey: "nav_dashboard", icon: <LayoutDashboard size={16} /> },
@@ -56,6 +58,8 @@ const TABS: { id: TabId; labelKey: string; icon: React.ReactNode; groupKey?: str
   { id: "fin_cfs", labelKey: "nav_fin_cfs", icon: <Wallet size={16} />, groupKey: "nav_financial_reports" },
   
   { id: "vdt", labelKey: "nav_vdt", icon: <GitGraph size={16} /> },
+  { id: "scenario", labelKey: "nav_scenario", icon: <GitFork size={16} /> },
+  { id: "market", labelKey: "nav_market", icon: <Database size={16} /> },
   { id: "company", labelKey: "nav_company", icon: <Building2 size={16} />, groupKey: "nav_configuration" },
   { id: "settings", labelKey: "nav_settings", icon: <Settings size={16} />, groupKey: "nav_configuration" },
   { id: "glossary", labelKey: "nav_glossary", icon: <BookOpen size={16} />, groupKey: "nav_configuration" },
@@ -405,6 +409,8 @@ export default function SimulationDashboard({ initialProjectId }: { initialProje
           />
         )}
         {activeTab === "glossary" && <GlossaryTab />}
+        {activeTab === "scenario" && <ScenarioTab projectId={activeProjectId ?? undefined} />}
+        {activeTab === "market" && <MarketDataTab projectId={activeProjectId ?? undefined} />}
         </div>
         <CopilotPanel projectId={activeProjectId ?? undefined} />
       </main>

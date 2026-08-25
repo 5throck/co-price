@@ -141,5 +141,15 @@ $$Floor = Cost_{p} \times L_{o} \qquad Target = Cost_{p} \times M_{p} \qquad Str
 The corridor is ordered ($Floor \le Target \le Stretch$) exactly when §6.1 reports
 `in_range`; `below`/`above` states mark the target outside the corridor.
 
+### 6.5 Snapshot Comparison Tri-View
+Two frozen scenarios ($A$, $B$) are re-simulated through the identical §2–§4 engine and
+aggregated per year:
+
+$$Cell_{s,Y} = \big(Revenue_{Y}, OP_{Y}, Qty_{Y}, Margin^{OP}_{Y}\big), \quad \Delta X_{Y} = \frac{X_{B,Y} - X_{A,Y}}{|X_{A,Y}|} \times 100$$
+
+Aggregation is additive (revenue/profit/qty); margin recomputes from aggregates. When a
+baseline cell is zero, its delta is reported as `null` (undefined percentage) rather than
+infinity.
+
 ---
 *Maintained by Agent Intelligence Group (AIG) v4.2 | Strategic Financial Intelligence*
