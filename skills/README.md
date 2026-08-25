@@ -11,7 +11,7 @@ authoritative `SKILL.md` definition carrying schema-compliant frontmatter (`stat
 | `SKILLS.md` | Human-readable catalog: per-skill purpose, key applications, activation criteria |
 | `<skill-name>/SKILL.md` | The authoritative definition and procedure for a single skill |
 
-## Skill Index (17 active)
+## Skill Index (18 active)
 
 | Skill | Owner agent | Type |
 |---|---|---|
@@ -32,6 +32,7 @@ authoritative `SKILL.md` definition carrying schema-compliant frontmatter (`stat
 | [`scenario-comparison`](scenario-comparison/SKILL.md) | engagement-director | quality |
 | [`insight-synthesis`](insight-synthesis/SKILL.md) | engagement-director | process |
 | [`executive-presentation`](executive-presentation/SKILL.md) | ux-specialist | process |
+| [`trade-promotion-roi`](trade-promotion-roi/SKILL.md) | market-intelligence-analyst | process |
 
 Planned v10.1 skills (created alongside their feature phases): `pricing-diagnostic`,
 `scenario-comparison`, `competitive-intelligence`, `insight-synthesis`,

@@ -288,5 +288,38 @@ $$P^{USD}_{term}=\frac{P_{term}+R}{f}\qquad Margin^{exp}_{\%}=\frac{P_{term}+R-C
 
 Domestic-vs-export comparison reports both margins on the shared $C_u$ base.
 
+## 11. Promotion Analytics — TPM/TPO Measurement Loop (v4.3)
+
+Evaluates a promotion event against the **counterfactual baseline** produced by a
+no-promotion scenario snapshot (our simulator IS the causal-baseline generator —
+matched-store designs are unnecessary here). The 8-week post-event window is
+mandatory: pantry-loading must be netted before any ROI claim.
+
+### 11.1 Incremental Revenue & Lift (event window $W$)
+$$Inc_{W}=R^{promo}_{W}-R^{base}_{W}\qquad Lift_{\%}=\frac{Inc_{W}}{R^{base}_{W}}\times100\quad(R^{base}_{W}>0)$$
+
+### 11.2 Post-Promo Dip Correction (default window = 8 months)
+$$Deficit=\sum_{m\in P}\max\big(0,\ R^{base}_{m}-R^{promo}_{m}\big)\qquad Inc^{net}_{W}=Inc_{W}-Deficit$$
+
+### 11.3 Brand-Level Correction (cannibalization)
+When sibling-SKU deltas are supplied ($\Delta Sib$, negative = siblings lost sales):
+$$Inc^{brand}_{W}=Inc^{net}_{W}+\Delta Sib$$
+
+### 11.4 ROI / ROMI (contribution-rate basis)
+$$ROI^{gross}=\frac{Inc_{W}\times c}{Spend}\qquad ROI^{net}=\frac{Inc^{net}_{W}\times c}{Spend}\qquad ROMI=ROI-1$$
+
+$c$: contribution rate on promo-window revenue (promo-discounted prices already in
+the paths). Hurdle policy: **1.2–1.5** per trade dollar (caller-configured).
+
+### 11.5 Outcome Classification
+| Class | Evidence rule |
+|---|---|
+| `true_incremental` | $Inc^{net}_{W}>0$ ∧ post-dip ratio < 20% |
+| `post_dip` | post-dip deficit ≥ 20% of $Inc_{W}$ |
+| `forward_buying_suspected` | sell-in proxy rises while shelf path flat (input flag) |
+| `insufficient_data` | $R^{base}_{W}=0$ or empty paths |
+
+`VW`-style suspicion rule: net ROI > 2.5 ⇒ re-audit warning (`PROMO-TOO-GOOD`).
+
 ---
 *Maintained by Agent Intelligence Group (AIG) v4.3 | Strategic Financial Intelligence*
