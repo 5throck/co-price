@@ -201,5 +201,42 @@ Reported elasticity at the optimum uses the pair $(p^{-}, p^{*})$ — the neares
 price below $p^{*}$. Monotonic demand is NOT assumed; zero-respondent price points are
 excluded with a `warn` finding.
 
+## 9. Two-Layer Pricing Policy Engine (v4.3, Phase 3-F)
+
+Policies are explicitly separated into a **Wholesale layer** (B2B trade terms,
+affecting what the manufacturer receives) and a **Consumer layer** (B2C shelf
+pricing, affecting what end customers see). Both are channel-scoped and stored as
+`PricingPolicy { layer, kind, scope, params }`.
+
+### 9.1 Layer 1 — Wholesale: Net Supply Price
+Monthly discount/rebate stack $r^{tot}_{m}$ = $\min\big(\sum_k r_k(m),\ 0.40\big)$ (hard
+cap, `GUA-PW2` warn on cap hit):
+
+$$P^{net}_{S,c,m} = \max\big(P_{S,c,m}\times(1-r^{tot}_{m}),\ Cost_{unit}\big)\quad\text{(GUA-PW1 margin floor)}$$
+
+Kinds: `quantity_tier` ($r$ by monthly qty crossing tier steps), `revenue_rebate`
+($r$ when YTD revenue ≥ threshold), `promotion_allowance` (fixed % during months).
+**Timing split**: IS recognizes in month $m$; cash settles at
+$m + L$ (`recognitionLagMonths`) — CFO bridge shifts the settlement leg only.
+
+### 9.2 Layer 2 — Consumer: Monthly Shelf-Multiplier Path
+With base multiplier $M_0$ (§2.2 precedence) and scope-resolved channels:
+
+| Kind | Path |
+|---|---|
+| `edlp` | $M_m = M_0\ \forall m$ |
+| `high_low` | $M_m = M_0\times(1-d_w)$ if $m\in W_w$ else $M_0$; overlapping windows take the **deepest** discount |
+| `markdown` | $M_m = M_0\times\prod_{s:\,start_s\le m}(1-drop_s)$ — lifecycle-linked step-downs |
+| `dynamic` | rule set on triggers (`demand_index`, `inventory_weeks`, `competitor_gap`) → $M_m=\mathrm{clamp}\!\left(M_{m-1}\times(1+\textstyle\sum adj),\ 0.7M_0,\ 1.3M_0\right)$ |
+
+Conflicting consumer policies on an identical scope ⇒ configuration error.
+
+### 9.3 Combined Double Waterfall & Analysis
+Per month/channel: `List(M_m) → Shelf → ×supplyRate(+adj) → GrossSupply →
+×(1−r_tot) → NetSupply`. Analysis freezes policies into
+`ScenarioSnapshot.strategyParams`, re-simulates baseline vs policy scenario through
+the identical engine, and reports the §6.5 tri-view plus per-month paths and KPIs
+(avg selling price, realization, uplift %, promo-month margin erosion).
+
 ---
-*Maintained by Agent Intelligence Group (AIG) v4.2 | Strategic Financial Intelligence*
+*Maintained by Agent Intelligence Group (AIG) v4.3 | Strategic Financial Intelligence*

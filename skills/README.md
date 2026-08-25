@@ -11,7 +11,7 @@ authoritative `SKILL.md` definition carrying schema-compliant frontmatter (`stat
 | `SKILLS.md` | Human-readable catalog: per-skill purpose, key applications, activation criteria |
 | `<skill-name>/SKILL.md` | The authoritative definition and procedure for a single skill |
 
-## Skill Index (12 active)
+## Skill Index (13 active)
 
 | Skill | Owner agent | Type |
 |---|---|---|
@@ -27,11 +27,11 @@ authoritative `SKILL.md` definition carrying schema-compliant frontmatter (`stat
 | [`ui-component-design`](ui-component-design/SKILL.md) | ux-specialist | process |
 | [`van-westendorp-psm`](van-westendorp-psm/SKILL.md) | market-intelligence-analyst | process |
 | [`gabor-granger`](gabor-granger/SKILL.md) | market-intelligence-analyst | process |
+| [`pricing-playbook`](pricing-playbook/SKILL.md) | pricing-strategist | process |
 
 Planned v10.1 skills (created alongside their feature phases): `pricing-diagnostic`,
 `scenario-comparison`, `competitive-intelligence`, `insight-synthesis`,
-`executive-presentation`, `cost-shock-analysis`, `copilot-onrails-audit`,
-`pricing-playbook`.
+`executive-presentation`, `cost-shock-analysis`, `copilot-onrails-audit`.
 
 ## Rules
 

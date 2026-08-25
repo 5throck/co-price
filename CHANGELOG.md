@@ -9,6 +9,9 @@ Versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- **[2026-08-25]**: feat: phase 3-F two-layer pricing policy engine
+
 ### Changed
 - **[2026-08-25]**: chore: eliminate residual npm usage - bun everywhere
 
@@ -23,6 +26,10 @@ Versions follow [Semantic Versioning](https://semver.org/).
 - **[2026-08-25]**: Docker entrypoint ported to `scripts/docker-entrypoint.ts` (runner stage gains the oven/bun binary); `package.json` `setup`/`git-sync` now call the TS scripts
 - **[2026-08-25]**: Residual npm/npx eliminated everywhere — Dockerfile builder/runner fully bun (\unx prisma\, \un run build\, \un add -g prisma\), seed runner \un prisma/seed.ts\, CONSTITUTION/skills/docs command references
 - **[2026-08-25]**: Docs restructure to the workspace convention — immutable `docs/context.md` + customization layer `docs/co-price.context.md` (variant tech stack/agents/skills/scripts/workflow); read-order wired into CLAUDE/GEMINI and `_ORIGIN.md`
+### Added (2026-08-25 Phase 3-F Two-Layer Pricing Policy Engine)
+- **[2026-08-25]**: `src/lib/engine/pricing-policy.ts`: Two-layer policy engine (`biz_logic.md` §9) — Layer 1 Wholesale stack (quantity tiers/revenue rebates/promo allowances, 40% cap GUA-PW2, unit-cost floor GUA-PW1) and Layer 2 Consumer shelf paths (EDLP/High-Low deepest-window/lifecycle Markdown/rule-based Dynamic with clamp band); channel & trade-line scope selectors (+12 tests, suite now 92/92)
+- **[2026-08-25]**: `prisma/schema.prisma`: `DiscountPolicy` generalized to `PricingPolicy(layer)` with scope JSON and recognition-lag timing
+- **[2026-08-25]**: New skill `pricing-playbook` (owner: pricing-strategist) — registry now 13 active; plan amendment recorded (per-channel strategy scopes, two-layer split)
 ### Added (2026-08-25 Phase 3-D Pricing Research Engines)
 - **[2026-08-25]**: `src/lib/engine/vw-gg.ts`: Van Westendorp PSM (PMC/OPP/IDP/PME via interpolated cumulative-curve crossings with flat-zero plateau guard) and Gabor-Granger demand/revenue curves with midpoint arc elasticity at the revenue-maximizing price (`biz_logic.md` §7–§8; 7 new tests, suite now 80/80)
 - **[2026-08-25]**: New skills `van-westendorp-psm` and `gabor-granger` (owner: market-intelligence-analyst) registered in index and variant manifest
