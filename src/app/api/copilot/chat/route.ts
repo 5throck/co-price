@@ -7,6 +7,8 @@ import { NextResponse } from 'next/server';
 import { getServerSession } from 'next-auth/next';
 import { z } from 'zod';
 import { authOptions } from '@/lib/auth';
+import { prisma } from '@/lib/prisma';
+import { migrateStateFromDb } from '@/lib/utils/stateMigration';
 import { parsePriceAiEnv, type AiMessage, type LedgerItem } from '@/lib/ai/types';
 import { createLedger } from '@/lib/ai/ledger';
 import { buildCopilotSystemPrompt, wrapDataBlock } from '@/lib/ai/critic';
@@ -30,6 +32,7 @@ const bodySchema = z.object({
     .max(24),
   industryId: z.enum(Object.keys(INDUSTRY_BENCHMARKS) as [string, ...string[]]).default('mfg'),
   year: z.number().int().min(1).max(10).default(1),
+  projectId: z.string().min(1).max(64).optional(),
 });
 
 // ── Rate limit (sliding window, in-memory) ──────────────────────────────────
@@ -100,14 +103,30 @@ export async function POST(req: Request) {
     }
 
     // Ledger from deterministic diagnostics — the model's only source of numbers.
-    // NOTE(3-C): wire Project.stateData here so ledger reflects the active project.
-    const stateLike = {
+    // With projectId, the ledger reflects the project's real persisted state.
+    let stateLike: object = {
       config: { channels: [], targetMultiplier: undefined },
       products: [],
       labor: [],
       expenses: [],
       region: 'US',
     };
+    if (parsed.data.projectId) {
+      const project = await prisma.project.findFirst({
+        where: {
+          id: parsed.data.projectId,
+          company: { userId: String((session.user as { id?: string }).id ?? '') },
+        },
+        select: { stateData: true, industry: true },
+      });
+      if (project?.stateData) {
+        try {
+          stateLike = migrateStateFromDb(JSON.parse(project.stateData));
+        } catch {
+          /* keep stub state on parse failure — generic downstream behavior */
+        }
+      }
+    }
     const { ledger, report } = buildLedgerFromDiagnostics(stateLike, industryId, year);
 
     const system = [

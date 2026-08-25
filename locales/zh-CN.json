@@ -439,4 +439,18 @@
   "industry_mfg_tip_1": "标准工业品通常目标为 2.5x - 3.0x 的加价倍数。",
   "industry_mfg_tip_2": "小批量的专用机械可达到 4.0x 或更高。",
   "industry_mfg_tip_3": "重点在于流程优化，以在保持利润的同时降低“倍数压力”。"
+,
+  "copilot_title": "AI定价副驾驶",
+  "copilot_open": "打开AI副驾驶",
+  "copilot_placeholder": "询问价格、利润率、场景…",
+  "copilot_send": "发送",
+  "copilot_served_by": "由 {provider} 回答",
+  "copilot_error": "副驾驶出错，请重试。",
+  "copilot_disclaimer": "数据仅引用引擎计算结果，不构成投资建议。",
+  "copilot_thinking": "正在分析计算台账…",
+  "copilot_empty_hint": "关于模拟结果可以随意提问，数字来自计算引擎。",
+  "copilot_unavailable": "副驾驶未配置。",
+  "copilot_q_gap": "我们的价格倍数与行业相比如何？",
+  "copilot_q_bep": "何时达到盈亏平衡？",
+  "copilot_q_waterfall": "哪些渠道泄露的标价最多？"
 }

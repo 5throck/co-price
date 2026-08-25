@@ -452,4 +452,18 @@
   "industry_mfg_tip_1": "一般的な産業用消耗品は2.5倍～3.0倍を目指します。",
   "industry_mfg_tip_2": "生産量が少ない特殊機械類は4.0倍以上の高い倍率を設定することもあります。",
   "industry_mfg_tip_3": "利益維持のため工程最適化で「倍率圧迫」を下げることが重要な戦略です。"
+,
+  "copilot_title": "AI価格コパイロット",
+  "copilot_open": "AIコパイロットを開く",
+  "copilot_placeholder": "価格・マージン・シナリオを質問…",
+  "copilot_send": "送信",
+  "copilot_served_by": "{provider}の回答",
+  "copilot_error": "コパイロットでエラーが発生しました。再試行してください。",
+  "copilot_disclaimer": "数値はエンジンの計算結果のみ引用します。投資助言ではありません。",
+  "copilot_thinking": "台帳を分析中…",
+  "copilot_empty_hint": "シミュレーションについて何でも質問できます。数値は計算エンジンから提供されます。",
+  "copilot_unavailable": "コパイロットが設定されていません。",
+  "copilot_q_gap": "自社の価格倍率は業界比でどうですか？",
+  "copilot_q_bep": "損益分岐点はいつ到達しますか？",
+  "copilot_q_waterfall": "どのチャネルが定価を最も漏らしていますか？"
 }

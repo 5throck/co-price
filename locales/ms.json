@@ -439,4 +439,18 @@
   "industry_mfg_tip_1": "Barangan industri standard biasanya menyasarkan gandaan 2.5x - 3.0x.",
   "industry_mfg_tip_2": "Jentera khusus dengan volum rendah boleh mencapai 4.0x atau lebih tinggi.",
   "industry_mfg_tip_3": "Fokus pada pengoptimuman proses untuk mengurangkan \"tekanan gandaan\"."
+,
+  "copilot_title": "Copilot Harga AI",
+  "copilot_open": "Buka copilot AI",
+  "copilot_placeholder": "Tanya tentang harga, margin, senario…",
+  "copilot_send": "Hantar",
+  "copilot_served_by": "melalui {provider}",
+  "copilot_error": "Ralat copilot. Sila cuba lagi.",
+  "copilot_disclaimer": "Angka memetik hasil enjin sahaja. Bukan nasihat kewangan.",
+  "copilot_thinking": "Menganalisis lejar…",
+  "copilot_empty_hint": "Tanya apa saja tentang simulasi; angka dari enjin pengiraan.",
+  "copilot_unavailable": "Copilot tidak dikonfigurasi.",
+  "copilot_q_gap": "Bagaimana pengganda harga kami berbanding industri?",
+  "copilot_q_bep": "Bila capai titik pulang modal?",
+  "copilot_q_waterfall": "Saluran mana bocor harga senarai paling banyak?"
 }

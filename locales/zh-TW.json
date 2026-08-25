@@ -439,4 +439,18 @@
   "industry_mfg_tip_1": "標準工業品通常目標為 2.5x - 3.0x 的加價倍數。",
   "industry_mfg_tip_2": "小批量的專用機械可達到 4.0x 或更高。",
   "industry_mfg_tip_3": "重點在於流程優化，以在保持利潤的同時降低「倍數壓力」。"
+,
+  "copilot_title": "AI定價副駕駛",
+  "copilot_open": "開啟AI副駕駛",
+  "copilot_placeholder": "詢問價格、利潤率、情境…",
+  "copilot_send": "傳送",
+  "copilot_served_by": "由 {provider} 回答",
+  "copilot_error": "副駕駛發生錯誤，請重試。",
+  "copilot_disclaimer": "數據僅引用引擎計算結果，不構成投資建議。",
+  "copilot_thinking": "正在分析計算帳冊…",
+  "copilot_empty_hint": "關於模擬結果可以隨意提問，數字來自計算引擎。",
+  "copilot_unavailable": "副駕駛未設定。",
+  "copilot_q_gap": "我們的價格倍數與產業相比如何？",
+  "copilot_q_bep": "何時達到損益兩平？",
+  "copilot_q_waterfall": "哪些通路洩露的標價最多？"
 }

@@ -491,4 +491,18 @@
   "industry_mfg_tip_1": "Standard industrial goods usually target 2.5x - 3.0x multipliers.",
   "industry_mfg_tip_2": "Specialized machinery with low volume can reach 4.0x or higher.",
   "industry_mfg_tip_3": "Focus on process optimization to reduce the \"Multiplier Pressure\" while maintaining profit."
+,
+  "copilot_title": "AI Pricing Copilot",
+  "copilot_open": "Open AI Copilot",
+  "copilot_placeholder": "Ask about pricing, margins, scenarios…",
+  "copilot_send": "Send",
+  "copilot_served_by": "via {provider}",
+  "copilot_error": "Copilot error. Please retry.",
+  "copilot_disclaimer": "Advisory figures cite engine-computed results only. Not financial advice.",
+  "copilot_thinking": "Analyzing ledger…",
+  "copilot_empty_hint": "Ask anything about your simulation. Figures come from the computation engine.",
+  "copilot_unavailable": "Copilot is not configured.",
+  "copilot_q_gap": "How do my price multipliers compare to industry?",
+  "copilot_q_bep": "When do we reach break-even?",
+  "copilot_q_waterfall": "Which channels leak the most list price?"
 }

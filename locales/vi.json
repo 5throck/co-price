@@ -452,4 +452,18 @@
   "industry_mfg_tip_1": "Hàng công nghiệp tiêu chuẩn thường mục tiêu hệ số 2.5x - 3.0x.",
   "industry_mfg_tip_2": "Máy móc chuyên dụng sản lượng thấp có thể đạt 4.0x hoặc cao hơn.",
   "industry_mfg_tip_3": "Tập trung tối ưu quy trình để giảm \"áp lực hệ số nhân\" trong khi giữ lợi nhuận."
+,
+  "copilot_title": "Trợ lý định giá AI",
+  "copilot_open": "Mở trợ lý AI",
+  "copilot_placeholder": "Hỏi về giá, biên lợi nhuận, kịch bản…",
+  "copilot_send": "Gửi",
+  "copilot_served_by": "qua {provider}",
+  "copilot_error": "Lỗi trợ lý. Vui lòng thử lại.",
+  "copilot_disclaimer": "Số liệu chỉ trích từ kết quả tính toán của engine. Không phải tư vấn đầu tư.",
+  "copilot_thinking": "Đang phân tích sổ tính…",
+  "copilot_empty_hint": "Hỏi bất cứ điều gì về mô phỏng; số liệu đến từ engine.",
+  "copilot_unavailable": "Trợ lý chưa được cấu hình.",
+  "copilot_q_gap": "Hệ số giá của chúng ta so với ngành thế nào?",
+  "copilot_q_bep": "Khi nào đạt điểm hòa vốn?",
+  "copilot_q_waterfall": "Kênh nào rò rỉ giá niêm yết nhiều nhất?"
 }

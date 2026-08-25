@@ -452,4 +452,18 @@
   "industry_mfg_tip_1": "Les biens industriels standard visent généralement des multiples de 2,5x à 3,0x.",
   "industry_mfg_tip_2": "Les machines spécialisées à faible volume peuvent atteindre 4,0x ou plus.",
   "industry_mfg_tip_3": "Focus sur l'optimisation des processus pour réduire la \"pression du multiplicateur\"."
+,
+  "copilot_title": "Copilote Tarification IA",
+  "copilot_open": "Ouvrir le copilote IA",
+  "copilot_placeholder": "Posez des questions sur prix, marges, scénarios…",
+  "copilot_send": "Envoyer",
+  "copilot_served_by": "via {provider}",
+  "copilot_error": "Erreur du copilote. Veuillez réessayer.",
+  "copilot_disclaimer": "Les chiffres citent uniquement les calculs du moteur. Ne constitue pas un conseil financier.",
+  "copilot_thinking": "Analyse du registre…",
+  "copilot_empty_hint": "Posez toutes vos questions sur la simulation ; les chiffres viennent du moteur.",
+  "copilot_unavailable": "Le copilote n\u0027est pas configuré.",
+  "copilot_q_gap": "Comment nos multiples se comparent-ils au secteur ?",
+  "copilot_q_bep": "Quand atteignons-nous le seuil de rentabilité ?",
+  "copilot_q_waterfall": "Quels canaux perdent le plus de prix catalogue ?"
 }

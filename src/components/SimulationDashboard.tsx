@@ -23,6 +23,7 @@ import FinancialReportTab from "./dashboard/FinancialReportTab";
 import PriceMatrixTab from "./dashboard/IntelligenceMatrix";
 import GlossaryTab from "./dashboard/GlossaryTab";
 import BEPAnalysisTab from "./dashboard/BEPAnalysisTab";
+import CopilotPanel from "./dashboard/CopilotPanel";
 import { useEffect } from "react";
 import { getProjectStateAction, saveProjectStateAction } from "@/app/actions/project";
 import { DEFAULT_STATE } from "@/lib/constants";
@@ -75,6 +76,9 @@ export default function SimulationDashboard({ initialProjectId }: { initialProje
   const [exportModalOpen, setExportModalOpen] = useState(false);
 
   const lastSavedStateRef = useRef<string>("");
+
+  // Derived: active project id for child consumers (copilot, exports, …)
+  const activeProjectId = initialProjectId || state.project?.id;
 
   // 1. Initial Load: Fetch state from DB if we have a real project ID
   useEffect(() => {
@@ -402,6 +406,7 @@ export default function SimulationDashboard({ initialProjectId }: { initialProje
         )}
         {activeTab === "glossary" && <GlossaryTab />}
         </div>
+        <CopilotPanel projectId={activeProjectId ?? undefined} />
       </main>
 
       </section>
