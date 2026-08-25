@@ -334,17 +334,19 @@ exports.Prisma.TradeLineScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
-exports.Prisma.DiscountPolicyScalarFieldEnum = {
+exports.Prisma.PricingPolicyScalarFieldEnum = {
   id: 'id',
   projectId: 'projectId',
-  tradeLineId: 'tradeLineId',
+  layer: 'layer',
   kind: 'kind',
+  scope: 'scope',
   params: 'params',
   effectiveFrom: 'effectiveFrom',
   recognitionLagMonths: 'recognitionLagMonths',
   active: 'active',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  tradeLineId: 'tradeLineId'
 };
 
 exports.Prisma.SortOrder = {
@@ -374,7 +376,7 @@ exports.Prisma.ModelName = {
   SurveyResponse: 'SurveyResponse',
   CompetitorPrice: 'CompetitorPrice',
   TradeLine: 'TradeLine',
-  DiscountPolicy: 'DiscountPolicy'
+  PricingPolicy: 'PricingPolicy'
 };
 
 /**
