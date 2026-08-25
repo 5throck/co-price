@@ -29,7 +29,7 @@ Database schema design, migration management, and persistence layer optimization
 
 ## 3. Allowed Tools
 - `write_to_file`
-- `run_command` (for `npx prisma db push` or `npx prisma generate`)
+- `run_command` (for `bunx prisma db push` or `bunx prisma generate`)
 
 ## 4. Behavior Rules
 - Always prioritize relational normalization.
