@@ -104,5 +104,42 @@ The VDT decomposes Operating Profit into tactical drivers. Sensitivity is calcul
 - **Break-Even Point (Static):**
   $$Qty_{BEP} = \frac{Annual\_Fixed\_Cost}{Weighted\_Supply\_Price - Unit\_Var\_Cost}$$
 
+## 6. Benchmark Diagnostics Engine (v4.2)
+
+Advisory layer comparing the simulated pricing posture against industry benchmark
+multipliers ($D$: default multiplier, $[L_{o}, H_{i}]$: acceptable range) from
+`src/lib/constants/benchmarks.ts`. The effective multiplier follows the MSRP
+precedence chain of §2.2:
+
+$$M_{p} = Override_{plan,Y} \;\lor\; M_{target} \;\lor\; 5.0$$
+
+### 6.1 Multiplier Gap Score
+$$status(M_{p}) = \begin{cases} below & M_{p} < L_{o} \\ above & M_{p} > H_{i} \\ in\_range & otherwise \end{cases} \qquad Gap\% = \frac{M_{p} - D}{D} \times 100$$
+
+### 6.2 Price Waterfall Realization (per Year $Y$)
+Channel-weighted realization of list price captured as manufacturer revenue,
+reusing $P_{S,c}$ from §2.2 and mix-ratio weights $w_{c} = Ratio_{mix}/\sum Ratio$:
+
+$$Realization_{Y} = \frac{\sum_{c} P_{S,c} \times w_{c} \times Qty_{Y}}{\sum_{c} P_{MSRP,c} \times w_{c} \times Qty_{Y}} \qquad TakeRate_{c} = 1 - \frac{P_{S,c}}{P_{MSRP,c}}$$
+
+Guard (GUA-04 extension): if the denominator is zero, $Realization := 1$ (neutral —
+no observable leakage when no volume is priced).
+
+### 6.3 Good/Better/Best Inversion Check
+For any two products $i, j$ in the portfolio:
+
+$$Violation(i,j) \iff Cost_{i} > Cost_{j} \;\land\; MSRP_{i} \le MSRP_{j}$$
+
+where $Cost_{p}$ is the annualized unit cost (§3.1) at $Y=1$. All violating pairs are
+reported (higher-cost product priced at or below a cheaper one).
+
+### 6.4 Floor / Target / Stretch Corridor
+Industry multiplier bounds form the defensible pricing corridor for each product:
+
+$$Floor = Cost_{p} \times L_{o} \qquad Target = Cost_{p} \times M_{p} \qquad Stretch = Cost_{p} \times H_{i}$$
+
+The corridor is ordered ($Floor \le Target \le Stretch$) exactly when §6.1 reports
+`in_range`; `below`/`above` states mark the target outside the corridor.
+
 ---
-*Maintained by Agent Intelligence Group (AIG) v4.1 | Strategic Financial Intelligence*
+*Maintained by Agent Intelligence Group (AIG) v4.2 | Strategic Financial Intelligence*
