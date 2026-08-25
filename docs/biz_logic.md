@@ -151,5 +151,55 @@ Aggregation is additive (revenue/profit/qty); margin recomputes from aggregates.
 baseline cell is zero, its delta is reported as `null` (undefined percentage) rather than
 infinity.
 
+## 7. Van Westendorp PSM Engine (v4.2)
+
+Input: per-respondent four thresholds $(T_{cheap}, T_{bargain}, T_{exp}, T_{tooExp})$,
+$T_{cheap} < T_{bargain} < T_{exp} < T_{tooExp}$ (enforced at ingestion).
+
+### 7.1 Cumulative Acceptance Curves
+Evaluated on the candidate grid $G$ = sorted unique threshold values:
+
+$$C_{\downarrow}(p)=\tfrac{\#\{i:\,T_{k,i}\ge p\}}{n}\ \text{(decreasing, } k\in\{cheap,bargain\}) \qquad C_{\uparrow}(p)=\tfrac{\#\{i:\,T_{k,i}\le p\}}{n}\ \text{(increasing, } k\in\{exp,tooExp\})$$
+
+### 7.2 Intersection Points
+With $D_{ab}(p)=C^{a}_{\downarrow}(p)-C^{b}_{\uparrow}(p)$, each point is the first
+sign-change of its pair, linearly interpolated between surrounding grid points
+(exact grid hit when $D=0$). **A crossing counts only where the rising cumulative
+share is positive** — flat-zero plateaus beyond every respondent's threshold are
+not intersections:
+
+| Point | Pair | Meaning |
+|---|---|---|
+| **PMC** | $D_{cheap,\,exp}$ | Point of Marginal Cheapness (quality-suspicion floor) |
+| **OPP** | $D_{bargain,\,exp}$ | Optimal Price Point |
+| **IDP** | $D_{bargain,\,tooExp}$ | Indifference Price Point |
+| **PME** | $D_{cheap,\,tooExp}$ | Point of Marginal Expensiveness |
+
+### 7.3 Sanity Guards
+- Canonical ordering: $PMC \le OPP \le PME$ and $OPP \le IDP$. (An $IDP \le PME$
+  relationship is NOT guaranteed by the method and must not be enforced.)
+- Violations produce a `VW-ORDER-VIOLATION` warn instead of silently reordering.
+- Sample size $n < 5$ ⇒ `insufficient_sample` finding.
+
+---
+
+## 8. Gabor-Granger Demand Engine (v4.2)
+
+Input: responses $(pricePoint_{j}, wouldBuy_{i})$ across a researcher-defined price set.
+
+### 8.1 Demand & Revenue Curves
+$$Q(p)=\frac{\#\{wouldBuy@\ p\}}{\#\{asked@\ p\}} \qquad R(p)=p\times Q(p)$$
+
+### 8.2 Revenue-Maximizing Price and Elasticity
+$$p^{*}=\arg\max_{p} R(p)$$
+
+Arc elasticity between adjacent price points $(p_{a}<p_{b})$, midpoint method:
+
+$$\varepsilon_{a,b}=\frac{\Delta Q / \bar{Q}}{\Delta P / \bar{P}},\quad \bar{Q}=\tfrac{Q_a+Q_b}{2},\ \bar{P}=\tfrac{P_a+P_b}{2}$$
+
+Reported elasticity at the optimum uses the pair $(p^{-}, p^{*})$ — the nearest tested
+price below $p^{*}$. Monotonic demand is NOT assumed; zero-respondent price points are
+excluded with a `warn` finding.
+
 ---
 *Maintained by Agent Intelligence Group (AIG) v4.2 | Strategic Financial Intelligence*

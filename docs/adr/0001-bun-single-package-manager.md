@@ -29,7 +29,7 @@ hybrid.
    **bun on a Node base image** (`COPY --from=oven/bun:1` binary onto
    `node:22-alpine`, then `bun install --frozen-lockfile`). Builder/runner stages
    remain Node 22 because Next standalone output executes on Node.
-4. `scripts/setup.ps1|.sh` runs `bun install && prisma generate && prisma db push`.
+4. `scripts/setup.ts` runs `bun install`, then `prisma generate` and `prisma db push`.
 
 ## Alternatives Considered
 

@@ -32,7 +32,9 @@
       { "name": "math-function-plotter", "file": "skills/math-function-plotter/SKILL.md" },
       { "name": "sheet-model", "file": "skills/sheet-model/SKILL.md" },
       { "name": "prisma-7", "file": "skills/prisma-7/SKILL.md" },
-      { "name": "ui-component-design", "file": "skills/ui-component-design/SKILL.md" }
+      { "name": "ui-component-design", "file": "skills/ui-component-design/SKILL.md" },
+      { "name": "van-westendorp-psm", "file": "skills/van-westendorp-psm/SKILL.md" },
+      { "name": "gabor-granger", "file": "skills/gabor-granger/SKILL.md" }
     ],
     "planned_v10_1": [
       "pricing-diagnostic",
@@ -40,10 +42,9 @@
       "competitive-intelligence",
       "insight-synthesis",
       "executive-presentation",
-      "van-westendorp-psm",
-      "gabor-granger",
       "cost-shock-analysis",
-      "copilot-onrails-audit"
+      "copilot-onrails-audit",
+      "pricing-playbook"
     ]
   },
   "agent_manifest": {

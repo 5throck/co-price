@@ -15,7 +15,7 @@
 
 - The project is operated by the **Agent Intelligence Group (AIG)** multi-agent framework defined in `AGENTS.md`.
 - The PM agent orchestrates the 5-phase lifecycle: Triage → Technical Design → Implementation → Verification → Finalization.
-- Structural changes MUST pass the `npm run test` harness suite before Git synchronization.
+- Structural changes MUST pass the `bun run test` harness suite before Git synchronization.
 
 ## 2. Single Sources of Truth
 

@@ -1,5 +1,5 @@
 // Baseline Seed Extraction Script
-// Run: npx tsx scripts/extract-baseline.ts
+// Run: bun scripts/extract-baseline.ts
 import { simulate } from '../src/lib/simulation';
 import { getAcmeSampleState } from '../src/lib/sampleData';
 

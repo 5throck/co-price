@@ -30,7 +30,7 @@ Generates professional investor-grade Excel workbooks including cell styling, nu
 ## 3. Allowed Tools
 - `write_to_file`
 - `replace_file_content`
-- `run_command` (for npm install if sheetjs/xlsx missing)
+- `run_command` (for bun add if sheetjs/xlsx missing)
 
 ## 4. Behavior Rules
 - Use `xlsx-js-style` or standard `xlsx` library with style support.

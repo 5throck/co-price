@@ -45,8 +45,8 @@ Create a new task file in `scratch/tasks/` for the given work item.
 
 ## 4. Verification
 
-- [ ] Unit tests pass (`npm run test`)
-- [ ] Audit passes (`bash scripts/audit.sh`)
+- [ ] Unit tests pass (`bun run test`)
+- [ ] Audit passes (`bun scripts/audit.ts`)
 - [ ] Math formulas verified against prd.md
 
 ## 5. Sync

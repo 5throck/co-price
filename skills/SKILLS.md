@@ -109,7 +109,7 @@ This document defines the specialized skill sets used by **AIG Agents** and prov
 4.  **Reference Link**: Record skill application results as comments in relevant documents (`src/docs`) or implementation code to manage history.
 5.  **Export Quality Standard**: When performing Excel/PDF exports, always call the `anthropic-skills:xlsx` or `anthropic-skills:pdf` skills first to ensure investor/CFO level output quality.
 6.  **Review Gate**: After all major implementations, use the `engineering:code-review` skill to perform a Step 5 review and record the results in `src/docs`.
-7.  **Test-Driven Reliability**: When modifying mathematical formulas or core logic of the engine, accounting integrity must be proven by writing test code or running `npm run test` according to the `engineering:financial-qa` skill.
+7.  **Test-Driven Reliability**: When modifying mathematical formulas or core logic of the engine, accounting integrity must be proven by writing test code or running `bun run test` according to the `engineering:financial-qa` skill.
 
 ---
 *Last updated: 2026-04-09*

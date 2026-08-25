@@ -85,7 +85,7 @@ bun run dev          # Dev server at http://localhost:9981 (-H 0.0.0.0)
 bun run test         # Vitest suites for engine verification
 bun run build        # Production standalone build
 bunx prisma db push  # Synchronize schema changes
-bash scripts/dev-sync.sh   # Mandatory repository synchronization
+bun scripts/dev-sync.ts   # Mandatory repository synchronization
 ```
 
 ### 5.2. Network Interface Configuration

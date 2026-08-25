@@ -54,7 +54,8 @@ Load project files at session start using the `@` syntax:
 
 ```
 @CONSTITUTION.md                              # project-local governance (AIG variant, standalone)
-@docs/context.md                             # project knowledge (BIZ_LOGIC, agents, workflow)
+@docs/context.md                             # immutable identity (architecture, standards)
+@docs/co-price.context.md                    # variant config (agents, skills, workflow)
 @AGENTS.md                                   # canonical agent roster
 @memory/MEMORY.md                            # recent changes (skip if file does not exist)
 @skills/harness-verification/SKILL.md        # 5-gate simulation integrity validation
@@ -111,13 +112,12 @@ Antigravity 2.0 introduces new native features that should be leveraged:
 
 **Auto-commits and PostToolUse hooks are disabled in Gemini CLI.**
 
-> **Note**: `.gemini/settings.json` contains a `PostToolUse` hook definition (using Gemini tool names) for documentation purposes, but hooks are currently **inert** in Gemini CLI / Antigravity sessions. Manually run `bash scripts/audit.sh` after edits before committing.
+> **Note**: `.gemini/settings.json` contains a `PostToolUse` hook definition (using Gemini tool names) for documentation purposes, but hooks are currently **inert** in Gemini CLI / Antigravity sessions. Manually run `bun scripts/audit.ts` after edits before committing.
 
 After completing a task, manually run the sync pipeline:
 
 ```bash
-bash scripts/dev-sync.sh "feat: description"    # macOS/Linux
-.\scripts\dev-sync.ps1 "feat: description"      # Windows
+bun scripts/dev-sync.ts "feat: description"
 ```
 
 Always append to AI-generated commit messages:
@@ -139,7 +139,7 @@ Use `mathjs` for all numeric operations ?봭ever native JS arithmetic for financ
 
 | Equivalent to | Run instead |
 |---------------|------------|
-| `/sync "feat: ..."` | `bash scripts/dev-sync.sh "feat: ..."` |
+| `/sync "feat: ..."` | `bun scripts/dev-sync.ts "feat: ..."` |
 | `/memlog "summary"` | Manually append `## Session ??summary` to `memory/YYYY-MM-DD.md` |
 | `/changelog "..."` | Manually add entry to `CHANGELOG.md [Unreleased]` |
 

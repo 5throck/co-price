@@ -9,9 +9,24 @@ Versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+- **[2026-08-25]**: chore: eliminate residual npm usage - bun everywhere
+
+### Changed
+- **[2026-08-25]**: chore: typescript script migration + context pair restructure
+
 ### Added (2026-08-25 Governance Variant)
 - **[2026-08-25]**: `CONSTITUTION.md`: Project-local standalone governance document (AIG workspace-independent variant). Replaces all external `ai-workspace-standards` references in `CLAUDE.md`, `GEMINI.md`, and `docs/context.md`; also satisfies the audit script CONSTITUTION gate without external dependency
 
+### Changed (2026-08-25 TS Script Migration + Context Pair)
+- **[2026-08-25]**: `scripts/`: all automation ported to TypeScript (`audit.ts`, `dev-sync.ts`, `sync-md.ts`, `gen-pr-body.ts`, `setup.ts`, `hooks/{pre-commit,pre-push,commit-msg}.ts` + `lib/repo.ts`) — ps1/sh pairs retired; git hooks are 2-line bash shims executing the TS hooks via bun
+- **[2026-08-25]**: Docker entrypoint ported to `scripts/docker-entrypoint.ts` (runner stage gains the oven/bun binary); `package.json` `setup`/`git-sync` now call the TS scripts
+- **[2026-08-25]**: Residual npm/npx eliminated everywhere — Dockerfile builder/runner fully bun (\unx prisma\, \un run build\, \un add -g prisma\), seed runner \un prisma/seed.ts\, CONSTITUTION/skills/docs command references
+- **[2026-08-25]**: Docs restructure to the workspace convention — immutable `docs/context.md` + customization layer `docs/co-price.context.md` (variant tech stack/agents/skills/scripts/workflow); read-order wired into CLAUDE/GEMINI and `_ORIGIN.md`
+### Added (2026-08-25 Phase 3-D Pricing Research Engines)
+- **[2026-08-25]**: `src/lib/engine/vw-gg.ts`: Van Westendorp PSM (PMC/OPP/IDP/PME via interpolated cumulative-curve crossings with flat-zero plateau guard) and Gabor-Granger demand/revenue curves with midpoint arc elasticity at the revenue-maximizing price (`biz_logic.md` §7–§8; 7 new tests, suite now 80/80)
+- **[2026-08-25]**: New skills `van-westendorp-psm` and `gabor-granger` (owner: market-intelligence-analyst) registered in index and variant manifest
+- **[2026-08-25]**: Plan amendment — Pricing Strategy Playbook (High-Low / Markdown / Dynamic with per-channel scope) integrated into Phase 3-F-4 scope per product decision
 ### Added (2026-08-25 Phase 3-C Snapshots + Market Tabs)
 - **[2026-08-25]**: Scenario snapshots — freeze current state, list/delete, and A→B comparison re-simulating both frozen states into a yearly revenue/margin/units tri-view (`biz_logic.md` §6.5; 4 new tests)
 - **[2026-08-25]**: New dashboard tabs `Scenario Compare` and `Market Data` (snapshot management, VW/GG CSV imports, competitor manual entry) with full 16-locale strings

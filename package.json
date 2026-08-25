@@ -9,8 +9,8 @@
     "lint": "eslint",
     "test": "vitest run",
     "test:watch": "vitest",
-    "git-sync": "bash scripts/dev-sync.sh",
-    "setup": "bun install && prisma generate && prisma db push"
+    "git-sync": "bun scripts/dev-sync.ts",
+    "setup": "bun scripts/setup.ts"
   },
   "dependencies": {
     "@prisma/adapter-better-sqlite3": "^7.8.0",
