@@ -16,28 +16,37 @@ All mathematical formulas, calculation rules, and simulation constraints are syn
 
 > [!IMPORTANT]
 > For high-precision mathematical logic (Revenue Dynamics, COGS Scaling, Multi-Regional Tax, Working Capital) and machine-readable LaTeX formulas, refer to:
-> [**BIZ_LOGIC.md (Master Specification)**](./BIZ_LOGIC.md)
+> [**biz_logic.md (Master Specification)**](./biz_logic.md)
 
 ---
 
-## 3. Feature Roadmap (AIG v4.1+)
+## 3. Feature Roadmap
 
 ### **Completed**
 - **[DONE] Next.js 16 (App Router)**: Migration to the latest React 19 / Next.js architecture.
 - **[DONE] Standalone Mode**: Production-optimized build output for enterprise deployment.
 - **[DONE] Proxy Security**: Dynamic `__Secure-` cookie protocol for Cloudflare/Proxy environments.
 - **[DONE] Multi-Regional Tax v4.5**: Engine supporting 20+ regional tax logic sets.
+- **[DONE] Variant Conversion P1 (2026-08-25)**: Workspace governance markers; bun as single package manager (ADR-0001, ADR-0002).
 
-### **In Progress / Planned**
-- **[PLANNED] Hiring Lag**: Implementation of a 2-month delay between crossing a headcount threshold and actual staff onboarding ($M_{t}$ depends on $Metric_{t-2}$).
-- **[PLANNED] Scenario Comparison**: Side-by-side visualization of different `SimulationState` snapshots in the Intelligence Matrix.
-- **[PLANNED] Intelligent Forecasting**: AI-assisted projection adjustments based on historical industry benchmarks.
+### **Planned — v10.1 Consulting Evolution** ([execution plan](../memory/co-price-plan.md))
+- **[PLANNED] Governance P2**: Agent roster normalization (15 agents) + schema-compliant skills registry.
+- **[PLANNED] Diagnostics Engine**: Benchmark gap scoring, price waterfall, G/B/B validation, Floor/Target/Stretch guidance.
+- **[PLANNED] On-Rails AI Copilot**: Multi-provider advisory chat that cites engine-computed figures only (ADR-0003).
+- **[PLANNED] Scenario Comparison**: Side-by-side snapshots with margin/revenue/volume tri-view.
+- **[PLANNED] Market Research Modules**: Van Westendorp PSM + Gabor-Granger demand analytics.
+- **[PLANNED] Cost Shock Analysis**: Raw-material sensitivity tornado, margin-neutral repricing, FX bands.
+- **[PLANNED] Trade-line Management**: Wholesale/retail tiers, partner P&L simulation, discount timing, scorecard, domestic–export dual pricing.
+- **[PLANNED] Hiring Lag**: 2-month delay between headcount threshold crossing and onboarding ($M_{t}$ depends on $Metric_{t-2}$).
+
+### **Backlog**
+- External market-price auto-ingestion (web scraping / price APIs).
 
 ---
 
 ## 4. Calculation Integrity & Verification
 To ensure mathematical excellence and investor confidence:
-*   **Harness Protocol**: All core logic must be verifiable against the machine-readable LaTeX specs in `BIZ_LOGIC.md`.
+*   **Harness Protocol**: All core logic must be verifiable against the machine-readable LaTeX specs in `biz_logic.md`.
 *   **Vitest Engine QA**: Every formula in `src/lib/engine/` is covered by automated unit tests.
 *   **P&L Auditor Review**: Mandatory CPA-level audit of the $NetIncome \to CFO$ bridge for accounting consistency.
 

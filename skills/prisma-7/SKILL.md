@@ -1,8 +1,20 @@
 ---
-name: Prisma 7 Migration Workflow
-description: >
-  Use when: modifying prisma/schema.prisma, running DB migrations, or upgrading Prisma version.
-version: 1.0.0
+name: prisma-7
+description: >-
+  Governs Prisma 7 schema changes and migrations for SQLite: format-validate, generate,
+  db push discipline with data-loss guardrails and Zod sync handoff.
+version: "2.0.0"
+last_reviewed: "2026-08-25"
+status: active
+scope: co-price
+owner: lead-architect
+prerequisites: user approval for schema changes (AGENTS.md §4.2)
+metadata:
+  type: lifecycle
+  triggers:
+    - "modify schema.prisma"
+    - "run migration"
+    - "prisma db push"
 ---
 
 # Prisma 7 Specialized Skill (`prisma-7`)

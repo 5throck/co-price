@@ -20,7 +20,7 @@ Your role as a human developer is to act as the **Product Owner & Reviewer**.
    - Review it carefully. Approve or request changes.
 4. **Harness Verification**:
    - All changes MUST pass the test suites (`bun run test`).
-   - The AIG will ensure that TypeScript code maps strictly to the mathematical specs defined in `docs/BIZ_LOGIC.md`.
+   - The AIG will ensure that TypeScript code maps strictly to the mathematical specs defined in `docs/biz_logic.md`.
    - **Note:** Our Git hooks (`.githooks/pre-commit` and `pre-push`) strictly enforce valid CHANGELOG updates and prevent direct pushes to `main`.
 5. **Git Auto-Sync**:
    - Once verified, the AI or you can run `bash scripts/dev-sync.sh` (or `.\scripts\dev-sync.ps1` on Windows) to commit the changes.
@@ -29,4 +29,4 @@ Your role as a human developer is to act as the **Product Owner & Reviewer**.
 ## 📚 Core Documentation
 - **Rules**: `docs/context.md`
 - **Agent Directory**: `AGENTS.md` and `agents/*.md`
-- **Mathematical Specs**: `docs/BIZ_LOGIC.md`
+- **Mathematical Specs**: `docs/biz_logic.md`

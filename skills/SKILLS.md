@@ -63,7 +63,7 @@ This document defines the specialized skill sets used by **AIG Agents** and prov
 - **Purpose**: Structured code quality reviews for security, performance, accuracy, and maintainability.
 - **Key Applications**:
     - Performing **Step 5 "Quality & Security Review"** of the 8-step mandatory process.
-    - **Harness Compliance Check**: Ensuring new engine logic matches `BIZ_LOGIC.md` LaTeX formulas.
+    - **Harness Compliance Check**: Ensuring new engine logic matches `biz_logic.md` LaTeX formulas.
     - Reviewing complex engine code like `src/lib/simulation.ts` for TypeScript Strict mode compliance.
 - **Triggers**: Code review, quality check, TypeScript strict, engine logic review, security audit, harness check.
 
@@ -78,7 +78,7 @@ This document defines the specialized skill sets used by **AIG Agents** and prov
 ### 10. Financial Engine QA & Testing (`engineering:financial-qa`)
 - **Purpose**: Validation of the mathematical integrity and accounting consistency of the simulation engine.
 - **Key Applications**:
-    - **LaTeX Harness Harvesting**: Extracting formulas from `BIZ_LOGIC.md` to generate Vitest verification suites.
+    - **LaTeX Harness Harvesting**: Extracting formulas from `biz_logic.md` to generate Vitest verification suites.
     - Verifying the accounting accuracy of core formulas in `simulation.ts` through **Vitest**-based unit tests.
     - Testing edge case scenarios of time-series data, such as discontinue year processing and inflation reversal.
 - **Triggers**: Test, Vitest, Engine logic, Math validation, Regression, Edge case, LaTeX harness.

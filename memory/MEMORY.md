@@ -21,7 +21,7 @@ Required fields per entry:
 - Purpose summary
 - Key technical decisions
 - Issue history (symptom —root cause —resolution)
-- Formula/math changes (must reference PRD.md)
+- Formula/math changes (must reference prd.md)
 
 ---
 

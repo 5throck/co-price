@@ -1,8 +1,20 @@
 ---
-name: Financial Statement Preparation
-description: >
-  Use when: preparing IS, BS, or CF statements, generating 3-statement model, or formatting audit-ready financials.
-version: 1.0.0
+name: financial-statement-prep
+description: >-
+  Structures audit-ready Income Statement, Balance Sheet, and Cash Flow models per
+  GAAP/IFRS with period-over-period comparison guidance.
+version: "2.0.0"
+last_reviewed: "2026-08-25"
+status: active
+scope: co-price
+owner: finance-strategy-lead
+prerequisites: statement schema defined in docs/biz_logic.md and docs/erd.md
+metadata:
+  type: process
+  triggers:
+    - "prepare statements"
+    - "three-statement model"
+    - "audit-ready financials"
 ---
 
 # Financial Statement Preparation Skill (`finance:financial-statements`)

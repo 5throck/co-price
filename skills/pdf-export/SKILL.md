@@ -1,8 +1,20 @@
 ---
-name: PDF Export Workflow
-description: >
-  Use when: user requests PDF report, printable financial statement, or investor-ready document export.
-version: 1.0.0
+name: pdf-export
+description: >-
+  Generates investor-grade PDF documents with vector text, real tables, and font
+  embedding for financial statements and consulting deliverables.
+version: "2.0.0"
+last_reviewed: "2026-08-25"
+status: active
+scope: co-price
+owner: core-engine-dev
+prerequisites: statement data available; human approval for client-facing artifacts
+metadata:
+  type: process
+  triggers:
+    - "Export to PDF"
+    - "Generate PDF report"
+    - "Create printable financial report"
 ---
 
 # Professional PDF Export Skill (`anthropic-skills:pdf`)

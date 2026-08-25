@@ -47,7 +47,7 @@ bun run dev
 ```
 *접속 주소: `http://localhost:9981`*
 
-고급 설정(Docker, Cloudflare 프록시 등)에 대한 자세한 내용은 [**DEPLOYMENT.md**](./docs/DEPLOYMENT.md)를 참조하세요.
+고급 설정(Docker, Cloudflare 프록시 등)에 대한 자세한 내용은 [**architecture.md**](./docs/architecture.md)를 참조하세요.
 
 ---
 
@@ -56,13 +56,13 @@ bun run dev
 | 문서 | 목적 |
 |---|---|
 | [**AGENTS.md**](./AGENTS.md) | 협업 프로토콜 및 에이전트 역할 |
-| [**PRD.md**](./docs/PRD.md) | 제품 요구사항 및 비전 |
-| [**BIZ_LOGIC.md**](./docs/BIZ_LOGIC.md) | 핵심 비즈니스 로직 및 수식 명세 |
-| [**ARCHITECTURE.md**](./docs/ARCHITECTURE.md) | 기술 설계 패턴 및 데이터 플로우 |
-| [**DEPLOYMENT.md**](./docs/DEPLOYMENT.md) | 운영 배포, 프록시 설정 및 트러블슈팅 |
-| [**ERD.md**](./docs/ERD.md) | 데이터베이스 스키마 및 JSON 구조 |
-| [**GLOSSARY.md**](./docs/GLOSSARY.md) | 통합 비즈니스 및 기술 용어 사전 |
-| [**HARNESS_PROTOCOL.md**](./docs/HARNESS_PROTOCOL.md) | 에이전트 검증을 위한 기계 읽기 가능 명세 |
+| [**prd.md**](./docs/prd.md) | 제품 요구사항 및 비전 |
+| [**biz_logic.md**](./docs/biz_logic.md) | 핵심 비즈니스 로직 및 수식 명세 |
+| [**architecture.md**](./docs/architecture.md) | 기술 설계 패턴 및 데이터 플로우 |
+| [**architecture.md**](./docs/architecture.md) | 운영 배포, 프록시 설정 및 트러블슈팅 |
+| [**erd.md**](./docs/erd.md) | 데이터베이스 스키마 및 JSON 구조 |
+| [**glossary.md**](./docs/glossary.md) | 통합 비즈니스 및 기술 용어 사전 |
+| [**../skills/harness-verification/SKILL.md**](./docs/../skills/harness-verification/SKILL.md) | 에이전트 검증을 위한 기계 읽기 가능 명세 |
 
 ---
 

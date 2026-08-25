@@ -64,12 +64,12 @@ co-price/
 ??  ?遺??? __tests__/         # Vitest harness test suite
 ????? docs/
 ??  ????? context.md         # ??This file (SSOT)
-??  ????? BIZ_LOGIC.md       # LaTeX formula spec (immutable reference)
-??  ????? ARCHITECTURE.md    # System design (Section 1-3 only)
-??  ????? ERD.md             # DB schema & JSON structure
-??  ????? PRD.md             # Product vision & roadmap
-??  ????? DESIGN.md          # Onyx 2.0 design tokens
-??  ?遺??? GLOSSARY.md        # Business terminology
+??  ????? biz_logic.md       # LaTeX formula spec (immutable reference)
+??  ????? architecture.md    # System design (Section 1-3 only)
+??  ????? erd.md             # DB schema & JSON structure
+??  ????? prd.md             # Product vision & roadmap
+??  ????? design.md          # Onyx 2.0 design tokens
+??  ?遺??? glossary.md        # Business terminology
 ????? agents/                # Role-based agent definitions (AIG)
 ????? skills/                # Reusable workflow skill definitions
 ????? scripts/               # dev-sync.ps1/.sh, audit.ps1/.sh
@@ -84,14 +84,17 @@ co-price/
 
 | Agent | Color | Role |
 |---|---|---|
-| `pm` | magenta | Global orchestrator —triage, dispatch, quality gates, finalization |
+| `pm` | magenta | Global orchestrator —triage, dispatch, quality gates, finalization; runs build + consulting engagement lifecycles |
 | `lead-architect` | cyan | DB schema (Prisma), API design, system architecture |
-| `core-engine-dev` | blue | Math engine implementation (simulation.ts, engine/) |
+| `core-engine-dev` | blue | Math engine implementation (simulation.ts, engine/) + on-rails AI transport (`src/lib/ai/`) |
 | `cpa-auditor` | green | Double-entry audit, Vitest harness, A=L+E verification |
 | `security-auditor` | red | Zod schema guards, API boundary safety |
-| `finance-strategy-lead` | yellow | P&L strategy, channel logic, pricing business rules |
+| `finance-strategy-lead` | yellow | Multi-industry P&L strategy, channel logic, pricing business rules (BIZ_LOGIC authorship) |
 | `cost-asset-mgmt` | yellow | Depreciation schedules, asset lifecycle, fixed cost rules |
-| `ux-specialist` | blue | Onyx 2.0 UI components, dashboard design, charts |
+| `pricing-strategist` | yellow | Diagnostics → price recommendations (F/T/S), discount ladders, price corridors |
+| `market-intelligence-analyst` | yellow | Benchmarks curation, competitor prices, VW/GG survey analytics |
+| `engagement-director` | yellow | Client engagement lifecycle, deliverable register, approval gates |
+| `ux-specialist` | blue | Onyx 2.0 UI components, dashboard design, charts, user guides |
 | `l10n-auditor` | cyan | Translation key parity, i18n harness, glossary sync |
 | `qa-tester` | green | E2E tests, React component mounting, browser assertions |
 | `devops-admin` | red | GitHub Actions, Docker, Cloudflare Tunnels, CI/CD |
@@ -108,10 +111,15 @@ co-price/
 | `excel-export` | When user requests `.xlsx` financial export |
 | `pdf-export` | When user requests PDF report or investor document |
 | `financial-statement-prep` | When preparing IS, BS, or CF statements |
-| `math-function-plotter` | When visualizing LaTeX formulas from BIZ_LOGIC.md |
+| `math-function-plotter` | When visualizing LaTeX formulas from biz_logic.md |
 | `sheet-model` | When cross-validating spreadsheet vs engine outputs |
 | `prisma-7` | When modifying `prisma/schema.prisma` or running migrations |
 | `ui-component-design` | When creating React components with Onyx 2.0 tokens |
+
+**Planned skills (v10.1 — created alongside their feature phases):**
+`pricing-diagnostic`, `scenario-comparison`, `competitive-intelligence`,
+`insight-synthesis`, `executive-presentation`, `van-westendorp-psm`,
+`gabor-granger`, `cost-shock-analysis`, `copilot-onrails-audit`.
 
 ---
 
@@ -121,7 +129,7 @@ co-price/
 1. **Strategic Council:** Upon receiving a user request, the Lead Agent MUST convene relevant business and technical agents.
 2. **Document First:** Creates or updates `implementation_plan.md` based on consultations.
 3. **Schema & Guidelines:** For DB changes, Prisma models are finalized first.
-4. **Harness Engineering Workflow:** Enforce the strict sequence: **Spec (`BIZ_LOGIC.md`) —쏀닔 Test (Harness) —쏀닔 Engine Implementation**.
+4. **Harness Engineering Workflow:** Enforce the strict sequence: **Spec (`biz_logic.md`) —쏀닔 Test (Harness) —쏀닔 Engine Implementation**.
 5. **Integrity Audit & Harness Verification:** Implementations must provide a "Harness Pass Certificate".
 6. **Deployment & Proxy Standard**: Enforce Cloudflare Tunnel rules and Standalone Next.js builds as global contexts. All proxies require `NEXTAUTH_URL` validation (NextAuth v4 derives trusted hosts from it).
 7. **Git Auto-Sync (MANDATORY):** Upon successful Security Audit Pass, all changes MUST be synced via `scripts/dev-sync.ps1` (or `.sh`).
@@ -168,9 +176,9 @@ co-price/
 
 | File | Purpose |
 |---|---|
-| `docs/BIZ_LOGIC.md` | **Constitution** —LaTeX formulas, GUA guards, Baseline Seed P&L |
-| `docs/ERD.md` | DB schema (Prisma) + SimulationState JSON structure |
-| `docs/DESIGN.md` | Onyx 2.0 color tokens, typography, component specs |
+| `docs/biz_logic.md` | **Constitution** —LaTeX formulas, GUA guards, Baseline Seed P&L |
+| `docs/erd.md` | DB schema (Prisma) + SimulationState JSON structure |
+| `docs/design.md` | Onyx 2.0 color tokens, typography, component specs |
 | `src/lib/simulation.ts` | Main simulation orchestrator (`simulate()` function) |
 | `src/lib/schemas.ts` | Zod runtime validators for all inputs |
 | `src/lib/sampleData.ts` | ACME Baseline Seed —Harness reference state |
@@ -188,6 +196,7 @@ co-price/
 <!-- NOTE: This list may be dynamically expanded by the PM during the Kickoff Phase.-->
 <!-- Format: `skills/<name>/SKILL.md` —reason / trigger                          -->
 - `skills/harness-verification/SKILL.md` —always load for simulation integrity tasks
+- `skills/prisma-7/SKILL.md` —load when the session touches `prisma/schema.prisma` or migrations
 
 ---
 
