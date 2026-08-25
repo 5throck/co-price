@@ -439,4 +439,18 @@
   "industry_mfg_tip_1": "Los bienes industriales estándar suelen apuntar a múltiplos de 2.5x - 3.0x.",
   "industry_mfg_tip_2": "La maquinaria especializada de bajo volumen puede alcanzar 4.0x o más.",
   "industry_mfg_tip_3": "Enfoque en la optimización de procesos para reducir la \"presión del múltiplo\"."
+,
+  "copilot_title": "Copiloto de Precios IA",
+  "copilot_open": "Abrir copiloto de precios",
+  "copilot_placeholder": "Pregunta sobre precios, márgenes, escenarios…",
+  "copilot_send": "Enviar",
+  "copilot_served_by": "vía {provider}",
+  "copilot_error": "Error del copiloto. Inténtalo de nuevo.",
+  "copilot_disclaimer": "Las cifras citan solo resultados del motor. No es asesoría financiera.",
+  "copilot_thinking": "Analizando el libro de cálculo…",
+  "copilot_empty_hint": "Pregunta lo que quieras sobre la simulación; las cifras provienen del motor.",
+  "copilot_unavailable": "El copiloto no está configurado.",
+  "copilot_q_gap": "¿Cómo se comparan nuestros multiplicadores con el sector?",
+  "copilot_q_bep": "¿Cuándo alcanzamos el punto de equilibrio?",
+  "copilot_q_waterfall": "¿Qué canales pierden más precio de lista?"
 }

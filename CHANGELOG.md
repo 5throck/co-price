@@ -12,6 +12,12 @@ Versions follow [Semantic Versioning](https://semver.org/).
 ### Added (2026-08-25 Governance Variant)
 - **[2026-08-25]**: `CONSTITUTION.md`: Project-local standalone governance document (AIG workspace-independent variant). Replaces all external `ai-workspace-standards` references in `CLAUDE.md`, `GEMINI.md`, and `docs/context.md`; also satisfies the audit script CONSTITUTION gate without external dependency
 
+### Added (2026-08-25 Phase 3-C Market Data + Copilot UI)
+- **[2026-08-25]**: `src/lib/market-data.ts` + `actions/market.ts`: Van Westendorp / Gabor-Granger survey ingestion and competitor-price registry — RFC-4180 CSV parsers, Zod row guards, ownership-checked server actions with line-level import error reporting
+- **[2026-08-25]**: `CopilotPanel` dashboard widget: streaming chat with servedBy fallback badge, ledger-citation hints, advisory disclaimer; mounted globally on the simulation dashboard
+- **[2026-08-25]**: `/api/copilot/chat` now loads the project's persisted state (`Project.stateData`, ownership-checked) so the copilot ledger reflects real portfolio figures
+- **[2026-08-25]**: i18n: 13 `copilot_*` keys added across all 16 locales; `ru.json` rebuilt from its pre-existing empty stub
+
 ### Added (2026-08-25 Phase 3-B Copilot Transport)
 - **[2026-08-25]**: `src/lib/ai/*`: On-rails multi-provider copilot backend per ADR-0003 — provider registry (claude/gemini/codex/zai/deepseek, zero LLM SDKs), ordered failover with per-provider circuit breaker, computation ledger (`calc_id` menu), critic gate (untraceable-number + certainty-language blocking), SSE parsing, and `PRICE_*` Zod env contract
 - **[2026-08-25]**: `/api/copilot/chat`: auth-gated, rate-limited SSE endpoint; figures sourced exclusively from engine diagnostics ledger; generic error surfaces (no provider internals leaked)

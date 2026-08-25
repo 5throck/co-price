@@ -452,4 +452,18 @@
   "industry_mfg_tip_1": "I beni industriali standard puntano solitamente a multipli di 2.5x - 3.0x.",
   "industry_mfg_tip_2": "I macchinari specializzati a basso volume possono raggiungere 4.0x o superiore.",
   "industry_mfg_tip_3": "Focus sull'ottimizzazione dei processi per ridurre la \"pressione del moltiplicatore\"."
+,
+  "copilot_title": "Copilota Prezzi IA",
+  "copilot_open": "Apri la copilota IA",
+  "copilot_placeholder": "Chiedi di prezzi, margini, scenari…",
+  "copilot_send": "Invia",
+  "copilot_served_by": "tramite {provider}",
+  "copilot_error": "Errore della copilota. Riprova.",
+  "copilot_disclaimer": "I numeri citano solo i calcoli del motore. Non è consulenza finanziaria.",
+  "copilot_thinking": "Analisi del registro…",
+  "copilot_empty_hint": "Chiedi qualsiasi cosa sulla simulazione; i numeri arrivano dal motore.",
+  "copilot_unavailable": "La copilota non è configurata.",
+  "copilot_q_gap": "Come si posizionano i nostri moltiplicatori di prezzo rispetto al settore?",
+  "copilot_q_bep": "Quando raggiungiamo il punto di pareggio?",
+  "copilot_q_waterfall": "Quali canali perdono più prezzo di listino?"
 }

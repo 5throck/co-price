@@ -452,4 +452,18 @@
   "industry_mfg_tip_1": "Barang industri standar biasanya menargetkan kelipatan 2.5x - 3.0x.",
   "industry_mfg_tip_2": "Mesin khusus dengan volume rendah bisa mencapai 4.0x atau lebih tinggi.",
   "industry_mfg_tip_3": "Fokus pada optimalisasi proses untuk mengurangi \"tekanan kelipatan\"."
+,
+  "copilot_title": "Copilot Harga AI",
+  "copilot_open": "Buka copilot AI",
+  "copilot_placeholder": "Tanya tentang harga, margin, skenario…",
+  "copilot_send": "Kirim",
+  "copilot_served_by": "melalui {provider}",
+  "copilot_error": "Kesalahan copilot. Coba lagi.",
+  "copilot_disclaimer": "Angka hanya mengutip hasil mesin hitung. Bukan nasihat keuangan.",
+  "copilot_thinking": "Menganalisis buku besar…",
+  "copilot_empty_hint": "Tanya apa saja tentang simulasi; angka dari mesin hitung.",
+  "copilot_unavailable": "Copilot belum dikonfigurasi.",
+  "copilot_q_gap": "Bagaimana multiplier harga kita dibanding industri?",
+  "copilot_q_bep": "Kapan mencapai titik impas?",
+  "copilot_q_waterfall": "Kanal mana yang paling banyak membocorkan harga daftar?"
 }

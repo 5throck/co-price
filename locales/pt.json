@@ -452,4 +452,18 @@
   "industry_mfg_tip_1": "Bens industriais padrão visam múltiplos de 2.5x - 3.0x.",
   "industry_mfg_tip_2": "Maquinário especializado de baixo volume pode atingir 4.0x ou mais.",
   "industry_mfg_tip_3": "Foco na otimização de processos para reduzir a \"pressão do multiplicador\"."
+,
+  "copilot_title": "Copiloto de Preços IA",
+  "copilot_open": "Abrir copiloto de preços",
+  "copilot_placeholder": "Pergunte sobre preços, margens, cenários…",
+  "copilot_send": "Enviar",
+  "copilot_served_by": "via {provider}",
+  "copilot_error": "Erro do copiloto. Tente novamente.",
+  "copilot_disclaimer": "Os números citam apenas resultados do motor. Não é consultoria financeira.",
+  "copilot_thinking": "Analisando o livro de cálculos…",
+  "copilot_empty_hint": "Pergunte à vontade sobre a simulação; os números vêm do motor.",
+  "copilot_unavailable": "O copiloto não está configurado.",
+  "copilot_q_gap": "Como nossos multiplicadores se comparam ao setor?",
+  "copilot_q_bep": "Quando atingimos o ponto de equilíbrio?",
+  "copilot_q_waterfall": "Quais canais perdem mais preço de tabela?"
 }

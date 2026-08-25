@@ -439,4 +439,18 @@
   "industry_mfg_tip_1": "Standard-Industriegüter streben normalerweise Multiplikatoren von 2,5x bis 3,0x an.",
   "industry_mfg_tip_2": "Spezialmaschinen mit geringem Volumen können 4,0x oder höher erreichen.",
   "industry_mfg_tip_3": "Fokus auf Prozessoptimierung, um den \"Multiplikator-Druck\" bei gleichzeitiger Rentabilität zu senken."
+,
+  "copilot_title": "KI-Preis-Copilot",
+  "copilot_open": "KI-Copilot öffnen",
+  "copilot_placeholder": "Fragen zu Preisen, Margen, Szenarien…",
+  "copilot_send": "Senden",
+  "copilot_served_by": "über {provider}",
+  "copilot_error": "Copilot-Fehler. Bitte erneut versuchen.",
+  "copilot_disclaimer": "Zahlen stammen ausschließlich aus Engine-Berechnungen. Keine Anlageberatung.",
+  "copilot_thinking": "Ledger wird analysiert…",
+  "copilot_empty_hint": "Stellen Sie Fragen zur Simulation – Zahlen aus der Berechnungs-Engine.",
+  "copilot_unavailable": "Copilot ist nicht konfiguriert.",
+  "copilot_q_gap": "Wie stehen unsere Preismultiplikatoren im Branchenvergleich da?",
+  "copilot_q_bep": "Wann erreichen wir die Gewinnschwelle?",
+  "copilot_q_waterfall": "Welche Kanäle verlieren den meisten Listenpreis?"
 }
