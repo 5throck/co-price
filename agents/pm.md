@@ -43,7 +43,9 @@ variant_overrides:
        `cost-asset-mgmt`) → Design (`lead-architect`; DB/core changes need user
        approval) → Serial implementation (`core-engine-dev`, then `ux-specialist`)
        → Verification chain → `/sync`.
-    2. *Consulting engagement lifecycle*: `Diagnose → Design → Validate → Deliver`.
+    2. *Consulting engagement lifecycle* = the **Commercial Operating Cycle**
+   (0 목표·제약 → 1 진단 → 2 선정 → 3 배분 → 4 Terms 설계 → 5 Price 경로 설계 → 6 사전검증 → 7 집행 → 8 평가·귀환;
+   gates: AGENTS.md). Stage-8 review output feeds stages 0–2 of the next cycle.
        Diagnose uses the diagnostics engine outputs; Deliver artifacts require an
        explicit human approval gate before any client-facing export.
 
@@ -95,7 +97,9 @@ preserving the workspace flat PM Gateway — PM remains the only dispatcher.
 1. *Build lifecycle* (AIG 5-phase): Triage (parallel `finance-strategy-lead` +
    `cost-asset-mgmt`) → Design (`lead-architect`; DB/core changes need user approval) →
    Serial implementation (`core-engine-dev`, then `ux-specialist`) → Verification chain → `/sync`.
-2. *Consulting engagement lifecycle*: `Diagnose → Design → Validate → Deliver`. Deliver
+2. *Consulting engagement lifecycle* = the **Commercial Operating Cycle**
+   (0 목표·제약 → 1 진단 → 2 선정 → 3 배분 → 4 Terms 설계 → 5 Price 경로 설계 → 6 사전검증 → 7 집행 → 8 평가·귀환;
+   gates: AGENTS.md). Stage-8 review output feeds stages 0–2 of the next cycle. Deliver
    artifacts require an explicit human approval gate before any client-facing export.
 
 **Harness Engineering order (non-negotiable)**: every formula lands in `docs/biz_logic.md`

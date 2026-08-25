@@ -10,6 +10,9 @@ Versions follow [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- **[2026-08-25]**: feat: H-2 test deepening + operating cycle formalization + pricing domain split
+
+### Added
 - **[2026-08-25]**: feat: H-1 reliability and security hardening (CI, xlsx pin, origin guard)
 
 ### Added
@@ -36,6 +39,12 @@ Versions follow [Semantic Versioning](https://semver.org/).
 - **[2026-08-25]**: `src/lib/engine/pricing-policy.ts`: Two-layer policy engine (`biz_logic.md` §9) — Layer 1 Wholesale stack (quantity tiers/revenue rebates/promo allowances, 40% cap GUA-PW2, unit-cost floor GUA-PW1) and Layer 2 Consumer shelf paths (EDLP/High-Low deepest-window/lifecycle Markdown/rule-based Dynamic with clamp band); channel & trade-line scope selectors (+12 tests, suite now 92/92)
 - **[2026-08-25]**: `prisma/schema.prisma`: `DiscountPolicy` generalized to `PricingPolicy(layer)` with scope JSON and recognition-lag timing
 - **[2026-08-25]**: New skill `pricing-playbook` (owner: pricing-strategist) — registry now 13 active; plan amendment recorded (per-channel strategy scopes, two-layer split)
+### Added (2026-08-25 H-2 Test Deepening + Commercial Operating Cycle + Domain Split)
+- **[2026-08-25]**: Test deepening per external best practice — independent hand-calc ORACLE on a zero-labor minimal state; structural ledger INVARIANTS (determinism/non-negativity/EBITDA floor/GP articulation); fast-check PROPERTY tests with pinned CI seed (precision arithmetic, GUA-03 normalization, wholesale cap, formatNumber idempotence); ADVERSARIAL CSV suite (BOM/NUL/5k-column/newline-injection/formula cells). Suite now **121/121 across 22 files**
+- **[2026-08-25]**: **Commercial Operating Cycle** formalized into all workflow surfaces — `docs/co-price.context.md` SSOT section (9-node loop + entity mapping), `AGENTS.md` second workflow + cycle gate table inside VARIANT-PHASE-GATE, `agents/pm.md` dispatch sequence, `/cycle` slash commands for Claude & Gemini
+- **[2026-08-25]**: PRICE vs PRICING domain separation completed — engines split (`price-path.ts`, `trade-terms.ts`, shared `policy-scope.ts`); Prisma models `ConsumerPricePlan` + `TradeTerm` replace `PricingPolicy`; `actions/policies.ts` two-track CRUD
+- **[2026-08-25]**: New skills `competitive-intelligence` (cycle stage 1) and `scenario-comparison` (stage 6) — registry now **15 active**; market-intelligence-analyst responsibilities extended (segment structure & competitive intensity)
+- **[2026-08-25]**: Contract fix — `MonthlyData.margin` stores a decimal RATIO (types comment previously said '%')
 ### Added (2026-08-25 H-1 Reliability & Security Hardening)
 - **[2026-08-25]**: `.github/workflows/ci.yml`: CI pipeline — frozen bun install, prisma generate, tsc, Vitest harness, workspace audit, production build on every PR/main push
 - **[2026-08-25]**: `xlsx` pinned to `xlsx-0.20.3` tarball (floating `latest` was a reproducibility/supply-chain risk)

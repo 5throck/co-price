@@ -1,14 +1,25 @@
 /**
- * Market research data ingestion — pure parsers + row schemas (Phase 3-C).
+ * Market research data ingestion — pure parsers + row schemas (Phase 3-C/H-2).
  * Used by server actions for manual entry and CSV import (SurveyResponse /
  * CompetitorPrice persistence per the approved batch schema).
+ *
+ * Hardening (H-2, adversarial suite): ASCII control characters rejected at the
+ * schema boundary so hostile CSV payloads cannot smuggle injection bytes into
+ * persisted JSON.
  */
 import { z } from 'zod';
 
 // ── Row schemas ─────────────────────────────────────────────────────────────
+/** Text that rejects ASCII control characters (injection-safe ingestion). */
+const CONTROL_CHARS = /[\u0000-\u0008\u000B\u000C\u000E-\u001F]/;
+const safeText = (min: number, max: number) =>
+  z.string().min(min).max(max).refine((s) => !CONTROL_CHARS.test(s), {
+    message: 'control characters are not allowed',
+  });
+
 export const vwRowSchema = z
   .object({
-    respondentId: z.string().min(1).max(64),
+    respondentId: safeText(1, 64),
     tooCheap: z.number().positive(),
     bargain: z.number().positive(),
     expensive: z.number().positive(),
@@ -19,15 +30,20 @@ export const vwRowSchema = z
   });
 
 export const ggRowSchema = z.object({
-  respondentId: z.string().min(1).max(64),
+  respondentId: safeText(1, 64),
   pricePoint: z.number().positive(),
   wouldBuy: z.boolean(),
 });
 
 export const competitorRowSchema = z.object({
-  productName: z.string().min(1).max(120),
-  channelName: z.string().min(1).max(80),
-  region: z.string().min(2).max(8).default('KR'),
+  productName: safeText(1, 120),
+  channelName: safeText(1, 80),
+  region: z
+    .string()
+    .min(2)
+    .max(8)
+    .refine((s) => !CONTROL_CHARS.test(s), { message: 'control characters are not allowed' })
+    .default('KR'),
   price: z.number().positive(),
   currency: z.string().length(3).toUpperCase().default('USD'),
   observedAt: z
@@ -80,7 +96,7 @@ function parseCsv(csv: string): { header: string[]; lines: { lineNo: number; cel
   const lines = csv.split(/\r?\n/).filter((l) => l.trim().length > 0);
   const [head, ...rest] = lines;
   return {
-    header: splitCsvLine(head).map((h) => h.toLowerCase()),
+    header: splitCsvLine(head.replace(/^\uFEFF/, '')).map((h) => h.toLowerCase()),
     lines: rest.map((l, i) => ({ lineNo: i + 2, cells: splitCsvLine(l) })),
   };
 }
@@ -92,7 +108,8 @@ const numOrThrow = (raw: string): number => {
 };
 
 // ── Public parsers ──────────────────────────────────────────────────────────
-export function parseVwCsv(csv: string): ParseResult<VwRow> {
+export function parseVwCsv(csvInput: string): ParseResult<VwRow> {
+  const csv = csvInput.replace(/^\uFEFF/, '');
   const { header, lines } = parseCsv(csv);
   const idx = (k: string) => header.indexOf(k);
   const need = ['respondent_id', 'too_cheap', 'bargain', 'expensive', 'too_expensive'];
@@ -118,7 +135,8 @@ export function parseVwCsv(csv: string): ParseResult<VwRow> {
   return { rows, errors };
 }
 
-export function parseGgCsv(csv: string): ParseResult<GgRow> {
+export function parseGgCsv(csvInput: string): ParseResult<GgRow> {
+  const csv = csvInput.replace(/^\uFEFF/, '');
   const { header, lines } = parseCsv(csv);
   const idx = (k: string) => header.indexOf(k);
   const missing = ['respondent_id', 'price_point', 'would_buy'].filter((k) => idx(k) === -1);
@@ -146,7 +164,8 @@ export function parseGgCsv(csv: string): ParseResult<GgRow> {
   return { rows, errors };
 }
 
-export function parseCompetitorCsv(csv: string): ParseResult<CompetitorRow> {
+export function parseCompetitorCsv(csvInput: string): ParseResult<CompetitorRow> {
+  const csv = csvInput.replace(/^\uFEFF/, '');
   const { header, lines } = parseCsv(csv);
   const idx = (k: string) => header.indexOf(k);
   const missing = ['product_name', 'channel_name', 'price'].filter((k) => idx(k) === -1);

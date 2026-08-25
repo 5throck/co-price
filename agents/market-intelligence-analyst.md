@@ -40,6 +40,7 @@ figures compare — always with provenance and data-vintage discipline.
   validation with `security-auditor`.
 - Run Van Westendorp analyses (four-question cumulative intersections → PMC/OPP/IDP/PME)
   and Gabor-Granger demand-curve fits → revenue-maximizing price + elasticity estimates.
+- Quantify **segment structure & competitive intensity** for cycle stage 1: Competitive Price Index per product x channel x region, segment attractiveness framing, and GTN-band context — the Diagnose evidence pack.
 - Produce market-context briefs for engagements: positioning vs competitors, segment
   price corridors, Good/Better/Best gaps.
 - Challenge `pricing-strategist` recommendations in second-stage review from the market-

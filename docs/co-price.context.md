@@ -111,13 +111,27 @@ All changes reach `main` via PR only. Direct pushes to main are blocked by the p
 
 ---
 
-## Pricing Policy Architecture (two layers, Phase 3-F)
+## Commercial Operating Cycle (SSOT — 8-step closed loop)
 
-| Layer | Audience | Instruments | Price path affected |
-|---|---|---|---|
-| **Wholesale (B2B)** | trade lines / channels | quantity tiers, revenue rebates, promo allowances (+deferred IS/CF timing) | realized supply price `P_S,c` |
-| **Consumer (B2C)** | channels × products | EDLP · High-Low cycles · lifecycle Markdown · rule-based Dynamic | consumer MSRP monthly path |
+The canonical business process for 유통/가격/프로모션 strategy & execution.
+Every stage has an owner agent, system surface, and a gate to the next stage.
+Stage 8 output **feeds back into stages 0–2** of the next cycle — the loop is mandatory.
 
-Both carry `scope` selectors and are analyzed solo or combined through the snapshot
-tri-view double waterfall (list → consumer promo → shelf → supply rate → trade
-discount → net supply). Spec lands as `biz_logic.md` §9 in Phase 3-F.
+| # | Stage (KR) | Owner agent | System surface | Gate to advance |
+|---|---|---|---|---|
+| 0 | 목표·제약 설정 | `pm` (+engagement-director) | 목표 선언, trade budget 한도 | 사용자 목표 확인 |
+| 1 | 진단 (Diagnose) | `market-intelligence-analyst` | CompetitorPrice · SurveyResponse · diagnostics/GTN 밴드 · VW-GG | 최소 샘플·원장 등록 리포트 |
+| 2 | 선정 (Select) | `pricing-strategist` 검토 | partner-pnl.scoreTradeLines 재산정 | 포트폴리오 결정 기록 |
+| 3 | 배분 (Allocate) | `core-engine-dev` 검증 | mixRatio · TradeLine.supplyPrices | capacity/mix 제약 충족 |
+| 4 | 도매 조건 설계 [TERMS] | `finance-strategy-lead` | TradeTerm(terms stack·settlement) | wholesaleParamsSchema 통과 |
+| 5 | 소비자가 경로 설계 [PRICE] | `finance-strategy-lead` → `pricing-strategist` | ConsumerPricePlan(price path) | consumerParamsSchema 통과 |
+| 6 | 사전검증 (Validate) | `cpa-auditor` + **사용자 게이트** | ScenarioSnapshot 삼중뷰 비교 | 승인 스냅샷 기록 |
+| 7 | 집행 (Execute) | `core-engine-dev` | 경로 주입 + 정산(on/off-invoice) | 활성 정책 배치 완료 |
+| 8 | 평가 (Review) | `engagement-director` | promotion-analytics netROI · outcome 분류 · scorecard 재산정 | 리뷰 메모 → 다음 사이클 0~2 입력 |
+
+Two-track persistence: **PRICE track = `ConsumerPricePlan`**(§9.2 shelf paths) ·
+**PRICING track = `TradeTerm`**(§9.1 terms stack, settlement on/off-invoice).
+Analysis rides the snapshot tri-view double waterfall
+(list → consumer promo → shelf → supply rate → trade discount → net supply).
+
+---

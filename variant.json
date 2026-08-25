@@ -35,12 +35,12 @@
       { "name": "ui-component-design", "file": "skills/ui-component-design/SKILL.md" },
       { "name": "van-westendorp-psm", "file": "skills/van-westendorp-psm/SKILL.md" },
       { "name": "gabor-granger", "file": "skills/gabor-granger/SKILL.md" },
+      { "name": "competitive-intelligence", "file": "skills/competitive-intelligence/SKILL.md" },
+      { "name": "scenario-comparison", "file": "skills/scenario-comparison/SKILL.md" },
       { "name": "pricing-playbook", "file": "skills/pricing-playbook/SKILL.md" }
     ],
     "planned_v10_1": [
       "pricing-diagnostic",
-      "scenario-comparison",
-      "competitive-intelligence",
       "insight-synthesis",
       "executive-presentation",
       "cost-shock-analysis",

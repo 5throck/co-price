@@ -201,14 +201,25 @@ Reported elasticity at the optimum uses the pair $(p^{-}, p^{*})$ — the neares
 price below $p^{*}$. Monotonic demand is NOT assumed; zero-respondent price points are
 excluded with a `warn` finding.
 
-## 9. Two-Layer Pricing Policy Engine (v4.3, Phase 3-F)
+## 9. Price Management & Pricing Terms (v4.3, Phase 3-F)
 
-Policies are explicitly separated into a **Wholesale layer** (B2B trade terms,
-affecting what the manufacturer receives) and a **Consumer layer** (B2C shelf
-pricing, affecting what end customers see). Both are channel-scoped and stored as
-`PricingPolicy { layer, kind, scope, params }`.
+Two distinct tracks, deliberately separated:
 
-### 9.1 Layer 1 — Wholesale: Net Supply Price
+- **PRICE track (가격 수준)** — WHAT the price is each month: consumer shelf
+  multiplier paths (§9.2) built on the §2.2 MSRP chain.
+- **PRICING track (프라이싱 조건·운영)** — terms and governance attached to
+  transactions: wholesale discount stacks, caps, floors and settlement timing
+  (§9.1), evaluated continuously through the §9.3 loop.
+
+Persistence mirrors the split: `ConsumerPricePlan` (price track) and `TradeTerm`
+(pricing/terms track).
+
+### 9.1 PRICING track — Wholesale Trade-Terms Stack (Net Supply)
+
+Policies are explicitly separated into two tracks and persisted accordingly:
+**ConsumerPricePlan** holds price-track shelf paths; **TradeTerm** holds
+pricing-track terms `{ kind, scope, params }` with settlement mode.
+
 Monthly discount/rebate stack $r^{tot}_{m}$ = $\min\big(\sum_k r_k(m),\ 0.40\big)$ (hard
 cap, `GUA-PW2` warn on cap hit):
 
@@ -219,7 +230,8 @@ Kinds: `quantity_tier` ($r$ by monthly qty crossing tier steps), `revenue_rebate
 **Timing split**: IS recognizes in month $m$; cash settles at
 $m + L$ (`recognitionLagMonths`) — CFO bridge shifts the settlement leg only.
 
-### 9.2 Layer 2 — Consumer: Monthly Shelf-Multiplier Path
+### 9.2 PRICE track — Consumer Monthly Shelf-Multiplier Path
+
 With base multiplier $M_0$ (§2.2 precedence) and scope-resolved channels:
 
 | Kind | Path |

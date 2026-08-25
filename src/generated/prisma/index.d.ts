@@ -89,10 +89,15 @@ export type CompetitorPrice = $Result.DefaultSelection<Prisma.$CompetitorPricePa
  */
 export type TradeLine = $Result.DefaultSelection<Prisma.$TradeLinePayload>
 /**
- * Model PricingPolicy
+ * Model ConsumerPricePlan
  * 
  */
-export type PricingPolicy = $Result.DefaultSelection<Prisma.$PricingPolicyPayload>
+export type ConsumerPricePlan = $Result.DefaultSelection<Prisma.$ConsumerPricePlanPayload>
+/**
+ * Model TradeTerm
+ * 
+ */
+export type TradeTerm = $Result.DefaultSelection<Prisma.$TradeTermPayload>
 
 /**
  * ##  Prisma Client ʲˢ
@@ -366,14 +371,24 @@ export class PrismaClient<
   get tradeLine(): Prisma.TradeLineDelegate<ExtArgs, ClientOptions>;
 
   /**
-   * `prisma.pricingPolicy`: Exposes CRUD operations for the **PricingPolicy** model.
+   * `prisma.consumerPricePlan`: Exposes CRUD operations for the **ConsumerPricePlan** model.
     * Example usage:
     * ```ts
-    * // Fetch zero or more PricingPolicies
-    * const pricingPolicies = await prisma.pricingPolicy.findMany()
+    * // Fetch zero or more ConsumerPricePlans
+    * const consumerPricePlans = await prisma.consumerPricePlan.findMany()
     * ```
     */
-  get pricingPolicy(): Prisma.PricingPolicyDelegate<ExtArgs, ClientOptions>;
+  get consumerPricePlan(): Prisma.ConsumerPricePlanDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.tradeTerm`: Exposes CRUD operations for the **TradeTerm** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more TradeTerms
+    * const tradeTerms = await prisma.tradeTerm.findMany()
+    * ```
+    */
+  get tradeTerm(): Prisma.TradeTermDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -823,7 +838,8 @@ export namespace Prisma {
     SurveyResponse: 'SurveyResponse',
     CompetitorPrice: 'CompetitorPrice',
     TradeLine: 'TradeLine',
-    PricingPolicy: 'PricingPolicy'
+    ConsumerPricePlan: 'ConsumerPricePlan',
+    TradeTerm: 'TradeTerm'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -839,7 +855,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "company" | "project" | "product" | "financialStatement" | "incomeStatement" | "balanceSheet" | "cashFlowStatement" | "laborItem" | "costItem" | "exchangeRate" | "scenarioSnapshot" | "surveyResponse" | "competitorPrice" | "tradeLine" | "pricingPolicy"
+      modelProps: "user" | "company" | "project" | "product" | "financialStatement" | "incomeStatement" | "balanceSheet" | "cashFlowStatement" | "laborItem" | "costItem" | "exchangeRate" | "scenarioSnapshot" | "surveyResponse" | "competitorPrice" | "tradeLine" | "consumerPricePlan" | "tradeTerm"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1953,77 +1969,151 @@ export namespace Prisma {
           }
         }
       }
-      PricingPolicy: {
-        payload: Prisma.$PricingPolicyPayload<ExtArgs>
-        fields: Prisma.PricingPolicyFieldRefs
+      ConsumerPricePlan: {
+        payload: Prisma.$ConsumerPricePlanPayload<ExtArgs>
+        fields: Prisma.ConsumerPricePlanFieldRefs
         operations: {
           findUnique: {
-            args: Prisma.PricingPolicyFindUniqueArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PricingPolicyPayload> | null
+            args: Prisma.ConsumerPricePlanFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConsumerPricePlanPayload> | null
           }
           findUniqueOrThrow: {
-            args: Prisma.PricingPolicyFindUniqueOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PricingPolicyPayload>
+            args: Prisma.ConsumerPricePlanFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConsumerPricePlanPayload>
           }
           findFirst: {
-            args: Prisma.PricingPolicyFindFirstArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PricingPolicyPayload> | null
+            args: Prisma.ConsumerPricePlanFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConsumerPricePlanPayload> | null
           }
           findFirstOrThrow: {
-            args: Prisma.PricingPolicyFindFirstOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PricingPolicyPayload>
+            args: Prisma.ConsumerPricePlanFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConsumerPricePlanPayload>
           }
           findMany: {
-            args: Prisma.PricingPolicyFindManyArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PricingPolicyPayload>[]
+            args: Prisma.ConsumerPricePlanFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConsumerPricePlanPayload>[]
           }
           create: {
-            args: Prisma.PricingPolicyCreateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PricingPolicyPayload>
+            args: Prisma.ConsumerPricePlanCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConsumerPricePlanPayload>
           }
           createMany: {
-            args: Prisma.PricingPolicyCreateManyArgs<ExtArgs>
+            args: Prisma.ConsumerPricePlanCreateManyArgs<ExtArgs>
             result: BatchPayload
           }
           createManyAndReturn: {
-            args: Prisma.PricingPolicyCreateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PricingPolicyPayload>[]
+            args: Prisma.ConsumerPricePlanCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConsumerPricePlanPayload>[]
           }
           delete: {
-            args: Prisma.PricingPolicyDeleteArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PricingPolicyPayload>
+            args: Prisma.ConsumerPricePlanDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConsumerPricePlanPayload>
           }
           update: {
-            args: Prisma.PricingPolicyUpdateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PricingPolicyPayload>
+            args: Prisma.ConsumerPricePlanUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConsumerPricePlanPayload>
           }
           deleteMany: {
-            args: Prisma.PricingPolicyDeleteManyArgs<ExtArgs>
+            args: Prisma.ConsumerPricePlanDeleteManyArgs<ExtArgs>
             result: BatchPayload
           }
           updateMany: {
-            args: Prisma.PricingPolicyUpdateManyArgs<ExtArgs>
+            args: Prisma.ConsumerPricePlanUpdateManyArgs<ExtArgs>
             result: BatchPayload
           }
           updateManyAndReturn: {
-            args: Prisma.PricingPolicyUpdateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PricingPolicyPayload>[]
+            args: Prisma.ConsumerPricePlanUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConsumerPricePlanPayload>[]
           }
           upsert: {
-            args: Prisma.PricingPolicyUpsertArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PricingPolicyPayload>
+            args: Prisma.ConsumerPricePlanUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConsumerPricePlanPayload>
           }
           aggregate: {
-            args: Prisma.PricingPolicyAggregateArgs<ExtArgs>
-            result: $Utils.Optional<AggregatePricingPolicy>
+            args: Prisma.ConsumerPricePlanAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateConsumerPricePlan>
           }
           groupBy: {
-            args: Prisma.PricingPolicyGroupByArgs<ExtArgs>
-            result: $Utils.Optional<PricingPolicyGroupByOutputType>[]
+            args: Prisma.ConsumerPricePlanGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ConsumerPricePlanGroupByOutputType>[]
           }
           count: {
-            args: Prisma.PricingPolicyCountArgs<ExtArgs>
-            result: $Utils.Optional<PricingPolicyCountAggregateOutputType> | number
+            args: Prisma.ConsumerPricePlanCountArgs<ExtArgs>
+            result: $Utils.Optional<ConsumerPricePlanCountAggregateOutputType> | number
+          }
+        }
+      }
+      TradeTerm: {
+        payload: Prisma.$TradeTermPayload<ExtArgs>
+        fields: Prisma.TradeTermFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.TradeTermFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TradeTermPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.TradeTermFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TradeTermPayload>
+          }
+          findFirst: {
+            args: Prisma.TradeTermFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TradeTermPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.TradeTermFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TradeTermPayload>
+          }
+          findMany: {
+            args: Prisma.TradeTermFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TradeTermPayload>[]
+          }
+          create: {
+            args: Prisma.TradeTermCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TradeTermPayload>
+          }
+          createMany: {
+            args: Prisma.TradeTermCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.TradeTermCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TradeTermPayload>[]
+          }
+          delete: {
+            args: Prisma.TradeTermDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TradeTermPayload>
+          }
+          update: {
+            args: Prisma.TradeTermUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TradeTermPayload>
+          }
+          deleteMany: {
+            args: Prisma.TradeTermDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.TradeTermUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.TradeTermUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TradeTermPayload>[]
+          }
+          upsert: {
+            args: Prisma.TradeTermUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TradeTermPayload>
+          }
+          aggregate: {
+            args: Prisma.TradeTermAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateTradeTerm>
+          }
+          groupBy: {
+            args: Prisma.TradeTermGroupByArgs<ExtArgs>
+            result: $Utils.Optional<TradeTermGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.TradeTermCountArgs<ExtArgs>
+            result: $Utils.Optional<TradeTermCountAggregateOutputType> | number
           }
         }
       }
@@ -2150,7 +2240,8 @@ export namespace Prisma {
     surveyResponse?: SurveyResponseOmit
     competitorPrice?: CompetitorPriceOmit
     tradeLine?: TradeLineOmit
-    pricingPolicy?: PricingPolicyOmit
+    consumerPricePlan?: ConsumerPricePlanOmit
+    tradeTerm?: TradeTermOmit
   }
 
   /* Types for Logging */
@@ -2301,7 +2392,8 @@ export namespace Prisma {
     surveyResponses: number
     competitorPrices: number
     tradeLines: number
-    pricingPolicies: number
+    consumerPricePlans: number
+    tradeTerms: number
   }
 
   export type ProjectCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -2313,7 +2405,8 @@ export namespace Prisma {
     surveyResponses?: boolean | ProjectCountOutputTypeCountSurveyResponsesArgs
     competitorPrices?: boolean | ProjectCountOutputTypeCountCompetitorPricesArgs
     tradeLines?: boolean | ProjectCountOutputTypeCountTradeLinesArgs
-    pricingPolicies?: boolean | ProjectCountOutputTypeCountPricingPoliciesArgs
+    consumerPricePlans?: boolean | ProjectCountOutputTypeCountConsumerPricePlansArgs
+    tradeTerms?: boolean | ProjectCountOutputTypeCountTradeTermsArgs
   }
 
   // Custom InputTypes
@@ -2386,8 +2479,15 @@ export namespace Prisma {
   /**
    * ProjectCountOutputType without action
    */
-  export type ProjectCountOutputTypeCountPricingPoliciesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: PricingPolicyWhereInput
+  export type ProjectCountOutputTypeCountConsumerPricePlansArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ConsumerPricePlanWhereInput
+  }
+
+  /**
+   * ProjectCountOutputType without action
+   */
+  export type ProjectCountOutputTypeCountTradeTermsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TradeTermWhereInput
   }
 
 
@@ -2396,11 +2496,11 @@ export namespace Prisma {
    */
 
   export type TradeLineCountOutputType = {
-    pricingPolicies: number
+    tradeTerms: number
   }
 
   export type TradeLineCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    pricingPolicies?: boolean | TradeLineCountOutputTypeCountPricingPoliciesArgs
+    tradeTerms?: boolean | TradeLineCountOutputTypeCountTradeTermsArgs
   }
 
   // Custom InputTypes
@@ -2417,8 +2517,8 @@ export namespace Prisma {
   /**
    * TradeLineCountOutputType without action
    */
-  export type TradeLineCountOutputTypeCountPricingPoliciesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: PricingPolicyWhereInput
+  export type TradeLineCountOutputTypeCountTradeTermsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TradeTermWhereInput
   }
 
 
@@ -4843,7 +4943,8 @@ export namespace Prisma {
     surveyResponses?: boolean | Project$surveyResponsesArgs<ExtArgs>
     competitorPrices?: boolean | Project$competitorPricesArgs<ExtArgs>
     tradeLines?: boolean | Project$tradeLinesArgs<ExtArgs>
-    pricingPolicies?: boolean | Project$pricingPoliciesArgs<ExtArgs>
+    consumerPricePlans?: boolean | Project$consumerPricePlansArgs<ExtArgs>
+    tradeTerms?: boolean | Project$tradeTermsArgs<ExtArgs>
     company?: boolean | CompanyDefaultArgs<ExtArgs>
     _count?: boolean | ProjectCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["project"]>
@@ -4890,7 +4991,8 @@ export namespace Prisma {
     surveyResponses?: boolean | Project$surveyResponsesArgs<ExtArgs>
     competitorPrices?: boolean | Project$competitorPricesArgs<ExtArgs>
     tradeLines?: boolean | Project$tradeLinesArgs<ExtArgs>
-    pricingPolicies?: boolean | Project$pricingPoliciesArgs<ExtArgs>
+    consumerPricePlans?: boolean | Project$consumerPricePlansArgs<ExtArgs>
+    tradeTerms?: boolean | Project$tradeTermsArgs<ExtArgs>
     company?: boolean | CompanyDefaultArgs<ExtArgs>
     _count?: boolean | ProjectCountOutputTypeDefaultArgs<ExtArgs>
   }
@@ -4912,7 +5014,8 @@ export namespace Prisma {
       surveyResponses: Prisma.$SurveyResponsePayload<ExtArgs>[]
       competitorPrices: Prisma.$CompetitorPricePayload<ExtArgs>[]
       tradeLines: Prisma.$TradeLinePayload<ExtArgs>[]
-      pricingPolicies: Prisma.$PricingPolicyPayload<ExtArgs>[]
+      consumerPricePlans: Prisma.$ConsumerPricePlanPayload<ExtArgs>[]
+      tradeTerms: Prisma.$TradeTermPayload<ExtArgs>[]
       company: Prisma.$CompanyPayload<ExtArgs>
     }
     scalars: $Extensions.GetPayloadResult<{
@@ -5325,7 +5428,8 @@ export namespace Prisma {
     surveyResponses<T extends Project$surveyResponsesArgs<ExtArgs> = {}>(args?: Subset<T, Project$surveyResponsesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SurveyResponsePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     competitorPrices<T extends Project$competitorPricesArgs<ExtArgs> = {}>(args?: Subset<T, Project$competitorPricesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CompetitorPricePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     tradeLines<T extends Project$tradeLinesArgs<ExtArgs> = {}>(args?: Subset<T, Project$tradeLinesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TradeLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    pricingPolicies<T extends Project$pricingPoliciesArgs<ExtArgs> = {}>(args?: Subset<T, Project$pricingPoliciesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PricingPolicyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    consumerPricePlans<T extends Project$consumerPricePlansArgs<ExtArgs> = {}>(args?: Subset<T, Project$consumerPricePlansArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ConsumerPricePlanPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    tradeTerms<T extends Project$tradeTermsArgs<ExtArgs> = {}>(args?: Subset<T, Project$tradeTermsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TradeTermPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     company<T extends CompanyDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CompanyDefaultArgs<ExtArgs>>): Prisma__CompanyClient<$Result.GetResult<Prisma.$CompanyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -5954,27 +6058,51 @@ export namespace Prisma {
   }
 
   /**
-   * Project.pricingPolicies
+   * Project.consumerPricePlans
    */
-  export type Project$pricingPoliciesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type Project$consumerPricePlansArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the PricingPolicy
+     * Select specific fields to fetch from the ConsumerPricePlan
      */
-    select?: PricingPolicySelect<ExtArgs> | null
+    select?: ConsumerPricePlanSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the PricingPolicy
+     * Omit specific fields from the ConsumerPricePlan
      */
-    omit?: PricingPolicyOmit<ExtArgs> | null
+    omit?: ConsumerPricePlanOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: PricingPolicyInclude<ExtArgs> | null
-    where?: PricingPolicyWhereInput
-    orderBy?: PricingPolicyOrderByWithRelationInput | PricingPolicyOrderByWithRelationInput[]
-    cursor?: PricingPolicyWhereUniqueInput
+    include?: ConsumerPricePlanInclude<ExtArgs> | null
+    where?: ConsumerPricePlanWhereInput
+    orderBy?: ConsumerPricePlanOrderByWithRelationInput | ConsumerPricePlanOrderByWithRelationInput[]
+    cursor?: ConsumerPricePlanWhereUniqueInput
     take?: number
     skip?: number
-    distinct?: PricingPolicyScalarFieldEnum | PricingPolicyScalarFieldEnum[]
+    distinct?: ConsumerPricePlanScalarFieldEnum | ConsumerPricePlanScalarFieldEnum[]
+  }
+
+  /**
+   * Project.tradeTerms
+   */
+  export type Project$tradeTermsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TradeTerm
+     */
+    select?: TradeTermSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TradeTerm
+     */
+    omit?: TradeTermOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TradeTermInclude<ExtArgs> | null
+    where?: TradeTermWhereInput
+    orderBy?: TradeTermOrderByWithRelationInput | TradeTermOrderByWithRelationInput[]
+    cursor?: TradeTermWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: TradeTermScalarFieldEnum | TradeTermScalarFieldEnum[]
   }
 
   /**
@@ -19595,7 +19723,7 @@ export namespace Prisma {
     createdAt?: boolean
     updatedAt?: boolean
     project?: boolean | ProjectDefaultArgs<ExtArgs>
-    pricingPolicies?: boolean | TradeLine$pricingPoliciesArgs<ExtArgs>
+    tradeTerms?: boolean | TradeLine$tradeTermsArgs<ExtArgs>
     _count?: boolean | TradeLineCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["tradeLine"]>
 
@@ -19643,7 +19771,7 @@ export namespace Prisma {
   export type TradeLineOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "projectId" | "name" | "market" | "tier" | "relationshipStart" | "paymentTermsDays" | "supplyPrices" | "createdAt" | "updatedAt", ExtArgs["result"]["tradeLine"]>
   export type TradeLineInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     project?: boolean | ProjectDefaultArgs<ExtArgs>
-    pricingPolicies?: boolean | TradeLine$pricingPoliciesArgs<ExtArgs>
+    tradeTerms?: boolean | TradeLine$tradeTermsArgs<ExtArgs>
     _count?: boolean | TradeLineCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type TradeLineIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -19657,7 +19785,7 @@ export namespace Prisma {
     name: "TradeLine"
     objects: {
       project: Prisma.$ProjectPayload<ExtArgs>
-      pricingPolicies: Prisma.$PricingPolicyPayload<ExtArgs>[]
+      tradeTerms: Prisma.$TradeTermPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -20065,7 +20193,7 @@ export namespace Prisma {
   export interface Prisma__TradeLineClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     project<T extends ProjectDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ProjectDefaultArgs<ExtArgs>>): Prisma__ProjectClient<$Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-    pricingPolicies<T extends TradeLine$pricingPoliciesArgs<ExtArgs> = {}>(args?: Subset<T, TradeLine$pricingPoliciesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PricingPolicyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    tradeTerms<T extends TradeLine$tradeTermsArgs<ExtArgs> = {}>(args?: Subset<T, TradeLine$tradeTermsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TradeTermPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -20504,27 +20632,27 @@ export namespace Prisma {
   }
 
   /**
-   * TradeLine.pricingPolicies
+   * TradeLine.tradeTerms
    */
-  export type TradeLine$pricingPoliciesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type TradeLine$tradeTermsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the PricingPolicy
+     * Select specific fields to fetch from the TradeTerm
      */
-    select?: PricingPolicySelect<ExtArgs> | null
+    select?: TradeTermSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the PricingPolicy
+     * Omit specific fields from the TradeTerm
      */
-    omit?: PricingPolicyOmit<ExtArgs> | null
+    omit?: TradeTermOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: PricingPolicyInclude<ExtArgs> | null
-    where?: PricingPolicyWhereInput
-    orderBy?: PricingPolicyOrderByWithRelationInput | PricingPolicyOrderByWithRelationInput[]
-    cursor?: PricingPolicyWhereUniqueInput
+    include?: TradeTermInclude<ExtArgs> | null
+    where?: TradeTermWhereInput
+    orderBy?: TradeTermOrderByWithRelationInput | TradeTermOrderByWithRelationInput[]
+    cursor?: TradeTermWhereUniqueInput
     take?: number
     skip?: number
-    distinct?: PricingPolicyScalarFieldEnum | PricingPolicyScalarFieldEnum[]
+    distinct?: TradeTermScalarFieldEnum | TradeTermScalarFieldEnum[]
   }
 
   /**
@@ -20547,498 +20675,444 @@ export namespace Prisma {
 
 
   /**
-   * Model PricingPolicy
+   * Model ConsumerPricePlan
    */
 
-  export type AggregatePricingPolicy = {
-    _count: PricingPolicyCountAggregateOutputType | null
-    _avg: PricingPolicyAvgAggregateOutputType | null
-    _sum: PricingPolicySumAggregateOutputType | null
-    _min: PricingPolicyMinAggregateOutputType | null
-    _max: PricingPolicyMaxAggregateOutputType | null
+  export type AggregateConsumerPricePlan = {
+    _count: ConsumerPricePlanCountAggregateOutputType | null
+    _avg: ConsumerPricePlanAvgAggregateOutputType | null
+    _sum: ConsumerPricePlanSumAggregateOutputType | null
+    _min: ConsumerPricePlanMinAggregateOutputType | null
+    _max: ConsumerPricePlanMaxAggregateOutputType | null
   }
 
-  export type PricingPolicyAvgAggregateOutputType = {
+  export type ConsumerPricePlanAvgAggregateOutputType = {
     effectiveFrom: number | null
-    recognitionLagMonths: number | null
   }
 
-  export type PricingPolicySumAggregateOutputType = {
+  export type ConsumerPricePlanSumAggregateOutputType = {
     effectiveFrom: number | null
-    recognitionLagMonths: number | null
   }
 
-  export type PricingPolicyMinAggregateOutputType = {
+  export type ConsumerPricePlanMinAggregateOutputType = {
     id: string | null
     projectId: string | null
-    layer: string | null
     kind: string | null
     scope: string | null
     params: string | null
     effectiveFrom: number | null
-    recognitionLagMonths: number | null
     active: boolean | null
     createdAt: Date | null
     updatedAt: Date | null
-    tradeLineId: string | null
   }
 
-  export type PricingPolicyMaxAggregateOutputType = {
+  export type ConsumerPricePlanMaxAggregateOutputType = {
     id: string | null
     projectId: string | null
-    layer: string | null
     kind: string | null
     scope: string | null
     params: string | null
     effectiveFrom: number | null
-    recognitionLagMonths: number | null
     active: boolean | null
     createdAt: Date | null
     updatedAt: Date | null
-    tradeLineId: string | null
   }
 
-  export type PricingPolicyCountAggregateOutputType = {
+  export type ConsumerPricePlanCountAggregateOutputType = {
     id: number
     projectId: number
-    layer: number
     kind: number
     scope: number
     params: number
     effectiveFrom: number
-    recognitionLagMonths: number
     active: number
     createdAt: number
     updatedAt: number
-    tradeLineId: number
     _all: number
   }
 
 
-  export type PricingPolicyAvgAggregateInputType = {
+  export type ConsumerPricePlanAvgAggregateInputType = {
     effectiveFrom?: true
-    recognitionLagMonths?: true
   }
 
-  export type PricingPolicySumAggregateInputType = {
+  export type ConsumerPricePlanSumAggregateInputType = {
     effectiveFrom?: true
-    recognitionLagMonths?: true
   }
 
-  export type PricingPolicyMinAggregateInputType = {
+  export type ConsumerPricePlanMinAggregateInputType = {
     id?: true
     projectId?: true
-    layer?: true
     kind?: true
     scope?: true
     params?: true
     effectiveFrom?: true
-    recognitionLagMonths?: true
     active?: true
     createdAt?: true
     updatedAt?: true
-    tradeLineId?: true
   }
 
-  export type PricingPolicyMaxAggregateInputType = {
+  export type ConsumerPricePlanMaxAggregateInputType = {
     id?: true
     projectId?: true
-    layer?: true
     kind?: true
     scope?: true
     params?: true
     effectiveFrom?: true
-    recognitionLagMonths?: true
     active?: true
     createdAt?: true
     updatedAt?: true
-    tradeLineId?: true
   }
 
-  export type PricingPolicyCountAggregateInputType = {
+  export type ConsumerPricePlanCountAggregateInputType = {
     id?: true
     projectId?: true
-    layer?: true
     kind?: true
     scope?: true
     params?: true
     effectiveFrom?: true
-    recognitionLagMonths?: true
     active?: true
     createdAt?: true
     updatedAt?: true
-    tradeLineId?: true
     _all?: true
   }
 
-  export type PricingPolicyAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type ConsumerPricePlanAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Filter which PricingPolicy to aggregate.
+     * Filter which ConsumerPricePlan to aggregate.
      */
-    where?: PricingPolicyWhereInput
+    where?: ConsumerPricePlanWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of PricingPolicies to fetch.
+     * Determine the order of ConsumerPricePlans to fetch.
      */
-    orderBy?: PricingPolicyOrderByWithRelationInput | PricingPolicyOrderByWithRelationInput[]
+    orderBy?: ConsumerPricePlanOrderByWithRelationInput | ConsumerPricePlanOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
      * Sets the start position
      */
-    cursor?: PricingPolicyWhereUniqueInput
+    cursor?: ConsumerPricePlanWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` PricingPolicies from the position of the cursor.
+     * Take `±n` ConsumerPricePlans from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` PricingPolicies.
+     * Skip the first `n` ConsumerPricePlans.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
-     * Count returned PricingPolicies
+     * Count returned ConsumerPricePlans
     **/
-    _count?: true | PricingPolicyCountAggregateInputType
+    _count?: true | ConsumerPricePlanCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to average
     **/
-    _avg?: PricingPolicyAvgAggregateInputType
+    _avg?: ConsumerPricePlanAvgAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to sum
     **/
-    _sum?: PricingPolicySumAggregateInputType
+    _sum?: ConsumerPricePlanSumAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to find the minimum value
     **/
-    _min?: PricingPolicyMinAggregateInputType
+    _min?: ConsumerPricePlanMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to find the maximum value
     **/
-    _max?: PricingPolicyMaxAggregateInputType
+    _max?: ConsumerPricePlanMaxAggregateInputType
   }
 
-  export type GetPricingPolicyAggregateType<T extends PricingPolicyAggregateArgs> = {
-        [P in keyof T & keyof AggregatePricingPolicy]: P extends '_count' | 'count'
+  export type GetConsumerPricePlanAggregateType<T extends ConsumerPricePlanAggregateArgs> = {
+        [P in keyof T & keyof AggregateConsumerPricePlan]: P extends '_count' | 'count'
       ? T[P] extends true
         ? number
-        : GetScalarType<T[P], AggregatePricingPolicy[P]>
-      : GetScalarType<T[P], AggregatePricingPolicy[P]>
+        : GetScalarType<T[P], AggregateConsumerPricePlan[P]>
+      : GetScalarType<T[P], AggregateConsumerPricePlan[P]>
   }
 
 
 
 
-  export type PricingPolicyGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: PricingPolicyWhereInput
-    orderBy?: PricingPolicyOrderByWithAggregationInput | PricingPolicyOrderByWithAggregationInput[]
-    by: PricingPolicyScalarFieldEnum[] | PricingPolicyScalarFieldEnum
-    having?: PricingPolicyScalarWhereWithAggregatesInput
+  export type ConsumerPricePlanGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ConsumerPricePlanWhereInput
+    orderBy?: ConsumerPricePlanOrderByWithAggregationInput | ConsumerPricePlanOrderByWithAggregationInput[]
+    by: ConsumerPricePlanScalarFieldEnum[] | ConsumerPricePlanScalarFieldEnum
+    having?: ConsumerPricePlanScalarWhereWithAggregatesInput
     take?: number
     skip?: number
-    _count?: PricingPolicyCountAggregateInputType | true
-    _avg?: PricingPolicyAvgAggregateInputType
-    _sum?: PricingPolicySumAggregateInputType
-    _min?: PricingPolicyMinAggregateInputType
-    _max?: PricingPolicyMaxAggregateInputType
+    _count?: ConsumerPricePlanCountAggregateInputType | true
+    _avg?: ConsumerPricePlanAvgAggregateInputType
+    _sum?: ConsumerPricePlanSumAggregateInputType
+    _min?: ConsumerPricePlanMinAggregateInputType
+    _max?: ConsumerPricePlanMaxAggregateInputType
   }
 
-  export type PricingPolicyGroupByOutputType = {
+  export type ConsumerPricePlanGroupByOutputType = {
     id: string
     projectId: string
-    layer: string
     kind: string
     scope: string
     params: string
     effectiveFrom: number | null
-    recognitionLagMonths: number
     active: boolean
     createdAt: Date
     updatedAt: Date
-    tradeLineId: string | null
-    _count: PricingPolicyCountAggregateOutputType | null
-    _avg: PricingPolicyAvgAggregateOutputType | null
-    _sum: PricingPolicySumAggregateOutputType | null
-    _min: PricingPolicyMinAggregateOutputType | null
-    _max: PricingPolicyMaxAggregateOutputType | null
+    _count: ConsumerPricePlanCountAggregateOutputType | null
+    _avg: ConsumerPricePlanAvgAggregateOutputType | null
+    _sum: ConsumerPricePlanSumAggregateOutputType | null
+    _min: ConsumerPricePlanMinAggregateOutputType | null
+    _max: ConsumerPricePlanMaxAggregateOutputType | null
   }
 
-  type GetPricingPolicyGroupByPayload<T extends PricingPolicyGroupByArgs> = Prisma.PrismaPromise<
+  type GetConsumerPricePlanGroupByPayload<T extends ConsumerPricePlanGroupByArgs> = Prisma.PrismaPromise<
     Array<
-      PickEnumerable<PricingPolicyGroupByOutputType, T['by']> &
+      PickEnumerable<ConsumerPricePlanGroupByOutputType, T['by']> &
         {
-          [P in ((keyof T) & (keyof PricingPolicyGroupByOutputType))]: P extends '_count'
+          [P in ((keyof T) & (keyof ConsumerPricePlanGroupByOutputType))]: P extends '_count'
             ? T[P] extends boolean
               ? number
-              : GetScalarType<T[P], PricingPolicyGroupByOutputType[P]>
-            : GetScalarType<T[P], PricingPolicyGroupByOutputType[P]>
+              : GetScalarType<T[P], ConsumerPricePlanGroupByOutputType[P]>
+            : GetScalarType<T[P], ConsumerPricePlanGroupByOutputType[P]>
         }
       >
     >
 
 
-  export type PricingPolicySelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+  export type ConsumerPricePlanSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     projectId?: boolean
-    layer?: boolean
     kind?: boolean
     scope?: boolean
     params?: boolean
     effectiveFrom?: boolean
-    recognitionLagMonths?: boolean
     active?: boolean
     createdAt?: boolean
     updatedAt?: boolean
-    tradeLineId?: boolean
     project?: boolean | ProjectDefaultArgs<ExtArgs>
-    tradeLine?: boolean | PricingPolicy$tradeLineArgs<ExtArgs>
-  }, ExtArgs["result"]["pricingPolicy"]>
+  }, ExtArgs["result"]["consumerPricePlan"]>
 
-  export type PricingPolicySelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+  export type ConsumerPricePlanSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     projectId?: boolean
-    layer?: boolean
     kind?: boolean
     scope?: boolean
     params?: boolean
     effectiveFrom?: boolean
-    recognitionLagMonths?: boolean
     active?: boolean
     createdAt?: boolean
     updatedAt?: boolean
-    tradeLineId?: boolean
     project?: boolean | ProjectDefaultArgs<ExtArgs>
-    tradeLine?: boolean | PricingPolicy$tradeLineArgs<ExtArgs>
-  }, ExtArgs["result"]["pricingPolicy"]>
+  }, ExtArgs["result"]["consumerPricePlan"]>
 
-  export type PricingPolicySelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+  export type ConsumerPricePlanSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     projectId?: boolean
-    layer?: boolean
     kind?: boolean
     scope?: boolean
     params?: boolean
     effectiveFrom?: boolean
-    recognitionLagMonths?: boolean
     active?: boolean
     createdAt?: boolean
     updatedAt?: boolean
-    tradeLineId?: boolean
     project?: boolean | ProjectDefaultArgs<ExtArgs>
-    tradeLine?: boolean | PricingPolicy$tradeLineArgs<ExtArgs>
-  }, ExtArgs["result"]["pricingPolicy"]>
+  }, ExtArgs["result"]["consumerPricePlan"]>
 
-  export type PricingPolicySelectScalar = {
+  export type ConsumerPricePlanSelectScalar = {
     id?: boolean
     projectId?: boolean
-    layer?: boolean
     kind?: boolean
     scope?: boolean
     params?: boolean
     effectiveFrom?: boolean
-    recognitionLagMonths?: boolean
     active?: boolean
     createdAt?: boolean
     updatedAt?: boolean
-    tradeLineId?: boolean
   }
 
-  export type PricingPolicyOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "projectId" | "layer" | "kind" | "scope" | "params" | "effectiveFrom" | "recognitionLagMonths" | "active" | "createdAt" | "updatedAt" | "tradeLineId", ExtArgs["result"]["pricingPolicy"]>
-  export type PricingPolicyInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type ConsumerPricePlanOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "projectId" | "kind" | "scope" | "params" | "effectiveFrom" | "active" | "createdAt" | "updatedAt", ExtArgs["result"]["consumerPricePlan"]>
+  export type ConsumerPricePlanInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     project?: boolean | ProjectDefaultArgs<ExtArgs>
-    tradeLine?: boolean | PricingPolicy$tradeLineArgs<ExtArgs>
   }
-  export type PricingPolicyIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type ConsumerPricePlanIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     project?: boolean | ProjectDefaultArgs<ExtArgs>
-    tradeLine?: boolean | PricingPolicy$tradeLineArgs<ExtArgs>
   }
-  export type PricingPolicyIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type ConsumerPricePlanIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     project?: boolean | ProjectDefaultArgs<ExtArgs>
-    tradeLine?: boolean | PricingPolicy$tradeLineArgs<ExtArgs>
   }
 
-  export type $PricingPolicyPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    name: "PricingPolicy"
+  export type $ConsumerPricePlanPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ConsumerPricePlan"
     objects: {
       project: Prisma.$ProjectPayload<ExtArgs>
-      tradeLine: Prisma.$TradeLinePayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
       projectId: string
       /**
-       * "wholesale" (B2B trade terms vs supply price) | "consumer" (B2C shelf path)
-       */
-      layer: string
-      /**
-       * wholesale: quantity_tier | revenue_rebate | promotion_allowance
-       * consumer: edlp | high_low | markdown | dynamic
+       * edlp | high_low | markdown | dynamic
        */
       kind: string
       /**
-       * JSON scope selector: { all: true } | { channelIds: string[] } | { tradeLineIds: string[] }
+       * JSON scope selector: { all: true } | { channelIds: string[] }
        */
       scope: string
       /**
-       * JSON kind-specific parameters
+       * JSON kind-specific path parameters
        */
       params: string
       /**
-       * month index (1..60) when the policy becomes active — deferred application
+       * month index (1..60) when the path becomes active — deferred application
        */
       effectiveFrom: number | null
-      /**
-       * wholesale only: months between IS recognition and CF settlement
-       */
-      recognitionLagMonths: number
       active: boolean
       createdAt: Date
       updatedAt: Date
-      tradeLineId: string | null
-    }, ExtArgs["result"]["pricingPolicy"]>
+    }, ExtArgs["result"]["consumerPricePlan"]>
     composites: {}
   }
 
-  type PricingPolicyGetPayload<S extends boolean | null | undefined | PricingPolicyDefaultArgs> = $Result.GetResult<Prisma.$PricingPolicyPayload, S>
+  type ConsumerPricePlanGetPayload<S extends boolean | null | undefined | ConsumerPricePlanDefaultArgs> = $Result.GetResult<Prisma.$ConsumerPricePlanPayload, S>
 
-  type PricingPolicyCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
-    Omit<PricingPolicyFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
-      select?: PricingPolicyCountAggregateInputType | true
+  type ConsumerPricePlanCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ConsumerPricePlanFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ConsumerPricePlanCountAggregateInputType | true
     }
 
-  export interface PricingPolicyDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
-    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['PricingPolicy'], meta: { name: 'PricingPolicy' } }
+  export interface ConsumerPricePlanDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ConsumerPricePlan'], meta: { name: 'ConsumerPricePlan' } }
     /**
-     * Find zero or one PricingPolicy that matches the filter.
-     * @param {PricingPolicyFindUniqueArgs} args - Arguments to find a PricingPolicy
+     * Find zero or one ConsumerPricePlan that matches the filter.
+     * @param {ConsumerPricePlanFindUniqueArgs} args - Arguments to find a ConsumerPricePlan
      * @example
-     * // Get one PricingPolicy
-     * const pricingPolicy = await prisma.pricingPolicy.findUnique({
+     * // Get one ConsumerPricePlan
+     * const consumerPricePlan = await prisma.consumerPricePlan.findUnique({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findUnique<T extends PricingPolicyFindUniqueArgs>(args: SelectSubset<T, PricingPolicyFindUniqueArgs<ExtArgs>>): Prisma__PricingPolicyClient<$Result.GetResult<Prisma.$PricingPolicyPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    findUnique<T extends ConsumerPricePlanFindUniqueArgs>(args: SelectSubset<T, ConsumerPricePlanFindUniqueArgs<ExtArgs>>): Prisma__ConsumerPricePlanClient<$Result.GetResult<Prisma.$ConsumerPricePlanPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find one PricingPolicy that matches the filter or throw an error with `error.code='P2025'`
+     * Find one ConsumerPricePlan that matches the filter or throw an error with `error.code='P2025'`
      * if no matches were found.
-     * @param {PricingPolicyFindUniqueOrThrowArgs} args - Arguments to find a PricingPolicy
+     * @param {ConsumerPricePlanFindUniqueOrThrowArgs} args - Arguments to find a ConsumerPricePlan
      * @example
-     * // Get one PricingPolicy
-     * const pricingPolicy = await prisma.pricingPolicy.findUniqueOrThrow({
+     * // Get one ConsumerPricePlan
+     * const consumerPricePlan = await prisma.consumerPricePlan.findUniqueOrThrow({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findUniqueOrThrow<T extends PricingPolicyFindUniqueOrThrowArgs>(args: SelectSubset<T, PricingPolicyFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PricingPolicyClient<$Result.GetResult<Prisma.$PricingPolicyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    findUniqueOrThrow<T extends ConsumerPricePlanFindUniqueOrThrowArgs>(args: SelectSubset<T, ConsumerPricePlanFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ConsumerPricePlanClient<$Result.GetResult<Prisma.$ConsumerPricePlanPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find the first PricingPolicy that matches the filter.
+     * Find the first ConsumerPricePlan that matches the filter.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {PricingPolicyFindFirstArgs} args - Arguments to find a PricingPolicy
+     * @param {ConsumerPricePlanFindFirstArgs} args - Arguments to find a ConsumerPricePlan
      * @example
-     * // Get one PricingPolicy
-     * const pricingPolicy = await prisma.pricingPolicy.findFirst({
+     * // Get one ConsumerPricePlan
+     * const consumerPricePlan = await prisma.consumerPricePlan.findFirst({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findFirst<T extends PricingPolicyFindFirstArgs>(args?: SelectSubset<T, PricingPolicyFindFirstArgs<ExtArgs>>): Prisma__PricingPolicyClient<$Result.GetResult<Prisma.$PricingPolicyPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    findFirst<T extends ConsumerPricePlanFindFirstArgs>(args?: SelectSubset<T, ConsumerPricePlanFindFirstArgs<ExtArgs>>): Prisma__ConsumerPricePlanClient<$Result.GetResult<Prisma.$ConsumerPricePlanPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find the first PricingPolicy that matches the filter or
+     * Find the first ConsumerPricePlan that matches the filter or
      * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {PricingPolicyFindFirstOrThrowArgs} args - Arguments to find a PricingPolicy
+     * @param {ConsumerPricePlanFindFirstOrThrowArgs} args - Arguments to find a ConsumerPricePlan
      * @example
-     * // Get one PricingPolicy
-     * const pricingPolicy = await prisma.pricingPolicy.findFirstOrThrow({
+     * // Get one ConsumerPricePlan
+     * const consumerPricePlan = await prisma.consumerPricePlan.findFirstOrThrow({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findFirstOrThrow<T extends PricingPolicyFindFirstOrThrowArgs>(args?: SelectSubset<T, PricingPolicyFindFirstOrThrowArgs<ExtArgs>>): Prisma__PricingPolicyClient<$Result.GetResult<Prisma.$PricingPolicyPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    findFirstOrThrow<T extends ConsumerPricePlanFindFirstOrThrowArgs>(args?: SelectSubset<T, ConsumerPricePlanFindFirstOrThrowArgs<ExtArgs>>): Prisma__ConsumerPricePlanClient<$Result.GetResult<Prisma.$ConsumerPricePlanPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find zero or more PricingPolicies that matches the filter.
+     * Find zero or more ConsumerPricePlans that matches the filter.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {PricingPolicyFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @param {ConsumerPricePlanFindManyArgs} args - Arguments to filter and select certain fields only.
      * @example
-     * // Get all PricingPolicies
-     * const pricingPolicies = await prisma.pricingPolicy.findMany()
+     * // Get all ConsumerPricePlans
+     * const consumerPricePlans = await prisma.consumerPricePlan.findMany()
      * 
-     * // Get first 10 PricingPolicies
-     * const pricingPolicies = await prisma.pricingPolicy.findMany({ take: 10 })
+     * // Get first 10 ConsumerPricePlans
+     * const consumerPricePlans = await prisma.consumerPricePlan.findMany({ take: 10 })
      * 
      * // Only select the `id`
-     * const pricingPolicyWithIdOnly = await prisma.pricingPolicy.findMany({ select: { id: true } })
+     * const consumerPricePlanWithIdOnly = await prisma.consumerPricePlan.findMany({ select: { id: true } })
      * 
      */
-    findMany<T extends PricingPolicyFindManyArgs>(args?: SelectSubset<T, PricingPolicyFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PricingPolicyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+    findMany<T extends ConsumerPricePlanFindManyArgs>(args?: SelectSubset<T, ConsumerPricePlanFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ConsumerPricePlanPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
     /**
-     * Create a PricingPolicy.
-     * @param {PricingPolicyCreateArgs} args - Arguments to create a PricingPolicy.
+     * Create a ConsumerPricePlan.
+     * @param {ConsumerPricePlanCreateArgs} args - Arguments to create a ConsumerPricePlan.
      * @example
-     * // Create one PricingPolicy
-     * const PricingPolicy = await prisma.pricingPolicy.create({
+     * // Create one ConsumerPricePlan
+     * const ConsumerPricePlan = await prisma.consumerPricePlan.create({
      *   data: {
-     *     // ... data to create a PricingPolicy
+     *     // ... data to create a ConsumerPricePlan
      *   }
      * })
      * 
      */
-    create<T extends PricingPolicyCreateArgs>(args: SelectSubset<T, PricingPolicyCreateArgs<ExtArgs>>): Prisma__PricingPolicyClient<$Result.GetResult<Prisma.$PricingPolicyPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    create<T extends ConsumerPricePlanCreateArgs>(args: SelectSubset<T, ConsumerPricePlanCreateArgs<ExtArgs>>): Prisma__ConsumerPricePlanClient<$Result.GetResult<Prisma.$ConsumerPricePlanPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Create many PricingPolicies.
-     * @param {PricingPolicyCreateManyArgs} args - Arguments to create many PricingPolicies.
+     * Create many ConsumerPricePlans.
+     * @param {ConsumerPricePlanCreateManyArgs} args - Arguments to create many ConsumerPricePlans.
      * @example
-     * // Create many PricingPolicies
-     * const pricingPolicy = await prisma.pricingPolicy.createMany({
+     * // Create many ConsumerPricePlans
+     * const consumerPricePlan = await prisma.consumerPricePlan.createMany({
      *   data: [
      *     // ... provide data here
      *   ]
      * })
      *     
      */
-    createMany<T extends PricingPolicyCreateManyArgs>(args?: SelectSubset<T, PricingPolicyCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    createMany<T extends ConsumerPricePlanCreateManyArgs>(args?: SelectSubset<T, ConsumerPricePlanCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Create many PricingPolicies and returns the data saved in the database.
-     * @param {PricingPolicyCreateManyAndReturnArgs} args - Arguments to create many PricingPolicies.
+     * Create many ConsumerPricePlans and returns the data saved in the database.
+     * @param {ConsumerPricePlanCreateManyAndReturnArgs} args - Arguments to create many ConsumerPricePlans.
      * @example
-     * // Create many PricingPolicies
-     * const pricingPolicy = await prisma.pricingPolicy.createManyAndReturn({
+     * // Create many ConsumerPricePlans
+     * const consumerPricePlan = await prisma.consumerPricePlan.createManyAndReturn({
      *   data: [
      *     // ... provide data here
      *   ]
      * })
      * 
-     * // Create many PricingPolicies and only return the `id`
-     * const pricingPolicyWithIdOnly = await prisma.pricingPolicy.createManyAndReturn({
+     * // Create many ConsumerPricePlans and only return the `id`
+     * const consumerPricePlanWithIdOnly = await prisma.consumerPricePlan.createManyAndReturn({
      *   select: { id: true },
      *   data: [
      *     // ... provide data here
@@ -21048,28 +21122,28 @@ export namespace Prisma {
      * Read more here: https://pris.ly/d/null-undefined
      * 
      */
-    createManyAndReturn<T extends PricingPolicyCreateManyAndReturnArgs>(args?: SelectSubset<T, PricingPolicyCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PricingPolicyPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+    createManyAndReturn<T extends ConsumerPricePlanCreateManyAndReturnArgs>(args?: SelectSubset<T, ConsumerPricePlanCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ConsumerPricePlanPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
     /**
-     * Delete a PricingPolicy.
-     * @param {PricingPolicyDeleteArgs} args - Arguments to delete one PricingPolicy.
+     * Delete a ConsumerPricePlan.
+     * @param {ConsumerPricePlanDeleteArgs} args - Arguments to delete one ConsumerPricePlan.
      * @example
-     * // Delete one PricingPolicy
-     * const PricingPolicy = await prisma.pricingPolicy.delete({
+     * // Delete one ConsumerPricePlan
+     * const ConsumerPricePlan = await prisma.consumerPricePlan.delete({
      *   where: {
-     *     // ... filter to delete one PricingPolicy
+     *     // ... filter to delete one ConsumerPricePlan
      *   }
      * })
      * 
      */
-    delete<T extends PricingPolicyDeleteArgs>(args: SelectSubset<T, PricingPolicyDeleteArgs<ExtArgs>>): Prisma__PricingPolicyClient<$Result.GetResult<Prisma.$PricingPolicyPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    delete<T extends ConsumerPricePlanDeleteArgs>(args: SelectSubset<T, ConsumerPricePlanDeleteArgs<ExtArgs>>): Prisma__ConsumerPricePlanClient<$Result.GetResult<Prisma.$ConsumerPricePlanPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Update one PricingPolicy.
-     * @param {PricingPolicyUpdateArgs} args - Arguments to update one PricingPolicy.
+     * Update one ConsumerPricePlan.
+     * @param {ConsumerPricePlanUpdateArgs} args - Arguments to update one ConsumerPricePlan.
      * @example
-     * // Update one PricingPolicy
-     * const pricingPolicy = await prisma.pricingPolicy.update({
+     * // Update one ConsumerPricePlan
+     * const consumerPricePlan = await prisma.consumerPricePlan.update({
      *   where: {
      *     // ... provide filter here
      *   },
@@ -21079,30 +21153,30 @@ export namespace Prisma {
      * })
      * 
      */
-    update<T extends PricingPolicyUpdateArgs>(args: SelectSubset<T, PricingPolicyUpdateArgs<ExtArgs>>): Prisma__PricingPolicyClient<$Result.GetResult<Prisma.$PricingPolicyPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    update<T extends ConsumerPricePlanUpdateArgs>(args: SelectSubset<T, ConsumerPricePlanUpdateArgs<ExtArgs>>): Prisma__ConsumerPricePlanClient<$Result.GetResult<Prisma.$ConsumerPricePlanPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Delete zero or more PricingPolicies.
-     * @param {PricingPolicyDeleteManyArgs} args - Arguments to filter PricingPolicies to delete.
+     * Delete zero or more ConsumerPricePlans.
+     * @param {ConsumerPricePlanDeleteManyArgs} args - Arguments to filter ConsumerPricePlans to delete.
      * @example
-     * // Delete a few PricingPolicies
-     * const { count } = await prisma.pricingPolicy.deleteMany({
+     * // Delete a few ConsumerPricePlans
+     * const { count } = await prisma.consumerPricePlan.deleteMany({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      * 
      */
-    deleteMany<T extends PricingPolicyDeleteManyArgs>(args?: SelectSubset<T, PricingPolicyDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    deleteMany<T extends ConsumerPricePlanDeleteManyArgs>(args?: SelectSubset<T, ConsumerPricePlanDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Update zero or more PricingPolicies.
+     * Update zero or more ConsumerPricePlans.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {PricingPolicyUpdateManyArgs} args - Arguments to update one or more rows.
+     * @param {ConsumerPricePlanUpdateManyArgs} args - Arguments to update one or more rows.
      * @example
-     * // Update many PricingPolicies
-     * const pricingPolicy = await prisma.pricingPolicy.updateMany({
+     * // Update many ConsumerPricePlans
+     * const consumerPricePlan = await prisma.consumerPricePlan.updateMany({
      *   where: {
      *     // ... provide filter here
      *   },
@@ -21112,14 +21186,14 @@ export namespace Prisma {
      * })
      * 
      */
-    updateMany<T extends PricingPolicyUpdateManyArgs>(args: SelectSubset<T, PricingPolicyUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    updateMany<T extends ConsumerPricePlanUpdateManyArgs>(args: SelectSubset<T, ConsumerPricePlanUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Update zero or more PricingPolicies and returns the data updated in the database.
-     * @param {PricingPolicyUpdateManyAndReturnArgs} args - Arguments to update many PricingPolicies.
+     * Update zero or more ConsumerPricePlans and returns the data updated in the database.
+     * @param {ConsumerPricePlanUpdateManyAndReturnArgs} args - Arguments to update many ConsumerPricePlans.
      * @example
-     * // Update many PricingPolicies
-     * const pricingPolicy = await prisma.pricingPolicy.updateManyAndReturn({
+     * // Update many ConsumerPricePlans
+     * const consumerPricePlan = await prisma.consumerPricePlan.updateManyAndReturn({
      *   where: {
      *     // ... provide filter here
      *   },
@@ -21128,8 +21202,8 @@ export namespace Prisma {
      *   ]
      * })
      * 
-     * // Update zero or more PricingPolicies and only return the `id`
-     * const pricingPolicyWithIdOnly = await prisma.pricingPolicy.updateManyAndReturn({
+     * // Update zero or more ConsumerPricePlans and only return the `id`
+     * const consumerPricePlanWithIdOnly = await prisma.consumerPricePlan.updateManyAndReturn({
      *   select: { id: true },
      *   where: {
      *     // ... provide filter here
@@ -21142,56 +21216,56 @@ export namespace Prisma {
      * Read more here: https://pris.ly/d/null-undefined
      * 
      */
-    updateManyAndReturn<T extends PricingPolicyUpdateManyAndReturnArgs>(args: SelectSubset<T, PricingPolicyUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PricingPolicyPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+    updateManyAndReturn<T extends ConsumerPricePlanUpdateManyAndReturnArgs>(args: SelectSubset<T, ConsumerPricePlanUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ConsumerPricePlanPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
     /**
-     * Create or update one PricingPolicy.
-     * @param {PricingPolicyUpsertArgs} args - Arguments to update or create a PricingPolicy.
+     * Create or update one ConsumerPricePlan.
+     * @param {ConsumerPricePlanUpsertArgs} args - Arguments to update or create a ConsumerPricePlan.
      * @example
-     * // Update or create a PricingPolicy
-     * const pricingPolicy = await prisma.pricingPolicy.upsert({
+     * // Update or create a ConsumerPricePlan
+     * const consumerPricePlan = await prisma.consumerPricePlan.upsert({
      *   create: {
-     *     // ... data to create a PricingPolicy
+     *     // ... data to create a ConsumerPricePlan
      *   },
      *   update: {
      *     // ... in case it already exists, update
      *   },
      *   where: {
-     *     // ... the filter for the PricingPolicy we want to update
+     *     // ... the filter for the ConsumerPricePlan we want to update
      *   }
      * })
      */
-    upsert<T extends PricingPolicyUpsertArgs>(args: SelectSubset<T, PricingPolicyUpsertArgs<ExtArgs>>): Prisma__PricingPolicyClient<$Result.GetResult<Prisma.$PricingPolicyPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    upsert<T extends ConsumerPricePlanUpsertArgs>(args: SelectSubset<T, ConsumerPricePlanUpsertArgs<ExtArgs>>): Prisma__ConsumerPricePlanClient<$Result.GetResult<Prisma.$ConsumerPricePlanPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
 
     /**
-     * Count the number of PricingPolicies.
+     * Count the number of ConsumerPricePlans.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {PricingPolicyCountArgs} args - Arguments to filter PricingPolicies to count.
+     * @param {ConsumerPricePlanCountArgs} args - Arguments to filter ConsumerPricePlans to count.
      * @example
-     * // Count the number of PricingPolicies
-     * const count = await prisma.pricingPolicy.count({
+     * // Count the number of ConsumerPricePlans
+     * const count = await prisma.consumerPricePlan.count({
      *   where: {
-     *     // ... the filter for the PricingPolicies we want to count
+     *     // ... the filter for the ConsumerPricePlans we want to count
      *   }
      * })
     **/
-    count<T extends PricingPolicyCountArgs>(
-      args?: Subset<T, PricingPolicyCountArgs>,
+    count<T extends ConsumerPricePlanCountArgs>(
+      args?: Subset<T, ConsumerPricePlanCountArgs>,
     ): Prisma.PrismaPromise<
       T extends $Utils.Record<'select', any>
         ? T['select'] extends true
           ? number
-          : GetScalarType<T['select'], PricingPolicyCountAggregateOutputType>
+          : GetScalarType<T['select'], ConsumerPricePlanCountAggregateOutputType>
         : number
     >
 
     /**
-     * Allows you to perform aggregations operations on a PricingPolicy.
+     * Allows you to perform aggregations operations on a ConsumerPricePlan.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {PricingPolicyAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @param {ConsumerPricePlanAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
      * @example
      * // Ordered by age ascending
      * // Where email contains prisma.io
@@ -21211,13 +21285,13 @@ export namespace Prisma {
      *   take: 10,
      * })
     **/
-    aggregate<T extends PricingPolicyAggregateArgs>(args: Subset<T, PricingPolicyAggregateArgs>): Prisma.PrismaPromise<GetPricingPolicyAggregateType<T>>
+    aggregate<T extends ConsumerPricePlanAggregateArgs>(args: Subset<T, ConsumerPricePlanAggregateArgs>): Prisma.PrismaPromise<GetConsumerPricePlanAggregateType<T>>
 
     /**
-     * Group by PricingPolicy.
+     * Group by ConsumerPricePlan.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {PricingPolicyGroupByArgs} args - Group by arguments.
+     * @param {ConsumerPricePlanGroupByArgs} args - Group by arguments.
      * @example
      * // Group by city, order by createdAt, get count
      * const result = await prisma.user.groupBy({
@@ -21232,14 +21306,14 @@ export namespace Prisma {
      * 
     **/
     groupBy<
-      T extends PricingPolicyGroupByArgs,
+      T extends ConsumerPricePlanGroupByArgs,
       HasSelectOrTake extends Or<
         Extends<'skip', Keys<T>>,
         Extends<'take', Keys<T>>
       >,
       OrderByArg extends True extends HasSelectOrTake
-        ? { orderBy: PricingPolicyGroupByArgs['orderBy'] }
-        : { orderBy?: PricingPolicyGroupByArgs['orderBy'] },
+        ? { orderBy: ConsumerPricePlanGroupByArgs['orderBy'] }
+        : { orderBy?: ConsumerPricePlanGroupByArgs['orderBy'] },
       OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
       ByFields extends MaybeTupleToUnion<T['by']>,
       ByValid extends Has<ByFields, OrderFields>,
@@ -21288,23 +21362,22 @@ export namespace Prisma {
             ? never
             : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
         }[OrderFields]
-    >(args: SubsetIntersection<T, PricingPolicyGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPricingPolicyGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+    >(args: SubsetIntersection<T, ConsumerPricePlanGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetConsumerPricePlanGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
   /**
-   * Fields of the PricingPolicy model
+   * Fields of the ConsumerPricePlan model
    */
-  readonly fields: PricingPolicyFieldRefs;
+  readonly fields: ConsumerPricePlanFieldRefs;
   }
 
   /**
-   * The delegate class that acts as a "Promise-like" for PricingPolicy.
+   * The delegate class that acts as a "Promise-like" for ConsumerPricePlan.
    * Why is this prefixed with `Prisma__`?
    * Because we want to prevent naming conflicts as mentioned in
    * https://github.com/prisma/prisma-client-js/issues/707
    */
-  export interface Prisma__PricingPolicyClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+  export interface Prisma__ConsumerPricePlanClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     project<T extends ProjectDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ProjectDefaultArgs<ExtArgs>>): Prisma__ProjectClient<$Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-    tradeLine<T extends PricingPolicy$tradeLineArgs<ExtArgs> = {}>(args?: Subset<T, PricingPolicy$tradeLineArgs<ExtArgs>>): Prisma__TradeLineClient<$Result.GetResult<Prisma.$TradeLinePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -21331,423 +21404,1636 @@ export namespace Prisma {
 
 
   /**
-   * Fields of the PricingPolicy model
+   * Fields of the ConsumerPricePlan model
    */
-  interface PricingPolicyFieldRefs {
-    readonly id: FieldRef<"PricingPolicy", 'String'>
-    readonly projectId: FieldRef<"PricingPolicy", 'String'>
-    readonly layer: FieldRef<"PricingPolicy", 'String'>
-    readonly kind: FieldRef<"PricingPolicy", 'String'>
-    readonly scope: FieldRef<"PricingPolicy", 'String'>
-    readonly params: FieldRef<"PricingPolicy", 'String'>
-    readonly effectiveFrom: FieldRef<"PricingPolicy", 'Int'>
-    readonly recognitionLagMonths: FieldRef<"PricingPolicy", 'Int'>
-    readonly active: FieldRef<"PricingPolicy", 'Boolean'>
-    readonly createdAt: FieldRef<"PricingPolicy", 'DateTime'>
-    readonly updatedAt: FieldRef<"PricingPolicy", 'DateTime'>
-    readonly tradeLineId: FieldRef<"PricingPolicy", 'String'>
+  interface ConsumerPricePlanFieldRefs {
+    readonly id: FieldRef<"ConsumerPricePlan", 'String'>
+    readonly projectId: FieldRef<"ConsumerPricePlan", 'String'>
+    readonly kind: FieldRef<"ConsumerPricePlan", 'String'>
+    readonly scope: FieldRef<"ConsumerPricePlan", 'String'>
+    readonly params: FieldRef<"ConsumerPricePlan", 'String'>
+    readonly effectiveFrom: FieldRef<"ConsumerPricePlan", 'Int'>
+    readonly active: FieldRef<"ConsumerPricePlan", 'Boolean'>
+    readonly createdAt: FieldRef<"ConsumerPricePlan", 'DateTime'>
+    readonly updatedAt: FieldRef<"ConsumerPricePlan", 'DateTime'>
   }
     
 
   // Custom InputTypes
   /**
-   * PricingPolicy findUnique
+   * ConsumerPricePlan findUnique
    */
-  export type PricingPolicyFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type ConsumerPricePlanFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the PricingPolicy
+     * Select specific fields to fetch from the ConsumerPricePlan
      */
-    select?: PricingPolicySelect<ExtArgs> | null
+    select?: ConsumerPricePlanSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the PricingPolicy
+     * Omit specific fields from the ConsumerPricePlan
      */
-    omit?: PricingPolicyOmit<ExtArgs> | null
+    omit?: ConsumerPricePlanOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: PricingPolicyInclude<ExtArgs> | null
+    include?: ConsumerPricePlanInclude<ExtArgs> | null
     /**
-     * Filter, which PricingPolicy to fetch.
+     * Filter, which ConsumerPricePlan to fetch.
      */
-    where: PricingPolicyWhereUniqueInput
+    where: ConsumerPricePlanWhereUniqueInput
   }
 
   /**
-   * PricingPolicy findUniqueOrThrow
+   * ConsumerPricePlan findUniqueOrThrow
    */
-  export type PricingPolicyFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type ConsumerPricePlanFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the PricingPolicy
+     * Select specific fields to fetch from the ConsumerPricePlan
      */
-    select?: PricingPolicySelect<ExtArgs> | null
+    select?: ConsumerPricePlanSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the PricingPolicy
+     * Omit specific fields from the ConsumerPricePlan
      */
-    omit?: PricingPolicyOmit<ExtArgs> | null
+    omit?: ConsumerPricePlanOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: PricingPolicyInclude<ExtArgs> | null
+    include?: ConsumerPricePlanInclude<ExtArgs> | null
     /**
-     * Filter, which PricingPolicy to fetch.
+     * Filter, which ConsumerPricePlan to fetch.
      */
-    where: PricingPolicyWhereUniqueInput
+    where: ConsumerPricePlanWhereUniqueInput
   }
 
   /**
-   * PricingPolicy findFirst
+   * ConsumerPricePlan findFirst
    */
-  export type PricingPolicyFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type ConsumerPricePlanFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the PricingPolicy
+     * Select specific fields to fetch from the ConsumerPricePlan
      */
-    select?: PricingPolicySelect<ExtArgs> | null
+    select?: ConsumerPricePlanSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the PricingPolicy
+     * Omit specific fields from the ConsumerPricePlan
      */
-    omit?: PricingPolicyOmit<ExtArgs> | null
+    omit?: ConsumerPricePlanOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: PricingPolicyInclude<ExtArgs> | null
+    include?: ConsumerPricePlanInclude<ExtArgs> | null
     /**
-     * Filter, which PricingPolicy to fetch.
+     * Filter, which ConsumerPricePlan to fetch.
      */
-    where?: PricingPolicyWhereInput
+    where?: ConsumerPricePlanWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of PricingPolicies to fetch.
+     * Determine the order of ConsumerPricePlans to fetch.
      */
-    orderBy?: PricingPolicyOrderByWithRelationInput | PricingPolicyOrderByWithRelationInput[]
+    orderBy?: ConsumerPricePlanOrderByWithRelationInput | ConsumerPricePlanOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
-     * Sets the position for searching for PricingPolicies.
+     * Sets the position for searching for ConsumerPricePlans.
      */
-    cursor?: PricingPolicyWhereUniqueInput
+    cursor?: ConsumerPricePlanWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` PricingPolicies from the position of the cursor.
+     * Take `±n` ConsumerPricePlans from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` PricingPolicies.
+     * Skip the first `n` ConsumerPricePlans.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
      * 
-     * Filter by unique combinations of PricingPolicies.
+     * Filter by unique combinations of ConsumerPricePlans.
      */
-    distinct?: PricingPolicyScalarFieldEnum | PricingPolicyScalarFieldEnum[]
+    distinct?: ConsumerPricePlanScalarFieldEnum | ConsumerPricePlanScalarFieldEnum[]
   }
 
   /**
-   * PricingPolicy findFirstOrThrow
+   * ConsumerPricePlan findFirstOrThrow
    */
-  export type PricingPolicyFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type ConsumerPricePlanFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the PricingPolicy
+     * Select specific fields to fetch from the ConsumerPricePlan
      */
-    select?: PricingPolicySelect<ExtArgs> | null
+    select?: ConsumerPricePlanSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the PricingPolicy
+     * Omit specific fields from the ConsumerPricePlan
      */
-    omit?: PricingPolicyOmit<ExtArgs> | null
+    omit?: ConsumerPricePlanOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: PricingPolicyInclude<ExtArgs> | null
+    include?: ConsumerPricePlanInclude<ExtArgs> | null
     /**
-     * Filter, which PricingPolicy to fetch.
+     * Filter, which ConsumerPricePlan to fetch.
      */
-    where?: PricingPolicyWhereInput
+    where?: ConsumerPricePlanWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of PricingPolicies to fetch.
+     * Determine the order of ConsumerPricePlans to fetch.
      */
-    orderBy?: PricingPolicyOrderByWithRelationInput | PricingPolicyOrderByWithRelationInput[]
+    orderBy?: ConsumerPricePlanOrderByWithRelationInput | ConsumerPricePlanOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
-     * Sets the position for searching for PricingPolicies.
+     * Sets the position for searching for ConsumerPricePlans.
      */
-    cursor?: PricingPolicyWhereUniqueInput
+    cursor?: ConsumerPricePlanWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` PricingPolicies from the position of the cursor.
+     * Take `±n` ConsumerPricePlans from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` PricingPolicies.
+     * Skip the first `n` ConsumerPricePlans.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
      * 
-     * Filter by unique combinations of PricingPolicies.
+     * Filter by unique combinations of ConsumerPricePlans.
      */
-    distinct?: PricingPolicyScalarFieldEnum | PricingPolicyScalarFieldEnum[]
+    distinct?: ConsumerPricePlanScalarFieldEnum | ConsumerPricePlanScalarFieldEnum[]
   }
 
   /**
-   * PricingPolicy findMany
+   * ConsumerPricePlan findMany
    */
-  export type PricingPolicyFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type ConsumerPricePlanFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the PricingPolicy
+     * Select specific fields to fetch from the ConsumerPricePlan
      */
-    select?: PricingPolicySelect<ExtArgs> | null
+    select?: ConsumerPricePlanSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the PricingPolicy
+     * Omit specific fields from the ConsumerPricePlan
      */
-    omit?: PricingPolicyOmit<ExtArgs> | null
+    omit?: ConsumerPricePlanOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: PricingPolicyInclude<ExtArgs> | null
+    include?: ConsumerPricePlanInclude<ExtArgs> | null
     /**
-     * Filter, which PricingPolicies to fetch.
+     * Filter, which ConsumerPricePlans to fetch.
      */
-    where?: PricingPolicyWhereInput
+    where?: ConsumerPricePlanWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of PricingPolicies to fetch.
+     * Determine the order of ConsumerPricePlans to fetch.
      */
-    orderBy?: PricingPolicyOrderByWithRelationInput | PricingPolicyOrderByWithRelationInput[]
+    orderBy?: ConsumerPricePlanOrderByWithRelationInput | ConsumerPricePlanOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
-     * Sets the position for listing PricingPolicies.
+     * Sets the position for listing ConsumerPricePlans.
      */
-    cursor?: PricingPolicyWhereUniqueInput
+    cursor?: ConsumerPricePlanWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` PricingPolicies from the position of the cursor.
+     * Take `±n` ConsumerPricePlans from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` PricingPolicies.
+     * Skip the first `n` ConsumerPricePlans.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
      * 
-     * Filter by unique combinations of PricingPolicies.
+     * Filter by unique combinations of ConsumerPricePlans.
      */
-    distinct?: PricingPolicyScalarFieldEnum | PricingPolicyScalarFieldEnum[]
+    distinct?: ConsumerPricePlanScalarFieldEnum | ConsumerPricePlanScalarFieldEnum[]
   }
 
   /**
-   * PricingPolicy create
+   * ConsumerPricePlan create
    */
-  export type PricingPolicyCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type ConsumerPricePlanCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the PricingPolicy
+     * Select specific fields to fetch from the ConsumerPricePlan
      */
-    select?: PricingPolicySelect<ExtArgs> | null
+    select?: ConsumerPricePlanSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the PricingPolicy
+     * Omit specific fields from the ConsumerPricePlan
      */
-    omit?: PricingPolicyOmit<ExtArgs> | null
+    omit?: ConsumerPricePlanOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: PricingPolicyInclude<ExtArgs> | null
+    include?: ConsumerPricePlanInclude<ExtArgs> | null
     /**
-     * The data needed to create a PricingPolicy.
+     * The data needed to create a ConsumerPricePlan.
      */
-    data: XOR<PricingPolicyCreateInput, PricingPolicyUncheckedCreateInput>
+    data: XOR<ConsumerPricePlanCreateInput, ConsumerPricePlanUncheckedCreateInput>
   }
 
   /**
-   * PricingPolicy createMany
+   * ConsumerPricePlan createMany
    */
-  export type PricingPolicyCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type ConsumerPricePlanCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * The data used to create many PricingPolicies.
+     * The data used to create many ConsumerPricePlans.
      */
-    data: PricingPolicyCreateManyInput | PricingPolicyCreateManyInput[]
+    data: ConsumerPricePlanCreateManyInput | ConsumerPricePlanCreateManyInput[]
   }
 
   /**
-   * PricingPolicy createManyAndReturn
+   * ConsumerPricePlan createManyAndReturn
    */
-  export type PricingPolicyCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type ConsumerPricePlanCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the PricingPolicy
+     * Select specific fields to fetch from the ConsumerPricePlan
      */
-    select?: PricingPolicySelectCreateManyAndReturn<ExtArgs> | null
+    select?: ConsumerPricePlanSelectCreateManyAndReturn<ExtArgs> | null
     /**
-     * Omit specific fields from the PricingPolicy
+     * Omit specific fields from the ConsumerPricePlan
      */
-    omit?: PricingPolicyOmit<ExtArgs> | null
+    omit?: ConsumerPricePlanOmit<ExtArgs> | null
     /**
-     * The data used to create many PricingPolicies.
+     * The data used to create many ConsumerPricePlans.
      */
-    data: PricingPolicyCreateManyInput | PricingPolicyCreateManyInput[]
+    data: ConsumerPricePlanCreateManyInput | ConsumerPricePlanCreateManyInput[]
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: PricingPolicyIncludeCreateManyAndReturn<ExtArgs> | null
+    include?: ConsumerPricePlanIncludeCreateManyAndReturn<ExtArgs> | null
   }
 
   /**
-   * PricingPolicy update
+   * ConsumerPricePlan update
    */
-  export type PricingPolicyUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type ConsumerPricePlanUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the PricingPolicy
+     * Select specific fields to fetch from the ConsumerPricePlan
      */
-    select?: PricingPolicySelect<ExtArgs> | null
+    select?: ConsumerPricePlanSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the PricingPolicy
+     * Omit specific fields from the ConsumerPricePlan
      */
-    omit?: PricingPolicyOmit<ExtArgs> | null
+    omit?: ConsumerPricePlanOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: PricingPolicyInclude<ExtArgs> | null
+    include?: ConsumerPricePlanInclude<ExtArgs> | null
     /**
-     * The data needed to update a PricingPolicy.
+     * The data needed to update a ConsumerPricePlan.
      */
-    data: XOR<PricingPolicyUpdateInput, PricingPolicyUncheckedUpdateInput>
+    data: XOR<ConsumerPricePlanUpdateInput, ConsumerPricePlanUncheckedUpdateInput>
     /**
-     * Choose, which PricingPolicy to update.
+     * Choose, which ConsumerPricePlan to update.
      */
-    where: PricingPolicyWhereUniqueInput
+    where: ConsumerPricePlanWhereUniqueInput
   }
 
   /**
-   * PricingPolicy updateMany
+   * ConsumerPricePlan updateMany
    */
-  export type PricingPolicyUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type ConsumerPricePlanUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * The data used to update PricingPolicies.
+     * The data used to update ConsumerPricePlans.
      */
-    data: XOR<PricingPolicyUpdateManyMutationInput, PricingPolicyUncheckedUpdateManyInput>
+    data: XOR<ConsumerPricePlanUpdateManyMutationInput, ConsumerPricePlanUncheckedUpdateManyInput>
     /**
-     * Filter which PricingPolicies to update
+     * Filter which ConsumerPricePlans to update
      */
-    where?: PricingPolicyWhereInput
+    where?: ConsumerPricePlanWhereInput
     /**
-     * Limit how many PricingPolicies to update.
+     * Limit how many ConsumerPricePlans to update.
      */
     limit?: number
   }
 
   /**
-   * PricingPolicy updateManyAndReturn
+   * ConsumerPricePlan updateManyAndReturn
    */
-  export type PricingPolicyUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type ConsumerPricePlanUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the PricingPolicy
+     * Select specific fields to fetch from the ConsumerPricePlan
      */
-    select?: PricingPolicySelectUpdateManyAndReturn<ExtArgs> | null
+    select?: ConsumerPricePlanSelectUpdateManyAndReturn<ExtArgs> | null
     /**
-     * Omit specific fields from the PricingPolicy
+     * Omit specific fields from the ConsumerPricePlan
      */
-    omit?: PricingPolicyOmit<ExtArgs> | null
+    omit?: ConsumerPricePlanOmit<ExtArgs> | null
     /**
-     * The data used to update PricingPolicies.
+     * The data used to update ConsumerPricePlans.
      */
-    data: XOR<PricingPolicyUpdateManyMutationInput, PricingPolicyUncheckedUpdateManyInput>
+    data: XOR<ConsumerPricePlanUpdateManyMutationInput, ConsumerPricePlanUncheckedUpdateManyInput>
     /**
-     * Filter which PricingPolicies to update
+     * Filter which ConsumerPricePlans to update
      */
-    where?: PricingPolicyWhereInput
+    where?: ConsumerPricePlanWhereInput
     /**
-     * Limit how many PricingPolicies to update.
+     * Limit how many ConsumerPricePlans to update.
      */
     limit?: number
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: PricingPolicyIncludeUpdateManyAndReturn<ExtArgs> | null
+    include?: ConsumerPricePlanIncludeUpdateManyAndReturn<ExtArgs> | null
   }
 
   /**
-   * PricingPolicy upsert
+   * ConsumerPricePlan upsert
    */
-  export type PricingPolicyUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type ConsumerPricePlanUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the PricingPolicy
+     * Select specific fields to fetch from the ConsumerPricePlan
      */
-    select?: PricingPolicySelect<ExtArgs> | null
+    select?: ConsumerPricePlanSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the PricingPolicy
+     * Omit specific fields from the ConsumerPricePlan
      */
-    omit?: PricingPolicyOmit<ExtArgs> | null
+    omit?: ConsumerPricePlanOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: PricingPolicyInclude<ExtArgs> | null
+    include?: ConsumerPricePlanInclude<ExtArgs> | null
     /**
-     * The filter to search for the PricingPolicy to update in case it exists.
+     * The filter to search for the ConsumerPricePlan to update in case it exists.
      */
-    where: PricingPolicyWhereUniqueInput
+    where: ConsumerPricePlanWhereUniqueInput
     /**
-     * In case the PricingPolicy found by the `where` argument doesn't exist, create a new PricingPolicy with this data.
+     * In case the ConsumerPricePlan found by the `where` argument doesn't exist, create a new ConsumerPricePlan with this data.
      */
-    create: XOR<PricingPolicyCreateInput, PricingPolicyUncheckedCreateInput>
+    create: XOR<ConsumerPricePlanCreateInput, ConsumerPricePlanUncheckedCreateInput>
     /**
-     * In case the PricingPolicy was found with the provided `where` argument, update it with this data.
+     * In case the ConsumerPricePlan was found with the provided `where` argument, update it with this data.
      */
-    update: XOR<PricingPolicyUpdateInput, PricingPolicyUncheckedUpdateInput>
+    update: XOR<ConsumerPricePlanUpdateInput, ConsumerPricePlanUncheckedUpdateInput>
   }
 
   /**
-   * PricingPolicy delete
+   * ConsumerPricePlan delete
    */
-  export type PricingPolicyDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type ConsumerPricePlanDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the PricingPolicy
+     * Select specific fields to fetch from the ConsumerPricePlan
      */
-    select?: PricingPolicySelect<ExtArgs> | null
+    select?: ConsumerPricePlanSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the PricingPolicy
+     * Omit specific fields from the ConsumerPricePlan
      */
-    omit?: PricingPolicyOmit<ExtArgs> | null
+    omit?: ConsumerPricePlanOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: PricingPolicyInclude<ExtArgs> | null
+    include?: ConsumerPricePlanInclude<ExtArgs> | null
     /**
-     * Filter which PricingPolicy to delete.
+     * Filter which ConsumerPricePlan to delete.
      */
-    where: PricingPolicyWhereUniqueInput
+    where: ConsumerPricePlanWhereUniqueInput
   }
 
   /**
-   * PricingPolicy deleteMany
+   * ConsumerPricePlan deleteMany
    */
-  export type PricingPolicyDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type ConsumerPricePlanDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Filter which PricingPolicies to delete
+     * Filter which ConsumerPricePlans to delete
      */
-    where?: PricingPolicyWhereInput
+    where?: ConsumerPricePlanWhereInput
     /**
-     * Limit how many PricingPolicies to delete.
+     * Limit how many ConsumerPricePlans to delete.
      */
     limit?: number
   }
 
   /**
-   * PricingPolicy.tradeLine
+   * ConsumerPricePlan without action
    */
-  export type PricingPolicy$tradeLineArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type ConsumerPricePlanDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConsumerPricePlan
+     */
+    select?: ConsumerPricePlanSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConsumerPricePlan
+     */
+    omit?: ConsumerPricePlanOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConsumerPricePlanInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model TradeTerm
+   */
+
+  export type AggregateTradeTerm = {
+    _count: TradeTermCountAggregateOutputType | null
+    _avg: TradeTermAvgAggregateOutputType | null
+    _sum: TradeTermSumAggregateOutputType | null
+    _min: TradeTermMinAggregateOutputType | null
+    _max: TradeTermMaxAggregateOutputType | null
+  }
+
+  export type TradeTermAvgAggregateOutputType = {
+    effectiveFrom: number | null
+    recognitionLagMonths: number | null
+  }
+
+  export type TradeTermSumAggregateOutputType = {
+    effectiveFrom: number | null
+    recognitionLagMonths: number | null
+  }
+
+  export type TradeTermMinAggregateOutputType = {
+    id: string | null
+    projectId: string | null
+    tradeLineId: string | null
+    kind: string | null
+    scope: string | null
+    params: string | null
+    settlement: string | null
+    effectiveFrom: number | null
+    recognitionLagMonths: number | null
+    active: boolean | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type TradeTermMaxAggregateOutputType = {
+    id: string | null
+    projectId: string | null
+    tradeLineId: string | null
+    kind: string | null
+    scope: string | null
+    params: string | null
+    settlement: string | null
+    effectiveFrom: number | null
+    recognitionLagMonths: number | null
+    active: boolean | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type TradeTermCountAggregateOutputType = {
+    id: number
+    projectId: number
+    tradeLineId: number
+    kind: number
+    scope: number
+    params: number
+    settlement: number
+    effectiveFrom: number
+    recognitionLagMonths: number
+    active: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type TradeTermAvgAggregateInputType = {
+    effectiveFrom?: true
+    recognitionLagMonths?: true
+  }
+
+  export type TradeTermSumAggregateInputType = {
+    effectiveFrom?: true
+    recognitionLagMonths?: true
+  }
+
+  export type TradeTermMinAggregateInputType = {
+    id?: true
+    projectId?: true
+    tradeLineId?: true
+    kind?: true
+    scope?: true
+    params?: true
+    settlement?: true
+    effectiveFrom?: true
+    recognitionLagMonths?: true
+    active?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type TradeTermMaxAggregateInputType = {
+    id?: true
+    projectId?: true
+    tradeLineId?: true
+    kind?: true
+    scope?: true
+    params?: true
+    settlement?: true
+    effectiveFrom?: true
+    recognitionLagMonths?: true
+    active?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type TradeTermCountAggregateInputType = {
+    id?: true
+    projectId?: true
+    tradeLineId?: true
+    kind?: true
+    scope?: true
+    params?: true
+    settlement?: true
+    effectiveFrom?: true
+    recognitionLagMonths?: true
+    active?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type TradeTermAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which TradeTerm to aggregate.
+     */
+    where?: TradeTermWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TradeTerms to fetch.
+     */
+    orderBy?: TradeTermOrderByWithRelationInput | TradeTermOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: TradeTermWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TradeTerms from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TradeTerms.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned TradeTerms
+    **/
+    _count?: true | TradeTermCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: TradeTermAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: TradeTermSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: TradeTermMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: TradeTermMaxAggregateInputType
+  }
+
+  export type GetTradeTermAggregateType<T extends TradeTermAggregateArgs> = {
+        [P in keyof T & keyof AggregateTradeTerm]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateTradeTerm[P]>
+      : GetScalarType<T[P], AggregateTradeTerm[P]>
+  }
+
+
+
+
+  export type TradeTermGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TradeTermWhereInput
+    orderBy?: TradeTermOrderByWithAggregationInput | TradeTermOrderByWithAggregationInput[]
+    by: TradeTermScalarFieldEnum[] | TradeTermScalarFieldEnum
+    having?: TradeTermScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: TradeTermCountAggregateInputType | true
+    _avg?: TradeTermAvgAggregateInputType
+    _sum?: TradeTermSumAggregateInputType
+    _min?: TradeTermMinAggregateInputType
+    _max?: TradeTermMaxAggregateInputType
+  }
+
+  export type TradeTermGroupByOutputType = {
+    id: string
+    projectId: string
+    tradeLineId: string | null
+    kind: string
+    scope: string
+    params: string
+    settlement: string
+    effectiveFrom: number | null
+    recognitionLagMonths: number
+    active: boolean
+    createdAt: Date
+    updatedAt: Date
+    _count: TradeTermCountAggregateOutputType | null
+    _avg: TradeTermAvgAggregateOutputType | null
+    _sum: TradeTermSumAggregateOutputType | null
+    _min: TradeTermMinAggregateOutputType | null
+    _max: TradeTermMaxAggregateOutputType | null
+  }
+
+  type GetTradeTermGroupByPayload<T extends TradeTermGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<TradeTermGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof TradeTermGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], TradeTermGroupByOutputType[P]>
+            : GetScalarType<T[P], TradeTermGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type TradeTermSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    projectId?: boolean
+    tradeLineId?: boolean
+    kind?: boolean
+    scope?: boolean
+    params?: boolean
+    settlement?: boolean
+    effectiveFrom?: boolean
+    recognitionLagMonths?: boolean
+    active?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    project?: boolean | ProjectDefaultArgs<ExtArgs>
+    tradeLine?: boolean | TradeTerm$tradeLineArgs<ExtArgs>
+  }, ExtArgs["result"]["tradeTerm"]>
+
+  export type TradeTermSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    projectId?: boolean
+    tradeLineId?: boolean
+    kind?: boolean
+    scope?: boolean
+    params?: boolean
+    settlement?: boolean
+    effectiveFrom?: boolean
+    recognitionLagMonths?: boolean
+    active?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    project?: boolean | ProjectDefaultArgs<ExtArgs>
+    tradeLine?: boolean | TradeTerm$tradeLineArgs<ExtArgs>
+  }, ExtArgs["result"]["tradeTerm"]>
+
+  export type TradeTermSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    projectId?: boolean
+    tradeLineId?: boolean
+    kind?: boolean
+    scope?: boolean
+    params?: boolean
+    settlement?: boolean
+    effectiveFrom?: boolean
+    recognitionLagMonths?: boolean
+    active?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    project?: boolean | ProjectDefaultArgs<ExtArgs>
+    tradeLine?: boolean | TradeTerm$tradeLineArgs<ExtArgs>
+  }, ExtArgs["result"]["tradeTerm"]>
+
+  export type TradeTermSelectScalar = {
+    id?: boolean
+    projectId?: boolean
+    tradeLineId?: boolean
+    kind?: boolean
+    scope?: boolean
+    params?: boolean
+    settlement?: boolean
+    effectiveFrom?: boolean
+    recognitionLagMonths?: boolean
+    active?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type TradeTermOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "projectId" | "tradeLineId" | "kind" | "scope" | "params" | "settlement" | "effectiveFrom" | "recognitionLagMonths" | "active" | "createdAt" | "updatedAt", ExtArgs["result"]["tradeTerm"]>
+  export type TradeTermInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    project?: boolean | ProjectDefaultArgs<ExtArgs>
+    tradeLine?: boolean | TradeTerm$tradeLineArgs<ExtArgs>
+  }
+  export type TradeTermIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    project?: boolean | ProjectDefaultArgs<ExtArgs>
+    tradeLine?: boolean | TradeTerm$tradeLineArgs<ExtArgs>
+  }
+  export type TradeTermIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    project?: boolean | ProjectDefaultArgs<ExtArgs>
+    tradeLine?: boolean | TradeTerm$tradeLineArgs<ExtArgs>
+  }
+
+  export type $TradeTermPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "TradeTerm"
+    objects: {
+      project: Prisma.$ProjectPayload<ExtArgs>
+      tradeLine: Prisma.$TradeLinePayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      projectId: string
+      tradeLineId: string | null
+      /**
+       * quantity_tier | revenue_rebate | promotion_allowance
+       */
+      kind: string
+      /**
+       * JSON scope selector: { all: true } | { channelIds: string[] } | { tradeLineIds: string[] }
+       */
+      scope: string
+      /**
+       * JSON kind-specific parameters
+       */
+      params: string
+      /**
+       * on_invoice (deducted at buy-in) | bill_back (settled by credit note)
+       */
+      settlement: string
+      /**
+       * month index (1..60) when the term becomes active — deferred application
+       */
+      effectiveFrom: number | null
+      /**
+       * months between IS recognition and CF settlement
+       */
+      recognitionLagMonths: number
+      active: boolean
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["tradeTerm"]>
+    composites: {}
+  }
+
+  type TradeTermGetPayload<S extends boolean | null | undefined | TradeTermDefaultArgs> = $Result.GetResult<Prisma.$TradeTermPayload, S>
+
+  type TradeTermCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<TradeTermFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: TradeTermCountAggregateInputType | true
+    }
+
+  export interface TradeTermDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['TradeTerm'], meta: { name: 'TradeTerm' } }
+    /**
+     * Find zero or one TradeTerm that matches the filter.
+     * @param {TradeTermFindUniqueArgs} args - Arguments to find a TradeTerm
+     * @example
+     * // Get one TradeTerm
+     * const tradeTerm = await prisma.tradeTerm.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends TradeTermFindUniqueArgs>(args: SelectSubset<T, TradeTermFindUniqueArgs<ExtArgs>>): Prisma__TradeTermClient<$Result.GetResult<Prisma.$TradeTermPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one TradeTerm that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {TradeTermFindUniqueOrThrowArgs} args - Arguments to find a TradeTerm
+     * @example
+     * // Get one TradeTerm
+     * const tradeTerm = await prisma.tradeTerm.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends TradeTermFindUniqueOrThrowArgs>(args: SelectSubset<T, TradeTermFindUniqueOrThrowArgs<ExtArgs>>): Prisma__TradeTermClient<$Result.GetResult<Prisma.$TradeTermPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first TradeTerm that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TradeTermFindFirstArgs} args - Arguments to find a TradeTerm
+     * @example
+     * // Get one TradeTerm
+     * const tradeTerm = await prisma.tradeTerm.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends TradeTermFindFirstArgs>(args?: SelectSubset<T, TradeTermFindFirstArgs<ExtArgs>>): Prisma__TradeTermClient<$Result.GetResult<Prisma.$TradeTermPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first TradeTerm that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TradeTermFindFirstOrThrowArgs} args - Arguments to find a TradeTerm
+     * @example
+     * // Get one TradeTerm
+     * const tradeTerm = await prisma.tradeTerm.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends TradeTermFindFirstOrThrowArgs>(args?: SelectSubset<T, TradeTermFindFirstOrThrowArgs<ExtArgs>>): Prisma__TradeTermClient<$Result.GetResult<Prisma.$TradeTermPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more TradeTerms that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TradeTermFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all TradeTerms
+     * const tradeTerms = await prisma.tradeTerm.findMany()
+     * 
+     * // Get first 10 TradeTerms
+     * const tradeTerms = await prisma.tradeTerm.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const tradeTermWithIdOnly = await prisma.tradeTerm.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends TradeTermFindManyArgs>(args?: SelectSubset<T, TradeTermFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TradeTermPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a TradeTerm.
+     * @param {TradeTermCreateArgs} args - Arguments to create a TradeTerm.
+     * @example
+     * // Create one TradeTerm
+     * const TradeTerm = await prisma.tradeTerm.create({
+     *   data: {
+     *     // ... data to create a TradeTerm
+     *   }
+     * })
+     * 
+     */
+    create<T extends TradeTermCreateArgs>(args: SelectSubset<T, TradeTermCreateArgs<ExtArgs>>): Prisma__TradeTermClient<$Result.GetResult<Prisma.$TradeTermPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many TradeTerms.
+     * @param {TradeTermCreateManyArgs} args - Arguments to create many TradeTerms.
+     * @example
+     * // Create many TradeTerms
+     * const tradeTerm = await prisma.tradeTerm.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends TradeTermCreateManyArgs>(args?: SelectSubset<T, TradeTermCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many TradeTerms and returns the data saved in the database.
+     * @param {TradeTermCreateManyAndReturnArgs} args - Arguments to create many TradeTerms.
+     * @example
+     * // Create many TradeTerms
+     * const tradeTerm = await prisma.tradeTerm.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many TradeTerms and only return the `id`
+     * const tradeTermWithIdOnly = await prisma.tradeTerm.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends TradeTermCreateManyAndReturnArgs>(args?: SelectSubset<T, TradeTermCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TradeTermPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a TradeTerm.
+     * @param {TradeTermDeleteArgs} args - Arguments to delete one TradeTerm.
+     * @example
+     * // Delete one TradeTerm
+     * const TradeTerm = await prisma.tradeTerm.delete({
+     *   where: {
+     *     // ... filter to delete one TradeTerm
+     *   }
+     * })
+     * 
+     */
+    delete<T extends TradeTermDeleteArgs>(args: SelectSubset<T, TradeTermDeleteArgs<ExtArgs>>): Prisma__TradeTermClient<$Result.GetResult<Prisma.$TradeTermPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one TradeTerm.
+     * @param {TradeTermUpdateArgs} args - Arguments to update one TradeTerm.
+     * @example
+     * // Update one TradeTerm
+     * const tradeTerm = await prisma.tradeTerm.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends TradeTermUpdateArgs>(args: SelectSubset<T, TradeTermUpdateArgs<ExtArgs>>): Prisma__TradeTermClient<$Result.GetResult<Prisma.$TradeTermPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more TradeTerms.
+     * @param {TradeTermDeleteManyArgs} args - Arguments to filter TradeTerms to delete.
+     * @example
+     * // Delete a few TradeTerms
+     * const { count } = await prisma.tradeTerm.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends TradeTermDeleteManyArgs>(args?: SelectSubset<T, TradeTermDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more TradeTerms.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TradeTermUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many TradeTerms
+     * const tradeTerm = await prisma.tradeTerm.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends TradeTermUpdateManyArgs>(args: SelectSubset<T, TradeTermUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more TradeTerms and returns the data updated in the database.
+     * @param {TradeTermUpdateManyAndReturnArgs} args - Arguments to update many TradeTerms.
+     * @example
+     * // Update many TradeTerms
+     * const tradeTerm = await prisma.tradeTerm.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more TradeTerms and only return the `id`
+     * const tradeTermWithIdOnly = await prisma.tradeTerm.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends TradeTermUpdateManyAndReturnArgs>(args: SelectSubset<T, TradeTermUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TradeTermPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one TradeTerm.
+     * @param {TradeTermUpsertArgs} args - Arguments to update or create a TradeTerm.
+     * @example
+     * // Update or create a TradeTerm
+     * const tradeTerm = await prisma.tradeTerm.upsert({
+     *   create: {
+     *     // ... data to create a TradeTerm
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the TradeTerm we want to update
+     *   }
+     * })
+     */
+    upsert<T extends TradeTermUpsertArgs>(args: SelectSubset<T, TradeTermUpsertArgs<ExtArgs>>): Prisma__TradeTermClient<$Result.GetResult<Prisma.$TradeTermPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of TradeTerms.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TradeTermCountArgs} args - Arguments to filter TradeTerms to count.
+     * @example
+     * // Count the number of TradeTerms
+     * const count = await prisma.tradeTerm.count({
+     *   where: {
+     *     // ... the filter for the TradeTerms we want to count
+     *   }
+     * })
+    **/
+    count<T extends TradeTermCountArgs>(
+      args?: Subset<T, TradeTermCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], TradeTermCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a TradeTerm.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TradeTermAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends TradeTermAggregateArgs>(args: Subset<T, TradeTermAggregateArgs>): Prisma.PrismaPromise<GetTradeTermAggregateType<T>>
+
+    /**
+     * Group by TradeTerm.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TradeTermGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends TradeTermGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: TradeTermGroupByArgs['orderBy'] }
+        : { orderBy?: TradeTermGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, TradeTermGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetTradeTermGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the TradeTerm model
+   */
+  readonly fields: TradeTermFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for TradeTerm.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__TradeTermClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    project<T extends ProjectDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ProjectDefaultArgs<ExtArgs>>): Prisma__ProjectClient<$Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    tradeLine<T extends TradeTerm$tradeLineArgs<ExtArgs> = {}>(args?: Subset<T, TradeTerm$tradeLineArgs<ExtArgs>>): Prisma__TradeLineClient<$Result.GetResult<Prisma.$TradeLinePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the TradeTerm model
+   */
+  interface TradeTermFieldRefs {
+    readonly id: FieldRef<"TradeTerm", 'String'>
+    readonly projectId: FieldRef<"TradeTerm", 'String'>
+    readonly tradeLineId: FieldRef<"TradeTerm", 'String'>
+    readonly kind: FieldRef<"TradeTerm", 'String'>
+    readonly scope: FieldRef<"TradeTerm", 'String'>
+    readonly params: FieldRef<"TradeTerm", 'String'>
+    readonly settlement: FieldRef<"TradeTerm", 'String'>
+    readonly effectiveFrom: FieldRef<"TradeTerm", 'Int'>
+    readonly recognitionLagMonths: FieldRef<"TradeTerm", 'Int'>
+    readonly active: FieldRef<"TradeTerm", 'Boolean'>
+    readonly createdAt: FieldRef<"TradeTerm", 'DateTime'>
+    readonly updatedAt: FieldRef<"TradeTerm", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * TradeTerm findUnique
+   */
+  export type TradeTermFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TradeTerm
+     */
+    select?: TradeTermSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TradeTerm
+     */
+    omit?: TradeTermOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TradeTermInclude<ExtArgs> | null
+    /**
+     * Filter, which TradeTerm to fetch.
+     */
+    where: TradeTermWhereUniqueInput
+  }
+
+  /**
+   * TradeTerm findUniqueOrThrow
+   */
+  export type TradeTermFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TradeTerm
+     */
+    select?: TradeTermSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TradeTerm
+     */
+    omit?: TradeTermOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TradeTermInclude<ExtArgs> | null
+    /**
+     * Filter, which TradeTerm to fetch.
+     */
+    where: TradeTermWhereUniqueInput
+  }
+
+  /**
+   * TradeTerm findFirst
+   */
+  export type TradeTermFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TradeTerm
+     */
+    select?: TradeTermSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TradeTerm
+     */
+    omit?: TradeTermOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TradeTermInclude<ExtArgs> | null
+    /**
+     * Filter, which TradeTerm to fetch.
+     */
+    where?: TradeTermWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TradeTerms to fetch.
+     */
+    orderBy?: TradeTermOrderByWithRelationInput | TradeTermOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for TradeTerms.
+     */
+    cursor?: TradeTermWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TradeTerms from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TradeTerms.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of TradeTerms.
+     */
+    distinct?: TradeTermScalarFieldEnum | TradeTermScalarFieldEnum[]
+  }
+
+  /**
+   * TradeTerm findFirstOrThrow
+   */
+  export type TradeTermFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TradeTerm
+     */
+    select?: TradeTermSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TradeTerm
+     */
+    omit?: TradeTermOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TradeTermInclude<ExtArgs> | null
+    /**
+     * Filter, which TradeTerm to fetch.
+     */
+    where?: TradeTermWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TradeTerms to fetch.
+     */
+    orderBy?: TradeTermOrderByWithRelationInput | TradeTermOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for TradeTerms.
+     */
+    cursor?: TradeTermWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TradeTerms from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TradeTerms.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of TradeTerms.
+     */
+    distinct?: TradeTermScalarFieldEnum | TradeTermScalarFieldEnum[]
+  }
+
+  /**
+   * TradeTerm findMany
+   */
+  export type TradeTermFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TradeTerm
+     */
+    select?: TradeTermSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TradeTerm
+     */
+    omit?: TradeTermOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TradeTermInclude<ExtArgs> | null
+    /**
+     * Filter, which TradeTerms to fetch.
+     */
+    where?: TradeTermWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TradeTerms to fetch.
+     */
+    orderBy?: TradeTermOrderByWithRelationInput | TradeTermOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing TradeTerms.
+     */
+    cursor?: TradeTermWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TradeTerms from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TradeTerms.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of TradeTerms.
+     */
+    distinct?: TradeTermScalarFieldEnum | TradeTermScalarFieldEnum[]
+  }
+
+  /**
+   * TradeTerm create
+   */
+  export type TradeTermCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TradeTerm
+     */
+    select?: TradeTermSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TradeTerm
+     */
+    omit?: TradeTermOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TradeTermInclude<ExtArgs> | null
+    /**
+     * The data needed to create a TradeTerm.
+     */
+    data: XOR<TradeTermCreateInput, TradeTermUncheckedCreateInput>
+  }
+
+  /**
+   * TradeTerm createMany
+   */
+  export type TradeTermCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many TradeTerms.
+     */
+    data: TradeTermCreateManyInput | TradeTermCreateManyInput[]
+  }
+
+  /**
+   * TradeTerm createManyAndReturn
+   */
+  export type TradeTermCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TradeTerm
+     */
+    select?: TradeTermSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the TradeTerm
+     */
+    omit?: TradeTermOmit<ExtArgs> | null
+    /**
+     * The data used to create many TradeTerms.
+     */
+    data: TradeTermCreateManyInput | TradeTermCreateManyInput[]
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TradeTermIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * TradeTerm update
+   */
+  export type TradeTermUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TradeTerm
+     */
+    select?: TradeTermSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TradeTerm
+     */
+    omit?: TradeTermOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TradeTermInclude<ExtArgs> | null
+    /**
+     * The data needed to update a TradeTerm.
+     */
+    data: XOR<TradeTermUpdateInput, TradeTermUncheckedUpdateInput>
+    /**
+     * Choose, which TradeTerm to update.
+     */
+    where: TradeTermWhereUniqueInput
+  }
+
+  /**
+   * TradeTerm updateMany
+   */
+  export type TradeTermUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update TradeTerms.
+     */
+    data: XOR<TradeTermUpdateManyMutationInput, TradeTermUncheckedUpdateManyInput>
+    /**
+     * Filter which TradeTerms to update
+     */
+    where?: TradeTermWhereInput
+    /**
+     * Limit how many TradeTerms to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * TradeTerm updateManyAndReturn
+   */
+  export type TradeTermUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TradeTerm
+     */
+    select?: TradeTermSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the TradeTerm
+     */
+    omit?: TradeTermOmit<ExtArgs> | null
+    /**
+     * The data used to update TradeTerms.
+     */
+    data: XOR<TradeTermUpdateManyMutationInput, TradeTermUncheckedUpdateManyInput>
+    /**
+     * Filter which TradeTerms to update
+     */
+    where?: TradeTermWhereInput
+    /**
+     * Limit how many TradeTerms to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TradeTermIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * TradeTerm upsert
+   */
+  export type TradeTermUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TradeTerm
+     */
+    select?: TradeTermSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TradeTerm
+     */
+    omit?: TradeTermOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TradeTermInclude<ExtArgs> | null
+    /**
+     * The filter to search for the TradeTerm to update in case it exists.
+     */
+    where: TradeTermWhereUniqueInput
+    /**
+     * In case the TradeTerm found by the `where` argument doesn't exist, create a new TradeTerm with this data.
+     */
+    create: XOR<TradeTermCreateInput, TradeTermUncheckedCreateInput>
+    /**
+     * In case the TradeTerm was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<TradeTermUpdateInput, TradeTermUncheckedUpdateInput>
+  }
+
+  /**
+   * TradeTerm delete
+   */
+  export type TradeTermDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TradeTerm
+     */
+    select?: TradeTermSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TradeTerm
+     */
+    omit?: TradeTermOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TradeTermInclude<ExtArgs> | null
+    /**
+     * Filter which TradeTerm to delete.
+     */
+    where: TradeTermWhereUniqueInput
+  }
+
+  /**
+   * TradeTerm deleteMany
+   */
+  export type TradeTermDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which TradeTerms to delete
+     */
+    where?: TradeTermWhereInput
+    /**
+     * Limit how many TradeTerms to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * TradeTerm.tradeLine
+   */
+  export type TradeTerm$tradeLineArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
      * Select specific fields to fetch from the TradeLine
      */
@@ -21764,21 +23050,21 @@ export namespace Prisma {
   }
 
   /**
-   * PricingPolicy without action
+   * TradeTerm without action
    */
-  export type PricingPolicyDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type TradeTermDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the PricingPolicy
+     * Select specific fields to fetch from the TradeTerm
      */
-    select?: PricingPolicySelect<ExtArgs> | null
+    select?: TradeTermSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the PricingPolicy
+     * Omit specific fields from the TradeTerm
      */
-    omit?: PricingPolicyOmit<ExtArgs> | null
+    omit?: TradeTermOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: PricingPolicyInclude<ExtArgs> | null
+    include?: TradeTermInclude<ExtArgs> | null
   }
 
 
@@ -22055,22 +23341,37 @@ export namespace Prisma {
   export type TradeLineScalarFieldEnum = (typeof TradeLineScalarFieldEnum)[keyof typeof TradeLineScalarFieldEnum]
 
 
-  export const PricingPolicyScalarFieldEnum: {
+  export const ConsumerPricePlanScalarFieldEnum: {
     id: 'id',
     projectId: 'projectId',
-    layer: 'layer',
     kind: 'kind',
     scope: 'scope',
     params: 'params',
     effectiveFrom: 'effectiveFrom',
+    active: 'active',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type ConsumerPricePlanScalarFieldEnum = (typeof ConsumerPricePlanScalarFieldEnum)[keyof typeof ConsumerPricePlanScalarFieldEnum]
+
+
+  export const TradeTermScalarFieldEnum: {
+    id: 'id',
+    projectId: 'projectId',
+    tradeLineId: 'tradeLineId',
+    kind: 'kind',
+    scope: 'scope',
+    params: 'params',
+    settlement: 'settlement',
+    effectiveFrom: 'effectiveFrom',
     recognitionLagMonths: 'recognitionLagMonths',
     active: 'active',
     createdAt: 'createdAt',
-    updatedAt: 'updatedAt',
-    tradeLineId: 'tradeLineId'
+    updatedAt: 'updatedAt'
   };
 
-  export type PricingPolicyScalarFieldEnum = (typeof PricingPolicyScalarFieldEnum)[keyof typeof PricingPolicyScalarFieldEnum]
+  export type TradeTermScalarFieldEnum = (typeof TradeTermScalarFieldEnum)[keyof typeof TradeTermScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -22289,7 +23590,8 @@ export namespace Prisma {
     surveyResponses?: SurveyResponseListRelationFilter
     competitorPrices?: CompetitorPriceListRelationFilter
     tradeLines?: TradeLineListRelationFilter
-    pricingPolicies?: PricingPolicyListRelationFilter
+    consumerPricePlans?: ConsumerPricePlanListRelationFilter
+    tradeTerms?: TradeTermListRelationFilter
     company?: XOR<CompanyScalarRelationFilter, CompanyWhereInput>
   }
 
@@ -22309,7 +23611,8 @@ export namespace Prisma {
     surveyResponses?: SurveyResponseOrderByRelationAggregateInput
     competitorPrices?: CompetitorPriceOrderByRelationAggregateInput
     tradeLines?: TradeLineOrderByRelationAggregateInput
-    pricingPolicies?: PricingPolicyOrderByRelationAggregateInput
+    consumerPricePlans?: ConsumerPricePlanOrderByRelationAggregateInput
+    tradeTerms?: TradeTermOrderByRelationAggregateInput
     company?: CompanyOrderByWithRelationInput
   }
 
@@ -22332,7 +23635,8 @@ export namespace Prisma {
     surveyResponses?: SurveyResponseListRelationFilter
     competitorPrices?: CompetitorPriceListRelationFilter
     tradeLines?: TradeLineListRelationFilter
-    pricingPolicies?: PricingPolicyListRelationFilter
+    consumerPricePlans?: ConsumerPricePlanListRelationFilter
+    tradeTerms?: TradeTermListRelationFilter
     company?: XOR<CompanyScalarRelationFilter, CompanyWhereInput>
   }, "id">
 
@@ -23432,7 +24736,7 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"TradeLine"> | Date | string
     updatedAt?: DateTimeFilter<"TradeLine"> | Date | string
     project?: XOR<ProjectScalarRelationFilter, ProjectWhereInput>
-    pricingPolicies?: PricingPolicyListRelationFilter
+    tradeTerms?: TradeTermListRelationFilter
   }
 
   export type TradeLineOrderByWithRelationInput = {
@@ -23447,7 +24751,7 @@ export namespace Prisma {
     createdAt?: SortOrder
     updatedAt?: SortOrder
     project?: ProjectOrderByWithRelationInput
-    pricingPolicies?: PricingPolicyOrderByRelationAggregateInput
+    tradeTerms?: TradeTermOrderByRelationAggregateInput
   }
 
   export type TradeLineWhereUniqueInput = Prisma.AtLeast<{
@@ -23465,7 +24769,7 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"TradeLine"> | Date | string
     updatedAt?: DateTimeFilter<"TradeLine"> | Date | string
     project?: XOR<ProjectScalarRelationFilter, ProjectWhereInput>
-    pricingPolicies?: PricingPolicyListRelationFilter
+    tradeTerms?: TradeTermListRelationFilter
   }, "id">
 
   export type TradeLineOrderByWithAggregationInput = {
@@ -23502,99 +24806,176 @@ export namespace Prisma {
     updatedAt?: DateTimeWithAggregatesFilter<"TradeLine"> | Date | string
   }
 
-  export type PricingPolicyWhereInput = {
-    AND?: PricingPolicyWhereInput | PricingPolicyWhereInput[]
-    OR?: PricingPolicyWhereInput[]
-    NOT?: PricingPolicyWhereInput | PricingPolicyWhereInput[]
-    id?: StringFilter<"PricingPolicy"> | string
-    projectId?: StringFilter<"PricingPolicy"> | string
-    layer?: StringFilter<"PricingPolicy"> | string
-    kind?: StringFilter<"PricingPolicy"> | string
-    scope?: StringFilter<"PricingPolicy"> | string
-    params?: StringFilter<"PricingPolicy"> | string
-    effectiveFrom?: IntNullableFilter<"PricingPolicy"> | number | null
-    recognitionLagMonths?: IntFilter<"PricingPolicy"> | number
-    active?: BoolFilter<"PricingPolicy"> | boolean
-    createdAt?: DateTimeFilter<"PricingPolicy"> | Date | string
-    updatedAt?: DateTimeFilter<"PricingPolicy"> | Date | string
-    tradeLineId?: StringNullableFilter<"PricingPolicy"> | string | null
+  export type ConsumerPricePlanWhereInput = {
+    AND?: ConsumerPricePlanWhereInput | ConsumerPricePlanWhereInput[]
+    OR?: ConsumerPricePlanWhereInput[]
+    NOT?: ConsumerPricePlanWhereInput | ConsumerPricePlanWhereInput[]
+    id?: StringFilter<"ConsumerPricePlan"> | string
+    projectId?: StringFilter<"ConsumerPricePlan"> | string
+    kind?: StringFilter<"ConsumerPricePlan"> | string
+    scope?: StringFilter<"ConsumerPricePlan"> | string
+    params?: StringFilter<"ConsumerPricePlan"> | string
+    effectiveFrom?: IntNullableFilter<"ConsumerPricePlan"> | number | null
+    active?: BoolFilter<"ConsumerPricePlan"> | boolean
+    createdAt?: DateTimeFilter<"ConsumerPricePlan"> | Date | string
+    updatedAt?: DateTimeFilter<"ConsumerPricePlan"> | Date | string
+    project?: XOR<ProjectScalarRelationFilter, ProjectWhereInput>
+  }
+
+  export type ConsumerPricePlanOrderByWithRelationInput = {
+    id?: SortOrder
+    projectId?: SortOrder
+    kind?: SortOrder
+    scope?: SortOrder
+    params?: SortOrder
+    effectiveFrom?: SortOrderInput | SortOrder
+    active?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    project?: ProjectOrderByWithRelationInput
+  }
+
+  export type ConsumerPricePlanWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: ConsumerPricePlanWhereInput | ConsumerPricePlanWhereInput[]
+    OR?: ConsumerPricePlanWhereInput[]
+    NOT?: ConsumerPricePlanWhereInput | ConsumerPricePlanWhereInput[]
+    projectId?: StringFilter<"ConsumerPricePlan"> | string
+    kind?: StringFilter<"ConsumerPricePlan"> | string
+    scope?: StringFilter<"ConsumerPricePlan"> | string
+    params?: StringFilter<"ConsumerPricePlan"> | string
+    effectiveFrom?: IntNullableFilter<"ConsumerPricePlan"> | number | null
+    active?: BoolFilter<"ConsumerPricePlan"> | boolean
+    createdAt?: DateTimeFilter<"ConsumerPricePlan"> | Date | string
+    updatedAt?: DateTimeFilter<"ConsumerPricePlan"> | Date | string
+    project?: XOR<ProjectScalarRelationFilter, ProjectWhereInput>
+  }, "id">
+
+  export type ConsumerPricePlanOrderByWithAggregationInput = {
+    id?: SortOrder
+    projectId?: SortOrder
+    kind?: SortOrder
+    scope?: SortOrder
+    params?: SortOrder
+    effectiveFrom?: SortOrderInput | SortOrder
+    active?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: ConsumerPricePlanCountOrderByAggregateInput
+    _avg?: ConsumerPricePlanAvgOrderByAggregateInput
+    _max?: ConsumerPricePlanMaxOrderByAggregateInput
+    _min?: ConsumerPricePlanMinOrderByAggregateInput
+    _sum?: ConsumerPricePlanSumOrderByAggregateInput
+  }
+
+  export type ConsumerPricePlanScalarWhereWithAggregatesInput = {
+    AND?: ConsumerPricePlanScalarWhereWithAggregatesInput | ConsumerPricePlanScalarWhereWithAggregatesInput[]
+    OR?: ConsumerPricePlanScalarWhereWithAggregatesInput[]
+    NOT?: ConsumerPricePlanScalarWhereWithAggregatesInput | ConsumerPricePlanScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"ConsumerPricePlan"> | string
+    projectId?: StringWithAggregatesFilter<"ConsumerPricePlan"> | string
+    kind?: StringWithAggregatesFilter<"ConsumerPricePlan"> | string
+    scope?: StringWithAggregatesFilter<"ConsumerPricePlan"> | string
+    params?: StringWithAggregatesFilter<"ConsumerPricePlan"> | string
+    effectiveFrom?: IntNullableWithAggregatesFilter<"ConsumerPricePlan"> | number | null
+    active?: BoolWithAggregatesFilter<"ConsumerPricePlan"> | boolean
+    createdAt?: DateTimeWithAggregatesFilter<"ConsumerPricePlan"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"ConsumerPricePlan"> | Date | string
+  }
+
+  export type TradeTermWhereInput = {
+    AND?: TradeTermWhereInput | TradeTermWhereInput[]
+    OR?: TradeTermWhereInput[]
+    NOT?: TradeTermWhereInput | TradeTermWhereInput[]
+    id?: StringFilter<"TradeTerm"> | string
+    projectId?: StringFilter<"TradeTerm"> | string
+    tradeLineId?: StringNullableFilter<"TradeTerm"> | string | null
+    kind?: StringFilter<"TradeTerm"> | string
+    scope?: StringFilter<"TradeTerm"> | string
+    params?: StringFilter<"TradeTerm"> | string
+    settlement?: StringFilter<"TradeTerm"> | string
+    effectiveFrom?: IntNullableFilter<"TradeTerm"> | number | null
+    recognitionLagMonths?: IntFilter<"TradeTerm"> | number
+    active?: BoolFilter<"TradeTerm"> | boolean
+    createdAt?: DateTimeFilter<"TradeTerm"> | Date | string
+    updatedAt?: DateTimeFilter<"TradeTerm"> | Date | string
     project?: XOR<ProjectScalarRelationFilter, ProjectWhereInput>
     tradeLine?: XOR<TradeLineNullableScalarRelationFilter, TradeLineWhereInput> | null
   }
 
-  export type PricingPolicyOrderByWithRelationInput = {
+  export type TradeTermOrderByWithRelationInput = {
     id?: SortOrder
     projectId?: SortOrder
-    layer?: SortOrder
+    tradeLineId?: SortOrderInput | SortOrder
     kind?: SortOrder
     scope?: SortOrder
     params?: SortOrder
+    settlement?: SortOrder
     effectiveFrom?: SortOrderInput | SortOrder
     recognitionLagMonths?: SortOrder
     active?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
-    tradeLineId?: SortOrderInput | SortOrder
     project?: ProjectOrderByWithRelationInput
     tradeLine?: TradeLineOrderByWithRelationInput
   }
 
-  export type PricingPolicyWhereUniqueInput = Prisma.AtLeast<{
+  export type TradeTermWhereUniqueInput = Prisma.AtLeast<{
     id?: string
-    AND?: PricingPolicyWhereInput | PricingPolicyWhereInput[]
-    OR?: PricingPolicyWhereInput[]
-    NOT?: PricingPolicyWhereInput | PricingPolicyWhereInput[]
-    projectId?: StringFilter<"PricingPolicy"> | string
-    layer?: StringFilter<"PricingPolicy"> | string
-    kind?: StringFilter<"PricingPolicy"> | string
-    scope?: StringFilter<"PricingPolicy"> | string
-    params?: StringFilter<"PricingPolicy"> | string
-    effectiveFrom?: IntNullableFilter<"PricingPolicy"> | number | null
-    recognitionLagMonths?: IntFilter<"PricingPolicy"> | number
-    active?: BoolFilter<"PricingPolicy"> | boolean
-    createdAt?: DateTimeFilter<"PricingPolicy"> | Date | string
-    updatedAt?: DateTimeFilter<"PricingPolicy"> | Date | string
-    tradeLineId?: StringNullableFilter<"PricingPolicy"> | string | null
+    AND?: TradeTermWhereInput | TradeTermWhereInput[]
+    OR?: TradeTermWhereInput[]
+    NOT?: TradeTermWhereInput | TradeTermWhereInput[]
+    projectId?: StringFilter<"TradeTerm"> | string
+    tradeLineId?: StringNullableFilter<"TradeTerm"> | string | null
+    kind?: StringFilter<"TradeTerm"> | string
+    scope?: StringFilter<"TradeTerm"> | string
+    params?: StringFilter<"TradeTerm"> | string
+    settlement?: StringFilter<"TradeTerm"> | string
+    effectiveFrom?: IntNullableFilter<"TradeTerm"> | number | null
+    recognitionLagMonths?: IntFilter<"TradeTerm"> | number
+    active?: BoolFilter<"TradeTerm"> | boolean
+    createdAt?: DateTimeFilter<"TradeTerm"> | Date | string
+    updatedAt?: DateTimeFilter<"TradeTerm"> | Date | string
     project?: XOR<ProjectScalarRelationFilter, ProjectWhereInput>
     tradeLine?: XOR<TradeLineNullableScalarRelationFilter, TradeLineWhereInput> | null
   }, "id">
 
-  export type PricingPolicyOrderByWithAggregationInput = {
+  export type TradeTermOrderByWithAggregationInput = {
     id?: SortOrder
     projectId?: SortOrder
-    layer?: SortOrder
+    tradeLineId?: SortOrderInput | SortOrder
     kind?: SortOrder
     scope?: SortOrder
     params?: SortOrder
+    settlement?: SortOrder
     effectiveFrom?: SortOrderInput | SortOrder
     recognitionLagMonths?: SortOrder
     active?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
-    tradeLineId?: SortOrderInput | SortOrder
-    _count?: PricingPolicyCountOrderByAggregateInput
-    _avg?: PricingPolicyAvgOrderByAggregateInput
-    _max?: PricingPolicyMaxOrderByAggregateInput
-    _min?: PricingPolicyMinOrderByAggregateInput
-    _sum?: PricingPolicySumOrderByAggregateInput
+    _count?: TradeTermCountOrderByAggregateInput
+    _avg?: TradeTermAvgOrderByAggregateInput
+    _max?: TradeTermMaxOrderByAggregateInput
+    _min?: TradeTermMinOrderByAggregateInput
+    _sum?: TradeTermSumOrderByAggregateInput
   }
 
-  export type PricingPolicyScalarWhereWithAggregatesInput = {
-    AND?: PricingPolicyScalarWhereWithAggregatesInput | PricingPolicyScalarWhereWithAggregatesInput[]
-    OR?: PricingPolicyScalarWhereWithAggregatesInput[]
-    NOT?: PricingPolicyScalarWhereWithAggregatesInput | PricingPolicyScalarWhereWithAggregatesInput[]
-    id?: StringWithAggregatesFilter<"PricingPolicy"> | string
-    projectId?: StringWithAggregatesFilter<"PricingPolicy"> | string
-    layer?: StringWithAggregatesFilter<"PricingPolicy"> | string
-    kind?: StringWithAggregatesFilter<"PricingPolicy"> | string
-    scope?: StringWithAggregatesFilter<"PricingPolicy"> | string
-    params?: StringWithAggregatesFilter<"PricingPolicy"> | string
-    effectiveFrom?: IntNullableWithAggregatesFilter<"PricingPolicy"> | number | null
-    recognitionLagMonths?: IntWithAggregatesFilter<"PricingPolicy"> | number
-    active?: BoolWithAggregatesFilter<"PricingPolicy"> | boolean
-    createdAt?: DateTimeWithAggregatesFilter<"PricingPolicy"> | Date | string
-    updatedAt?: DateTimeWithAggregatesFilter<"PricingPolicy"> | Date | string
-    tradeLineId?: StringNullableWithAggregatesFilter<"PricingPolicy"> | string | null
+  export type TradeTermScalarWhereWithAggregatesInput = {
+    AND?: TradeTermScalarWhereWithAggregatesInput | TradeTermScalarWhereWithAggregatesInput[]
+    OR?: TradeTermScalarWhereWithAggregatesInput[]
+    NOT?: TradeTermScalarWhereWithAggregatesInput | TradeTermScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"TradeTerm"> | string
+    projectId?: StringWithAggregatesFilter<"TradeTerm"> | string
+    tradeLineId?: StringNullableWithAggregatesFilter<"TradeTerm"> | string | null
+    kind?: StringWithAggregatesFilter<"TradeTerm"> | string
+    scope?: StringWithAggregatesFilter<"TradeTerm"> | string
+    params?: StringWithAggregatesFilter<"TradeTerm"> | string
+    settlement?: StringWithAggregatesFilter<"TradeTerm"> | string
+    effectiveFrom?: IntNullableWithAggregatesFilter<"TradeTerm"> | number | null
+    recognitionLagMonths?: IntWithAggregatesFilter<"TradeTerm"> | number
+    active?: BoolWithAggregatesFilter<"TradeTerm"> | boolean
+    createdAt?: DateTimeWithAggregatesFilter<"TradeTerm"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"TradeTerm"> | Date | string
   }
 
   export type UserCreateInput = {
@@ -23766,7 +25147,8 @@ export namespace Prisma {
     surveyResponses?: SurveyResponseCreateNestedManyWithoutProjectInput
     competitorPrices?: CompetitorPriceCreateNestedManyWithoutProjectInput
     tradeLines?: TradeLineCreateNestedManyWithoutProjectInput
-    pricingPolicies?: PricingPolicyCreateNestedManyWithoutProjectInput
+    consumerPricePlans?: ConsumerPricePlanCreateNestedManyWithoutProjectInput
+    tradeTerms?: TradeTermCreateNestedManyWithoutProjectInput
     company: CompanyCreateNestedOneWithoutProjectsInput
   }
 
@@ -23786,7 +25168,8 @@ export namespace Prisma {
     surveyResponses?: SurveyResponseUncheckedCreateNestedManyWithoutProjectInput
     competitorPrices?: CompetitorPriceUncheckedCreateNestedManyWithoutProjectInput
     tradeLines?: TradeLineUncheckedCreateNestedManyWithoutProjectInput
-    pricingPolicies?: PricingPolicyUncheckedCreateNestedManyWithoutProjectInput
+    consumerPricePlans?: ConsumerPricePlanUncheckedCreateNestedManyWithoutProjectInput
+    tradeTerms?: TradeTermUncheckedCreateNestedManyWithoutProjectInput
   }
 
   export type ProjectUpdateInput = {
@@ -23804,7 +25187,8 @@ export namespace Prisma {
     surveyResponses?: SurveyResponseUpdateManyWithoutProjectNestedInput
     competitorPrices?: CompetitorPriceUpdateManyWithoutProjectNestedInput
     tradeLines?: TradeLineUpdateManyWithoutProjectNestedInput
-    pricingPolicies?: PricingPolicyUpdateManyWithoutProjectNestedInput
+    consumerPricePlans?: ConsumerPricePlanUpdateManyWithoutProjectNestedInput
+    tradeTerms?: TradeTermUpdateManyWithoutProjectNestedInput
     company?: CompanyUpdateOneRequiredWithoutProjectsNestedInput
   }
 
@@ -23824,7 +25208,8 @@ export namespace Prisma {
     surveyResponses?: SurveyResponseUncheckedUpdateManyWithoutProjectNestedInput
     competitorPrices?: CompetitorPriceUncheckedUpdateManyWithoutProjectNestedInput
     tradeLines?: TradeLineUncheckedUpdateManyWithoutProjectNestedInput
-    pricingPolicies?: PricingPolicyUncheckedUpdateManyWithoutProjectNestedInput
+    consumerPricePlans?: ConsumerPricePlanUncheckedUpdateManyWithoutProjectNestedInput
+    tradeTerms?: TradeTermUncheckedUpdateManyWithoutProjectNestedInput
   }
 
   export type ProjectCreateManyInput = {
@@ -25080,7 +26465,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     project: ProjectCreateNestedOneWithoutTradeLinesInput
-    pricingPolicies?: PricingPolicyCreateNestedManyWithoutTradeLineInput
+    tradeTerms?: TradeTermCreateNestedManyWithoutTradeLineInput
   }
 
   export type TradeLineUncheckedCreateInput = {
@@ -25094,7 +26479,7 @@ export namespace Prisma {
     supplyPrices: string
     createdAt?: Date | string
     updatedAt?: Date | string
-    pricingPolicies?: PricingPolicyUncheckedCreateNestedManyWithoutTradeLineInput
+    tradeTerms?: TradeTermUncheckedCreateNestedManyWithoutTradeLineInput
   }
 
   export type TradeLineUpdateInput = {
@@ -25108,7 +26493,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     project?: ProjectUpdateOneRequiredWithoutTradeLinesNestedInput
-    pricingPolicies?: PricingPolicyUpdateManyWithoutTradeLineNestedInput
+    tradeTerms?: TradeTermUpdateManyWithoutTradeLineNestedInput
   }
 
   export type TradeLineUncheckedUpdateInput = {
@@ -25122,7 +26507,7 @@ export namespace Prisma {
     supplyPrices?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    pricingPolicies?: PricingPolicyUncheckedUpdateManyWithoutTradeLineNestedInput
+    tradeTerms?: TradeTermUncheckedUpdateManyWithoutTradeLineNestedInput
   }
 
   export type TradeLineCreateManyInput = {
@@ -25163,107 +26548,190 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type PricingPolicyCreateInput = {
+  export type ConsumerPricePlanCreateInput = {
     id?: string
-    layer: string
     kind: string
     scope?: string
     params: string
     effectiveFrom?: number | null
-    recognitionLagMonths?: number
     active?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
-    project: ProjectCreateNestedOneWithoutPricingPoliciesInput
-    tradeLine?: TradeLineCreateNestedOneWithoutPricingPoliciesInput
+    project: ProjectCreateNestedOneWithoutConsumerPricePlansInput
   }
 
-  export type PricingPolicyUncheckedCreateInput = {
+  export type ConsumerPricePlanUncheckedCreateInput = {
     id?: string
     projectId: string
-    layer: string
     kind: string
     scope?: string
     params: string
     effectiveFrom?: number | null
-    recognitionLagMonths?: number
     active?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
-    tradeLineId?: string | null
   }
 
-  export type PricingPolicyUpdateInput = {
+  export type ConsumerPricePlanUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
-    layer?: StringFieldUpdateOperationsInput | string
     kind?: StringFieldUpdateOperationsInput | string
     scope?: StringFieldUpdateOperationsInput | string
     params?: StringFieldUpdateOperationsInput | string
     effectiveFrom?: NullableIntFieldUpdateOperationsInput | number | null
-    recognitionLagMonths?: IntFieldUpdateOperationsInput | number
     active?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    project?: ProjectUpdateOneRequiredWithoutPricingPoliciesNestedInput
-    tradeLine?: TradeLineUpdateOneWithoutPricingPoliciesNestedInput
+    project?: ProjectUpdateOneRequiredWithoutConsumerPricePlansNestedInput
   }
 
-  export type PricingPolicyUncheckedUpdateInput = {
+  export type ConsumerPricePlanUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     projectId?: StringFieldUpdateOperationsInput | string
-    layer?: StringFieldUpdateOperationsInput | string
     kind?: StringFieldUpdateOperationsInput | string
     scope?: StringFieldUpdateOperationsInput | string
     params?: StringFieldUpdateOperationsInput | string
     effectiveFrom?: NullableIntFieldUpdateOperationsInput | number | null
-    recognitionLagMonths?: IntFieldUpdateOperationsInput | number
     active?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    tradeLineId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
-  export type PricingPolicyCreateManyInput = {
+  export type ConsumerPricePlanCreateManyInput = {
     id?: string
     projectId: string
-    layer: string
     kind: string
     scope?: string
     params: string
+    effectiveFrom?: number | null
+    active?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ConsumerPricePlanUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    kind?: StringFieldUpdateOperationsInput | string
+    scope?: StringFieldUpdateOperationsInput | string
+    params?: StringFieldUpdateOperationsInput | string
+    effectiveFrom?: NullableIntFieldUpdateOperationsInput | number | null
+    active?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ConsumerPricePlanUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    projectId?: StringFieldUpdateOperationsInput | string
+    kind?: StringFieldUpdateOperationsInput | string
+    scope?: StringFieldUpdateOperationsInput | string
+    params?: StringFieldUpdateOperationsInput | string
+    effectiveFrom?: NullableIntFieldUpdateOperationsInput | number | null
+    active?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TradeTermCreateInput = {
+    id?: string
+    kind: string
+    scope?: string
+    params: string
+    settlement?: string
     effectiveFrom?: number | null
     recognitionLagMonths?: number
     active?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
-    tradeLineId?: string | null
+    project: ProjectCreateNestedOneWithoutTradeTermsInput
+    tradeLine?: TradeLineCreateNestedOneWithoutTradeTermsInput
   }
 
-  export type PricingPolicyUpdateManyMutationInput = {
+  export type TradeTermUncheckedCreateInput = {
+    id?: string
+    projectId: string
+    tradeLineId?: string | null
+    kind: string
+    scope?: string
+    params: string
+    settlement?: string
+    effectiveFrom?: number | null
+    recognitionLagMonths?: number
+    active?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type TradeTermUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
-    layer?: StringFieldUpdateOperationsInput | string
     kind?: StringFieldUpdateOperationsInput | string
     scope?: StringFieldUpdateOperationsInput | string
     params?: StringFieldUpdateOperationsInput | string
+    settlement?: StringFieldUpdateOperationsInput | string
     effectiveFrom?: NullableIntFieldUpdateOperationsInput | number | null
     recognitionLagMonths?: IntFieldUpdateOperationsInput | number
     active?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    project?: ProjectUpdateOneRequiredWithoutTradeTermsNestedInput
+    tradeLine?: TradeLineUpdateOneWithoutTradeTermsNestedInput
   }
 
-  export type PricingPolicyUncheckedUpdateManyInput = {
+  export type TradeTermUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     projectId?: StringFieldUpdateOperationsInput | string
-    layer?: StringFieldUpdateOperationsInput | string
+    tradeLineId?: NullableStringFieldUpdateOperationsInput | string | null
     kind?: StringFieldUpdateOperationsInput | string
     scope?: StringFieldUpdateOperationsInput | string
     params?: StringFieldUpdateOperationsInput | string
+    settlement?: StringFieldUpdateOperationsInput | string
     effectiveFrom?: NullableIntFieldUpdateOperationsInput | number | null
     recognitionLagMonths?: IntFieldUpdateOperationsInput | number
     active?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TradeTermCreateManyInput = {
+    id?: string
+    projectId: string
+    tradeLineId?: string | null
+    kind: string
+    scope?: string
+    params: string
+    settlement?: string
+    effectiveFrom?: number | null
+    recognitionLagMonths?: number
+    active?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type TradeTermUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    kind?: StringFieldUpdateOperationsInput | string
+    scope?: StringFieldUpdateOperationsInput | string
+    params?: StringFieldUpdateOperationsInput | string
+    settlement?: StringFieldUpdateOperationsInput | string
+    effectiveFrom?: NullableIntFieldUpdateOperationsInput | number | null
+    recognitionLagMonths?: IntFieldUpdateOperationsInput | number
+    active?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TradeTermUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    projectId?: StringFieldUpdateOperationsInput | string
     tradeLineId?: NullableStringFieldUpdateOperationsInput | string | null
+    kind?: StringFieldUpdateOperationsInput | string
+    scope?: StringFieldUpdateOperationsInput | string
+    params?: StringFieldUpdateOperationsInput | string
+    settlement?: StringFieldUpdateOperationsInput | string
+    effectiveFrom?: NullableIntFieldUpdateOperationsInput | number | null
+    recognitionLagMonths?: IntFieldUpdateOperationsInput | number
+    active?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type StringFilter<$PrismaModel = never> = {
@@ -25507,10 +26975,16 @@ export namespace Prisma {
     none?: TradeLineWhereInput
   }
 
-  export type PricingPolicyListRelationFilter = {
-    every?: PricingPolicyWhereInput
-    some?: PricingPolicyWhereInput
-    none?: PricingPolicyWhereInput
+  export type ConsumerPricePlanListRelationFilter = {
+    every?: ConsumerPricePlanWhereInput
+    some?: ConsumerPricePlanWhereInput
+    none?: ConsumerPricePlanWhereInput
+  }
+
+  export type TradeTermListRelationFilter = {
+    every?: TradeTermWhereInput
+    some?: TradeTermWhereInput
+    none?: TradeTermWhereInput
   }
 
   export type CompanyScalarRelationFilter = {
@@ -25550,7 +27024,11 @@ export namespace Prisma {
     _count?: SortOrder
   }
 
-  export type PricingPolicyOrderByRelationAggregateInput = {
+  export type ConsumerPricePlanOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type TradeTermOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -26506,64 +27984,48 @@ export namespace Prisma {
     not?: NestedIntNullableFilter<$PrismaModel> | number | null
   }
 
-  export type TradeLineNullableScalarRelationFilter = {
-    is?: TradeLineWhereInput | null
-    isNot?: TradeLineWhereInput | null
-  }
-
-  export type PricingPolicyCountOrderByAggregateInput = {
+  export type ConsumerPricePlanCountOrderByAggregateInput = {
     id?: SortOrder
     projectId?: SortOrder
-    layer?: SortOrder
     kind?: SortOrder
     scope?: SortOrder
     params?: SortOrder
     effectiveFrom?: SortOrder
-    recognitionLagMonths?: SortOrder
     active?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
-    tradeLineId?: SortOrder
   }
 
-  export type PricingPolicyAvgOrderByAggregateInput = {
+  export type ConsumerPricePlanAvgOrderByAggregateInput = {
     effectiveFrom?: SortOrder
-    recognitionLagMonths?: SortOrder
   }
 
-  export type PricingPolicyMaxOrderByAggregateInput = {
+  export type ConsumerPricePlanMaxOrderByAggregateInput = {
     id?: SortOrder
     projectId?: SortOrder
-    layer?: SortOrder
     kind?: SortOrder
     scope?: SortOrder
     params?: SortOrder
     effectiveFrom?: SortOrder
-    recognitionLagMonths?: SortOrder
     active?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
-    tradeLineId?: SortOrder
   }
 
-  export type PricingPolicyMinOrderByAggregateInput = {
+  export type ConsumerPricePlanMinOrderByAggregateInput = {
     id?: SortOrder
     projectId?: SortOrder
-    layer?: SortOrder
     kind?: SortOrder
     scope?: SortOrder
     params?: SortOrder
     effectiveFrom?: SortOrder
-    recognitionLagMonths?: SortOrder
     active?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
-    tradeLineId?: SortOrder
   }
 
-  export type PricingPolicySumOrderByAggregateInput = {
+  export type ConsumerPricePlanSumOrderByAggregateInput = {
     effectiveFrom?: SortOrder
-    recognitionLagMonths?: SortOrder
   }
 
   export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -26580,6 +28042,66 @@ export namespace Prisma {
     _sum?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedIntNullableFilter<$PrismaModel>
     _max?: NestedIntNullableFilter<$PrismaModel>
+  }
+
+  export type TradeLineNullableScalarRelationFilter = {
+    is?: TradeLineWhereInput | null
+    isNot?: TradeLineWhereInput | null
+  }
+
+  export type TradeTermCountOrderByAggregateInput = {
+    id?: SortOrder
+    projectId?: SortOrder
+    tradeLineId?: SortOrder
+    kind?: SortOrder
+    scope?: SortOrder
+    params?: SortOrder
+    settlement?: SortOrder
+    effectiveFrom?: SortOrder
+    recognitionLagMonths?: SortOrder
+    active?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type TradeTermAvgOrderByAggregateInput = {
+    effectiveFrom?: SortOrder
+    recognitionLagMonths?: SortOrder
+  }
+
+  export type TradeTermMaxOrderByAggregateInput = {
+    id?: SortOrder
+    projectId?: SortOrder
+    tradeLineId?: SortOrder
+    kind?: SortOrder
+    scope?: SortOrder
+    params?: SortOrder
+    settlement?: SortOrder
+    effectiveFrom?: SortOrder
+    recognitionLagMonths?: SortOrder
+    active?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type TradeTermMinOrderByAggregateInput = {
+    id?: SortOrder
+    projectId?: SortOrder
+    tradeLineId?: SortOrder
+    kind?: SortOrder
+    scope?: SortOrder
+    params?: SortOrder
+    settlement?: SortOrder
+    effectiveFrom?: SortOrder
+    recognitionLagMonths?: SortOrder
+    active?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type TradeTermSumOrderByAggregateInput = {
+    effectiveFrom?: SortOrder
+    recognitionLagMonths?: SortOrder
   }
 
   export type CompanyCreateNestedManyWithoutUserInput = {
@@ -26752,11 +28274,18 @@ export namespace Prisma {
     connect?: TradeLineWhereUniqueInput | TradeLineWhereUniqueInput[]
   }
 
-  export type PricingPolicyCreateNestedManyWithoutProjectInput = {
-    create?: XOR<PricingPolicyCreateWithoutProjectInput, PricingPolicyUncheckedCreateWithoutProjectInput> | PricingPolicyCreateWithoutProjectInput[] | PricingPolicyUncheckedCreateWithoutProjectInput[]
-    connectOrCreate?: PricingPolicyCreateOrConnectWithoutProjectInput | PricingPolicyCreateOrConnectWithoutProjectInput[]
-    createMany?: PricingPolicyCreateManyProjectInputEnvelope
-    connect?: PricingPolicyWhereUniqueInput | PricingPolicyWhereUniqueInput[]
+  export type ConsumerPricePlanCreateNestedManyWithoutProjectInput = {
+    create?: XOR<ConsumerPricePlanCreateWithoutProjectInput, ConsumerPricePlanUncheckedCreateWithoutProjectInput> | ConsumerPricePlanCreateWithoutProjectInput[] | ConsumerPricePlanUncheckedCreateWithoutProjectInput[]
+    connectOrCreate?: ConsumerPricePlanCreateOrConnectWithoutProjectInput | ConsumerPricePlanCreateOrConnectWithoutProjectInput[]
+    createMany?: ConsumerPricePlanCreateManyProjectInputEnvelope
+    connect?: ConsumerPricePlanWhereUniqueInput | ConsumerPricePlanWhereUniqueInput[]
+  }
+
+  export type TradeTermCreateNestedManyWithoutProjectInput = {
+    create?: XOR<TradeTermCreateWithoutProjectInput, TradeTermUncheckedCreateWithoutProjectInput> | TradeTermCreateWithoutProjectInput[] | TradeTermUncheckedCreateWithoutProjectInput[]
+    connectOrCreate?: TradeTermCreateOrConnectWithoutProjectInput | TradeTermCreateOrConnectWithoutProjectInput[]
+    createMany?: TradeTermCreateManyProjectInputEnvelope
+    connect?: TradeTermWhereUniqueInput | TradeTermWhereUniqueInput[]
   }
 
   export type CompanyCreateNestedOneWithoutProjectsInput = {
@@ -26821,11 +28350,18 @@ export namespace Prisma {
     connect?: TradeLineWhereUniqueInput | TradeLineWhereUniqueInput[]
   }
 
-  export type PricingPolicyUncheckedCreateNestedManyWithoutProjectInput = {
-    create?: XOR<PricingPolicyCreateWithoutProjectInput, PricingPolicyUncheckedCreateWithoutProjectInput> | PricingPolicyCreateWithoutProjectInput[] | PricingPolicyUncheckedCreateWithoutProjectInput[]
-    connectOrCreate?: PricingPolicyCreateOrConnectWithoutProjectInput | PricingPolicyCreateOrConnectWithoutProjectInput[]
-    createMany?: PricingPolicyCreateManyProjectInputEnvelope
-    connect?: PricingPolicyWhereUniqueInput | PricingPolicyWhereUniqueInput[]
+  export type ConsumerPricePlanUncheckedCreateNestedManyWithoutProjectInput = {
+    create?: XOR<ConsumerPricePlanCreateWithoutProjectInput, ConsumerPricePlanUncheckedCreateWithoutProjectInput> | ConsumerPricePlanCreateWithoutProjectInput[] | ConsumerPricePlanUncheckedCreateWithoutProjectInput[]
+    connectOrCreate?: ConsumerPricePlanCreateOrConnectWithoutProjectInput | ConsumerPricePlanCreateOrConnectWithoutProjectInput[]
+    createMany?: ConsumerPricePlanCreateManyProjectInputEnvelope
+    connect?: ConsumerPricePlanWhereUniqueInput | ConsumerPricePlanWhereUniqueInput[]
+  }
+
+  export type TradeTermUncheckedCreateNestedManyWithoutProjectInput = {
+    create?: XOR<TradeTermCreateWithoutProjectInput, TradeTermUncheckedCreateWithoutProjectInput> | TradeTermCreateWithoutProjectInput[] | TradeTermUncheckedCreateWithoutProjectInput[]
+    connectOrCreate?: TradeTermCreateOrConnectWithoutProjectInput | TradeTermCreateOrConnectWithoutProjectInput[]
+    createMany?: TradeTermCreateManyProjectInputEnvelope
+    connect?: TradeTermWhereUniqueInput | TradeTermWhereUniqueInput[]
   }
 
   export type CostItemUpdateManyWithoutProjectNestedInput = {
@@ -26940,18 +28476,32 @@ export namespace Prisma {
     deleteMany?: TradeLineScalarWhereInput | TradeLineScalarWhereInput[]
   }
 
-  export type PricingPolicyUpdateManyWithoutProjectNestedInput = {
-    create?: XOR<PricingPolicyCreateWithoutProjectInput, PricingPolicyUncheckedCreateWithoutProjectInput> | PricingPolicyCreateWithoutProjectInput[] | PricingPolicyUncheckedCreateWithoutProjectInput[]
-    connectOrCreate?: PricingPolicyCreateOrConnectWithoutProjectInput | PricingPolicyCreateOrConnectWithoutProjectInput[]
-    upsert?: PricingPolicyUpsertWithWhereUniqueWithoutProjectInput | PricingPolicyUpsertWithWhereUniqueWithoutProjectInput[]
-    createMany?: PricingPolicyCreateManyProjectInputEnvelope
-    set?: PricingPolicyWhereUniqueInput | PricingPolicyWhereUniqueInput[]
-    disconnect?: PricingPolicyWhereUniqueInput | PricingPolicyWhereUniqueInput[]
-    delete?: PricingPolicyWhereUniqueInput | PricingPolicyWhereUniqueInput[]
-    connect?: PricingPolicyWhereUniqueInput | PricingPolicyWhereUniqueInput[]
-    update?: PricingPolicyUpdateWithWhereUniqueWithoutProjectInput | PricingPolicyUpdateWithWhereUniqueWithoutProjectInput[]
-    updateMany?: PricingPolicyUpdateManyWithWhereWithoutProjectInput | PricingPolicyUpdateManyWithWhereWithoutProjectInput[]
-    deleteMany?: PricingPolicyScalarWhereInput | PricingPolicyScalarWhereInput[]
+  export type ConsumerPricePlanUpdateManyWithoutProjectNestedInput = {
+    create?: XOR<ConsumerPricePlanCreateWithoutProjectInput, ConsumerPricePlanUncheckedCreateWithoutProjectInput> | ConsumerPricePlanCreateWithoutProjectInput[] | ConsumerPricePlanUncheckedCreateWithoutProjectInput[]
+    connectOrCreate?: ConsumerPricePlanCreateOrConnectWithoutProjectInput | ConsumerPricePlanCreateOrConnectWithoutProjectInput[]
+    upsert?: ConsumerPricePlanUpsertWithWhereUniqueWithoutProjectInput | ConsumerPricePlanUpsertWithWhereUniqueWithoutProjectInput[]
+    createMany?: ConsumerPricePlanCreateManyProjectInputEnvelope
+    set?: ConsumerPricePlanWhereUniqueInput | ConsumerPricePlanWhereUniqueInput[]
+    disconnect?: ConsumerPricePlanWhereUniqueInput | ConsumerPricePlanWhereUniqueInput[]
+    delete?: ConsumerPricePlanWhereUniqueInput | ConsumerPricePlanWhereUniqueInput[]
+    connect?: ConsumerPricePlanWhereUniqueInput | ConsumerPricePlanWhereUniqueInput[]
+    update?: ConsumerPricePlanUpdateWithWhereUniqueWithoutProjectInput | ConsumerPricePlanUpdateWithWhereUniqueWithoutProjectInput[]
+    updateMany?: ConsumerPricePlanUpdateManyWithWhereWithoutProjectInput | ConsumerPricePlanUpdateManyWithWhereWithoutProjectInput[]
+    deleteMany?: ConsumerPricePlanScalarWhereInput | ConsumerPricePlanScalarWhereInput[]
+  }
+
+  export type TradeTermUpdateManyWithoutProjectNestedInput = {
+    create?: XOR<TradeTermCreateWithoutProjectInput, TradeTermUncheckedCreateWithoutProjectInput> | TradeTermCreateWithoutProjectInput[] | TradeTermUncheckedCreateWithoutProjectInput[]
+    connectOrCreate?: TradeTermCreateOrConnectWithoutProjectInput | TradeTermCreateOrConnectWithoutProjectInput[]
+    upsert?: TradeTermUpsertWithWhereUniqueWithoutProjectInput | TradeTermUpsertWithWhereUniqueWithoutProjectInput[]
+    createMany?: TradeTermCreateManyProjectInputEnvelope
+    set?: TradeTermWhereUniqueInput | TradeTermWhereUniqueInput[]
+    disconnect?: TradeTermWhereUniqueInput | TradeTermWhereUniqueInput[]
+    delete?: TradeTermWhereUniqueInput | TradeTermWhereUniqueInput[]
+    connect?: TradeTermWhereUniqueInput | TradeTermWhereUniqueInput[]
+    update?: TradeTermUpdateWithWhereUniqueWithoutProjectInput | TradeTermUpdateWithWhereUniqueWithoutProjectInput[]
+    updateMany?: TradeTermUpdateManyWithWhereWithoutProjectInput | TradeTermUpdateManyWithWhereWithoutProjectInput[]
+    deleteMany?: TradeTermScalarWhereInput | TradeTermScalarWhereInput[]
   }
 
   export type CompanyUpdateOneRequiredWithoutProjectsNestedInput = {
@@ -27074,18 +28624,32 @@ export namespace Prisma {
     deleteMany?: TradeLineScalarWhereInput | TradeLineScalarWhereInput[]
   }
 
-  export type PricingPolicyUncheckedUpdateManyWithoutProjectNestedInput = {
-    create?: XOR<PricingPolicyCreateWithoutProjectInput, PricingPolicyUncheckedCreateWithoutProjectInput> | PricingPolicyCreateWithoutProjectInput[] | PricingPolicyUncheckedCreateWithoutProjectInput[]
-    connectOrCreate?: PricingPolicyCreateOrConnectWithoutProjectInput | PricingPolicyCreateOrConnectWithoutProjectInput[]
-    upsert?: PricingPolicyUpsertWithWhereUniqueWithoutProjectInput | PricingPolicyUpsertWithWhereUniqueWithoutProjectInput[]
-    createMany?: PricingPolicyCreateManyProjectInputEnvelope
-    set?: PricingPolicyWhereUniqueInput | PricingPolicyWhereUniqueInput[]
-    disconnect?: PricingPolicyWhereUniqueInput | PricingPolicyWhereUniqueInput[]
-    delete?: PricingPolicyWhereUniqueInput | PricingPolicyWhereUniqueInput[]
-    connect?: PricingPolicyWhereUniqueInput | PricingPolicyWhereUniqueInput[]
-    update?: PricingPolicyUpdateWithWhereUniqueWithoutProjectInput | PricingPolicyUpdateWithWhereUniqueWithoutProjectInput[]
-    updateMany?: PricingPolicyUpdateManyWithWhereWithoutProjectInput | PricingPolicyUpdateManyWithWhereWithoutProjectInput[]
-    deleteMany?: PricingPolicyScalarWhereInput | PricingPolicyScalarWhereInput[]
+  export type ConsumerPricePlanUncheckedUpdateManyWithoutProjectNestedInput = {
+    create?: XOR<ConsumerPricePlanCreateWithoutProjectInput, ConsumerPricePlanUncheckedCreateWithoutProjectInput> | ConsumerPricePlanCreateWithoutProjectInput[] | ConsumerPricePlanUncheckedCreateWithoutProjectInput[]
+    connectOrCreate?: ConsumerPricePlanCreateOrConnectWithoutProjectInput | ConsumerPricePlanCreateOrConnectWithoutProjectInput[]
+    upsert?: ConsumerPricePlanUpsertWithWhereUniqueWithoutProjectInput | ConsumerPricePlanUpsertWithWhereUniqueWithoutProjectInput[]
+    createMany?: ConsumerPricePlanCreateManyProjectInputEnvelope
+    set?: ConsumerPricePlanWhereUniqueInput | ConsumerPricePlanWhereUniqueInput[]
+    disconnect?: ConsumerPricePlanWhereUniqueInput | ConsumerPricePlanWhereUniqueInput[]
+    delete?: ConsumerPricePlanWhereUniqueInput | ConsumerPricePlanWhereUniqueInput[]
+    connect?: ConsumerPricePlanWhereUniqueInput | ConsumerPricePlanWhereUniqueInput[]
+    update?: ConsumerPricePlanUpdateWithWhereUniqueWithoutProjectInput | ConsumerPricePlanUpdateWithWhereUniqueWithoutProjectInput[]
+    updateMany?: ConsumerPricePlanUpdateManyWithWhereWithoutProjectInput | ConsumerPricePlanUpdateManyWithWhereWithoutProjectInput[]
+    deleteMany?: ConsumerPricePlanScalarWhereInput | ConsumerPricePlanScalarWhereInput[]
+  }
+
+  export type TradeTermUncheckedUpdateManyWithoutProjectNestedInput = {
+    create?: XOR<TradeTermCreateWithoutProjectInput, TradeTermUncheckedCreateWithoutProjectInput> | TradeTermCreateWithoutProjectInput[] | TradeTermUncheckedCreateWithoutProjectInput[]
+    connectOrCreate?: TradeTermCreateOrConnectWithoutProjectInput | TradeTermCreateOrConnectWithoutProjectInput[]
+    upsert?: TradeTermUpsertWithWhereUniqueWithoutProjectInput | TradeTermUpsertWithWhereUniqueWithoutProjectInput[]
+    createMany?: TradeTermCreateManyProjectInputEnvelope
+    set?: TradeTermWhereUniqueInput | TradeTermWhereUniqueInput[]
+    disconnect?: TradeTermWhereUniqueInput | TradeTermWhereUniqueInput[]
+    delete?: TradeTermWhereUniqueInput | TradeTermWhereUniqueInput[]
+    connect?: TradeTermWhereUniqueInput | TradeTermWhereUniqueInput[]
+    update?: TradeTermUpdateWithWhereUniqueWithoutProjectInput | TradeTermUpdateWithWhereUniqueWithoutProjectInput[]
+    updateMany?: TradeTermUpdateManyWithWhereWithoutProjectInput | TradeTermUpdateManyWithWhereWithoutProjectInput[]
+    deleteMany?: TradeTermScalarWhereInput | TradeTermScalarWhereInput[]
   }
 
   export type ProjectCreateNestedOneWithoutProductsInput = {
@@ -27354,18 +28918,18 @@ export namespace Prisma {
     connect?: ProjectWhereUniqueInput
   }
 
-  export type PricingPolicyCreateNestedManyWithoutTradeLineInput = {
-    create?: XOR<PricingPolicyCreateWithoutTradeLineInput, PricingPolicyUncheckedCreateWithoutTradeLineInput> | PricingPolicyCreateWithoutTradeLineInput[] | PricingPolicyUncheckedCreateWithoutTradeLineInput[]
-    connectOrCreate?: PricingPolicyCreateOrConnectWithoutTradeLineInput | PricingPolicyCreateOrConnectWithoutTradeLineInput[]
-    createMany?: PricingPolicyCreateManyTradeLineInputEnvelope
-    connect?: PricingPolicyWhereUniqueInput | PricingPolicyWhereUniqueInput[]
+  export type TradeTermCreateNestedManyWithoutTradeLineInput = {
+    create?: XOR<TradeTermCreateWithoutTradeLineInput, TradeTermUncheckedCreateWithoutTradeLineInput> | TradeTermCreateWithoutTradeLineInput[] | TradeTermUncheckedCreateWithoutTradeLineInput[]
+    connectOrCreate?: TradeTermCreateOrConnectWithoutTradeLineInput | TradeTermCreateOrConnectWithoutTradeLineInput[]
+    createMany?: TradeTermCreateManyTradeLineInputEnvelope
+    connect?: TradeTermWhereUniqueInput | TradeTermWhereUniqueInput[]
   }
 
-  export type PricingPolicyUncheckedCreateNestedManyWithoutTradeLineInput = {
-    create?: XOR<PricingPolicyCreateWithoutTradeLineInput, PricingPolicyUncheckedCreateWithoutTradeLineInput> | PricingPolicyCreateWithoutTradeLineInput[] | PricingPolicyUncheckedCreateWithoutTradeLineInput[]
-    connectOrCreate?: PricingPolicyCreateOrConnectWithoutTradeLineInput | PricingPolicyCreateOrConnectWithoutTradeLineInput[]
-    createMany?: PricingPolicyCreateManyTradeLineInputEnvelope
-    connect?: PricingPolicyWhereUniqueInput | PricingPolicyWhereUniqueInput[]
+  export type TradeTermUncheckedCreateNestedManyWithoutTradeLineInput = {
+    create?: XOR<TradeTermCreateWithoutTradeLineInput, TradeTermUncheckedCreateWithoutTradeLineInput> | TradeTermCreateWithoutTradeLineInput[] | TradeTermUncheckedCreateWithoutTradeLineInput[]
+    connectOrCreate?: TradeTermCreateOrConnectWithoutTradeLineInput | TradeTermCreateOrConnectWithoutTradeLineInput[]
+    createMany?: TradeTermCreateManyTradeLineInputEnvelope
+    connect?: TradeTermWhereUniqueInput | TradeTermWhereUniqueInput[]
   }
 
   export type NullableDateTimeFieldUpdateOperationsInput = {
@@ -27380,44 +28944,38 @@ export namespace Prisma {
     update?: XOR<XOR<ProjectUpdateToOneWithWhereWithoutTradeLinesInput, ProjectUpdateWithoutTradeLinesInput>, ProjectUncheckedUpdateWithoutTradeLinesInput>
   }
 
-  export type PricingPolicyUpdateManyWithoutTradeLineNestedInput = {
-    create?: XOR<PricingPolicyCreateWithoutTradeLineInput, PricingPolicyUncheckedCreateWithoutTradeLineInput> | PricingPolicyCreateWithoutTradeLineInput[] | PricingPolicyUncheckedCreateWithoutTradeLineInput[]
-    connectOrCreate?: PricingPolicyCreateOrConnectWithoutTradeLineInput | PricingPolicyCreateOrConnectWithoutTradeLineInput[]
-    upsert?: PricingPolicyUpsertWithWhereUniqueWithoutTradeLineInput | PricingPolicyUpsertWithWhereUniqueWithoutTradeLineInput[]
-    createMany?: PricingPolicyCreateManyTradeLineInputEnvelope
-    set?: PricingPolicyWhereUniqueInput | PricingPolicyWhereUniqueInput[]
-    disconnect?: PricingPolicyWhereUniqueInput | PricingPolicyWhereUniqueInput[]
-    delete?: PricingPolicyWhereUniqueInput | PricingPolicyWhereUniqueInput[]
-    connect?: PricingPolicyWhereUniqueInput | PricingPolicyWhereUniqueInput[]
-    update?: PricingPolicyUpdateWithWhereUniqueWithoutTradeLineInput | PricingPolicyUpdateWithWhereUniqueWithoutTradeLineInput[]
-    updateMany?: PricingPolicyUpdateManyWithWhereWithoutTradeLineInput | PricingPolicyUpdateManyWithWhereWithoutTradeLineInput[]
-    deleteMany?: PricingPolicyScalarWhereInput | PricingPolicyScalarWhereInput[]
+  export type TradeTermUpdateManyWithoutTradeLineNestedInput = {
+    create?: XOR<TradeTermCreateWithoutTradeLineInput, TradeTermUncheckedCreateWithoutTradeLineInput> | TradeTermCreateWithoutTradeLineInput[] | TradeTermUncheckedCreateWithoutTradeLineInput[]
+    connectOrCreate?: TradeTermCreateOrConnectWithoutTradeLineInput | TradeTermCreateOrConnectWithoutTradeLineInput[]
+    upsert?: TradeTermUpsertWithWhereUniqueWithoutTradeLineInput | TradeTermUpsertWithWhereUniqueWithoutTradeLineInput[]
+    createMany?: TradeTermCreateManyTradeLineInputEnvelope
+    set?: TradeTermWhereUniqueInput | TradeTermWhereUniqueInput[]
+    disconnect?: TradeTermWhereUniqueInput | TradeTermWhereUniqueInput[]
+    delete?: TradeTermWhereUniqueInput | TradeTermWhereUniqueInput[]
+    connect?: TradeTermWhereUniqueInput | TradeTermWhereUniqueInput[]
+    update?: TradeTermUpdateWithWhereUniqueWithoutTradeLineInput | TradeTermUpdateWithWhereUniqueWithoutTradeLineInput[]
+    updateMany?: TradeTermUpdateManyWithWhereWithoutTradeLineInput | TradeTermUpdateManyWithWhereWithoutTradeLineInput[]
+    deleteMany?: TradeTermScalarWhereInput | TradeTermScalarWhereInput[]
   }
 
-  export type PricingPolicyUncheckedUpdateManyWithoutTradeLineNestedInput = {
-    create?: XOR<PricingPolicyCreateWithoutTradeLineInput, PricingPolicyUncheckedCreateWithoutTradeLineInput> | PricingPolicyCreateWithoutTradeLineInput[] | PricingPolicyUncheckedCreateWithoutTradeLineInput[]
-    connectOrCreate?: PricingPolicyCreateOrConnectWithoutTradeLineInput | PricingPolicyCreateOrConnectWithoutTradeLineInput[]
-    upsert?: PricingPolicyUpsertWithWhereUniqueWithoutTradeLineInput | PricingPolicyUpsertWithWhereUniqueWithoutTradeLineInput[]
-    createMany?: PricingPolicyCreateManyTradeLineInputEnvelope
-    set?: PricingPolicyWhereUniqueInput | PricingPolicyWhereUniqueInput[]
-    disconnect?: PricingPolicyWhereUniqueInput | PricingPolicyWhereUniqueInput[]
-    delete?: PricingPolicyWhereUniqueInput | PricingPolicyWhereUniqueInput[]
-    connect?: PricingPolicyWhereUniqueInput | PricingPolicyWhereUniqueInput[]
-    update?: PricingPolicyUpdateWithWhereUniqueWithoutTradeLineInput | PricingPolicyUpdateWithWhereUniqueWithoutTradeLineInput[]
-    updateMany?: PricingPolicyUpdateManyWithWhereWithoutTradeLineInput | PricingPolicyUpdateManyWithWhereWithoutTradeLineInput[]
-    deleteMany?: PricingPolicyScalarWhereInput | PricingPolicyScalarWhereInput[]
+  export type TradeTermUncheckedUpdateManyWithoutTradeLineNestedInput = {
+    create?: XOR<TradeTermCreateWithoutTradeLineInput, TradeTermUncheckedCreateWithoutTradeLineInput> | TradeTermCreateWithoutTradeLineInput[] | TradeTermUncheckedCreateWithoutTradeLineInput[]
+    connectOrCreate?: TradeTermCreateOrConnectWithoutTradeLineInput | TradeTermCreateOrConnectWithoutTradeLineInput[]
+    upsert?: TradeTermUpsertWithWhereUniqueWithoutTradeLineInput | TradeTermUpsertWithWhereUniqueWithoutTradeLineInput[]
+    createMany?: TradeTermCreateManyTradeLineInputEnvelope
+    set?: TradeTermWhereUniqueInput | TradeTermWhereUniqueInput[]
+    disconnect?: TradeTermWhereUniqueInput | TradeTermWhereUniqueInput[]
+    delete?: TradeTermWhereUniqueInput | TradeTermWhereUniqueInput[]
+    connect?: TradeTermWhereUniqueInput | TradeTermWhereUniqueInput[]
+    update?: TradeTermUpdateWithWhereUniqueWithoutTradeLineInput | TradeTermUpdateWithWhereUniqueWithoutTradeLineInput[]
+    updateMany?: TradeTermUpdateManyWithWhereWithoutTradeLineInput | TradeTermUpdateManyWithWhereWithoutTradeLineInput[]
+    deleteMany?: TradeTermScalarWhereInput | TradeTermScalarWhereInput[]
   }
 
-  export type ProjectCreateNestedOneWithoutPricingPoliciesInput = {
-    create?: XOR<ProjectCreateWithoutPricingPoliciesInput, ProjectUncheckedCreateWithoutPricingPoliciesInput>
-    connectOrCreate?: ProjectCreateOrConnectWithoutPricingPoliciesInput
+  export type ProjectCreateNestedOneWithoutConsumerPricePlansInput = {
+    create?: XOR<ProjectCreateWithoutConsumerPricePlansInput, ProjectUncheckedCreateWithoutConsumerPricePlansInput>
+    connectOrCreate?: ProjectCreateOrConnectWithoutConsumerPricePlansInput
     connect?: ProjectWhereUniqueInput
-  }
-
-  export type TradeLineCreateNestedOneWithoutPricingPoliciesInput = {
-    create?: XOR<TradeLineCreateWithoutPricingPoliciesInput, TradeLineUncheckedCreateWithoutPricingPoliciesInput>
-    connectOrCreate?: TradeLineCreateOrConnectWithoutPricingPoliciesInput
-    connect?: TradeLineWhereUniqueInput
   }
 
   export type NullableIntFieldUpdateOperationsInput = {
@@ -27428,22 +28986,42 @@ export namespace Prisma {
     divide?: number
   }
 
-  export type ProjectUpdateOneRequiredWithoutPricingPoliciesNestedInput = {
-    create?: XOR<ProjectCreateWithoutPricingPoliciesInput, ProjectUncheckedCreateWithoutPricingPoliciesInput>
-    connectOrCreate?: ProjectCreateOrConnectWithoutPricingPoliciesInput
-    upsert?: ProjectUpsertWithoutPricingPoliciesInput
+  export type ProjectUpdateOneRequiredWithoutConsumerPricePlansNestedInput = {
+    create?: XOR<ProjectCreateWithoutConsumerPricePlansInput, ProjectUncheckedCreateWithoutConsumerPricePlansInput>
+    connectOrCreate?: ProjectCreateOrConnectWithoutConsumerPricePlansInput
+    upsert?: ProjectUpsertWithoutConsumerPricePlansInput
     connect?: ProjectWhereUniqueInput
-    update?: XOR<XOR<ProjectUpdateToOneWithWhereWithoutPricingPoliciesInput, ProjectUpdateWithoutPricingPoliciesInput>, ProjectUncheckedUpdateWithoutPricingPoliciesInput>
+    update?: XOR<XOR<ProjectUpdateToOneWithWhereWithoutConsumerPricePlansInput, ProjectUpdateWithoutConsumerPricePlansInput>, ProjectUncheckedUpdateWithoutConsumerPricePlansInput>
   }
 
-  export type TradeLineUpdateOneWithoutPricingPoliciesNestedInput = {
-    create?: XOR<TradeLineCreateWithoutPricingPoliciesInput, TradeLineUncheckedCreateWithoutPricingPoliciesInput>
-    connectOrCreate?: TradeLineCreateOrConnectWithoutPricingPoliciesInput
-    upsert?: TradeLineUpsertWithoutPricingPoliciesInput
+  export type ProjectCreateNestedOneWithoutTradeTermsInput = {
+    create?: XOR<ProjectCreateWithoutTradeTermsInput, ProjectUncheckedCreateWithoutTradeTermsInput>
+    connectOrCreate?: ProjectCreateOrConnectWithoutTradeTermsInput
+    connect?: ProjectWhereUniqueInput
+  }
+
+  export type TradeLineCreateNestedOneWithoutTradeTermsInput = {
+    create?: XOR<TradeLineCreateWithoutTradeTermsInput, TradeLineUncheckedCreateWithoutTradeTermsInput>
+    connectOrCreate?: TradeLineCreateOrConnectWithoutTradeTermsInput
+    connect?: TradeLineWhereUniqueInput
+  }
+
+  export type ProjectUpdateOneRequiredWithoutTradeTermsNestedInput = {
+    create?: XOR<ProjectCreateWithoutTradeTermsInput, ProjectUncheckedCreateWithoutTradeTermsInput>
+    connectOrCreate?: ProjectCreateOrConnectWithoutTradeTermsInput
+    upsert?: ProjectUpsertWithoutTradeTermsInput
+    connect?: ProjectWhereUniqueInput
+    update?: XOR<XOR<ProjectUpdateToOneWithWhereWithoutTradeTermsInput, ProjectUpdateWithoutTradeTermsInput>, ProjectUncheckedUpdateWithoutTradeTermsInput>
+  }
+
+  export type TradeLineUpdateOneWithoutTradeTermsNestedInput = {
+    create?: XOR<TradeLineCreateWithoutTradeTermsInput, TradeLineUncheckedCreateWithoutTradeTermsInput>
+    connectOrCreate?: TradeLineCreateOrConnectWithoutTradeTermsInput
+    upsert?: TradeLineUpsertWithoutTradeTermsInput
     disconnect?: TradeLineWhereInput | boolean
     delete?: TradeLineWhereInput | boolean
     connect?: TradeLineWhereUniqueInput
-    update?: XOR<XOR<TradeLineUpdateToOneWithWhereWithoutPricingPoliciesInput, TradeLineUpdateWithoutPricingPoliciesInput>, TradeLineUncheckedUpdateWithoutPricingPoliciesInput>
+    update?: XOR<XOR<TradeLineUpdateToOneWithWhereWithoutTradeTermsInput, TradeLineUpdateWithoutTradeTermsInput>, TradeLineUncheckedUpdateWithoutTradeTermsInput>
   }
 
   export type NestedStringFilter<$PrismaModel = never> = {
@@ -27777,7 +29355,8 @@ export namespace Prisma {
     surveyResponses?: SurveyResponseCreateNestedManyWithoutProjectInput
     competitorPrices?: CompetitorPriceCreateNestedManyWithoutProjectInput
     tradeLines?: TradeLineCreateNestedManyWithoutProjectInput
-    pricingPolicies?: PricingPolicyCreateNestedManyWithoutProjectInput
+    consumerPricePlans?: ConsumerPricePlanCreateNestedManyWithoutProjectInput
+    tradeTerms?: TradeTermCreateNestedManyWithoutProjectInput
   }
 
   export type ProjectUncheckedCreateWithoutCompanyInput = {
@@ -27795,7 +29374,8 @@ export namespace Prisma {
     surveyResponses?: SurveyResponseUncheckedCreateNestedManyWithoutProjectInput
     competitorPrices?: CompetitorPriceUncheckedCreateNestedManyWithoutProjectInput
     tradeLines?: TradeLineUncheckedCreateNestedManyWithoutProjectInput
-    pricingPolicies?: PricingPolicyUncheckedCreateNestedManyWithoutProjectInput
+    consumerPricePlans?: ConsumerPricePlanUncheckedCreateNestedManyWithoutProjectInput
+    tradeTerms?: TradeTermUncheckedCreateNestedManyWithoutProjectInput
   }
 
   export type ProjectCreateOrConnectWithoutCompanyInput = {
@@ -28120,7 +29700,7 @@ export namespace Prisma {
     supplyPrices: string
     createdAt?: Date | string
     updatedAt?: Date | string
-    pricingPolicies?: PricingPolicyCreateNestedManyWithoutTradeLineInput
+    tradeTerms?: TradeTermCreateNestedManyWithoutTradeLineInput
   }
 
   export type TradeLineUncheckedCreateWithoutProjectInput = {
@@ -28133,7 +29713,7 @@ export namespace Prisma {
     supplyPrices: string
     createdAt?: Date | string
     updatedAt?: Date | string
-    pricingPolicies?: PricingPolicyUncheckedCreateNestedManyWithoutTradeLineInput
+    tradeTerms?: TradeTermUncheckedCreateNestedManyWithoutTradeLineInput
   }
 
   export type TradeLineCreateOrConnectWithoutProjectInput = {
@@ -28145,41 +29725,72 @@ export namespace Prisma {
     data: TradeLineCreateManyProjectInput | TradeLineCreateManyProjectInput[]
   }
 
-  export type PricingPolicyCreateWithoutProjectInput = {
+  export type ConsumerPricePlanCreateWithoutProjectInput = {
     id?: string
-    layer: string
     kind: string
     scope?: string
     params: string
     effectiveFrom?: number | null
-    recognitionLagMonths?: number
     active?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
-    tradeLine?: TradeLineCreateNestedOneWithoutPricingPoliciesInput
   }
 
-  export type PricingPolicyUncheckedCreateWithoutProjectInput = {
+  export type ConsumerPricePlanUncheckedCreateWithoutProjectInput = {
     id?: string
-    layer: string
     kind: string
     scope?: string
     params: string
+    effectiveFrom?: number | null
+    active?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ConsumerPricePlanCreateOrConnectWithoutProjectInput = {
+    where: ConsumerPricePlanWhereUniqueInput
+    create: XOR<ConsumerPricePlanCreateWithoutProjectInput, ConsumerPricePlanUncheckedCreateWithoutProjectInput>
+  }
+
+  export type ConsumerPricePlanCreateManyProjectInputEnvelope = {
+    data: ConsumerPricePlanCreateManyProjectInput | ConsumerPricePlanCreateManyProjectInput[]
+  }
+
+  export type TradeTermCreateWithoutProjectInput = {
+    id?: string
+    kind: string
+    scope?: string
+    params: string
+    settlement?: string
     effectiveFrom?: number | null
     recognitionLagMonths?: number
     active?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    tradeLine?: TradeLineCreateNestedOneWithoutTradeTermsInput
+  }
+
+  export type TradeTermUncheckedCreateWithoutProjectInput = {
+    id?: string
     tradeLineId?: string | null
+    kind: string
+    scope?: string
+    params: string
+    settlement?: string
+    effectiveFrom?: number | null
+    recognitionLagMonths?: number
+    active?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
   }
 
-  export type PricingPolicyCreateOrConnectWithoutProjectInput = {
-    where: PricingPolicyWhereUniqueInput
-    create: XOR<PricingPolicyCreateWithoutProjectInput, PricingPolicyUncheckedCreateWithoutProjectInput>
+  export type TradeTermCreateOrConnectWithoutProjectInput = {
+    where: TradeTermWhereUniqueInput
+    create: XOR<TradeTermCreateWithoutProjectInput, TradeTermUncheckedCreateWithoutProjectInput>
   }
 
-  export type PricingPolicyCreateManyProjectInputEnvelope = {
-    data: PricingPolicyCreateManyProjectInput | PricingPolicyCreateManyProjectInput[]
+  export type TradeTermCreateManyProjectInputEnvelope = {
+    data: TradeTermCreateManyProjectInput | TradeTermCreateManyProjectInput[]
   }
 
   export type CompanyCreateWithoutProjectsInput = {
@@ -28459,38 +30070,69 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"TradeLine"> | Date | string
   }
 
-  export type PricingPolicyUpsertWithWhereUniqueWithoutProjectInput = {
-    where: PricingPolicyWhereUniqueInput
-    update: XOR<PricingPolicyUpdateWithoutProjectInput, PricingPolicyUncheckedUpdateWithoutProjectInput>
-    create: XOR<PricingPolicyCreateWithoutProjectInput, PricingPolicyUncheckedCreateWithoutProjectInput>
+  export type ConsumerPricePlanUpsertWithWhereUniqueWithoutProjectInput = {
+    where: ConsumerPricePlanWhereUniqueInput
+    update: XOR<ConsumerPricePlanUpdateWithoutProjectInput, ConsumerPricePlanUncheckedUpdateWithoutProjectInput>
+    create: XOR<ConsumerPricePlanCreateWithoutProjectInput, ConsumerPricePlanUncheckedCreateWithoutProjectInput>
   }
 
-  export type PricingPolicyUpdateWithWhereUniqueWithoutProjectInput = {
-    where: PricingPolicyWhereUniqueInput
-    data: XOR<PricingPolicyUpdateWithoutProjectInput, PricingPolicyUncheckedUpdateWithoutProjectInput>
+  export type ConsumerPricePlanUpdateWithWhereUniqueWithoutProjectInput = {
+    where: ConsumerPricePlanWhereUniqueInput
+    data: XOR<ConsumerPricePlanUpdateWithoutProjectInput, ConsumerPricePlanUncheckedUpdateWithoutProjectInput>
   }
 
-  export type PricingPolicyUpdateManyWithWhereWithoutProjectInput = {
-    where: PricingPolicyScalarWhereInput
-    data: XOR<PricingPolicyUpdateManyMutationInput, PricingPolicyUncheckedUpdateManyWithoutProjectInput>
+  export type ConsumerPricePlanUpdateManyWithWhereWithoutProjectInput = {
+    where: ConsumerPricePlanScalarWhereInput
+    data: XOR<ConsumerPricePlanUpdateManyMutationInput, ConsumerPricePlanUncheckedUpdateManyWithoutProjectInput>
   }
 
-  export type PricingPolicyScalarWhereInput = {
-    AND?: PricingPolicyScalarWhereInput | PricingPolicyScalarWhereInput[]
-    OR?: PricingPolicyScalarWhereInput[]
-    NOT?: PricingPolicyScalarWhereInput | PricingPolicyScalarWhereInput[]
-    id?: StringFilter<"PricingPolicy"> | string
-    projectId?: StringFilter<"PricingPolicy"> | string
-    layer?: StringFilter<"PricingPolicy"> | string
-    kind?: StringFilter<"PricingPolicy"> | string
-    scope?: StringFilter<"PricingPolicy"> | string
-    params?: StringFilter<"PricingPolicy"> | string
-    effectiveFrom?: IntNullableFilter<"PricingPolicy"> | number | null
-    recognitionLagMonths?: IntFilter<"PricingPolicy"> | number
-    active?: BoolFilter<"PricingPolicy"> | boolean
-    createdAt?: DateTimeFilter<"PricingPolicy"> | Date | string
-    updatedAt?: DateTimeFilter<"PricingPolicy"> | Date | string
-    tradeLineId?: StringNullableFilter<"PricingPolicy"> | string | null
+  export type ConsumerPricePlanScalarWhereInput = {
+    AND?: ConsumerPricePlanScalarWhereInput | ConsumerPricePlanScalarWhereInput[]
+    OR?: ConsumerPricePlanScalarWhereInput[]
+    NOT?: ConsumerPricePlanScalarWhereInput | ConsumerPricePlanScalarWhereInput[]
+    id?: StringFilter<"ConsumerPricePlan"> | string
+    projectId?: StringFilter<"ConsumerPricePlan"> | string
+    kind?: StringFilter<"ConsumerPricePlan"> | string
+    scope?: StringFilter<"ConsumerPricePlan"> | string
+    params?: StringFilter<"ConsumerPricePlan"> | string
+    effectiveFrom?: IntNullableFilter<"ConsumerPricePlan"> | number | null
+    active?: BoolFilter<"ConsumerPricePlan"> | boolean
+    createdAt?: DateTimeFilter<"ConsumerPricePlan"> | Date | string
+    updatedAt?: DateTimeFilter<"ConsumerPricePlan"> | Date | string
+  }
+
+  export type TradeTermUpsertWithWhereUniqueWithoutProjectInput = {
+    where: TradeTermWhereUniqueInput
+    update: XOR<TradeTermUpdateWithoutProjectInput, TradeTermUncheckedUpdateWithoutProjectInput>
+    create: XOR<TradeTermCreateWithoutProjectInput, TradeTermUncheckedCreateWithoutProjectInput>
+  }
+
+  export type TradeTermUpdateWithWhereUniqueWithoutProjectInput = {
+    where: TradeTermWhereUniqueInput
+    data: XOR<TradeTermUpdateWithoutProjectInput, TradeTermUncheckedUpdateWithoutProjectInput>
+  }
+
+  export type TradeTermUpdateManyWithWhereWithoutProjectInput = {
+    where: TradeTermScalarWhereInput
+    data: XOR<TradeTermUpdateManyMutationInput, TradeTermUncheckedUpdateManyWithoutProjectInput>
+  }
+
+  export type TradeTermScalarWhereInput = {
+    AND?: TradeTermScalarWhereInput | TradeTermScalarWhereInput[]
+    OR?: TradeTermScalarWhereInput[]
+    NOT?: TradeTermScalarWhereInput | TradeTermScalarWhereInput[]
+    id?: StringFilter<"TradeTerm"> | string
+    projectId?: StringFilter<"TradeTerm"> | string
+    tradeLineId?: StringNullableFilter<"TradeTerm"> | string | null
+    kind?: StringFilter<"TradeTerm"> | string
+    scope?: StringFilter<"TradeTerm"> | string
+    params?: StringFilter<"TradeTerm"> | string
+    settlement?: StringFilter<"TradeTerm"> | string
+    effectiveFrom?: IntNullableFilter<"TradeTerm"> | number | null
+    recognitionLagMonths?: IntFilter<"TradeTerm"> | number
+    active?: BoolFilter<"TradeTerm"> | boolean
+    createdAt?: DateTimeFilter<"TradeTerm"> | Date | string
+    updatedAt?: DateTimeFilter<"TradeTerm"> | Date | string
   }
 
   export type CompanyUpsertWithoutProjectsInput = {
@@ -28534,7 +30176,8 @@ export namespace Prisma {
     surveyResponses?: SurveyResponseCreateNestedManyWithoutProjectInput
     competitorPrices?: CompetitorPriceCreateNestedManyWithoutProjectInput
     tradeLines?: TradeLineCreateNestedManyWithoutProjectInput
-    pricingPolicies?: PricingPolicyCreateNestedManyWithoutProjectInput
+    consumerPricePlans?: ConsumerPricePlanCreateNestedManyWithoutProjectInput
+    tradeTerms?: TradeTermCreateNestedManyWithoutProjectInput
     company: CompanyCreateNestedOneWithoutProjectsInput
   }
 
@@ -28553,7 +30196,8 @@ export namespace Prisma {
     surveyResponses?: SurveyResponseUncheckedCreateNestedManyWithoutProjectInput
     competitorPrices?: CompetitorPriceUncheckedCreateNestedManyWithoutProjectInput
     tradeLines?: TradeLineUncheckedCreateNestedManyWithoutProjectInput
-    pricingPolicies?: PricingPolicyUncheckedCreateNestedManyWithoutProjectInput
+    consumerPricePlans?: ConsumerPricePlanUncheckedCreateNestedManyWithoutProjectInput
+    tradeTerms?: TradeTermUncheckedCreateNestedManyWithoutProjectInput
   }
 
   export type ProjectCreateOrConnectWithoutProductsInput = {
@@ -28586,7 +30230,8 @@ export namespace Prisma {
     surveyResponses?: SurveyResponseUpdateManyWithoutProjectNestedInput
     competitorPrices?: CompetitorPriceUpdateManyWithoutProjectNestedInput
     tradeLines?: TradeLineUpdateManyWithoutProjectNestedInput
-    pricingPolicies?: PricingPolicyUpdateManyWithoutProjectNestedInput
+    consumerPricePlans?: ConsumerPricePlanUpdateManyWithoutProjectNestedInput
+    tradeTerms?: TradeTermUpdateManyWithoutProjectNestedInput
     company?: CompanyUpdateOneRequiredWithoutProjectsNestedInput
   }
 
@@ -28605,7 +30250,8 @@ export namespace Prisma {
     surveyResponses?: SurveyResponseUncheckedUpdateManyWithoutProjectNestedInput
     competitorPrices?: CompetitorPriceUncheckedUpdateManyWithoutProjectNestedInput
     tradeLines?: TradeLineUncheckedUpdateManyWithoutProjectNestedInput
-    pricingPolicies?: PricingPolicyUncheckedUpdateManyWithoutProjectNestedInput
+    consumerPricePlans?: ConsumerPricePlanUncheckedUpdateManyWithoutProjectNestedInput
+    tradeTerms?: TradeTermUncheckedUpdateManyWithoutProjectNestedInput
   }
 
   export type ProjectCreateWithoutFinancialStatementsInput = {
@@ -28622,7 +30268,8 @@ export namespace Prisma {
     surveyResponses?: SurveyResponseCreateNestedManyWithoutProjectInput
     competitorPrices?: CompetitorPriceCreateNestedManyWithoutProjectInput
     tradeLines?: TradeLineCreateNestedManyWithoutProjectInput
-    pricingPolicies?: PricingPolicyCreateNestedManyWithoutProjectInput
+    consumerPricePlans?: ConsumerPricePlanCreateNestedManyWithoutProjectInput
+    tradeTerms?: TradeTermCreateNestedManyWithoutProjectInput
     company: CompanyCreateNestedOneWithoutProjectsInput
   }
 
@@ -28641,7 +30288,8 @@ export namespace Prisma {
     surveyResponses?: SurveyResponseUncheckedCreateNestedManyWithoutProjectInput
     competitorPrices?: CompetitorPriceUncheckedCreateNestedManyWithoutProjectInput
     tradeLines?: TradeLineUncheckedCreateNestedManyWithoutProjectInput
-    pricingPolicies?: PricingPolicyUncheckedCreateNestedManyWithoutProjectInput
+    consumerPricePlans?: ConsumerPricePlanUncheckedCreateNestedManyWithoutProjectInput
+    tradeTerms?: TradeTermUncheckedCreateNestedManyWithoutProjectInput
   }
 
   export type ProjectCreateOrConnectWithoutFinancialStatementsInput = {
@@ -28829,7 +30477,8 @@ export namespace Prisma {
     surveyResponses?: SurveyResponseUpdateManyWithoutProjectNestedInput
     competitorPrices?: CompetitorPriceUpdateManyWithoutProjectNestedInput
     tradeLines?: TradeLineUpdateManyWithoutProjectNestedInput
-    pricingPolicies?: PricingPolicyUpdateManyWithoutProjectNestedInput
+    consumerPricePlans?: ConsumerPricePlanUpdateManyWithoutProjectNestedInput
+    tradeTerms?: TradeTermUpdateManyWithoutProjectNestedInput
     company?: CompanyUpdateOneRequiredWithoutProjectsNestedInput
   }
 
@@ -28848,7 +30497,8 @@ export namespace Prisma {
     surveyResponses?: SurveyResponseUncheckedUpdateManyWithoutProjectNestedInput
     competitorPrices?: CompetitorPriceUncheckedUpdateManyWithoutProjectNestedInput
     tradeLines?: TradeLineUncheckedUpdateManyWithoutProjectNestedInput
-    pricingPolicies?: PricingPolicyUncheckedUpdateManyWithoutProjectNestedInput
+    consumerPricePlans?: ConsumerPricePlanUncheckedUpdateManyWithoutProjectNestedInput
+    tradeTerms?: TradeTermUncheckedUpdateManyWithoutProjectNestedInput
   }
 
   export type IncomeStatementUpsertWithoutStatementInput = {
@@ -29218,7 +30868,8 @@ export namespace Prisma {
     surveyResponses?: SurveyResponseCreateNestedManyWithoutProjectInput
     competitorPrices?: CompetitorPriceCreateNestedManyWithoutProjectInput
     tradeLines?: TradeLineCreateNestedManyWithoutProjectInput
-    pricingPolicies?: PricingPolicyCreateNestedManyWithoutProjectInput
+    consumerPricePlans?: ConsumerPricePlanCreateNestedManyWithoutProjectInput
+    tradeTerms?: TradeTermCreateNestedManyWithoutProjectInput
     company: CompanyCreateNestedOneWithoutProjectsInput
   }
 
@@ -29237,7 +30888,8 @@ export namespace Prisma {
     surveyResponses?: SurveyResponseUncheckedCreateNestedManyWithoutProjectInput
     competitorPrices?: CompetitorPriceUncheckedCreateNestedManyWithoutProjectInput
     tradeLines?: TradeLineUncheckedCreateNestedManyWithoutProjectInput
-    pricingPolicies?: PricingPolicyUncheckedCreateNestedManyWithoutProjectInput
+    consumerPricePlans?: ConsumerPricePlanUncheckedCreateNestedManyWithoutProjectInput
+    tradeTerms?: TradeTermUncheckedCreateNestedManyWithoutProjectInput
   }
 
   export type ProjectCreateOrConnectWithoutLaborItemsInput = {
@@ -29270,7 +30922,8 @@ export namespace Prisma {
     surveyResponses?: SurveyResponseUpdateManyWithoutProjectNestedInput
     competitorPrices?: CompetitorPriceUpdateManyWithoutProjectNestedInput
     tradeLines?: TradeLineUpdateManyWithoutProjectNestedInput
-    pricingPolicies?: PricingPolicyUpdateManyWithoutProjectNestedInput
+    consumerPricePlans?: ConsumerPricePlanUpdateManyWithoutProjectNestedInput
+    tradeTerms?: TradeTermUpdateManyWithoutProjectNestedInput
     company?: CompanyUpdateOneRequiredWithoutProjectsNestedInput
   }
 
@@ -29289,7 +30942,8 @@ export namespace Prisma {
     surveyResponses?: SurveyResponseUncheckedUpdateManyWithoutProjectNestedInput
     competitorPrices?: CompetitorPriceUncheckedUpdateManyWithoutProjectNestedInput
     tradeLines?: TradeLineUncheckedUpdateManyWithoutProjectNestedInput
-    pricingPolicies?: PricingPolicyUncheckedUpdateManyWithoutProjectNestedInput
+    consumerPricePlans?: ConsumerPricePlanUncheckedUpdateManyWithoutProjectNestedInput
+    tradeTerms?: TradeTermUncheckedUpdateManyWithoutProjectNestedInput
   }
 
   export type ProjectCreateWithoutCostItemsInput = {
@@ -29306,7 +30960,8 @@ export namespace Prisma {
     surveyResponses?: SurveyResponseCreateNestedManyWithoutProjectInput
     competitorPrices?: CompetitorPriceCreateNestedManyWithoutProjectInput
     tradeLines?: TradeLineCreateNestedManyWithoutProjectInput
-    pricingPolicies?: PricingPolicyCreateNestedManyWithoutProjectInput
+    consumerPricePlans?: ConsumerPricePlanCreateNestedManyWithoutProjectInput
+    tradeTerms?: TradeTermCreateNestedManyWithoutProjectInput
     company: CompanyCreateNestedOneWithoutProjectsInput
   }
 
@@ -29325,7 +30980,8 @@ export namespace Prisma {
     surveyResponses?: SurveyResponseUncheckedCreateNestedManyWithoutProjectInput
     competitorPrices?: CompetitorPriceUncheckedCreateNestedManyWithoutProjectInput
     tradeLines?: TradeLineUncheckedCreateNestedManyWithoutProjectInput
-    pricingPolicies?: PricingPolicyUncheckedCreateNestedManyWithoutProjectInput
+    consumerPricePlans?: ConsumerPricePlanUncheckedCreateNestedManyWithoutProjectInput
+    tradeTerms?: TradeTermUncheckedCreateNestedManyWithoutProjectInput
   }
 
   export type ProjectCreateOrConnectWithoutCostItemsInput = {
@@ -29358,7 +31014,8 @@ export namespace Prisma {
     surveyResponses?: SurveyResponseUpdateManyWithoutProjectNestedInput
     competitorPrices?: CompetitorPriceUpdateManyWithoutProjectNestedInput
     tradeLines?: TradeLineUpdateManyWithoutProjectNestedInput
-    pricingPolicies?: PricingPolicyUpdateManyWithoutProjectNestedInput
+    consumerPricePlans?: ConsumerPricePlanUpdateManyWithoutProjectNestedInput
+    tradeTerms?: TradeTermUpdateManyWithoutProjectNestedInput
     company?: CompanyUpdateOneRequiredWithoutProjectsNestedInput
   }
 
@@ -29377,7 +31034,8 @@ export namespace Prisma {
     surveyResponses?: SurveyResponseUncheckedUpdateManyWithoutProjectNestedInput
     competitorPrices?: CompetitorPriceUncheckedUpdateManyWithoutProjectNestedInput
     tradeLines?: TradeLineUncheckedUpdateManyWithoutProjectNestedInput
-    pricingPolicies?: PricingPolicyUncheckedUpdateManyWithoutProjectNestedInput
+    consumerPricePlans?: ConsumerPricePlanUncheckedUpdateManyWithoutProjectNestedInput
+    tradeTerms?: TradeTermUncheckedUpdateManyWithoutProjectNestedInput
   }
 
   export type ProjectCreateWithoutScenarioSnapshotsInput = {
@@ -29394,7 +31052,8 @@ export namespace Prisma {
     surveyResponses?: SurveyResponseCreateNestedManyWithoutProjectInput
     competitorPrices?: CompetitorPriceCreateNestedManyWithoutProjectInput
     tradeLines?: TradeLineCreateNestedManyWithoutProjectInput
-    pricingPolicies?: PricingPolicyCreateNestedManyWithoutProjectInput
+    consumerPricePlans?: ConsumerPricePlanCreateNestedManyWithoutProjectInput
+    tradeTerms?: TradeTermCreateNestedManyWithoutProjectInput
     company: CompanyCreateNestedOneWithoutProjectsInput
   }
 
@@ -29413,7 +31072,8 @@ export namespace Prisma {
     surveyResponses?: SurveyResponseUncheckedCreateNestedManyWithoutProjectInput
     competitorPrices?: CompetitorPriceUncheckedCreateNestedManyWithoutProjectInput
     tradeLines?: TradeLineUncheckedCreateNestedManyWithoutProjectInput
-    pricingPolicies?: PricingPolicyUncheckedCreateNestedManyWithoutProjectInput
+    consumerPricePlans?: ConsumerPricePlanUncheckedCreateNestedManyWithoutProjectInput
+    tradeTerms?: TradeTermUncheckedCreateNestedManyWithoutProjectInput
   }
 
   export type ProjectCreateOrConnectWithoutScenarioSnapshotsInput = {
@@ -29446,7 +31106,8 @@ export namespace Prisma {
     surveyResponses?: SurveyResponseUpdateManyWithoutProjectNestedInput
     competitorPrices?: CompetitorPriceUpdateManyWithoutProjectNestedInput
     tradeLines?: TradeLineUpdateManyWithoutProjectNestedInput
-    pricingPolicies?: PricingPolicyUpdateManyWithoutProjectNestedInput
+    consumerPricePlans?: ConsumerPricePlanUpdateManyWithoutProjectNestedInput
+    tradeTerms?: TradeTermUpdateManyWithoutProjectNestedInput
     company?: CompanyUpdateOneRequiredWithoutProjectsNestedInput
   }
 
@@ -29465,7 +31126,8 @@ export namespace Prisma {
     surveyResponses?: SurveyResponseUncheckedUpdateManyWithoutProjectNestedInput
     competitorPrices?: CompetitorPriceUncheckedUpdateManyWithoutProjectNestedInput
     tradeLines?: TradeLineUncheckedUpdateManyWithoutProjectNestedInput
-    pricingPolicies?: PricingPolicyUncheckedUpdateManyWithoutProjectNestedInput
+    consumerPricePlans?: ConsumerPricePlanUncheckedUpdateManyWithoutProjectNestedInput
+    tradeTerms?: TradeTermUncheckedUpdateManyWithoutProjectNestedInput
   }
 
   export type ProjectCreateWithoutSurveyResponsesInput = {
@@ -29482,7 +31144,8 @@ export namespace Prisma {
     scenarioSnapshots?: ScenarioSnapshotCreateNestedManyWithoutProjectInput
     competitorPrices?: CompetitorPriceCreateNestedManyWithoutProjectInput
     tradeLines?: TradeLineCreateNestedManyWithoutProjectInput
-    pricingPolicies?: PricingPolicyCreateNestedManyWithoutProjectInput
+    consumerPricePlans?: ConsumerPricePlanCreateNestedManyWithoutProjectInput
+    tradeTerms?: TradeTermCreateNestedManyWithoutProjectInput
     company: CompanyCreateNestedOneWithoutProjectsInput
   }
 
@@ -29501,7 +31164,8 @@ export namespace Prisma {
     scenarioSnapshots?: ScenarioSnapshotUncheckedCreateNestedManyWithoutProjectInput
     competitorPrices?: CompetitorPriceUncheckedCreateNestedManyWithoutProjectInput
     tradeLines?: TradeLineUncheckedCreateNestedManyWithoutProjectInput
-    pricingPolicies?: PricingPolicyUncheckedCreateNestedManyWithoutProjectInput
+    consumerPricePlans?: ConsumerPricePlanUncheckedCreateNestedManyWithoutProjectInput
+    tradeTerms?: TradeTermUncheckedCreateNestedManyWithoutProjectInput
   }
 
   export type ProjectCreateOrConnectWithoutSurveyResponsesInput = {
@@ -29534,7 +31198,8 @@ export namespace Prisma {
     scenarioSnapshots?: ScenarioSnapshotUpdateManyWithoutProjectNestedInput
     competitorPrices?: CompetitorPriceUpdateManyWithoutProjectNestedInput
     tradeLines?: TradeLineUpdateManyWithoutProjectNestedInput
-    pricingPolicies?: PricingPolicyUpdateManyWithoutProjectNestedInput
+    consumerPricePlans?: ConsumerPricePlanUpdateManyWithoutProjectNestedInput
+    tradeTerms?: TradeTermUpdateManyWithoutProjectNestedInput
     company?: CompanyUpdateOneRequiredWithoutProjectsNestedInput
   }
 
@@ -29553,7 +31218,8 @@ export namespace Prisma {
     scenarioSnapshots?: ScenarioSnapshotUncheckedUpdateManyWithoutProjectNestedInput
     competitorPrices?: CompetitorPriceUncheckedUpdateManyWithoutProjectNestedInput
     tradeLines?: TradeLineUncheckedUpdateManyWithoutProjectNestedInput
-    pricingPolicies?: PricingPolicyUncheckedUpdateManyWithoutProjectNestedInput
+    consumerPricePlans?: ConsumerPricePlanUncheckedUpdateManyWithoutProjectNestedInput
+    tradeTerms?: TradeTermUncheckedUpdateManyWithoutProjectNestedInput
   }
 
   export type ProjectCreateWithoutCompetitorPricesInput = {
@@ -29570,7 +31236,8 @@ export namespace Prisma {
     scenarioSnapshots?: ScenarioSnapshotCreateNestedManyWithoutProjectInput
     surveyResponses?: SurveyResponseCreateNestedManyWithoutProjectInput
     tradeLines?: TradeLineCreateNestedManyWithoutProjectInput
-    pricingPolicies?: PricingPolicyCreateNestedManyWithoutProjectInput
+    consumerPricePlans?: ConsumerPricePlanCreateNestedManyWithoutProjectInput
+    tradeTerms?: TradeTermCreateNestedManyWithoutProjectInput
     company: CompanyCreateNestedOneWithoutProjectsInput
   }
 
@@ -29589,7 +31256,8 @@ export namespace Prisma {
     scenarioSnapshots?: ScenarioSnapshotUncheckedCreateNestedManyWithoutProjectInput
     surveyResponses?: SurveyResponseUncheckedCreateNestedManyWithoutProjectInput
     tradeLines?: TradeLineUncheckedCreateNestedManyWithoutProjectInput
-    pricingPolicies?: PricingPolicyUncheckedCreateNestedManyWithoutProjectInput
+    consumerPricePlans?: ConsumerPricePlanUncheckedCreateNestedManyWithoutProjectInput
+    tradeTerms?: TradeTermUncheckedCreateNestedManyWithoutProjectInput
   }
 
   export type ProjectCreateOrConnectWithoutCompetitorPricesInput = {
@@ -29622,7 +31290,8 @@ export namespace Prisma {
     scenarioSnapshots?: ScenarioSnapshotUpdateManyWithoutProjectNestedInput
     surveyResponses?: SurveyResponseUpdateManyWithoutProjectNestedInput
     tradeLines?: TradeLineUpdateManyWithoutProjectNestedInput
-    pricingPolicies?: PricingPolicyUpdateManyWithoutProjectNestedInput
+    consumerPricePlans?: ConsumerPricePlanUpdateManyWithoutProjectNestedInput
+    tradeTerms?: TradeTermUpdateManyWithoutProjectNestedInput
     company?: CompanyUpdateOneRequiredWithoutProjectsNestedInput
   }
 
@@ -29641,7 +31310,8 @@ export namespace Prisma {
     scenarioSnapshots?: ScenarioSnapshotUncheckedUpdateManyWithoutProjectNestedInput
     surveyResponses?: SurveyResponseUncheckedUpdateManyWithoutProjectNestedInput
     tradeLines?: TradeLineUncheckedUpdateManyWithoutProjectNestedInput
-    pricingPolicies?: PricingPolicyUncheckedUpdateManyWithoutProjectNestedInput
+    consumerPricePlans?: ConsumerPricePlanUncheckedUpdateManyWithoutProjectNestedInput
+    tradeTerms?: TradeTermUncheckedUpdateManyWithoutProjectNestedInput
   }
 
   export type ProjectCreateWithoutTradeLinesInput = {
@@ -29658,7 +31328,8 @@ export namespace Prisma {
     scenarioSnapshots?: ScenarioSnapshotCreateNestedManyWithoutProjectInput
     surveyResponses?: SurveyResponseCreateNestedManyWithoutProjectInput
     competitorPrices?: CompetitorPriceCreateNestedManyWithoutProjectInput
-    pricingPolicies?: PricingPolicyCreateNestedManyWithoutProjectInput
+    consumerPricePlans?: ConsumerPricePlanCreateNestedManyWithoutProjectInput
+    tradeTerms?: TradeTermCreateNestedManyWithoutProjectInput
     company: CompanyCreateNestedOneWithoutProjectsInput
   }
 
@@ -29677,7 +31348,8 @@ export namespace Prisma {
     scenarioSnapshots?: ScenarioSnapshotUncheckedCreateNestedManyWithoutProjectInput
     surveyResponses?: SurveyResponseUncheckedCreateNestedManyWithoutProjectInput
     competitorPrices?: CompetitorPriceUncheckedCreateNestedManyWithoutProjectInput
-    pricingPolicies?: PricingPolicyUncheckedCreateNestedManyWithoutProjectInput
+    consumerPricePlans?: ConsumerPricePlanUncheckedCreateNestedManyWithoutProjectInput
+    tradeTerms?: TradeTermUncheckedCreateNestedManyWithoutProjectInput
   }
 
   export type ProjectCreateOrConnectWithoutTradeLinesInput = {
@@ -29685,27 +31357,27 @@ export namespace Prisma {
     create: XOR<ProjectCreateWithoutTradeLinesInput, ProjectUncheckedCreateWithoutTradeLinesInput>
   }
 
-  export type PricingPolicyCreateWithoutTradeLineInput = {
+  export type TradeTermCreateWithoutTradeLineInput = {
     id?: string
-    layer: string
     kind: string
     scope?: string
     params: string
+    settlement?: string
     effectiveFrom?: number | null
     recognitionLagMonths?: number
     active?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
-    project: ProjectCreateNestedOneWithoutPricingPoliciesInput
+    project: ProjectCreateNestedOneWithoutTradeTermsInput
   }
 
-  export type PricingPolicyUncheckedCreateWithoutTradeLineInput = {
+  export type TradeTermUncheckedCreateWithoutTradeLineInput = {
     id?: string
     projectId: string
-    layer: string
     kind: string
     scope?: string
     params: string
+    settlement?: string
     effectiveFrom?: number | null
     recognitionLagMonths?: number
     active?: boolean
@@ -29713,13 +31385,13 @@ export namespace Prisma {
     updatedAt?: Date | string
   }
 
-  export type PricingPolicyCreateOrConnectWithoutTradeLineInput = {
-    where: PricingPolicyWhereUniqueInput
-    create: XOR<PricingPolicyCreateWithoutTradeLineInput, PricingPolicyUncheckedCreateWithoutTradeLineInput>
+  export type TradeTermCreateOrConnectWithoutTradeLineInput = {
+    where: TradeTermWhereUniqueInput
+    create: XOR<TradeTermCreateWithoutTradeLineInput, TradeTermUncheckedCreateWithoutTradeLineInput>
   }
 
-  export type PricingPolicyCreateManyTradeLineInputEnvelope = {
-    data: PricingPolicyCreateManyTradeLineInput | PricingPolicyCreateManyTradeLineInput[]
+  export type TradeTermCreateManyTradeLineInputEnvelope = {
+    data: TradeTermCreateManyTradeLineInput | TradeTermCreateManyTradeLineInput[]
   }
 
   export type ProjectUpsertWithoutTradeLinesInput = {
@@ -29747,7 +31419,8 @@ export namespace Prisma {
     scenarioSnapshots?: ScenarioSnapshotUpdateManyWithoutProjectNestedInput
     surveyResponses?: SurveyResponseUpdateManyWithoutProjectNestedInput
     competitorPrices?: CompetitorPriceUpdateManyWithoutProjectNestedInput
-    pricingPolicies?: PricingPolicyUpdateManyWithoutProjectNestedInput
+    consumerPricePlans?: ConsumerPricePlanUpdateManyWithoutProjectNestedInput
+    tradeTerms?: TradeTermUpdateManyWithoutProjectNestedInput
     company?: CompanyUpdateOneRequiredWithoutProjectsNestedInput
   }
 
@@ -29766,26 +31439,27 @@ export namespace Prisma {
     scenarioSnapshots?: ScenarioSnapshotUncheckedUpdateManyWithoutProjectNestedInput
     surveyResponses?: SurveyResponseUncheckedUpdateManyWithoutProjectNestedInput
     competitorPrices?: CompetitorPriceUncheckedUpdateManyWithoutProjectNestedInput
-    pricingPolicies?: PricingPolicyUncheckedUpdateManyWithoutProjectNestedInput
+    consumerPricePlans?: ConsumerPricePlanUncheckedUpdateManyWithoutProjectNestedInput
+    tradeTerms?: TradeTermUncheckedUpdateManyWithoutProjectNestedInput
   }
 
-  export type PricingPolicyUpsertWithWhereUniqueWithoutTradeLineInput = {
-    where: PricingPolicyWhereUniqueInput
-    update: XOR<PricingPolicyUpdateWithoutTradeLineInput, PricingPolicyUncheckedUpdateWithoutTradeLineInput>
-    create: XOR<PricingPolicyCreateWithoutTradeLineInput, PricingPolicyUncheckedCreateWithoutTradeLineInput>
+  export type TradeTermUpsertWithWhereUniqueWithoutTradeLineInput = {
+    where: TradeTermWhereUniqueInput
+    update: XOR<TradeTermUpdateWithoutTradeLineInput, TradeTermUncheckedUpdateWithoutTradeLineInput>
+    create: XOR<TradeTermCreateWithoutTradeLineInput, TradeTermUncheckedCreateWithoutTradeLineInput>
   }
 
-  export type PricingPolicyUpdateWithWhereUniqueWithoutTradeLineInput = {
-    where: PricingPolicyWhereUniqueInput
-    data: XOR<PricingPolicyUpdateWithoutTradeLineInput, PricingPolicyUncheckedUpdateWithoutTradeLineInput>
+  export type TradeTermUpdateWithWhereUniqueWithoutTradeLineInput = {
+    where: TradeTermWhereUniqueInput
+    data: XOR<TradeTermUpdateWithoutTradeLineInput, TradeTermUncheckedUpdateWithoutTradeLineInput>
   }
 
-  export type PricingPolicyUpdateManyWithWhereWithoutTradeLineInput = {
-    where: PricingPolicyScalarWhereInput
-    data: XOR<PricingPolicyUpdateManyMutationInput, PricingPolicyUncheckedUpdateManyWithoutTradeLineInput>
+  export type TradeTermUpdateManyWithWhereWithoutTradeLineInput = {
+    where: TradeTermScalarWhereInput
+    data: XOR<TradeTermUpdateManyMutationInput, TradeTermUncheckedUpdateManyWithoutTradeLineInput>
   }
 
-  export type ProjectCreateWithoutPricingPoliciesInput = {
+  export type ProjectCreateWithoutConsumerPricePlansInput = {
     id?: string
     name: string
     industry: string
@@ -29800,10 +31474,11 @@ export namespace Prisma {
     surveyResponses?: SurveyResponseCreateNestedManyWithoutProjectInput
     competitorPrices?: CompetitorPriceCreateNestedManyWithoutProjectInput
     tradeLines?: TradeLineCreateNestedManyWithoutProjectInput
+    tradeTerms?: TradeTermCreateNestedManyWithoutProjectInput
     company: CompanyCreateNestedOneWithoutProjectsInput
   }
 
-  export type ProjectUncheckedCreateWithoutPricingPoliciesInput = {
+  export type ProjectUncheckedCreateWithoutConsumerPricePlansInput = {
     id?: string
     companyId: string
     name: string
@@ -29819,56 +31494,26 @@ export namespace Prisma {
     surveyResponses?: SurveyResponseUncheckedCreateNestedManyWithoutProjectInput
     competitorPrices?: CompetitorPriceUncheckedCreateNestedManyWithoutProjectInput
     tradeLines?: TradeLineUncheckedCreateNestedManyWithoutProjectInput
+    tradeTerms?: TradeTermUncheckedCreateNestedManyWithoutProjectInput
   }
 
-  export type ProjectCreateOrConnectWithoutPricingPoliciesInput = {
+  export type ProjectCreateOrConnectWithoutConsumerPricePlansInput = {
     where: ProjectWhereUniqueInput
-    create: XOR<ProjectCreateWithoutPricingPoliciesInput, ProjectUncheckedCreateWithoutPricingPoliciesInput>
+    create: XOR<ProjectCreateWithoutConsumerPricePlansInput, ProjectUncheckedCreateWithoutConsumerPricePlansInput>
   }
 
-  export type TradeLineCreateWithoutPricingPoliciesInput = {
-    id?: string
-    name: string
-    market?: string
-    tier?: string
-    relationshipStart?: Date | string | null
-    paymentTermsDays?: number
-    supplyPrices: string
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    project: ProjectCreateNestedOneWithoutTradeLinesInput
-  }
-
-  export type TradeLineUncheckedCreateWithoutPricingPoliciesInput = {
-    id?: string
-    projectId: string
-    name: string
-    market?: string
-    tier?: string
-    relationshipStart?: Date | string | null
-    paymentTermsDays?: number
-    supplyPrices: string
-    createdAt?: Date | string
-    updatedAt?: Date | string
-  }
-
-  export type TradeLineCreateOrConnectWithoutPricingPoliciesInput = {
-    where: TradeLineWhereUniqueInput
-    create: XOR<TradeLineCreateWithoutPricingPoliciesInput, TradeLineUncheckedCreateWithoutPricingPoliciesInput>
-  }
-
-  export type ProjectUpsertWithoutPricingPoliciesInput = {
-    update: XOR<ProjectUpdateWithoutPricingPoliciesInput, ProjectUncheckedUpdateWithoutPricingPoliciesInput>
-    create: XOR<ProjectCreateWithoutPricingPoliciesInput, ProjectUncheckedCreateWithoutPricingPoliciesInput>
+  export type ProjectUpsertWithoutConsumerPricePlansInput = {
+    update: XOR<ProjectUpdateWithoutConsumerPricePlansInput, ProjectUncheckedUpdateWithoutConsumerPricePlansInput>
+    create: XOR<ProjectCreateWithoutConsumerPricePlansInput, ProjectUncheckedCreateWithoutConsumerPricePlansInput>
     where?: ProjectWhereInput
   }
 
-  export type ProjectUpdateToOneWithWhereWithoutPricingPoliciesInput = {
+  export type ProjectUpdateToOneWithWhereWithoutConsumerPricePlansInput = {
     where?: ProjectWhereInput
-    data: XOR<ProjectUpdateWithoutPricingPoliciesInput, ProjectUncheckedUpdateWithoutPricingPoliciesInput>
+    data: XOR<ProjectUpdateWithoutConsumerPricePlansInput, ProjectUncheckedUpdateWithoutConsumerPricePlansInput>
   }
 
-  export type ProjectUpdateWithoutPricingPoliciesInput = {
+  export type ProjectUpdateWithoutConsumerPricePlansInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     industry?: StringFieldUpdateOperationsInput | string
@@ -29883,10 +31528,11 @@ export namespace Prisma {
     surveyResponses?: SurveyResponseUpdateManyWithoutProjectNestedInput
     competitorPrices?: CompetitorPriceUpdateManyWithoutProjectNestedInput
     tradeLines?: TradeLineUpdateManyWithoutProjectNestedInput
+    tradeTerms?: TradeTermUpdateManyWithoutProjectNestedInput
     company?: CompanyUpdateOneRequiredWithoutProjectsNestedInput
   }
 
-  export type ProjectUncheckedUpdateWithoutPricingPoliciesInput = {
+  export type ProjectUncheckedUpdateWithoutConsumerPricePlansInput = {
     id?: StringFieldUpdateOperationsInput | string
     companyId?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
@@ -29902,20 +31548,144 @@ export namespace Prisma {
     surveyResponses?: SurveyResponseUncheckedUpdateManyWithoutProjectNestedInput
     competitorPrices?: CompetitorPriceUncheckedUpdateManyWithoutProjectNestedInput
     tradeLines?: TradeLineUncheckedUpdateManyWithoutProjectNestedInput
+    tradeTerms?: TradeTermUncheckedUpdateManyWithoutProjectNestedInput
   }
 
-  export type TradeLineUpsertWithoutPricingPoliciesInput = {
-    update: XOR<TradeLineUpdateWithoutPricingPoliciesInput, TradeLineUncheckedUpdateWithoutPricingPoliciesInput>
-    create: XOR<TradeLineCreateWithoutPricingPoliciesInput, TradeLineUncheckedCreateWithoutPricingPoliciesInput>
+  export type ProjectCreateWithoutTradeTermsInput = {
+    id?: string
+    name: string
+    industry: string
+    stateData?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    costItems?: CostItemCreateNestedManyWithoutProjectInput
+    financialStatements?: FinancialStatementCreateNestedManyWithoutProjectInput
+    laborItems?: LaborItemCreateNestedManyWithoutProjectInput
+    products?: ProductCreateNestedManyWithoutProjectInput
+    scenarioSnapshots?: ScenarioSnapshotCreateNestedManyWithoutProjectInput
+    surveyResponses?: SurveyResponseCreateNestedManyWithoutProjectInput
+    competitorPrices?: CompetitorPriceCreateNestedManyWithoutProjectInput
+    tradeLines?: TradeLineCreateNestedManyWithoutProjectInput
+    consumerPricePlans?: ConsumerPricePlanCreateNestedManyWithoutProjectInput
+    company: CompanyCreateNestedOneWithoutProjectsInput
+  }
+
+  export type ProjectUncheckedCreateWithoutTradeTermsInput = {
+    id?: string
+    companyId: string
+    name: string
+    industry: string
+    stateData?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    costItems?: CostItemUncheckedCreateNestedManyWithoutProjectInput
+    financialStatements?: FinancialStatementUncheckedCreateNestedManyWithoutProjectInput
+    laborItems?: LaborItemUncheckedCreateNestedManyWithoutProjectInput
+    products?: ProductUncheckedCreateNestedManyWithoutProjectInput
+    scenarioSnapshots?: ScenarioSnapshotUncheckedCreateNestedManyWithoutProjectInput
+    surveyResponses?: SurveyResponseUncheckedCreateNestedManyWithoutProjectInput
+    competitorPrices?: CompetitorPriceUncheckedCreateNestedManyWithoutProjectInput
+    tradeLines?: TradeLineUncheckedCreateNestedManyWithoutProjectInput
+    consumerPricePlans?: ConsumerPricePlanUncheckedCreateNestedManyWithoutProjectInput
+  }
+
+  export type ProjectCreateOrConnectWithoutTradeTermsInput = {
+    where: ProjectWhereUniqueInput
+    create: XOR<ProjectCreateWithoutTradeTermsInput, ProjectUncheckedCreateWithoutTradeTermsInput>
+  }
+
+  export type TradeLineCreateWithoutTradeTermsInput = {
+    id?: string
+    name: string
+    market?: string
+    tier?: string
+    relationshipStart?: Date | string | null
+    paymentTermsDays?: number
+    supplyPrices: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    project: ProjectCreateNestedOneWithoutTradeLinesInput
+  }
+
+  export type TradeLineUncheckedCreateWithoutTradeTermsInput = {
+    id?: string
+    projectId: string
+    name: string
+    market?: string
+    tier?: string
+    relationshipStart?: Date | string | null
+    paymentTermsDays?: number
+    supplyPrices: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type TradeLineCreateOrConnectWithoutTradeTermsInput = {
+    where: TradeLineWhereUniqueInput
+    create: XOR<TradeLineCreateWithoutTradeTermsInput, TradeLineUncheckedCreateWithoutTradeTermsInput>
+  }
+
+  export type ProjectUpsertWithoutTradeTermsInput = {
+    update: XOR<ProjectUpdateWithoutTradeTermsInput, ProjectUncheckedUpdateWithoutTradeTermsInput>
+    create: XOR<ProjectCreateWithoutTradeTermsInput, ProjectUncheckedCreateWithoutTradeTermsInput>
+    where?: ProjectWhereInput
+  }
+
+  export type ProjectUpdateToOneWithWhereWithoutTradeTermsInput = {
+    where?: ProjectWhereInput
+    data: XOR<ProjectUpdateWithoutTradeTermsInput, ProjectUncheckedUpdateWithoutTradeTermsInput>
+  }
+
+  export type ProjectUpdateWithoutTradeTermsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    industry?: StringFieldUpdateOperationsInput | string
+    stateData?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    costItems?: CostItemUpdateManyWithoutProjectNestedInput
+    financialStatements?: FinancialStatementUpdateManyWithoutProjectNestedInput
+    laborItems?: LaborItemUpdateManyWithoutProjectNestedInput
+    products?: ProductUpdateManyWithoutProjectNestedInput
+    scenarioSnapshots?: ScenarioSnapshotUpdateManyWithoutProjectNestedInput
+    surveyResponses?: SurveyResponseUpdateManyWithoutProjectNestedInput
+    competitorPrices?: CompetitorPriceUpdateManyWithoutProjectNestedInput
+    tradeLines?: TradeLineUpdateManyWithoutProjectNestedInput
+    consumerPricePlans?: ConsumerPricePlanUpdateManyWithoutProjectNestedInput
+    company?: CompanyUpdateOneRequiredWithoutProjectsNestedInput
+  }
+
+  export type ProjectUncheckedUpdateWithoutTradeTermsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    industry?: StringFieldUpdateOperationsInput | string
+    stateData?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    costItems?: CostItemUncheckedUpdateManyWithoutProjectNestedInput
+    financialStatements?: FinancialStatementUncheckedUpdateManyWithoutProjectNestedInput
+    laborItems?: LaborItemUncheckedUpdateManyWithoutProjectNestedInput
+    products?: ProductUncheckedUpdateManyWithoutProjectNestedInput
+    scenarioSnapshots?: ScenarioSnapshotUncheckedUpdateManyWithoutProjectNestedInput
+    surveyResponses?: SurveyResponseUncheckedUpdateManyWithoutProjectNestedInput
+    competitorPrices?: CompetitorPriceUncheckedUpdateManyWithoutProjectNestedInput
+    tradeLines?: TradeLineUncheckedUpdateManyWithoutProjectNestedInput
+    consumerPricePlans?: ConsumerPricePlanUncheckedUpdateManyWithoutProjectNestedInput
+  }
+
+  export type TradeLineUpsertWithoutTradeTermsInput = {
+    update: XOR<TradeLineUpdateWithoutTradeTermsInput, TradeLineUncheckedUpdateWithoutTradeTermsInput>
+    create: XOR<TradeLineCreateWithoutTradeTermsInput, TradeLineUncheckedCreateWithoutTradeTermsInput>
     where?: TradeLineWhereInput
   }
 
-  export type TradeLineUpdateToOneWithWhereWithoutPricingPoliciesInput = {
+  export type TradeLineUpdateToOneWithWhereWithoutTradeTermsInput = {
     where?: TradeLineWhereInput
-    data: XOR<TradeLineUpdateWithoutPricingPoliciesInput, TradeLineUncheckedUpdateWithoutPricingPoliciesInput>
+    data: XOR<TradeLineUpdateWithoutTradeTermsInput, TradeLineUncheckedUpdateWithoutTradeTermsInput>
   }
 
-  export type TradeLineUpdateWithoutPricingPoliciesInput = {
+  export type TradeLineUpdateWithoutTradeTermsInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     market?: StringFieldUpdateOperationsInput | string
@@ -29928,7 +31698,7 @@ export namespace Prisma {
     project?: ProjectUpdateOneRequiredWithoutTradeLinesNestedInput
   }
 
-  export type TradeLineUncheckedUpdateWithoutPricingPoliciesInput = {
+  export type TradeLineUncheckedUpdateWithoutTradeTermsInput = {
     id?: StringFieldUpdateOperationsInput | string
     projectId?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
@@ -29995,7 +31765,8 @@ export namespace Prisma {
     surveyResponses?: SurveyResponseUpdateManyWithoutProjectNestedInput
     competitorPrices?: CompetitorPriceUpdateManyWithoutProjectNestedInput
     tradeLines?: TradeLineUpdateManyWithoutProjectNestedInput
-    pricingPolicies?: PricingPolicyUpdateManyWithoutProjectNestedInput
+    consumerPricePlans?: ConsumerPricePlanUpdateManyWithoutProjectNestedInput
+    tradeTerms?: TradeTermUpdateManyWithoutProjectNestedInput
   }
 
   export type ProjectUncheckedUpdateWithoutCompanyInput = {
@@ -30013,7 +31784,8 @@ export namespace Prisma {
     surveyResponses?: SurveyResponseUncheckedUpdateManyWithoutProjectNestedInput
     competitorPrices?: CompetitorPriceUncheckedUpdateManyWithoutProjectNestedInput
     tradeLines?: TradeLineUncheckedUpdateManyWithoutProjectNestedInput
-    pricingPolicies?: PricingPolicyUncheckedUpdateManyWithoutProjectNestedInput
+    consumerPricePlans?: ConsumerPricePlanUncheckedUpdateManyWithoutProjectNestedInput
+    tradeTerms?: TradeTermUncheckedUpdateManyWithoutProjectNestedInput
   }
 
   export type ProjectUncheckedUpdateManyWithoutCompanyInput = {
@@ -30121,18 +31893,29 @@ export namespace Prisma {
     updatedAt?: Date | string
   }
 
-  export type PricingPolicyCreateManyProjectInput = {
+  export type ConsumerPricePlanCreateManyProjectInput = {
     id?: string
-    layer: string
     kind: string
     scope?: string
     params: string
+    effectiveFrom?: number | null
+    active?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type TradeTermCreateManyProjectInput = {
+    id?: string
+    tradeLineId?: string | null
+    kind: string
+    scope?: string
+    params: string
+    settlement?: string
     effectiveFrom?: number | null
     recognitionLagMonths?: number
     active?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
-    tradeLineId?: string | null
   }
 
   export type CostItemUpdateWithoutProjectInput = {
@@ -30403,7 +32186,7 @@ export namespace Prisma {
     supplyPrices?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    pricingPolicies?: PricingPolicyUpdateManyWithoutTradeLineNestedInput
+    tradeTerms?: TradeTermUpdateManyWithoutTradeLineNestedInput
   }
 
   export type TradeLineUncheckedUpdateWithoutProjectInput = {
@@ -30416,7 +32199,7 @@ export namespace Prisma {
     supplyPrices?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    pricingPolicies?: PricingPolicyUncheckedUpdateManyWithoutTradeLineNestedInput
+    tradeTerms?: TradeTermUncheckedUpdateManyWithoutTradeLineNestedInput
   }
 
   export type TradeLineUncheckedUpdateManyWithoutProjectInput = {
@@ -30431,55 +32214,88 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type PricingPolicyUpdateWithoutProjectInput = {
+  export type ConsumerPricePlanUpdateWithoutProjectInput = {
     id?: StringFieldUpdateOperationsInput | string
-    layer?: StringFieldUpdateOperationsInput | string
     kind?: StringFieldUpdateOperationsInput | string
     scope?: StringFieldUpdateOperationsInput | string
     params?: StringFieldUpdateOperationsInput | string
     effectiveFrom?: NullableIntFieldUpdateOperationsInput | number | null
-    recognitionLagMonths?: IntFieldUpdateOperationsInput | number
     active?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    tradeLine?: TradeLineUpdateOneWithoutPricingPoliciesNestedInput
   }
 
-  export type PricingPolicyUncheckedUpdateWithoutProjectInput = {
+  export type ConsumerPricePlanUncheckedUpdateWithoutProjectInput = {
     id?: StringFieldUpdateOperationsInput | string
-    layer?: StringFieldUpdateOperationsInput | string
     kind?: StringFieldUpdateOperationsInput | string
     scope?: StringFieldUpdateOperationsInput | string
     params?: StringFieldUpdateOperationsInput | string
+    effectiveFrom?: NullableIntFieldUpdateOperationsInput | number | null
+    active?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ConsumerPricePlanUncheckedUpdateManyWithoutProjectInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    kind?: StringFieldUpdateOperationsInput | string
+    scope?: StringFieldUpdateOperationsInput | string
+    params?: StringFieldUpdateOperationsInput | string
+    effectiveFrom?: NullableIntFieldUpdateOperationsInput | number | null
+    active?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TradeTermUpdateWithoutProjectInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    kind?: StringFieldUpdateOperationsInput | string
+    scope?: StringFieldUpdateOperationsInput | string
+    params?: StringFieldUpdateOperationsInput | string
+    settlement?: StringFieldUpdateOperationsInput | string
     effectiveFrom?: NullableIntFieldUpdateOperationsInput | number | null
     recognitionLagMonths?: IntFieldUpdateOperationsInput | number
     active?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tradeLine?: TradeLineUpdateOneWithoutTradeTermsNestedInput
+  }
+
+  export type TradeTermUncheckedUpdateWithoutProjectInput = {
+    id?: StringFieldUpdateOperationsInput | string
     tradeLineId?: NullableStringFieldUpdateOperationsInput | string | null
-  }
-
-  export type PricingPolicyUncheckedUpdateManyWithoutProjectInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    layer?: StringFieldUpdateOperationsInput | string
     kind?: StringFieldUpdateOperationsInput | string
     scope?: StringFieldUpdateOperationsInput | string
     params?: StringFieldUpdateOperationsInput | string
+    settlement?: StringFieldUpdateOperationsInput | string
     effectiveFrom?: NullableIntFieldUpdateOperationsInput | number | null
     recognitionLagMonths?: IntFieldUpdateOperationsInput | number
     active?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    tradeLineId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
-  export type PricingPolicyCreateManyTradeLineInput = {
+  export type TradeTermUncheckedUpdateManyWithoutProjectInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tradeLineId?: NullableStringFieldUpdateOperationsInput | string | null
+    kind?: StringFieldUpdateOperationsInput | string
+    scope?: StringFieldUpdateOperationsInput | string
+    params?: StringFieldUpdateOperationsInput | string
+    settlement?: StringFieldUpdateOperationsInput | string
+    effectiveFrom?: NullableIntFieldUpdateOperationsInput | number | null
+    recognitionLagMonths?: IntFieldUpdateOperationsInput | number
+    active?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TradeTermCreateManyTradeLineInput = {
     id?: string
     projectId: string
-    layer: string
     kind: string
     scope?: string
     params: string
+    settlement?: string
     effectiveFrom?: number | null
     recognitionLagMonths?: number
     active?: boolean
@@ -30487,27 +32303,27 @@ export namespace Prisma {
     updatedAt?: Date | string
   }
 
-  export type PricingPolicyUpdateWithoutTradeLineInput = {
+  export type TradeTermUpdateWithoutTradeLineInput = {
     id?: StringFieldUpdateOperationsInput | string
-    layer?: StringFieldUpdateOperationsInput | string
     kind?: StringFieldUpdateOperationsInput | string
     scope?: StringFieldUpdateOperationsInput | string
     params?: StringFieldUpdateOperationsInput | string
+    settlement?: StringFieldUpdateOperationsInput | string
     effectiveFrom?: NullableIntFieldUpdateOperationsInput | number | null
     recognitionLagMonths?: IntFieldUpdateOperationsInput | number
     active?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    project?: ProjectUpdateOneRequiredWithoutPricingPoliciesNestedInput
+    project?: ProjectUpdateOneRequiredWithoutTradeTermsNestedInput
   }
 
-  export type PricingPolicyUncheckedUpdateWithoutTradeLineInput = {
+  export type TradeTermUncheckedUpdateWithoutTradeLineInput = {
     id?: StringFieldUpdateOperationsInput | string
     projectId?: StringFieldUpdateOperationsInput | string
-    layer?: StringFieldUpdateOperationsInput | string
     kind?: StringFieldUpdateOperationsInput | string
     scope?: StringFieldUpdateOperationsInput | string
     params?: StringFieldUpdateOperationsInput | string
+    settlement?: StringFieldUpdateOperationsInput | string
     effectiveFrom?: NullableIntFieldUpdateOperationsInput | number | null
     recognitionLagMonths?: IntFieldUpdateOperationsInput | number
     active?: BoolFieldUpdateOperationsInput | boolean
@@ -30515,13 +32331,13 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type PricingPolicyUncheckedUpdateManyWithoutTradeLineInput = {
+  export type TradeTermUncheckedUpdateManyWithoutTradeLineInput = {
     id?: StringFieldUpdateOperationsInput | string
     projectId?: StringFieldUpdateOperationsInput | string
-    layer?: StringFieldUpdateOperationsInput | string
     kind?: StringFieldUpdateOperationsInput | string
     scope?: StringFieldUpdateOperationsInput | string
     params?: StringFieldUpdateOperationsInput | string
+    settlement?: StringFieldUpdateOperationsInput | string
     effectiveFrom?: NullableIntFieldUpdateOperationsInput | number | null
     recognitionLagMonths?: IntFieldUpdateOperationsInput | number
     active?: BoolFieldUpdateOperationsInput | boolean

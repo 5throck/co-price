@@ -4,21 +4,15 @@ import { getServerSession } from 'next-auth';
 import { z } from 'zod';
 import { authOptions } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
-import {
-  consumerParamsSchema,
-  scopeSchema,
-  wholesaleParamsSchema,
-} from '@/lib/engine/pricing-policy';
+import { consumerParamsSchema } from '@/lib/engine/price-path';
+import { wholesaleParamsSchema as tradeTermsSchema } from '@/lib/engine/trade-terms';
+import { scopeSchema } from '@/lib/engine/policy-scope';
 
-const policyInputSchema = z.object({
-  layer: z.enum(['wholesale', 'consumer']),
-  kind: z.string().min(1),
-  scope: scopeSchema.default({}),
-  params: z.unknown(),
-  effectiveFrom: z.number().int().min(1).max(120).optional(),
-  recognitionLagMonths: z.number().int().min(0).max(12).default(0),
-  tradeLineId: z.string().optional(),
-});
+/**
+ * Two-track persistence (biz_logic §9):
+ *  - ConsumerPricePlan  → PRICE track shelf paths
+ *  - TradeTerm          → PRICING track trade terms
+ */
 
 async function requireOwnedProject(projectId: string) {
   const session = await getServerSession(authOptions);
@@ -32,83 +26,141 @@ async function requireOwnedProject(projectId: string) {
   if (!project) throw new Error('NOT_FOUND');
 }
 
-function validateLayerPayload(layer: 'wholesale' | 'consumer', kind: string, params: unknown) {
-  if (layer === 'wholesale') {
-    const parsed = wholesaleParamsSchema.safeParse({ ...((params as object) ?? {}), kind });
-    if (!parsed.success) throw new Error('INVALID_WHOLESALE_PARAMS');
-    return parsed.data;
-  }
-  const parsed = consumerParamsSchema.safeParse({ ...((params as object) ?? {}), kind });
-  if (!parsed.success) throw new Error('INVALID_CONSUMER_PARAMS');
-  return parsed.data;
+async function requireOwnedRow(
+  model: 'consumerPricePlan' | 'tradeTerm',
+  id: string,
+) {
+  const session = await getServerSession(authOptions);
+  if (!session || !session.user) throw new Error('UNAUTHORIZED');
+  const userId = String((session.user as { id?: string }).id ?? '');
+  const owned =
+    model === 'consumerPricePlan'
+      ? await prisma.consumerPricePlan.findFirst({
+          where: { id, project: { company: { userId } } },
+          select: { id: true },
+        })
+      : await prisma.tradeTerm.findFirst({
+          where: { id, project: { company: { userId } } },
+          select: { id: true },
+        });
+  if (!owned) throw new Error('NOT_FOUND');
 }
 
-export async function savePricingPolicyAction(
+// ── PRICE track ─────────────────────────────────────────────────────────────
+const planInputSchema = z.object({
+  kind: z.string().min(1),
+  scope: scopeSchema.default({}),
+  params: z.unknown(),
+  effectiveFrom: z.number().int().min(1).max(120).optional(),
+});
+
+
+export async function saveConsumerPricePlanAction(
   projectId: string,
   input: unknown,
 ): Promise<{ id: string }> {
   await requireOwnedProject(projectId);
-  const p = policyInputSchema.parse(input);
-  // Layer/kind cross-validation
-  const validated = validateLayerPayload(p.layer, p.kind, p.params);
+  const p = planInputSchema.parse(input);
+  const parsed = consumerParamsSchema.safeParse({ ...((p.params as object) ?? {}), kind: p.kind });
+  if (!parsed.success) throw new Error('INVALID_CONSUMER_PARAMS');
 
-  const created = await prisma.pricingPolicy.create({
+  const created = await prisma.consumerPricePlan.create({
     data: {
       projectId,
-      layer: p.layer,
       kind: p.kind,
       scope: JSON.stringify(p.scope),
-      params: JSON.stringify(validated),
+      params: JSON.stringify(parsed.data),
       effectiveFrom: p.effectiveFrom,
-      recognitionLagMonths: p.layer === 'wholesale' ? p.recognitionLagMonths : 0,
-      ...(p.tradeLineId ? { tradeLineId: p.tradeLineId } : {}),
     },
     select: { id: true },
   });
   return { id: created.id };
 }
 
-export async function listPricingPoliciesAction(projectId: string, layer?: 'wholesale' | 'consumer') {
+export async function listConsumerPricePlansAction(projectId: string) {
   await requireOwnedProject(projectId);
-  const rows = await prisma.pricingPolicy.findMany({
-    where: { projectId, ...(layer ? { layer } : {}) },
-    orderBy: [{ layer: 'asc' }, { createdAt: 'desc' }],
+  const rows = await prisma.consumerPricePlan.findMany({
+    where: { projectId },
+    orderBy: { createdAt: 'desc' },
     take: 100,
   });
   return rows.map((r) => ({
-    id: r.id,
-    layer: r.layer,
-    kind: r.kind,
+    ...r,
     scope: JSON.parse(r.scope || '{}'),
     params: JSON.parse(r.params || '{}'),
-    effectiveFrom: r.effectiveFrom,
-    recognitionLagMonths: r.recognitionLagMonths,
-    active: r.active,
-    tradeLineId: r.tradeLineId,
     createdAt: r.createdAt.toISOString(),
   }));
 }
 
-export async function togglePricingPolicyAction(id: string, active: boolean): Promise<void> {
-  const session = await getServerSession(authOptions);
-  if (!session || !session.user) throw new Error('UNAUTHORIZED');
-  const userId = String((session.user as { id?: string }).id ?? '');
-  const owned = await prisma.pricingPolicy.findFirst({
-    where: { id, project: { company: { userId } } },
+// ── PRICING track ───────────────────────────────────────────────────────────
+const termInputSchema = z.object({
+  kind: z.string().min(1),
+  scope: scopeSchema.default({}),
+  params: z.unknown(),
+  settlement: z.enum(['on_invoice', 'bill_back']).default('on_invoice'),
+  effectiveFrom: z.number().int().min(1).max(120).optional(),
+  recognitionLagMonths: z.number().int().min(0).max(12).default(0),
+  tradeLineId: z.string().optional(),
+});
+
+export async function saveTradeTermAction(projectId: string, input: unknown): Promise<{ id: string }> {
+  await requireOwnedProject(projectId);
+  const t = termInputSchema.parse(input);
+  const parsed = tradeTermsSchema.safeParse({ ...((t.params as object) ?? {}), kind: t.kind });
+  if (!parsed.success) throw new Error('INVALID_TRADE_TERM_PARAMS');
+
+  const created = await prisma.tradeTerm.create({
+    data: {
+      projectId,
+      kind: t.kind,
+      scope: JSON.stringify(t.scope),
+      params: JSON.stringify(parsed.data),
+      settlement: t.settlement,
+      effectiveFrom: t.effectiveFrom,
+      recognitionLagMonths: t.recognitionLagMonths,
+      ...(t.tradeLineId ? { tradeLineId: t.tradeLineId } : {}),
+    },
     select: { id: true },
   });
-  if (!owned) throw new Error('NOT_FOUND');
-  await prisma.pricingPolicy.update({ where: { id }, data: { active } });
+  return { id: created.id };
 }
 
-export async function deletePricingPolicyAction(id: string): Promise<void> {
-  const session = await getServerSession(authOptions);
-  if (!session || !session.user) throw new Error('UNAUTHORIZED');
-  const userId = String((session.user as { id?: string }).id ?? '');
-  const owned = await prisma.pricingPolicy.findFirst({
-    where: { id, project: { company: { userId } } },
-    select: { id: true },
+export async function listTradeTermsAction(projectId: string) {
+  await requireOwnedProject(projectId);
+  const rows = await prisma.tradeTerm.findMany({
+    where: { projectId },
+    orderBy: { createdAt: 'desc' },
+    take: 100,
   });
-  if (!owned) throw new Error('NOT_FOUND');
-  await prisma.pricingPolicy.delete({ where: { id } });
+  return rows.map((r) => ({
+    ...r,
+    scope: JSON.parse(r.scope || '{}'),
+    params: JSON.parse(r.params || '{}'),
+    createdAt: r.createdAt.toISOString(),
+  }));
+}
+
+// ── Common toggle/delete across both tracks ────────────────────────────────
+export async function togglePricingConfigAction(
+  track: 'plan' | 'term',
+  id: string,
+  active: boolean,
+): Promise<void> {
+  if (track === 'plan') {
+    await requireOwnedRow('consumerPricePlan', id);
+    await prisma.consumerPricePlan.update({ where: { id }, data: { active } });
+  } else {
+    await requireOwnedRow('tradeTerm', id);
+    await prisma.tradeTerm.update({ where: { id }, data: { active } });
+  }
+}
+
+export async function deletePricingConfigAction(track: 'plan' | 'term', id: string): Promise<void> {
+  if (track === 'plan') {
+    await requireOwnedRow('consumerPricePlan', id);
+    await prisma.consumerPricePlan.delete({ where: { id } });
+  } else {
+    await requireOwnedRow('tradeTerm', id);
+    await prisma.tradeTerm.delete({ where: { id } });
+  }
 }

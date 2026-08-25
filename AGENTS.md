@@ -75,6 +75,19 @@ Validation: run workspace validators against this roster after any change
 
 *All structural changes pass `bun run test` before Git synchronization.*
 
+### Commercial Operating Cycle (business loop — runs alongside the build lifecycle)
+
+The 8-step closed loop for 유통/가격/프로모션 strategy & execution. SSOT:
+[`docs/co-price.context.md → Commercial Operating Cycle`](docs/co-price.context.md).
+PM orchestrates; `engagement-director` owns stage gates; stage-8 output feeds stages
+0–2 of the next cycle.
+
+```
+0 목표·제약 → 1 진단 → 2 선정 → 3 배분
+   → [4 Terms 설계 | 5 Price 경로 설계] → 6 사전검증 → 7 집행 → 8 평가 ─┐
+◄──────────────────────────────────────────────────────────────────────┘
+```
+
 <!-- VARIANT-PHASE-GATE-START -->
 ### Dual Lifecycle Phase Gates
 
@@ -99,6 +112,23 @@ Validation: run workspace validators against this roster after any change
 
 Stage advances require `engagement-director` sign-off and are logged in the engagement
 state file. Client-facing export additionally requires explicit user approval.
+
+**Commercial Operating Cycle gates** (business loop — see §3 diagram)
+
+| Stage | Entry condition | Owner | Artifact |
+|---|---|---|---|
+| 0 목표·제약 | user objective + budget cap recorded | pm | goal declaration |
+| 1 진단 | CompetitorPrice/Survey sample ≥ minimum | market-intelligence-analyst | ledger-registered diagnostic report |
+| 2 선정 | scorecard re-scored | pricing-strategist (review) | portfolio decision |
+| 3 배분 | capacity & mixRatio constraints met | core-engine-dev (verify) | allocation table |
+| 4 Terms 설계 | wholesaleParamsSchema pass | finance-strategy-lead | TradeTerm draft |
+| 5 Price 경로 | consumerParamsSchema pass | pricing-strategist | ConsumerPricePlan draft |
+| 6 검증 | tri-view approved (**user gate**) | cpa-auditor | approved snapshot pair |
+| 7 집행 | paths injected + settlement mode set | engagement-director | active policies |
+| 8 평가 | netROI(8w) + classification + re-score | engagement-director | review memo → next cycle 0–2 |
+
+Stage-8 output is a **mandatory input** to stages 0–2 of the following cycle —
+closing this loop is what distinguishes TPO from decorated guesswork.
 <!-- VARIANT-PHASE-GATE-END -->
 
 ## §4: PM Subagent Dispatch Protocol

@@ -306,7 +306,7 @@ export interface MonthlyData {
   taxExpense: number;            // Progressive Tax Charge
   netIncome: number;             // OP - Tax
   
-  margin: number;                // OP / Revenue %
+  margin: number;                // OP / Revenue as a DECIMAL RATIO (e.g., 0.15), not %
   grossMargin: number;           // GP / Revenue %
   netMargin: number;             // NI / Revenue %
 

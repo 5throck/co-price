@@ -47,7 +47,8 @@ model Project {
   surveyResponses     SurveyResponse[]
   competitorPrices    CompetitorPrice[]
   tradeLines          TradeLine[]
-  pricingPolicies     PricingPolicy[]
+  consumerPricePlans  ConsumerPricePlan[]
+  tradeTerms          TradeTerm[]
   company             Company              @relation(fields: [companyId], references: [id], onDelete: Cascade)
 }
 
@@ -277,44 +278,64 @@ model CompetitorPrice {
 }
 
 model TradeLine {
-  id                String          @id @default(cuid())
+  id                String      @id @default(cuid())
   projectId         String
   name              String
-  market            String          @default("domestic") // domestic | export
-  tier              String          @default("B") // scorecard grade A|B|C (mutable)
+  market            String      @default("domestic") // domestic | export
+  tier              String      @default("B") // scorecard grade A|B|C (mutable)
   relationshipStart DateTime?
-  paymentTermsDays  Int             @default(30)
+  paymentTermsDays  Int         @default(30)
   supplyPrices      String // JSON: { [productName]: agreedSupplyPrice }
-  createdAt         DateTime        @default(now())
-  updatedAt         DateTime        @updatedAt
-  project           Project         @relation(fields: [projectId], references: [id], onDelete: Cascade)
-  pricingPolicies   PricingPolicy[]
+  createdAt         DateTime    @default(now())
+  updatedAt         DateTime    @updatedAt
+  project           Project     @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  tradeTerms        TradeTerm[]
 
   @@index([projectId])
 }
 
-model PricingPolicy {
+// ── PRICE track: consumer shelf-multiplier plans (biz_logic §9.2) ──
+model ConsumerPricePlan {
+  id            String   @id @default(cuid())
+  projectId     String
+  /// edlp | high_low | markdown | dynamic
+  kind          String
+  /// JSON scope selector: { all: true } | { channelIds: string[] }
+  scope         String   @default("{}")
+  /// JSON kind-specific path parameters
+  params        String
+  /// month index (1..60) when the path becomes active — deferred application
+  effectiveFrom Int?
+  active        Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  project       Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId, kind])
+}
+
+// ── PRICING track: trade terms attached to transactions (biz_logic §9.1) ──
+model TradeTerm {
   id                   String     @id @default(cuid())
   projectId            String
-  /// "wholesale" (B2B trade terms vs supply price) | "consumer" (B2C shelf path)
-  layer                String
-  /// wholesale: quantity_tier | revenue_rebate | promotion_allowance
-  /// consumer: edlp | high_low | markdown | dynamic
+  tradeLineId          String?
+  /// quantity_tier | revenue_rebate | promotion_allowance
   kind                 String
   /// JSON scope selector: { all: true } | { channelIds: string[] } | { tradeLineIds: string[] }
   scope                String     @default("{}")
   /// JSON kind-specific parameters
   params               String
-  /// month index (1..60) when the policy becomes active — deferred application
+  /// on_invoice (deducted at buy-in) | bill_back (settled by credit note)
+  settlement           String     @default("on_invoice")
+  /// month index (1..60) when the term becomes active — deferred application
   effectiveFrom        Int?
-  /// wholesale only: months between IS recognition and CF settlement
+  /// months between IS recognition and CF settlement
   recognitionLagMonths Int        @default(0)
   active               Boolean    @default(true)
   createdAt            DateTime   @default(now())
   updatedAt            DateTime   @updatedAt
   project              Project    @relation(fields: [projectId], references: [id], onDelete: Cascade)
-  tradeLineId          String?
   tradeLine            TradeLine? @relation(fields: [tradeLineId], references: [id], onDelete: Cascade)
 
-  @@index([projectId, layer])
+  @@index([projectId, kind])
 }
