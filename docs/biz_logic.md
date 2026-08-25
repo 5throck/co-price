@@ -238,5 +238,43 @@ Per month/channel: `List(M_m) → Shelf → ×supplyRate(+adj) → GrossSupply �
 the identical engine, and reports the §6.5 tri-view plus per-month paths and KPIs
 (avg selling price, realization, uplift %, promo-month margin erosion).
 
+## 10. Trade-Line Economics: Partner P&L, Scorecard & Dual Pricing (v4.3)
+
+### 10.1 Partner (Distributor/Retailer) P&L — portfolio per trade line
+For a trade line carrying assortment $A$ in month $m$ (our net supply = their
+purchase price; their shelf price from the Layer-2 consumer path):
+
+$$Rev^{P}_{m}=\sum_{p\in A}S_{p,m}\,Qty_{p,m}\qquad GM^{P}_{m}=\sum_{p\in A}(S_{p,m}-P^{net}_{p,m})\,Qty_{p,m}$$
+$$Profit^{P}_{m}=GM^{P}_{m}-\rho\cdot Rev^{P}_{m}\qquad(\rho:\text{partner opex ratio on shelf revenue})$$
+
+Portfolio effect is inherent — the sum covers every product the line carries, so a
+low-margin traffic driver can be offset by profitable mix partners.
+
+### 10.2 Trade-Line Scorecard (A/B/C)
+Over an evaluation window $W$, each raw component is max-normalized across the
+competing trade lines ($\tilde{x}=x/\max x$):
+
+$$Score=100\big(w_{rev}\widetilde{Rev}+w_{op}\widetilde{OpContribution}+w_{vol}\widetilde{Vol}+w_{ten}\tfrac{Tenure_{m}}{24}+w_{promo}\tfrac{PromoM_{W}}{12}\big)$$
+
+Default weights $w=(0.30,\,0.25,\,0.15,\,0.15,\,0.15)$, $\sum w=1$. Grades:
+**A ≥ 80**, **B ≥ 60**, else **C**. Zero-revenue lines score 0 on normalized terms
+(no division guards needed beyond $\max x=0 \Rightarrow \tilde{x}=0$).
+
+### 10.3 Domestic–Export Dual Pricing (Incoterms)
+From the domestic net supply price $P^{net}_{dom}$ and unit cost $C_u$:
+
+| Incoterm | Quote |
+|---|---|
+| EXW | $P^{net}_{dom}$ |
+| FOB | $EXW + C_{inland+loading}$ |
+| CIF | $FOB + C_{freight}^{intl} + C_{ins}$ |
+
+Export VAT refund $R = v_{r}\cdot C_u$ (rate on the cost base) **adds** to margin;
+the foreign-currency quote divides by the FX rate $f>0$:
+
+$$P^{USD}_{term}=\frac{P_{term}+R}{f}\qquad Margin^{exp}_{\%}=\frac{P_{term}+R-C_u}{P_{term}+R}\times100$$
+
+Domestic-vs-export comparison reports both margins on the shared $C_u$ base.
+
 ---
 *Maintained by Agent Intelligence Group (AIG) v4.3 | Strategic Financial Intelligence*
