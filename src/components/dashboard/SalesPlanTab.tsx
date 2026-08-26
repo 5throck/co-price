@@ -15,6 +15,7 @@ import { getYearlyQty, getChannelMonthlyQty, getChannelMSRP, getChannelSupplyPri
 import { useI18n } from "@/lib/i18n/I18nContext";
 import NumericalInput from "@/components/common/NumericalInput";
 import { moveItemInArray } from "@/lib/utils/array";
+import EducationalTooltip from "@/components/common/EducationalTooltip";
 
 import IntelligenceMatrix from "./IntelligenceMatrix";
 
@@ -581,10 +582,19 @@ export default function SalesPlanTab({ state, onStateChange, subTab, results }: 
        </div>
 
         <div className="grid grid-cols-12 gap-6 px-10 text-[10px] font-black text-gray-600 uppercase tracking-widest">
-          <div className="col-span-4">{t("sales_channel_identity")}</div>
+          <div className="col-span-4 flex items-center gap-1">
+            {t("sales_channel_identity")}
+            <EducationalTooltip termKey="channel_mix" icon="info" />
+          </div>
           <div className="col-span-1 text-center">{t("sales_status")}</div>
-          <div className="col-span-3">{t("sales_supply_rate_strategy")}</div>
-          <div className="col-span-3">{t("sales_commission_policy")}</div>
+          <div className="col-span-3 flex items-center gap-1">
+            {t("sales_supply_rate_strategy")}
+            <EducationalTooltip termKey="supply_rate" icon="info" />
+          </div>
+          <div className="col-span-3 flex items-center gap-1">
+            {t("sales_commission_policy")}
+            <EducationalTooltip termKey="commission" icon="info" />
+          </div>
           <div className="col-span-1 text-right">{t("sales_actions")}</div>
        </div>
 

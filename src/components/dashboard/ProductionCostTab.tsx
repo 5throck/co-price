@@ -8,6 +8,7 @@ import { useI18n } from "@/lib/i18n/I18nContext";
 import NumericalInput from "@/components/common/NumericalInput";
 import { PRODUCTION_COST_PRESETS } from "@/lib/constants/costPresets";
 import { moveItemInArray } from "@/lib/utils/array";
+import EducationalTooltip from "@/components/common/EducationalTooltip";
 
 interface Props { state: SimulationState; onStateChange: (s: SimulationState) => void; }
 
@@ -143,6 +144,7 @@ export default function ProductionCostTab({ state, onStateChange }: Props) {
                     <div>
                       <h3 className="text-[11px] font-black text-amber-500 uppercase tracking-[0.2em] flex items-center gap-2">
                         <DollarSign size={14} /> {t("fixed_cost_bom")}
+                        <EducationalTooltip termKey="fixed_cost" icon="info" />
                       </h3>
                       <p className="text-[9px] text-gray-600 uppercase font-black tracking-tighter mt-0.5">{t("cost_fixed_items_desc")}</p>
                     </div>
@@ -321,6 +323,7 @@ export default function ProductionCostTab({ state, onStateChange }: Props) {
                     <div>
                       <h3 className="text-[11px] font-black text-blue-400 uppercase tracking-[0.2em] flex items-center gap-2">
                         <ShoppingCart size={14} /> {t("variable_bom")}
+                        <EducationalTooltip termKey="variable_cost" icon="info" />
                       </h3>
                       <p className="text-[9px] text-gray-600 uppercase font-black tracking-tighter mt-0.5">{t("cost_variable_items_desc")}</p>
                     </div>

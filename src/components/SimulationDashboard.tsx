@@ -4,13 +4,13 @@ import React, { useState, useMemo, useCallback, useRef } from "react";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { signOut } from "next-auth/react";
-import { LayoutDashboard, TrendingUp, Users, Receipt, Settings, LogOut, Building2, Languages, Banknote, GitFork, FlaskConical, Factory, CreditCard, GitGraph, Settings2, Package, Layers, ShoppingCart, LayoutGrid, Landmark, Wallet, Globe, BookOpen, ShieldCheck, Database, Printer, Calculator } from "lucide-react";
+import { LayoutDashboard, TrendingUp, Users, Receipt, Settings, LogOut, Building2, Languages, Banknote, GitFork, FlaskConical, Factory, CreditCard, GitGraph, Settings2, Package, Layers, ShoppingCart, LayoutGrid, Landmark, Wallet, Globe, BookOpen, ShieldCheck, Database, Printer, Calculator, Store } from "lucide-react";
 import Link from "next/link";
 import { simulate, calculateVDT } from "@/lib/simulation";
 import { SimulationState, CurrencyInfo, MonthlyData, VDTDriver } from "@/lib/types";
 import { useI18n } from "@/lib/i18n/I18nContext";
 import { SUPPORTED_CURRENCIES } from "@/lib/i18n/currency";
-import { getAcmeSampleState } from "@/lib/sampleData";
+import { getAcmeSampleState, getKBeautySampleState } from "@/lib/sampleData";
 import DashboardTab from "./dashboard/DashboardTab";
 import SalesPlanTab from "./dashboard/SalesPlanTab";
 import LaborTab from "./dashboard/LaborTab";
@@ -27,10 +27,14 @@ import CopilotPanel from "@/features/copilot";
 import ScenarioTab from "@/features/scenario";
 import MarketDataTab from "@/features/market";
 import PoliciesTab from "@/features/pricing";
+import WholesaleRetailTab from "@/features/pricing/ui/WholesaleRetailTab";
 import { useEffect } from "react";
 import { getProjectStateAction, saveProjectStateAction } from "@/app/actions/project";
 import { DEFAULT_STATE } from "@/lib/constants";
 import ExportModal from "./ExportModal";
+import ScenarioLibrary from "./common/ScenarioLibrary";
+import WhatIfPanel from "./common/WhatIfPanel";
+import { LearningGuide } from "./common/LearningMode";
 
 
 type TabId = 
@@ -38,7 +42,8 @@ type TabId =
   | "sales_lifecycle" | "sales_policy" | "sales_allocation" | "sales_pricing" | "sales_matrix"
   | "cost_production" | "cost_labor" | "cost_expenses" | "cost_bep"
   | "fin_is" | "fin_bs" | "fin_cfs"
-  | "vdt" | "settings" | "company" | "glossary" | "scenario" | "market" | "pricing";
+  | "vdt" | "settings" | "company" | "glossary" | "scenario" | "market" | "pricing" | "wholesale_retail"
+  | "scenario_library" | "whatif";
 
 const TABS: { id: TabId; labelKey: string; icon: React.ReactNode; groupKey?: string }[] = [
   { id: "dashboard", labelKey: "nav_dashboard", icon: <LayoutDashboard size={16} /> },
@@ -62,6 +67,9 @@ const TABS: { id: TabId; labelKey: string; icon: React.ReactNode; groupKey?: str
   { id: "scenario", labelKey: "nav_scenario", icon: <GitFork size={16} /> },
   { id: "market", labelKey: "nav_market", icon: <Database size={16} /> },
   { id: "pricing", labelKey: "nav_pricing", icon: <Calculator size={16} /> },
+  { id: "wholesale_retail", labelKey: "nav_wholesale_retail", icon: <Store size={16} /> },
+  { id: "scenario_library", labelKey: "nav_scenario_library", icon: <BookOpen size={16} /> },
+  { id: "whatif", labelKey: "nav_whatif", icon: <FlaskConical size={16} /> },
   { id: "company", labelKey: "nav_company", icon: <Building2 size={16} />, groupKey: "nav_configuration" },
   { id: "settings", labelKey: "nav_settings", icon: <Settings size={16} />, groupKey: "nav_configuration" },
   { id: "glossary", labelKey: "nav_glossary", icon: <BookOpen size={16} />, groupKey: "nav_configuration" },
@@ -167,6 +175,22 @@ export default function SimulationDashboard({ initialProjectId }: { initialProje
     setActiveTab("dashboard");
   }, []);
 
+  const handleLoadKBeauty = useCallback(() => {
+    const sample = getKBeautySampleState();
+    setState(prev => ({
+      ...prev,
+      ...sample,
+      project: {
+        id: "kbeauty",
+        name: "ática K-Beauty",
+        industry: "K-Beauty Cosmetics",
+        createdAt: new Date(),
+      },
+    }));
+    setSampleLoaded(true);
+    setActiveTab("dashboard");
+  }, []);
+
   const handleDeleteSample = useCallback(() => {
     setState(DEFAULT_STATE);
     setSampleLoaded(false);
@@ -206,6 +230,7 @@ export default function SimulationDashboard({ initialProjectId }: { initialProje
           onClose={() => setExportModalOpen(false)}
         />
       )}
+      <LearningGuide />
 
       {/* ── Fixed Full-Width Top Header ─────────────────── */}
       <header className="fixed top-0 left-0 right-0 h-16 z-50 border-b border-white/5 px-6 flex items-center justify-between bg-background/80 backdrop-blur-xl shrink-0">
@@ -317,13 +342,22 @@ export default function SimulationDashboard({ initialProjectId }: { initialProje
         {/* Sample Data Controls */}
         <div className="p-3 border-t border-white/5 space-y-2">
           {!sampleLoaded ? (
-            <button
-              onClick={handleLoadSample}
-              className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-[10px] font-black uppercase tracking-wider text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 hover:bg-emerald-500/20 transition-all"
-            >
-              <FlaskConical size={14} />
-              {t("btn_load_sample")}
-            </button>
+            <>
+              <button
+                onClick={handleLoadSample}
+                className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-[10px] font-black uppercase tracking-wider text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 hover:bg-emerald-500/20 transition-all"
+              >
+                <FlaskConical size={14} />
+                {t("btn_load_sample")}
+              </button>
+              <button
+                onClick={handleLoadKBeauty}
+                className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-[10px] font-black uppercase tracking-wider text-pink-400 bg-pink-500/10 border border-pink-500/20 hover:bg-pink-500/20 transition-all"
+              >
+                <FlaskConical size={14} />
+                K-Beauty Sample
+              </button>
+            </>
           ) : (
             <button
               onClick={handleDeleteSample}
@@ -422,6 +456,32 @@ export default function SimulationDashboard({ initialProjectId }: { initialProje
         {activeTab === "scenario" && <ScenarioTab projectId={activeProjectId ?? undefined} />}
         {activeTab === "market" && <MarketDataTab projectId={activeProjectId ?? undefined} />}
         {activeTab === "pricing" && <PoliciesTab projectId={activeProjectId ?? undefined} />}
+        {activeTab === "wholesale_retail" && (
+          <WholesaleRetailTab 
+            projectId={activeProjectId ?? undefined} 
+            state={state}
+            onStateChange={setState}
+          />
+        )}
+        {activeTab === "scenario_library" && (
+          <ScenarioLibrary 
+            onSelectScenario={(id) => {
+              // Load scenario data
+              import("./common/ScenarioLibrary").then(mod => {
+                const data = mod.loadScenarioData(id);
+                setState(prev => ({ ...prev, ...data }));
+              });
+            }}
+            currentLevel="beginner"
+          />
+        )}
+        {activeTab === "whatif" && (
+          <WhatIfPanel 
+            state={state}
+            results={results}
+            onStateChange={(newState) => setState(prev => ({ ...prev, ...newState }))}
+          />
+        )}
         </div>
         <CopilotPanel projectId={activeProjectId ?? undefined} />
       </main>

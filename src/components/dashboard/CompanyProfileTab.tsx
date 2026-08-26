@@ -5,6 +5,7 @@ import { SimulationState } from "@/lib/types";
 import { INDUSTRY_BENCHMARKS } from "@/lib/constants/benchmarks";
 import { useI18n } from "@/lib/i18n/I18nContext";
 import NumericalInput from "@/components/common/NumericalInput";
+import EducationalTooltip from "@/components/common/EducationalTooltip";
 
 interface Props { 
   state: SimulationState; 
@@ -110,11 +111,17 @@ export default function CompanyProfileTab({ state, onStateChange }: Props) {
              </div>
              <div className="grid grid-cols-2 gap-4 py-3">
                 <div className="p-3 bg-white/4 border border-white/6 rounded-xl">
-                   <p className="text-[9px] text-gray-500 font-bold uppercase tracking-widest mb-1">{t("prof_target_multiplier")}</p>
+                   <p className="text-[9px] text-gray-500 font-bold uppercase tracking-widest mb-1 flex items-center gap-1">
+                     {t("prof_target_multiplier")}
+                     <EducationalTooltip termKey="target_multiplier" icon="info" />
+                   </p>
                    <p className="text-lg font-black text-blue-400">{selectedBenchmark.defaultMultiplier}x</p>
                 </div>
                 <div className="p-3 bg-white/4 border border-white/6 rounded-xl">
-                   <p className="text-[9px] text-gray-500 font-bold uppercase tracking-widest mb-1">{t("prof_std_range")}</p>
+                   <p className="text-[9px] text-gray-500 font-bold uppercase tracking-widest mb-1 flex items-center gap-1">
+                     {t("prof_std_range")}
+                     <EducationalTooltip termKey="multiplier_range" icon="info" />
+                   </p>
                    <p className="text-lg font-black text-gray-300">{selectedBenchmark.multiplierRange[0]} - {selectedBenchmark.multiplierRange[1]}x</p>
                 </div>
               </div>
