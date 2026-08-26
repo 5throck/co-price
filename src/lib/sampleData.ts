@@ -282,3 +282,30 @@ export function getAcmeSampleState(): Omit<SimulationState, 'project' | 'locale'
     region: 'US',
   };
 }
+
+// ============================================================
+// K-Beauty Cosmetics Sample Data
+// Target: 10대/20대 Z세대/밀레니얼 타겟 K-Beauty 브랜드
+// ============================================================
+
+import { KBEAUTY_DEFAULT_STATE, KBEAUTY_CHANNELS, KBEAUTY_PRODUCTS, KBEAUTY_LABOR, KBEAUTY_COSTS } from './kbeautySampleData';
+
+export function getKBeautySampleState(): Omit<SimulationState, 'project' | 'locale' | 'currency'> {
+  return {
+    config: {
+      currency: { code: 'KRW', symbol: '₩', exchangeRate: 1350 },
+      startYear: 2026,
+      startMonth: 1,
+      projectionMonths: 60,
+      maxCapacity: 200000,
+      inventoryDays: 30,
+      arDays: 45,
+      apDays: 60,
+    },
+    channels: KBEAUTY_CHANNELS,
+    products: KBEAUTY_PRODUCTS,
+    labor: KBEAUTY_LABOR,
+    expenses: KBEAUTY_COSTS,
+    region: 'KR',
+  };
+}

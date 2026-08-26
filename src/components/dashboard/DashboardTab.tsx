@@ -6,6 +6,7 @@ import { TrendingUp, TrendingDown, Activity, Target, Percent, Zap } from "lucide
 import { SimulationState, MonthlyData } from "@/lib/types";
 import { formatCurrencyShort, formatPercent, formatNumber, formatNumberShort } from "@/lib/i18n/currency";
 import { useI18n } from "@/lib/i18n/I18nContext";
+import EducationalTooltip from "@/components/common/EducationalTooltip";
 
 interface Props {
   state: SimulationState;
@@ -56,11 +57,11 @@ export default function DashboardTab({ state, results, viewMode, onViewModeChang
   const cmRatio = y1.revenue > 0 ? (y1.cm / y1.revenue) * 100 : 0;
 
   const kpis = [
-    { label: `${t("view_annual")} 1 ${t("table_revenue")}`, value: fmt(y1.revenue), sub: `${formatNumber(y1.qty, locale)} ${t("dash_units")}`, icon: <Target size={18} />, color: "blue" },
-    { label: t("view_gross_margin"), value: fmtPct(grossMargin), sub: `${t("dash_gp_prefix")}${fmt(y1.grossProfit)}`, icon: <TrendingUp size={18} />, color: grossMargin > 20 ? "emerald" : "amber" },
-    { label: t("view_op_margin"), value: fmtPct(opMargin), sub: `${t("dash_op_prefix")}${fmt(y1.opProfit)}`, icon: <Activity size={18} />, color: opMargin > 5 ? "emerald" : "red" },
-    { label: t("view_cm_ratio"), value: fmtPct(cmRatio), sub: `${t("dash_cm_prefix")}${fmt(y1.cm)}`, icon: <Percent size={18} />, color: "purple" },
-    { label: t("dash_roas_y1"), value: y1.roas > 0 ? `${formatNumber(y1.roas, locale, 0)}%` : "N/A", sub: y1.roas > 0 ? t("dash_roas_sub") : t("dash_roas_no_config"), icon: <Zap size={18} />, color: "sky" },
+    { label: `${t("view_annual")} 1 ${t("table_revenue")}`, value: fmt(y1.revenue), sub: `${formatNumber(y1.qty, locale)} ${t("dash_units")}`, icon: <Target size={18} />, color: "blue", termKey: "revenue" },
+    { label: t("view_gross_margin"), value: fmtPct(grossMargin), sub: `${t("dash_gp_prefix")}${fmt(y1.grossProfit)}`, icon: <TrendingUp size={18} />, color: grossMargin > 20 ? "emerald" : "amber", termKey: "gross_margin" },
+    { label: t("view_op_margin"), value: fmtPct(opMargin), sub: `${t("dash_op_prefix")}${fmt(y1.opProfit)}`, icon: <Activity size={18} />, color: opMargin > 5 ? "emerald" : "red", termKey: "operating_profit" },
+    { label: t("view_cm_ratio"), value: fmtPct(cmRatio), sub: `${t("dash_cm_prefix")}${fmt(y1.cm)}`, icon: <Percent size={18} />, color: "purple", termKey: "contribution_margin" },
+    { label: t("dash_roas_y1"), value: y1.roas > 0 ? `${formatNumber(y1.roas, locale, 0)}%` : "N/A", sub: y1.roas > 0 ? t("dash_roas_sub") : t("dash_roas_no_config"), icon: <Zap size={18} />, color: "sky", termKey: "roas" },
   ];
 
   const colorMap: Record<string, string> = {
@@ -97,7 +98,22 @@ export default function DashboardTab({ state, results, viewMode, onViewModeChang
         </div>
       </div>
 
-
+      {/* KPI Cards */}
+      <div className="grid grid-cols-5 gap-4 animate-slide-up" style={{ animationDelay: '0.3s' }}>
+        {kpis.map(kpi => (
+          <div key={kpi.label} className={`p-4 rounded-xl border ${colorMap[kpi.color]} relative group`}>
+            <div className="flex items-center justify-between mb-2">
+              <div className="flex items-center gap-2">
+                {kpi.icon}
+                <span className="text-[10px] font-black uppercase tracking-widest">{kpi.label}</span>
+              </div>
+              <EducationalTooltip termKey={kpi.termKey} icon="info" />
+            </div>
+            <p className="text-2xl font-black text-white">{kpi.value}</p>
+            <p className="text-[10px] text-gray-500 mt-1">{kpi.sub}</p>
+          </div>
+        ))}
+      </div>
 
       {/* Year Cards */}
       <div className="grid grid-cols-5 gap-5 animate-slide-up overflow-x-auto pb-4 custom-scrollbar" style={{ animationDelay: '0.5s' }}>

@@ -6,6 +6,7 @@ import { useState } from "react";
 import { usePathname } from "next/navigation";
 import { useI18n } from "@/lib/i18n/I18nContext";
 import ConfirmationModal from "@/components/ConfirmationModal";
+import { LearningModeToggle } from "@/components/common/LearningMode";
 
 export default function GlobalHeader() {
   const { data: session } = useSession();
@@ -22,6 +23,9 @@ export default function GlobalHeader() {
         <div
           className="group relative flex items-center gap-4 px-5 py-3 bg-[#0a0a0c]/80 backdrop-blur-2xl border border-white/10 rounded-2xl shadow-2xl transition-all duration-500 hover:border-blue-500/30 hover:bg-[#0a0a0c]"
         >
+          {/* Learning Mode Toggle */}
+          <LearningModeToggle />
+
           {/* User Info Section */}
           <div className="flex items-center gap-3 border-r border-white/5 pr-4 mr-1">
             <div className="relative">
