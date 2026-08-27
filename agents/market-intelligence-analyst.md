@@ -45,6 +45,7 @@ figures compare — always with provenance and data-vintage discipline.
   price corridors, Good/Better/Best gaps.
 - Challenge `pricing-strategist` recommendations in second-stage review from the market-
   evidence angle.
+- Own **TPM ROI gates (stage 8)** — run `promotion-analytics` netROI(8w) classification and feed the review memo to the next cycle per `docs/commercial-operating-manual.md` stage 8 and the `trade-promotion-roi` skill.
 
 ## Output Format
 

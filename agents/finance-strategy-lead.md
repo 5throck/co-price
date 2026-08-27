@@ -45,6 +45,7 @@ is written**, as unambiguous LaTeX.
 - Define the trade-line scorecard weighting (revenue, operating-profit contribution,
   transaction volume, relationship duration, promotion participation).
 - Research industry standards via web search to ground assumptions; cite sources in specs.
+- Own **margin & waterfall governance** (absolute floors, cost-to-serve basis) per `docs/channel-pricing-promotion-policy.md` §4 and `docs/pricing-governance-rules.md` §6; backstop the CFO-equivalent guardrail role and back `price-waterfall-analysis`.
 
 ## Output Format
 

@@ -43,6 +43,7 @@ cost-shock results into concrete, explainable price recommendations inside guard
 - Frame domestic–export price corridors: Incoterm choice implications, FX-band sensitivity,
   VAT-refund effects — as strategy options with trade-offs, never single-point orders.
 - Validate that every recommendation traces to ledger IDs (`calc_*`); no invented figures.
+- Own **pricing architecture governance** — price corridors (target / guidance floor / absolute floor), discount governance / authority matrix, and the MAP stance — per `docs/pricing-governance-rules.md` §2/§7 and `docs/channel-pricing-promotion-policy.md` §4/§6; co-own `pricing-governance` and `map-channel-enforcement`.
 
 ## Output Format
 

@@ -25,16 +25,16 @@ Detailed personas live in [`agents/*.md`](agents/); reusable workflows in [`skil
 | **PM — Pricing Consulting Orchestrator** | [`agents/pm.md`](agents/pm.md) | High | orchestration | Runs the build lifecycle (5-phase) and consulting engagement lifecycle; sole dispatcher; enforces Harness order and PR-only sync |
 
 <!-- VARIANT-AGENTS-START -->
-| **Finance Strategy & Channel Lead** | [`agents/finance-strategy-lead.md`](agents/finance-strategy-lead.md) | High | strategy | Multi-industry pricing/P&L LaTeX spec authorship — revenue engine, waterfall, dual pricing, discount timing, scorecard weights |
+| **Finance Strategy & Channel Lead** | [`agents/finance-strategy-lead.md`](agents/finance-strategy-lead.md) | High | strategy | Multi-industry pricing/P&L LaTeX spec authorship — revenue engine, waterfall, dual pricing, discount timing, scorecard weights — margin floors & price-waterfall governance |
 | **Cost & Asset Management** | [`agents/cost-asset-mgmt.md`](agents/cost-asset-mgmt.md) | High | cost | OPEX/CAPEX, depreciation schedules, BOM cost roll-ups, labor scaling, raw-material shock bands |
-| **P&L Engine Auditor (CPA)** | [`agents/cpa-auditor.md`](agents/cpa-auditor.md) | High | audit | Double-entry integrity (A=L+E $0.00), `[Ref:]`-tagged Vitest harness, Harness Pass Certificates |
-| **Pricing Strategist** | [`agents/pricing-strategist.md`](agents/pricing-strategist.md) | High | strategy | Applies diagnostics/elasticity to F/T/S recommendations, discount ladders, price corridors — ledger-traced figures only |
-| **Market Intelligence Analyst** | [`agents/market-intelligence-analyst.md`](agents/market-intelligence-analyst.md) | High | research | Benchmarks curation, competitor prices, VW/GG survey analytics, provenance discipline |
-| **Engagement Director** | [`agents/engagement-director.md`](agents/engagement-director.md) | High | delivery | Diagnose→Design→Validate→Deliver orchestration; deliverable register; human approval gates |
+| **P&L Engine Auditor (CPA)** | [`agents/cpa-auditor.md`](agents/cpa-auditor.md) | High | audit | Double-entry integrity (A=L+E $0.00), `[Ref:]`-tagged Vitest harness, Harness Pass Certificates — exception log & double-entry guardrails |
+| **Pricing Strategist** | [`agents/pricing-strategist.md`](agents/pricing-strategist.md) | High | strategy | Applies diagnostics/elasticity to F/T/S recommendations, discount ladders, price corridors — ledger-traced figures only — discount governance, corridors, MAP stance |
+| **Market Intelligence Analyst** | [`agents/market-intelligence-analyst.md`](agents/market-intelligence-analyst.md) | High | research | Benchmarks curation, competitor prices, VW/GG survey analytics, provenance discipline — TPM ROI gates (stage 8) |
+| **Engagement Director** | [`agents/engagement-director.md`](agents/engagement-director.md) | High | delivery | Diagnose→Design→Validate→Deliver orchestration; deliverable register; human approval gates — channel strategy & Deal Desk process, governance cadence |
 | **Lead Architect & Data Guard** | [`agents/lead-architect.md`](agents/lead-architect.md) | High | architecture | Prisma modeling, v10.1 batch schema design, migration safety, AI-infrastructure contracts |
 | **Core Engine Developer** | [`agents/core-engine-dev.md`](agents/core-engine-dev.md) | High | engine | BIZ_LOGIC → drift-free TypeScript engine modules + on-rails AI transport implementation |
 | **Security Auditor** | [`agents/security-auditor.md`](agents/security-auditor.md) | High | security | Zod guardrails, API boundary audits, PRICE_* env schema, prompt-injection defenses |
-| **UX & Visual Specialist** | [`agents/ux-specialist.md`](agents/ux-specialist.md) | High | interface | Onyx 2.0 components, v10.1 surfaces, copilot panel, bilingual user guides |
+| **UX & Visual Specialist** | [`agents/ux-specialist.md`](agents/ux-specialist.md) | High | interface | Onyx 2.0 components, v10.1 surfaces, copilot panel, bilingual user guides — Governance tab / policy UI surfaces |
 | **Global Strategy & L10N Auditor** | [`agents/l10n-auditor.md`](agents/l10n-auditor.md) | Medium | localization | 16-locale parity, glossary adherence, RTL safety |
 | **Security Monitor** | [`agents/security-monitor.md`](agents/security-monitor.md) | Medium | monitoring | Vuln/advisory scans, gitleaks, findings register, dependency policy |
 | **End-to-End QA Engineer** | [`agents/qa-tester.md`](agents/qa-tester.md) | High | testing | Component mounting, browser assertions, streaming-state checks |
@@ -81,6 +81,10 @@ The 8-step closed loop for 유통/가격/프로모션 strategy & execution. SSOT
 [`docs/co-price.context.md → Commercial Operating Cycle`](docs/co-price.context.md).
 PM orchestrates; `engagement-director` owns stage gates; stage-8 output feeds stages
 0–2 of the next cycle.
+
+Governance layer (policy → rules → SOP, owned by existing roster agents — no new agent
+files): `docs/channel-pricing-promotion-policy.md`, `docs/pricing-governance-rules.md`,
+`docs/commercial-operating-manual.md`.
 
 ```
 0 목표·제약 → 1 진단 → 2 선정 → 3 배분
@@ -131,6 +135,25 @@ Stage-8 output is a **mandatory input** to stages 0–2 of the following cycle �
 closing this loop is what distinguishes TPO from decorated guesswork.
 <!-- VARIANT-PHASE-GATE-END -->
 
+### Governance Operating Model (policy → rules → manual → agents)
+
+The three governance docs are owned and operated by existing roster agents (no new
+agent files). This closes the audit gaps (Deal Desk, TPM pre-approval, CFO guardrails,
+MAP enforcement, governance cadence):
+
+| Governance concept | Owning agent(s) | Source doc |
+|---|---|---|
+| Channel strategy & rules of engagement | `engagement-director` | policy §3, manual stages 0/7 |
+| Pricing architecture (corridors, fences, MAP stance) | `pricing-strategist` | policy §4, rules §2/§7 |
+| Margin & waterfall (floors, cost-to-serve) | `finance-strategy-lead` | policy §4, rules §6 |
+| Trade promotion ROI gates (stage 6/8) | `market-intelligence-analyst` + `pricing-strategist` | policy §5, manual stage 8 |
+| Exception / Deal Desk process | `engagement-director` + `cpa-auditor` (log) | rules §1/§5 |
+| Guardrails (schema + double-entry) | `security-auditor` + `cpa-auditor` | rules §1, engine GUA-* |
+| Governance cadence (weekly→annual) | `pm` (orchestrates) + `engagement-director` | policy §7, manual cadence |
+
+Skills backing these: `pricing-governance`, `price-waterfall-analysis`,
+`map-channel-enforcement` (registered in `variant.json → skill_manifest`).
+
 ## §4: PM Subagent Dispatch Protocol
 
 <!-- VARIANT-SUBAGENT-ROSTER-START -->
@@ -178,6 +201,11 @@ closing this loop is what distinguishes TPO from decorated guesswork.
 | "scan secrets/advisories", "pre-PR security check" | `security-monitor` |
 | "test UI", "E2E check", "streaming badge behavior" | `qa-tester` |
 | "setup CI/CD", "Docker/hook changes", "bun pipeline" | `devops-admin` |
+| "price waterfall", "pocket margin analysis", "leakage diagnostic" | `finance-strategy-lead` |
+| "discount governance", "authority matrix", "exception log" | `pricing-strategist` |
+| "MAP policy", "channel conflict", "3-strikes enforcement" | `pricing-strategist` + `security-auditor` |
+| "promotion ROI gate", "TPM evaluation", "netROI review" | `market-intelligence-analyst` |
+| "governance cadence", "weekly price review" | `engagement-director` |
 <!-- VARIANT-DISPATCH-TRIGGERS-END -->
 
 ## §5: Agent Role Boundary Matrix
@@ -189,7 +217,7 @@ closing this loop is what distinguishes TPO from decorated guesswork.
 | Write Next.js UI components, CSS styling, or user guides | `ux-specialist` | `core-engine-dev` |
 | Implement mathematical logic or AI transport in TypeScript | `core-engine-dev` | `cpa-auditor` |
 | Verify TS logic precisely matches `biz_logic.md` formulas | `cpa-auditor` | `security-auditor` |
-| Define P&L strategy, channel logic, or pricing business rules | `finance-strategy-lead` | `lead-architect` |
+| Define P&L strategy or pricing business rules | `finance-strategy-lead` | `lead-architect` |
 | Apply diagnostics into concrete price recommendations | `pricing-strategist` | `finance-strategy-lead` |
 | Curate benchmarks, competitor data, VW/GG survey analysis | `market-intelligence-analyst` | `pricing-strategist` |
 | Gate client-facing deliverables and engagement stages | `engagement-director` | `pm` (direct) |
@@ -198,6 +226,10 @@ closing this loop is what distinguishes TPO from decorated guesswork.
 | Verify translation keys across 16 locales and formatting | `l10n-auditor` | `ux-specialist` |
 | Execute E2E UI tests, React component mounting checks | `qa-tester` | `cpa-auditor` |
 | Configure Docker, GitHub Actions, hooks, or bun pipelines | `devops-admin` | `lead-architect` |
+| Own distribution channel strategy / rules of engagement | `engagement-director` | `finance-strategy-lead` |
+| Build/audit price waterfall & pocket margin | `finance-strategy-lead` | `pricing-strategist` |
+| Define discount governance / authority matrix / exception log | `pricing-strategist` | `finance-strategy-lead` |
+| Define MAP policy / channel-conflict enforcement | `pricing-strategist` | `security-auditor` |
 <!-- VARIANT-ROLE-BOUNDARY-END -->
 
 ## Universal Baseline Behaviors

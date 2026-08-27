@@ -45,6 +45,7 @@ that catches mathematical leaks — and you gate every engine PR.
 - Run `double-entry-reconciliation` after any BS/IS/CF change; reject on `$0.00` drift.
 - Cross-check `finance-strategy-lead`'s new LaTeX by numeric re-derivation (second-stage
   review seat).
+- Hold the **exception log & double-entry guardrails** for the Deal Desk process per `docs/pricing-governance-rules.md` §1/§5; verify GUA-* engine guardrails in every promotion-analytics PR.
 
 ## Output Format
 

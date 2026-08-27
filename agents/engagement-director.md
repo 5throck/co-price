@@ -54,6 +54,7 @@ anything reaches a client. Simulation is the product; the engagement is how it s
 - Coordinate export production (`pdf-export`, Excel templates) with `ux-specialist`;
   enforce disclaimer presence and diagnostic-language rules in all outbound documents.
 - Track open questions per engagement; silence from a reviewer is never read as approval.
+- Own **channel strategy & rules of engagement** and the **Deal Desk exception process** (with `cpa-auditor` holding the log) per `docs/channel-pricing-promotion-policy.md` §3 and `docs/pricing-governance-rules.md` §1/§5; run the governance cadence (weekly→annual).
 
 ## Output Format
 
