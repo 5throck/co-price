@@ -574,5 +574,59 @@
       "es": "La configuración esencial de las variables centrales y los factores ambientales que forman la base para simulaciones empresariales precisas.",
       "ms": "Konfigurasi penting bagi pemboleh ubah teras dan faktor persekitaran yang membentuk asas kepada simulasi perniagaan yang tepat."
     }
+  },
+  "pocket_margin": {
+    "term": "Pocket Margin",
+    "translation": { "en": "Pocket Margin", "ko": "포켓 마진" },
+    "category": "finance",
+    "definition": {
+      "en": "Profit retained after all discounts, rebates, freight, and cost-to-serve are netted from list price. The true measure of deal profitability. [Formula: Pocket Price − COGS − Cost-to-Serve]",
+      "ko": "리스트 가격에서 모든 할인·리베이트·운임·서비스 비용을 차감하고 남은 이익으로, 거래의 실질 수익성을 보여줍니다. [공식: 포켓 가격 − 원가 − 서비스 비용]"
+    }
+  },
+  "price_waterfall": {
+    "term": "Price Waterfall",
+    "translation": { "en": "Price Waterfall", "ko": "가격 폭포" },
+    "category": "finance",
+    "definition": {
+      "en": "Step-by-step reconciliation from List Price down to Pocket Price, surfacing every leakage point (on-invoice and off-invoice). [Formula: List → On-invoice → Off-invoice → Pocket Price]",
+      "ko": "리스트 가격에서 포켓 가격까지 단계별로 정산하며, 모든 누수 지점(인보이스 내·외)을 드러냅니다. [공식: 리스트 → 인보이스 내 → 인보이스 외 → 포켓 가격]"
+    }
+  },
+  "map": {
+    "term": "Minimum Advertised Price (MAP)",
+    "translation": { "en": "Minimum Advertised Price (MAP)", "ko": "최저광고가 (MAP)" },
+    "category": "sales",
+    "definition": {
+      "en": "The lowest price a retailer may publicly advertise for a SKU, set unilaterally and enforced consistently; in-cart discounts remain the retailer's discretion. [Formula: unilateral floor, 3-strikes enforcement]",
+      "ko": "소매업체가 SKU를 공개적으로 광고할 수 있는 최저 가격으로, 일방적으로 설정하고 일관되게 집행합니다. 장바구니 내 할인은 소매업체 재량입니다. [공식: 일방적 하한, 3-Strike 집행]"
+    }
+  },
+  "price_corridor": {
+    "term": "Price Corridor",
+    "translation": { "en": "Price Corridor", "ko": "가격 복도" },
+    "category": "sales",
+    "definition": {
+      "en": "The allowed pricing band (Target / Guidance Floor / Absolute Floor) within which deals must land; below the absolute floor requires senior sign-off. [Formula: Floor ≤ Price ≤ Ceiling]",
+      "ko": "거래가 머물러야 하는 허용 가격 대역(목표 / 지도 하한 / 절대 하한)입니다. 절대 하한 이하는 임원 승인이 필요합니다. [공식: 하한 ≤ 가격 ≤ 상한]"
+    }
+  },
+  "give_get": {
+    "term": "Give-Get",
+    "translation": { "en": "Give-Get", "ko": "양보-획득" },
+    "category": "sales",
+    "definition": {
+      "en": "The quid-pro-quo rule requiring every price exception to be exchanged for a concrete commitment (volume, term, early pay, reference rights) with a mandatory expiry. [Formula: exception ⇄ commitment + expiry]",
+      "ko": "모든 가격 예외가 구체적 약정(물량·계약기간·조기 결제·레퍼런스 권리)과 필수 만기와 교환되어야 한다는 상호주의 규칙입니다. [공식: 예외 ⇄ 약정 + 만기]"
+    }
+  },
+  "forward_buying": {
+    "term": "Forward Buying",
+    "translation": { "en": "Forward Buying", "ko": "선구매" },
+    "category": "sales",
+    "definition": {
+      "en": "Channel stockpiling ahead of a promotion to capture the deal, causing a post-promo dip in baseline sell-through; netted via the 8-week observation window. [Formula: sell-in spike − sell-out]",
+      "ko": "프로모션 혜택을 얻기 위해 사전에 채널이 재고를 쌓는 행위로, 이후 기준 판매의 포스트-프로모션 하락을 유발합니다. 8주 관찰 창으로 순손익을 산정합니다. [공식: 판매입고 급증 − 판매출고]"
+    }
   }
 }
