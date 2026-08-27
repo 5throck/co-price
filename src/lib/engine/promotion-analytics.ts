@@ -17,7 +17,7 @@ export interface PromotionEventInput {
   promoPath: number[];
   /** global month indexes (1-based) where the promotion ran */
   windowMonths: number[];
-  /** post-event observation length in months — spec default 8 */
+  /** post-event observation length in months — spec default 2 (≈8 weeks, TPM best practice) */
   postWindowMonths?: number;
   /** trade spend keyed by global month (scan-downs on ALL units included here) */
   spendByMonth?: Record<number, number>;
@@ -62,7 +62,7 @@ export function evaluatePromotionEvent(input: PromotionEventInput): PromotionEva
   const findings: { code: string; severity: 'info' | 'warn' }[] = [];
   const { baselinePath, promoPath, windowMonths, spendByMonth = {}, contributionRate } = input;
 
-  const postWindow = input.postWindowMonths ?? 8;
+  const postWindow = input.postWindowMonths ?? 2;
   if (
     baselinePath.length === 0 ||
     promoPath.length === 0 ||
@@ -130,7 +130,7 @@ export function evaluatePromotionEvent(input: PromotionEventInput): PromotionEva
     classification = 'insufficient_data'; // corrected to non-positive — report honestly
   }
 
-  if (classification === 'true_incremental' && netROI !== null && netROI > 1.5) {
+  if (classification === 'true_incremental' && netROI !== null && netROI > 2.5) {
     findings.push({ code: 'PROMO-TOO-GOOD', severity: 'warn' });
   }
   if (spendTotal === 0) {

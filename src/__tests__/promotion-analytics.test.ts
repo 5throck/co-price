@@ -33,8 +33,8 @@ describe('[Ref: biz_logic.Section_11.1–11.2] incremental & dip correction', ()
     expect(r.netIncrementalRevenue).toBeCloseTo(1000, 6);
   });
 
-  it('nets the post-promo dip over the default 8-month window', () => {
-    const { baselinePath, promoPath } = paths([500, 500, 500], 60); // 480 total dip
+  it('nets the post-promo dip over the default 8-week (≈2-month) window', () => {
+    const { baselinePath, promoPath } = paths([500, 500, 500], 60); // 120 total dip over 2 post months
     const r = evaluatePromotionEvent({
       baselinePath,
       promoPath,
@@ -43,10 +43,10 @@ describe('[Ref: biz_logic.Section_11.1–11.2] incremental & dip correction', ()
       spendByMonth: { 1: 400 },
     });
     expect(r.post).not.toBeNull();
-    expect(r.post!.months).toBe(8);
-    expect(r.post!.deficit).toBeCloseTo(480, 6);
-    expect(r.netIncrementalRevenue).toBeCloseTo(1500 - 480, 6);
-    expect(r.classification).toBe('post_dip'); // 480/1500 = 32% ≥ 20%
+    expect(r.post!.months).toBe(2);
+    expect(r.post!.deficit).toBeCloseTo(120, 6);
+    expect(r.netIncrementalRevenue).toBeCloseTo(1500 - 120, 6);
+    expect(r.classification).toBe('true_incremental'); // 120/1500 = 8% < 20%
   });
 
   it('returns insufficient_data on zero baseline', () => {
@@ -98,7 +98,7 @@ describe('[Ref: biz_logic.Section_11.4] ROI & ROMI with hurdle context', () => {
     expect(r.romi!).toBeCloseTo(-0.3, 6);
   });
 
-  it('flags suspiciously high net ROI (> 1.5 ⇒ PROMO-TOO-GOOD re-audit)', () => {
+  it('flags suspiciously high net ROI (> 2.5 ⇒ PROMO-TOO-GOOD re-audit)', () => {
     const { baselinePath, promoPath } = paths([400, 400, 200], 0, 3);
     const r = evaluatePromotionEvent({
       baselinePath,
@@ -108,7 +108,7 @@ describe('[Ref: biz_logic.Section_11.4] ROI & ROMI with hurdle context', () => {
       spendByMonth: { 1: 100 },
       postWindowMonths: 0,
     });
-    // grossROI = 1000×0.9/100 = 9.0 > 1.5 after zero dip ⇒ warn
+    // grossROI = 1000×0.9/100 = 9.0 > 2.5 after zero dip ⇒ warn
     expect(r.findings.some((f) => f.code === 'PROMO-TOO-GOOD')).toBe(true);
   });
 });
@@ -135,7 +135,7 @@ describe('[Ref: biz_logic.Section_11.5] outcome classification', () => {
       promoPath,
       windowMonths: [1, 2, 3],
       contributionRate: 0.5,
-      spendByMonth: { 1: 400 }, // ROI = 1.25 ≤ 1.5 hurdle band ⇒ no re-audit warn
+      spendByMonth: { 1: 400 }, // ROI = 1.25 ≤ 2.5 hurdle band ⇒ no re-audit warn
     });
     expect(r.classification).toBe('true_incremental');
     expect(r.findings.some((f) => f.code === 'PROMO-TOO-GOOD')).toBe(false);

@@ -308,7 +308,7 @@ mandatory: pantry-loading must be netted before any ROI claim.
 ### 11.1 Incremental Revenue & Lift (event window $W$)
 $$Inc_{W}=R^{promo}_{W}-R^{base}_{W}\qquad Lift_{\%}=\frac{Inc_{W}}{R^{base}_{W}}\times100\quad(R^{base}_{W}>0)$$
 
-### 11.2 Post-Promo Dip Correction (default window = 8 months)
+### 11.2 Post-Promo Dip Correction (default observation window = 8 weeks ≈ 2 months)
 $$Deficit=\sum_{m\in P}\max\big(0,\ R^{base}_{m}-R^{promo}_{m}\big)\qquad Inc^{net}_{W}=Inc_{W}-Deficit$$
 
 ### 11.3 Brand-Level Correction (cannibalization)
@@ -319,7 +319,7 @@ $$Inc^{brand}_{W}=Inc^{net}_{W}+\Delta Sib$$
 $$ROI^{gross}=\frac{Inc_{W}\times c}{Spend}\qquad ROI^{net}=\frac{Inc^{net}_{W}\times c}{Spend}\qquad ROMI=ROI-1$$
 
 $c$: contribution rate on promo-window revenue (promo-discounted prices already in
-the paths). Hurdle policy: **1.2–1.5** per trade dollar (caller-configured).
+the paths). Hurdle policy: **2.0** per trade dollar (caller-configured; a net ROI > 2.5 triggers a PROMO-TOO-GOOD re-audit).
 
 ### 11.5 Outcome Classification
 | Class | Evidence rule |
