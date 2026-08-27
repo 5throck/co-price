@@ -24,6 +24,9 @@ Versions follow [Semantic Versioning](https://semver.org/).
 ### Added
 - **[2026-08-25]**: feat: H-2 test deepening + operating cycle formalization + pricing domain split
 
+### Changed
+- **[2026-08-27]**: align promotion analytics (§11) to TPM best practice — post-promo observation window 8 months → 8 weeks (≈2 months); ROI hurdle 1.2–1.5 → 2.0; PROMO-TOO-GOOD re-audit threshold 1.5 → 2.5 (code now matches spec).
+
 ### Added
 - **[2026-08-25]**: feat: H-1 reliability and security hardening (CI, xlsx pin, origin guard)
 

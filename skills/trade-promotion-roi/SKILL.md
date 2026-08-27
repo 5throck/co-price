@@ -32,7 +32,7 @@ the **net** figures and the outcome classification that drive repeat-or-kill dec
 2. **Reconcile spend** — match every deduction (scan-downs, bill-backs, display
    fees) to the event; `spendByMonth` must reflect ACTUALS, not planned budget.
 3. **Evaluate** — `evaluatePromotionEvent({ baselinePath, promoPath,
-   windowMonths, postWindowMonths: 8, spendByMonth, contributionRate,
+    windowMonths, postWindowMonths: 2, spendByMonth, contributionRate,
    siblingDeltaRevenue?, sellInSpikeWithoutSellOut? })`.
    - Scan-down structure note: allowance is paid on ALL window units, so include
      it in `spendByMonth` across the full window, not only incremental units.
@@ -41,7 +41,7 @@ the **net** figures and the outcome classification that drive repeat-or-kill dec
 4. **Classify & prescribe** — per §11.5:
    | Outcome | Next action |
    |---|---|
-   | true_incremental | repeat at same/adjusted depth if ROI ≥ hurdle (1.2–1.5) |
+    | true_incremental | repeat at same/adjusted depth if ROI ≥ hurdle (2.0) |
    | forward_buying_suspected | shorten window, shift to scan-based mechanics |
    | cannibalization-corrected | portfolio calendar re-plan, SKU swap |
    | insufficient_data | fix measurement before spending again |
