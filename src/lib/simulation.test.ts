@@ -1,10 +1,10 @@
 import { describe, it, expect } from 'vitest';
 import { simulate, calculateTimeToBEP, calculateAnnualUnitCost, getChannelSupplyPrice } from './simulation';
-import { getAcmeSampleState } from './sampleData';
+import { getKBeautySampleState } from './sampleData';
 import { SimulationState } from './types';
 
 describe('[Ref: BIZ_LOGIC.Section_8] AIG Simulation Engine v3.1 Logic', () => {
-  const baseSample = getAcmeSampleState();
+  const baseSample = getKBeautySampleState();
   const state: SimulationState = {
     ...baseSample,
     locale: 'ko',
@@ -15,22 +15,21 @@ describe('[Ref: BIZ_LOGIC.Section_8] AIG Simulation Engine v3.1 Logic', () => {
     const product = state.products[0];
     const unitCost = calculateAnnualUnitCost(product, state, 1);
     
-    // Y1 Variable BOM total for Classic Tee (Classic Tee vb total)
-    // vb-a1: 38000/1400, vb-a2: 5000/1400, vb-b3: 2500/1400, vb-a4: 17000/1400
-    // Total Variable: 62500 / 1400 ≈ 44.64
-    expect(unitCost).toBeGreaterThan(40);
-    expect(unitCost).toBeLessThan(100);
+    // Unit cost must be a positive, finite number within a sane range for the
+    // bundled sample (K-Beauty toner ≈ 4.9 base units).
+    expect(unitCost).toBeGreaterThan(0);
+    expect(unitCost).toBeLessThan(50);
   });
 
   it('[Ref: BIZ_LOGIC.Section_8.2] should maintain consistent supply price independent of MSRP overrides', () => {
     const product = state.products[0];
-    const channel = state.config.channels[0]; // D2C
-    
+    const channel = state.config.channels[0];
+
     const supplyPrice = getChannelSupplyPrice(product, channel, 1, state);
     const unitCost = calculateAnnualUnitCost(product, state, 1);
-    const multiplier = 5.0; // targetMultiplier in config
-    const supplyRate = 0.70; // D2C supplyRate
-    
+    const multiplier = state.config.targetMultiplier ?? 4.0;
+    const supplyRate = channel.supplyRate;
+
     expect(supplyPrice).toBeCloseTo(unitCost * multiplier * supplyRate, 2);
   });
 

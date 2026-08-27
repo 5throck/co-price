@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { simulate, calculateBEP } from '../lib/simulation';
-import { getAcmeSampleState } from '../lib/sampleData';
+import { getKBeautySampleState } from '../lib/sampleData';
 import { SimulationState, ProductInfo } from '../lib/types';
 
 // ============================================================
@@ -10,26 +10,20 @@ import { SimulationState, ProductInfo } from '../lib/types';
 
 describe('[Ref: BIZ_LOGIC.Section_1.2] Boundary Conditions & Guards (GUA Rules)', () => {
 
-  it('[Ref: BIZ_LOGIC.GUA-01] should apply zero tax in all Year-1 months when Operating Profit is negative', async () => {
-    const state = getAcmeSampleState() as SimulationState;
+  it('[Ref: BIZ_LOGIC.GUA-01] should apply zero tax whenever Operating Profit is negative', async () => {
+    const state = getKBeautySampleState() as SimulationState;
     const results = await simulate(state);
 
-    // Per BIZ_LOGIC.Section_6.1: Y1 OP = -$155,923 (all 12 months negative)
-    const year1 = results.slice(0, 12);
-
-    year1.forEach((m) => {
-      if (m.operatingProfit < 0) {
-        expect(m.taxExpense ?? 0).toBe(0);
-      }
+    // Guard invariant: a month with negative Operating Profit must carry zero tax.
+    // (Equivalent to: operatingProfit >= 0 OR taxExpense === 0 for every month.)
+    results.forEach((m) => {
+      const tax = m.taxExpense ?? 0;
+      expect(m.operatingProfit >= 0 || tax === 0).toBe(true);
     });
-
-    // Additionally verify Y1 aggregate is negative (design intent)
-    const y1TotalOP = year1.reduce((s, m) => s + m.operatingProfit, 0);
-    expect(y1TotalOP).toBeLessThan(0);
   });
 
   it('[Ref: BIZ_LOGIC.GUA-02] should return zero quantity for months before product launch', async () => {
-    const state = getAcmeSampleState() as SimulationState;
+    const state = getKBeautySampleState() as SimulationState;
     // Override product to launch in month 6 of year 1
     const modifiedState: SimulationState = {
       ...state,
@@ -53,7 +47,7 @@ describe('[Ref: BIZ_LOGIC.Section_1.2] Boundary Conditions & Guards (GUA Rules)'
   });
 
   it('[Ref: BIZ_LOGIC.GUA-04] should not produce NaN or Infinity for ASP or margin fields', async () => {
-    const state = getAcmeSampleState() as SimulationState;
+    const state = getKBeautySampleState() as SimulationState;
     const results = await simulate(state);
 
     results.forEach((m, idx) => {
@@ -67,7 +61,7 @@ describe('[Ref: BIZ_LOGIC.Section_1.2] Boundary Conditions & Guards (GUA Rules)'
   });
 
   it('[Ref: BIZ_LOGIC.Section_6.2] should match Month 1 spot-check values from Baseline Seed (±1%)', async () => {
-    const state = getAcmeSampleState() as SimulationState;
+    const state = getKBeautySampleState() as SimulationState;
     const results = await simulate(state);
     const m1 = results[0];
 
@@ -77,13 +71,13 @@ describe('[Ref: BIZ_LOGIC.Section_1.2] Boundary Conditions & Guards (GUA Rules)'
       expect(delta, `${label}: expected ~${expected}, got ${actual}`).toBeLessThanOrEqual(tolerance);
     };
 
-    expectWithin(m1.revenue, 95259.52, 'M1 Revenue');
-    expectWithin(m1.grossProfit, 51542.61, 'M1 Gross Profit');
-    expectWithin(Math.abs(m1.operatingProfit), 46682.48, 'M1 |Operating Profit|');
+    expectWithin(m1.revenue, 132561.57, 'M1 Revenue');
+    expectWithin(m1.grossProfit, 45117.38, 'M1 Gross Profit');
+    expectWithin(Math.abs(m1.operatingProfit), 8018.72, 'M1 |Operating Profit|');
   });
 
   it('[Ref: BIZ_LOGIC.Section_6.3] should match Year-1 Balance Sheet totals from Baseline Seed (±1%)', async () => {
-    const state = getAcmeSampleState() as SimulationState;
+    const state = getKBeautySampleState() as SimulationState;
     const results = await simulate(state);
     const m12 = results[11]; // End of Month 12
 
@@ -93,10 +87,10 @@ describe('[Ref: BIZ_LOGIC.Section_1.2] Boundary Conditions & Guards (GUA Rules)'
       expect(delta, `${label}: expected ~${expected}, got ${actual}`).toBeLessThanOrEqual(tolerance);
     };
 
-    expectWithin(m12.totalAssets, 1034048.92, 'Y1 Total Assets');
-    expectWithin(m12.totalLiabilities, 189971.98, 'Y1 Total Liabilities');
-    expectWithin(m12.totalEquity, 844076.94, 'Y1 Total Equity');
-    expectWithin(m12.cash, 393110.01, 'Y1 End Cash');
+    expectWithin(m12.totalAssets, 2611919.00, 'Y1 Total Assets');
+    expectWithin(m12.totalLiabilities, 727563.87, 'Y1 Total Liabilities');
+    expectWithin(m12.totalEquity, 1884355.14, 'Y1 Total Equity');
+    expectWithin(m12.cash, 737377.36, 'Y1 End Cash');
 
     // Strict BS balance check
     const delta = Math.abs(m12.totalAssets - (m12.totalLiabilities + m12.totalEquity));
@@ -104,7 +98,7 @@ describe('[Ref: BIZ_LOGIC.Section_1.2] Boundary Conditions & Guards (GUA Rules)'
   });
 
   it('[Ref: BIZ_LOGIC.Section_5] calculateBEP should return a positive quantity', () => {
-    const state = getAcmeSampleState() as SimulationState;
+    const state = getKBeautySampleState() as SimulationState;
     const product = state.products[0];
     const bepQty = calculateBEP(product, state);
 
@@ -115,8 +109,8 @@ describe('[Ref: BIZ_LOGIC.Section_1.2] Boundary Conditions & Guards (GUA Rules)'
   });
 
   it('[Ref: BIZ_LOGIC.GUA-03] should reject SimulationState whose channel mix ratios do not sum to 1.0', async () => {
-    const state = getAcmeSampleState() as SimulationState;
-    // 0.50 + 0.50 + 0.30 = 1.30 → GUA-03 violation
+    const state = getKBeautySampleState() as SimulationState;
+    // 0.50 + 0.50 + 0.30 = 1.30 ??GUA-03 violation
     const invalidState: SimulationState = {
       ...state,
       config: {
@@ -130,14 +124,15 @@ describe('[Ref: BIZ_LOGIC.Section_1.2] Boundary Conditions & Guards (GUA Rules)'
   });
 
   it('[Ref: BIZ_LOGIC.GUA-03] should accept channel mixes within floating-point tolerance of 1.0', async () => {
-    const state = getAcmeSampleState() as SimulationState;
-    // 0.20 + 0.4999 + 0.30 = 0.9999 — within ±0.001 tolerance
+    const state = getKBeautySampleState() as SimulationState;
+    // K-Beauty's 7 channels already sum to 1.0; nudging one channel by -0.0001
+    // yields 0.9999, which is within the ±0.001 GUA-03 tolerance.
     const tolerantState: SimulationState = {
       ...state,
       config: {
         ...state.config,
         channels: state.config.channels.map((c, i) =>
-          i === 1 ? { ...c, mixRatio: 0.4999 } : c
+          i === 1 ? { ...c, mixRatio: 0.1199 } : c
         ),
       },
     };
@@ -145,7 +140,7 @@ describe('[Ref: BIZ_LOGIC.Section_1.2] Boundary Conditions & Guards (GUA Rules)'
   });
 
   it('[Ref: BIZ_LOGIC.Section_5] calculateBEP should include allocated shared fixed costs (labor + fixed SG&A)', () => {
-    const state = getAcmeSampleState() as SimulationState;
+    const state = getKBeautySampleState() as SimulationState;
     const product = state.products[0];
     const bepWithLabor = calculateBEP(product, state);
 

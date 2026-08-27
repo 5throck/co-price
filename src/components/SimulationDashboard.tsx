@@ -10,7 +10,7 @@ import { simulate, calculateVDT } from "@/lib/simulation";
 import { SimulationState, CurrencyInfo, MonthlyData, VDTDriver } from "@/lib/types";
 import { useI18n } from "@/lib/i18n/I18nContext";
 import { SUPPORTED_CURRENCIES } from "@/lib/i18n/currency";
-import { getAcmeSampleState, getKBeautySampleState } from "@/lib/sampleData";
+import { getKBeautySampleState } from "@/lib/sampleData";
 import DashboardTab from "./dashboard/DashboardTab";
 import SalesPlanTab from "./dashboard/SalesPlanTab";
 import LaborTab from "./dashboard/LaborTab";
@@ -158,22 +158,6 @@ export default function SimulationDashboard({ initialProjectId }: { initialProje
         });
     }
   }, [activeTab, state, results]);
-
-  const handleLoadSample = useCallback(() => {
-    const sample = getAcmeSampleState();
-    setState(prev => ({
-      ...prev,
-      ...sample,
-      project: {
-        id: "acme",
-        name: "ACME Fashion Corp",
-        industry: "Fashion / Apparel",
-        createdAt: new Date(),
-      },
-    }));
-    setSampleLoaded(true);
-    setActiveTab("dashboard");
-  }, []);
 
   const handleLoadKBeauty = useCallback(() => {
     const sample = getKBeautySampleState();
@@ -342,22 +326,13 @@ export default function SimulationDashboard({ initialProjectId }: { initialProje
         {/* Sample Data Controls */}
         <div className="p-3 border-t border-white/5 space-y-2">
           {!sampleLoaded ? (
-            <>
-              <button
-                onClick={handleLoadSample}
-                className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-[10px] font-black uppercase tracking-wider text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 hover:bg-emerald-500/20 transition-all"
-              >
-                <FlaskConical size={14} />
-                {t("btn_load_sample")}
-              </button>
-              <button
-                onClick={handleLoadKBeauty}
-                className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-[10px] font-black uppercase tracking-wider text-pink-400 bg-pink-500/10 border border-pink-500/20 hover:bg-pink-500/20 transition-all"
-              >
-                <FlaskConical size={14} />
-                K-Beauty Sample
-              </button>
-            </>
+            <button
+              onClick={handleLoadKBeauty}
+              className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-[10px] font-black uppercase tracking-wider text-pink-400 bg-pink-500/10 border border-pink-500/20 hover:bg-pink-500/20 transition-all"
+            >
+              <FlaskConical size={14} />
+              K-Beauty Sample
+            </button>
           ) : (
             <button
               onClick={handleDeleteSample}

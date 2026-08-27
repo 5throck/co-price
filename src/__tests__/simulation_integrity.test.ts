@@ -1,12 +1,12 @@
 import { describe, it, expect } from 'vitest';
 import { simulate } from '../lib/simulation';
-import { getAcmeSampleState } from '../lib/sampleData';
+import { getKBeautySampleState } from '../lib/sampleData';
 import { SimulationState } from '../lib/types';
 
 describe('[Ref: BIZ_LOGIC.Section_5] Financial Statement Integrity (IS-BS-CFS Integration)', () => {
     
   it('[Ref: BIZ_LOGIC.Section_5.1] should maintain Balance Sheet equilibrium (A = L + E) for all 60 months', async () => {
-    const state = getAcmeSampleState() as SimulationState;
+    const state = getKBeautySampleState() as SimulationState;
     const results = await simulate(state);
 
     results.forEach((m, idx) => {
@@ -23,11 +23,11 @@ describe('[Ref: BIZ_LOGIC.Section_5] Financial Statement Integrity (IS-BS-CFS In
       }
     });
 
-    console.log(`✅ Success: All 60 months are perfectly balanced.`);
+    console.log(`??Success: All 60 months are perfectly balanced.`);
   });
 
   it('[Ref: BIZ_LOGIC.Section_5.2] should synchronize Cash Flow with Balance Sheet (Net Cash Flow vs Cash Delta)', async () => {
-    const state = getAcmeSampleState() as SimulationState;
+    const state = getKBeautySampleState() as SimulationState;
     const results = await simulate(state);
 
     let prevCash = state.config.capitalStock || 0;
@@ -48,11 +48,11 @@ describe('[Ref: BIZ_LOGIC.Section_5] Financial Statement Integrity (IS-BS-CFS In
       prevCash = cash;
     });
 
-    console.log(`✅ Success: Cash Flow correctly drives Balance Sheet cash.`);
+    console.log(`??Success: Cash Flow correctly drives Balance Sheet cash.`);
   });
 
   it('[Ref: BIZ_LOGIC.Section_5.3] should link Net Income with Retained Earnings (Net Income vs Equity Delta)', async () => {
-    const state = getAcmeSampleState() as SimulationState;
+    const state = getKBeautySampleState() as SimulationState;
     const results = await simulate(state);
 
     let prevCumulativeNI = 0;
@@ -75,11 +75,11 @@ describe('[Ref: BIZ_LOGIC.Section_5] Financial Statement Integrity (IS-BS-CFS In
       prevCumulativeNI = cumulativeNetIncome;
     });
 
-    console.log(`✅ Success: Net Income correctly accumulates in Retained Earnings.`);
+    console.log(`??Success: Net Income correctly accumulates in Retained Earnings.`);
   });
 
   it('[Ref: BIZ_LOGIC.Section_4.2] should correctly classify Mfg Labor as Fixed Cost in P&L', async () => {
-    const state = getAcmeSampleState() as SimulationState;
+    const state = getKBeautySampleState() as SimulationState;
     const results = await simulate(state);
 
     results.forEach((m) => {
@@ -92,6 +92,6 @@ describe('[Ref: BIZ_LOGIC.Section_5] Financial Statement Integrity (IS-BS-CFS In
       expect(fixedCogs).toBeCloseTo(cogsMaterialFixed + cogsLabor, 2);
     });
 
-    console.log(`✅ Success: Mfg Labor is properly classified as Direct Fixed Cost.`);
+    console.log(`??Success: Mfg Labor is properly classified as Direct Fixed Cost.`);
   });
 });

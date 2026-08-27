@@ -4,7 +4,7 @@
  * and Floor/Target/Stretch corridor on deterministic synthetic states.
  */
 import { describe, it, expect } from 'vitest';
-import { getAcmeSampleState, ACME_SIMULATION_CONFIG } from '../lib/sampleData';
+import { getKBeautySampleState, KBEAUTY_DEFAULT_STATE } from '../lib/sampleData';
 import type { SimulationState, ProductInfo, ChannelConfig } from '../lib/types';
 import {
   scoreMultiplierGap,
@@ -44,10 +44,10 @@ function makeProduct(overrides: Partial<ProductInfo> & { id: string; name: strin
 }
 
 function makeState(products: ProductInfo[], channels: ChannelConfig[]): SimulationState {
-  const base = getAcmeSampleState();
+  const base = getKBeautySampleState();
   return {
     ...base,
-    config: { ...ACME_SIMULATION_CONFIG, channels, targetMultiplier: undefined },
+    config: { ...KBEAUTY_DEFAULT_STATE.config, channels, targetMultiplier: undefined },
     products,
   } as SimulationState;
 }
@@ -168,7 +168,7 @@ describe('[Ref: biz_logic.Section_6.4] Floor/Target/Stretch corridor', () => {
 // ── [Ref: biz_logic.Section_6] Full report aggregation ──────────────────────
 describe('[Ref: biz_logic.Section_6] runBenchmarkDiagnostics aggregation', () => {
   it('produces a full report over ACME sample state without throwing', () => {
-    const state = getAcmeSampleState() as unknown as SimulationState;
+    const state = getKBeautySampleState() as unknown as SimulationState;
     const report = runBenchmarkDiagnostics(state, 'fashion', 1);
     expect(report.industryId).toBe('fashion');
     expect(report.gaps.length).toBe(state.products.length);

@@ -46,7 +46,7 @@
   "sync_error": "Sync Error",
   "sync_active": "Persistence Active",
   "input_required": "Required",
-  "btn_load_sample": "Load ACME Sample",
+  "btn_load_sample": "Load Sample Data",
   "btn_clear_sample": "Clear Sample Data",
   "title_dashboard": "Business Simulation Dashboard",
   "title_sales": "Product & Revenue Planning",

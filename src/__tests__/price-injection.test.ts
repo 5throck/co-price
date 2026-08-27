@@ -4,7 +4,7 @@
  */
 import { describe, it, expect } from 'vitest';
 import { simulate } from '../lib/simulation';
-import { getAcmeSampleState, ACME_SIMULATION_CONFIG } from '../lib/sampleData';
+import { getKBeautySampleState, KBEAUTY_DEFAULT_STATE } from '../lib/sampleData';
 import type { SimulationState, ProductInfo, ChannelConfig } from '../lib/types';
 
 const CHANNEL: ChannelConfig = {
@@ -17,7 +17,7 @@ const CHANNEL: ChannelConfig = {
 };
 
 function stateWith(shelfPathByProduct?: Record<string, number[]>): SimulationState {
-  const base = getAcmeSampleState();
+  const base = getKBeautySampleState();
   const product: ProductInfo = {
     id: 'inj-a',
     name: 'Inject Alpha',
@@ -42,7 +42,7 @@ function stateWith(shelfPathByProduct?: Record<string, number[]>): SimulationSta
 
   return {
     ...base,
-    config: { ...ACME_SIMULATION_CONFIG, channels: [CHANNEL], targetMultiplier: undefined, shelfPathByProduct },
+    config: { ...KBEAUTY_DEFAULT_STATE.config, channels: [CHANNEL], targetMultiplier: undefined, shelfPathByProduct },
     products: [product],
     labor: [],
     expenses: [],

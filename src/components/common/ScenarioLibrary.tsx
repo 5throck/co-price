@@ -12,6 +12,12 @@ import {
 import { useI18n } from "@/lib/i18n/I18nContext";
 import { SimulationState } from "@/lib/types";
 
+interface ScenarioPatch {
+  channelMix?: Record<string, number>;
+  tradeTerms?: Array<{ id: string; name: string; type: string; minQty?: number; discount?: number }>;
+  shelfPaths?: Array<{ id: string; name: string; type: string; discount?: number; baseDiscount?: number; promoDiscount?: number }>;
+}
+
 interface Scenario {
   id: string;
   name: string;
@@ -320,7 +326,7 @@ export default function ScenarioLibrary({ onSelectScenario, currentLevel }: Scen
 /**
  * Pre-configured scenario data loaders
  */
-export function loadScenarioData(scenarioId: string): Partial<SimulationState> {
+export function loadScenarioData(scenarioId: string): ScenarioPatch {
   switch (scenarioId) {
     case "b2b-wholesale":
       return {

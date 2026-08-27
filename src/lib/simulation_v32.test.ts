@@ -1,10 +1,10 @@
-﻿import { describe, it, expect } from 'vitest';
+import { describe, it, expect } from 'vitest';
 import { simulate, getChannelMonthlyQty } from './simulation';
-import { getAcmeSampleState } from './sampleData';
+import { getKBeautySampleState } from './sampleData';
 import { SimulationState, ProductInfo } from './types';
 
 describe('[Ref: BIZ_LOGIC.Section_9] AIG Simulation Engine v3.2 - Launch Month Logic', () => {
-  const baseSample = getAcmeSampleState();
+  const baseSample = getKBeautySampleState();
   
   it('[Ref: BIZ_LOGIC.Section_9.1] should return 0 quantity BEFORE launch month', () => {
     const product: ProductInfo = {
@@ -52,7 +52,7 @@ describe('[Ref: BIZ_LOGIC.Section_9] AIG Simulation Engine v3.2 - Launch Month L
 });
 
 describe('[Ref: BIZ_LOGIC.Section_9.3] AIG Simulation Engine v3.2 - Contribution Margin logic', () => {
-    const baseSample = getAcmeSampleState();
+    const baseSample = getKBeautySampleState();
     const state: SimulationState = {
         ...baseSample,
         locale: 'ko',
