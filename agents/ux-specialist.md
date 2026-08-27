@@ -41,6 +41,8 @@ components — glassmorphism, micro-animations, complex data visualizations — 
 - Keep all user-facing strings as i18n keys across all 16 locales — zero hardcoded text.
 - Own the bilingual docs deliverable: `docs/user-guide.md` + `docs/user-guide_ko.md`
   maintained alongside feature changes (v10.1 gap-C assignment).
+- Build the **Governance tab / policy UI surfaces** surfacing `docs/channel-pricing-promotion-policy.md`, `docs/pricing-governance-rules.md`, `docs/commercial-operating-manual.md` (single Governance tab, structured en/ko data, no new deps).
+- Build the **Governance tab / policy UI surfaces** surfacing `docs/channel-pricing-promotion-policy.md`, `docs/pricing-governance-rules.md`, `docs/commercial-operating-manual.md` (single Governance tab, structured en/ko data, no new deps).
 - Honor Onyx 2.0 design tokens from `docs/design.md`; vanilla CSS with system variables.
 
 ## Output Format

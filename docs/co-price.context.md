@@ -124,9 +124,9 @@ Stage 8 output **feeds back into stages 0–2** of the next cycle — the loop i
 | 2 | 선정 (Select) | `pricing-strategist` 검토 | partner-pnl.scoreTradeLines 재산정 | 포트폴리오 결정 기록 |
 | 3 | 배분 (Allocate) | `core-engine-dev` 검증 | mixRatio · TradeLine.supplyPrices | capacity/mix 제약 충족 |
 | 4 | 도매 조건 설계 [TERMS] | `finance-strategy-lead` | TradeTerm(terms stack·settlement) | wholesaleParamsSchema 통과 |
-| 5 | 소비자가 경로 설계 [PRICE] | `finance-strategy-lead` → `pricing-strategist` | ConsumerPricePlan(price path) | consumerParamsSchema 통과 |
+| 5 | 소비자가 경로 설계 [PRICE] | `pricing-strategist` | ConsumerPricePlan(price path) | consumerParamsSchema 통과 |
 | 6 | 사전검증 (Validate) | `cpa-auditor` + **사용자 게이트** | ScenarioSnapshot 삼중뷰 비교 | 승인 스냅샷 기록 |
-| 7 | 집행 (Execute) | `core-engine-dev` | 경로 주입 + 정산(on/off-invoice) | 활성 정책 배치 완료 |
+| 7 | 집행 (Execute) | `engagement-director` | 경로 주입 + 정산(on/off-invoice) | 활성 정책 배치 완료 |
 | 8 | 평가 (Review) | `engagement-director` | **`promotion-analytics` netROI(8주 창)** · outcome 분류 · scorecard 재산정 → `trade-promotion-roi` 스킬 | 리뷰 메모 → 다음 사이클 0~2 입력 |
 
 Two-track persistence: **PRICE track = `ConsumerPricePlan`**(§9.2 shelf paths) ·
