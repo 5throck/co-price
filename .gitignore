@@ -56,3 +56,8 @@ Thumbs.db
 
 # session artifacts (PR bodies, batch payloads)
 tmp/
+
+# Generated / scratch (template build artifacts)
+src/generated/
+scratch/
+tsconfig.tsbuildinfo

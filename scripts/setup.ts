@@ -26,6 +26,9 @@ sh('bunx prisma generate');
 console.log('▸ Synchronizing database schema…');
 sh('bunx prisma db push');
 
+console.log('▸ Seeding database…');
+sh('bunx prisma db seed');
+
 console.log('▸ Activating git hooks…');
 sh('git config core.hooksPath .githooks');
 
