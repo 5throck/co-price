@@ -1,10 +1,10 @@
 // Baseline Seed Extraction Script
 // Run: bun scripts/extract-baseline.ts
 import { simulate } from '../src/lib/simulation';
-import { getAcmeSampleState } from '../src/lib/sampleData';
+import { getKBeautySampleState } from '../src/lib/sampleData';
 
 async function main() {
-  const state = getAcmeSampleState();
+  const state = getKBeautySampleState();
   const results = await simulate(state as any);
 
   // Year 1 (months 0-11)

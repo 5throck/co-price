@@ -8,16 +8,44 @@
 
 import { SimulationState, ChannelConfig, ProductInfo, LaborItem, CostItem, SimulationConfig } from './types';
 
-const USD_KRW = 1350;
+export const USD_KRW = 1350;
 
 // K-Beauty 유통 채널 설정
+// ── 도매 (B2B) 3개 거래처: 각각 공급정책 상이 ──
 export const KBEAUTY_CHANNELS: ChannelConfig[] = [
+  // === 도매 거래처 (B2B) ===
+  {
+    id: 'wholesale_emart',
+    name: '이마트 (온라인 도매)',
+    supplyRate: 0.50,      // 공급가율: 50% — 대량 구매, 낮은 단가
+    commissionRate: 0.02,  // 수수료: 2%
+    mixRatio: 0.15,        // 매출 비중: 15%
+    enabled: true,
+  },
+  {
+    id: 'wholesale_hyundai',
+    name: '현대 H&B (백화점 도매)',
+    supplyRate: 0.55,      // 공급가율: 55% — 중간 마진, 입점비 포함
+    commissionRate: 0.05,  // 수수료: 5%
+    mixRatio: 0.12,        // 매출 비중: 12%
+    enabled: true,
+  },
+  {
+    id: 'wholesale_oliveyoung',
+    name: '올리브영 (유통 도매)',
+    supplyRate: 0.42,      // 공급가율: 42% — 매장 운영비 부담분 낮은 단가
+    commissionRate: 0.08,  // 수수료: 8%
+    mixRatio: 0.08,        // 매출 비중: 8%
+    enabled: true,
+  },
+
+  // === 소매 (B2C) ===
   {
     id: 'own_mall',
     name: '자사몰 (D2C)',
-    supplyRate: 0.72,      // 공급가율: 72%
+    supplyRate: 0.72,      // 공급가율: 72% — 직판, 최고 마진
     commissionRate: 0.03,  // 수수료: 3%
-    mixRatio: 0.25,        // 매출 비중: 25%
+    mixRatio: 0.20,        // 매출 비중: 20%
     enabled: true,
   },
   {
@@ -25,7 +53,7 @@ export const KBEAUTY_CHANNELS: ChannelConfig[] = [
     name: '쿠팡',
     supplyRate: 0.55,      // 공급가율: 55%
     commissionRate: 0.12,  // 수수료: 12%
-    mixRatio: 0.30,        // 매출 비중: 30%
+    mixRatio: 0.20,        // 매출 비중: 20%
     enabled: true,
   },
   {
@@ -33,14 +61,6 @@ export const KBEAUTY_CHANNELS: ChannelConfig[] = [
     name: '네이버 스마트스토어',
     supplyRate: 0.60,      // 공급가율: 60%
     commissionRate: 0.06,  // 수수료: 6%
-    mixRatio: 0.20,        // 매출 비중: 20%
-    enabled: true,
-  },
-  {
-    id: 'oliveyoung',
-    name: '올리브영',
-    supplyRate: 0.45,      // 공급가율: 45% (매장 입점비 고려)
-    commissionRate: 0.15,  // 수수료: 15%
     mixRatio: 0.15,        // 매출 비중: 15%
     enabled: true,
   },
@@ -231,44 +251,58 @@ export const KBEAUTY_LABOR: LaborItem[] = [
 
 // K-Beauty 고정비/변동비
 export const KBEAUTY_COSTS: CostItem[] = [
-  // 고정비
+  // 고정비 (Fixed SG&A)
   {
     id: 'cost-rent',
-    category: 'fixed',
+    category: 'fixed_sga',
     name: '사무실 임대료',
-    amount: 3000000 / USD_KRW,  // 300만원/월
-    quarterlyGrowthRate: 0.05,  // 분기별 5% 인상
+    isVariable: false,
+    yearlyAmount: (3000000 / USD_KRW) * 12, // 300만원/월 × 12
+    monthlyDistribution: Array(12).fill(1 / 12),
+    monthlyAmounts: Array(12).fill(3000000 / USD_KRW),
     costQuadrant: 'indirectFixed',
   },
   {
     id: 'cost-marketing',
-    category: 'fixed',
+    category: 'fixed_sga',
     name: '마케팅 예산 (월)',
-    amount: 5000000 / USD_KRW,  // 500만원/월
-    quarterlyGrowthRate: 0.10,  // 분기별 10% 증가
+    isVariable: false,
+    yearlyAmount: (5000000 / USD_KRW) * 12, // 500만원/월 × 12
+    monthlyDistribution: Array(12).fill(1 / 12),
+    monthlyAmounts: Array(12).fill(5000000 / USD_KRW),
     costQuadrant: 'indirectFixed',
   },
   {
     id: 'cost-cloud',
-    category: 'fixed',
+    category: 'fixed_sga',
     name: '클라우드/서버 비용',
-    amount: 500000 / USD_KRW,  // 50만원/월
-    quarterlyGrowthRate: 0.03,
+    isVariable: false,
+    yearlyAmount: (500000 / USD_KRW) * 12, // 50만원/월 × 12
+    monthlyDistribution: Array(12).fill(1 / 12),
+    monthlyAmounts: Array(12).fill(500000 / USD_KRW),
     costQuadrant: 'indirectFixed',
   },
-  // 변동비
+  // 변동비 (Variable — 매출 연동)
   {
     id: 'cost-influencer',
-    category: 'variable',
+    category: 'advertising',
     name: '인플루언서 마케팅비',
-    percentOfRevenue: 0.08,  // 매출의 8%
+    isVariable: true,
+    calcMethod: 'revenue_ratio',
+    variableRatio: 0.08, // 매출의 8%
+    monthlyDistribution: Array(12).fill(1 / 12),
+    monthlyAmounts: Array(12).fill(0),
     costQuadrant: 'indirectVariable',
   },
   {
     id: 'cost-packaging',
-    category: 'variable',
+    category: 'variable_sga',
     name: '추가 패키징 비용',
-    percentOfRevenue: 0.02,  // 매출의 2%
+    isVariable: true,
+    calcMethod: 'revenue_ratio',
+    variableRatio: 0.02, // 매출의 2%
+    monthlyDistribution: Array(12).fill(1 / 12),
+    monthlyAmounts: Array(12).fill(0),
     costQuadrant: 'indirectVariable',
   },
 ];
@@ -279,99 +313,158 @@ export const KBEAUTY_DEFAULT_STATE: SimulationState = {
     id: 'kbeauty-sample',
     name: 'ática K-Beauty 브랜드',
     industry: 'K-Beauty Cosmetics',
-  },
-  company: {
-    id: 'kbeauty-company',
-    name: 'ática Cosmetics',
-    industry: 'K-Beauty Cosmetics',
+    createdAt: new Date(),
   },
   config: {
-    currency: { code: 'KRW', symbol: '₩', exchangeRate: 1350 },
+    channels: KBEAUTY_CHANNELS,
+    volumeGrowthMode: 'annual_rate',
+    defaultAnnualGrowthRate: 1.0,
+    seasonalityPreset: 'fmcg',
+    customSeasonality: Array(12).fill(1),
+    simulationPeriodYears: 5,
+    targetMultiplier: 4.0,
+    capitalStock: 500000000 / USD_KRW, // 5억원
+    arDays: 45,
+    inventoryDays: 30,
+    apDays: 60,
+    globalInflationRate: 0.03,
+    defaultBenefitsRatio: 0.095,
+    defaultSeveranceRatio: 0.085,
+    laborScaling: {
+      enabled: true,
+      rules: {
+        Sales: { initialCount: 1, triggerType: 'revenue', triggerThreshold: 500000000 / USD_KRW, leaderSpan: 5, hiringLag: 2 },
+        Mfg: { initialCount: 1, triggerType: 'volume', triggerThreshold: 1000, leaderSpan: 5, hiringLag: 2 },
+        Admin: { initialCount: 1, triggerType: 'fixed', triggerThreshold: 0, leaderSpan: 10, hiringLag: 0 },
+      },
+      salaryMatrix: {
+        Sales: { CEO: 100000000 / USD_KRW, Leader: 60000000 / USD_KRW, Member: 36000000 / USD_KRW },
+        Mfg: { CEO: 100000000 / USD_KRW, Leader: 55000000 / USD_KRW, Member: 32000000 / USD_KRW },
+        Admin: { CEO: 100000000 / USD_KRW, Leader: 55000000 / USD_KRW, Member: 34000000 / USD_KRW },
+      },
+    },
     startYear: 2026,
     startMonth: 1,
     projectionMonths: 60,
     maxCapacity: 200000,
-    inventoryDays: 30,
-    arDays: 45,
-    apDays: 60,
   } as SimulationConfig,
-  channels: KBEAUTY_CHANNELS,
   products: KBEAUTY_PRODUCTS,
   labor: KBEAUTY_LABOR,
-  costs: KBEAUTY_COSTS,
-  channelSales: {},
-  annualOverrides: {},
-  savedAt: new Date().toISOString(),
+  expenses: KBEAUTY_COSTS,
+  locale: 'ko',
+  region: 'KR',
+  currency: { code: 'KRW', symbol: '₩', exchangeRate: 1350 },
 };
 
-// K-Beauty 가격 정책 템플릿
+// K-Beauty 가격 정책 템플릿 (소매 채널별 차별화)
+// ── 10대 타겟 제품: EDLP (Every Day Low Price) ──
 export const KBEAUTY_PRICING_POLICIES = {
-  // 10대 타겟 제품: EDLP (Every Day Low Price)
   teen_edlp: {
     kind: 'edlp',
     description: '10대 타겟 - 합리적 가격 유지',
+    channelId: 'own_mall',  // 자사몰 전용
     params: {
-      baseDiscountRate: 0.10,  // 기본 10% 할인
-      loyaltyDiscount: 0.05,   // 멤버십 5% 추가
-      bundleDiscount: 0.15,    // 묶음 구매 15%
+      baseDiscountRate: 0.10,   // 기본 10% 할인
+      loyaltyDiscount: 0.05,     // 멤버십 5% 추가
+      bundleDiscount: 0.15,      // 묶음 구매 15%
+      freeShipThreshold: 30000, // 3만원 이상 무료배송
     },
   },
-  // 20대 타겟 제품: High-Low 프로모션
+  // ── 20대 타겟 제품: High-Low 프로모션 ──
   young_highlow: {
     kind: 'high_low',
-    description: '20대 타겟 - 시즌별 프로모션',
+    description: '20대 타겟 - 시즌별 프로모션 (쿠팡/네이버)',
+    channelId: 'coupang',  // 쿠팡/네이버 전용
     params: {
-      regularPriceRate: 1.0,      // 정가 100%
+      regularPriceRate: 1.0,
       promotionPriceRate: 0.80,   // 프로모션 시 20% 할인
       promotionMonths: [3, 6, 9, 12],  // 분기 프로모션
       flashSaleDiscount: 0.30,    // 플래시 세일 30%
+      couponDiscount: 0.10,     // 쿠폰 쿠폰 10% 추가
     },
   },
-  // 시즌 프로모션: Markdown (시즌 종료)
+  // ── 전 타겟 시즌 마크다운 ──
   season_markdown: {
     kind: 'markdown',
-    description: '시즌 종료 재고 정리',
+    description: '시즌 종료 재고 정리 (인스타그램 숍)',
+    channelId: 'instagram',  // 인스타 숍 전용
     params: {
-      initialMarkdownRate: 0.30,  // 30% 할인
-      deepMarkdownRate: 0.50,     // 50% 할인
-      markdownSchedule: [1, 2],   // 1-2개월 후 마크다운
+      initialMarkdownRate: 0.20,
+      deepMarkdownRate: 0.50,
+      markdownScheduleMonths: [1, 2],  // 시즌 종료 1~2개월 후
     },
   },
 };
 
-// K-Beauty 도매 조건 (Trade Terms)
+// K-Beauty 도매 거래선별 조건 (Trade Terms) — 각 거래처 공급정책 차별화
+// ── 이마트: 수량 기반 공격적 할인 (대량 구매 중심) ──
+const WHOLESALE_EMART_TERMS = {
+  channelId: 'wholesale_emart',
+  name: '이마트 도매 거래 조건',
+  quantityTiers: [
+    { minQty: 100, discountRate: 0.08, description: '100개 이상: 8% 할인' },
+    { minQty: 500, discountRate: 0.12, description: '500개 이상: 12% 할인' },
+    { minQty: 2000, discountRate: 0.18, description: '2,000개 이상: 18% 할인' },
+  ],
+  revenueRebates: [
+    { minRevenue: 50000000, rebateRate: 0.02, description: '5천만원 이상: 2% 리베이트' },
+    { minRevenue: 200000000, rebateRate: 0.04, description: '2억원 이상: 4% 리베이트' },
+  ],
+  promotionAllowance: { rate: 0.03, maxAmount: 5000000, description: '매출 3%, 최대 500만원' },
+  paymentTerms: { netDays: 30, description: '30일 외상' },
+};
+
+// ── 현대 H&B: 리베이트 중심 (장기 파트너십) ──
+const WHOLESALE_HYUNDAI_TERMS = {
+  channelId: 'wholesale_hyundai',
+  name: '현대 H&B 도매 거래 조건',
+  quantityTiers: [
+    { minQty: 200, discountRate: 0.05, description: '200개 이상: 5% 할인' },
+    { minQty: 1000, discountRate: 0.08, description: '1,000개 이상: 8% 할인' },
+  ],
+  revenueRebates: [
+    { minRevenue: 100000000, rebateRate: 0.03, description: '1억원 이상: 3% 리베이트' },
+    { minRevenue: 500000000, rebateRate: 0.05, description: '5억원 이상: 5% 리베이트' },
+    { minRevenue: 1000000000, rebateRate: 0.07, description: '10억원 이상: 7% 리베이트' },
+  ],
+  promotionAllowance: { rate: 0.05, maxAmount: 15000000, description: '매출 5%, 최대 1,500만원' },
+  paymentTerms: { netDays: 45, description: '45일 외상' },
+  listingFee: 2000000,
+  description: '입점 수수료 200만원/년',
+};
+
+// ── 올리브영 유통: 프로모션 지원 중심 (세일 이벤트 연계) ──
+const WHOLESALE_OLIVEYOUNG_TERMS = {
+  channelId: 'wholesale_oliveyoung',
+  name: '올리브영 도매 거래 조건',
+  quantityTiers: [
+    { minQty: 50, discountRate: 0.10, description: '50개 이상: 10% 할인 (소량도 거래 가능)' },
+    { minQty: 300, discountRate: 0.15, description: '300개 이상: 15% 할인' },
+  ],
+  revenueRebates: [],
+  promotionAllowance: { rate: 0.08, maxAmount: 20000000, description: '매출 8%, 최대 2,000만원 (올리브영 세일 이벤트 공동)' },
+  paymentTerms: { netDays: 60, description: '60일 외상' },
+  coMarketingRequirement: true,
+  description: '공동 마케팅 2회/년 의무',
+};
+
 export const KBEAUTY_TRADE_TERMS = [
-  {
-    kind: 'quantity_tier',
-    description: '수량별 도매 할인',
-    params: {
-      tiers: [
-        { minQty: 100, discountRate: 0.10 },    // 100개 이상: 10% 할인
-        { minQty: 500, discountRate: 0.15 },    // 500개 이상: 15% 할인
-        { minQty: 1000, discountRate: 0.20 },   // 1,000개 이상: 20% 할인
-      ],
-    },
-  },
-  {
-    kind: 'revenue_rebate',
-    description: '매출 리베이트',
-    params: {
-      tiers: [
-        { minRevenue: 10000000, rebateRate: 0.02 },   // 1천만원 이상: 2% 리베이트
-        { minRevenue: 50000000, rebateRate: 0.03 },   // 5천만원 이상: 3% 리베이트
-        { minRevenue: 100000000, rebateRate: 0.05 },  // 1억원 이상: 5% 리베이트
-      ],
-    },
-  },
-  {
-    kind: 'promotion_allowance',
-    description: '프로모션 지원금',
-    params: {
-      allowanceRate: 0.05,  // 매출의 5% 프로모션 지원
-      maxAllowance: 10000000,  // 최대 1천만원
-    },
-  },
+  WHOLESALE_EMART_TERMS,
+  WHOLESALE_HYUNDAI_TERMS,
+  WHOLESALE_OLIVEYOUNG_TERMS,
 ];
+
+// K-Beauty 소매 프로모션 캘린더 (시뮬레이션용)
+export const KBEAUTY_PROMO_CALENDAR = {
+  year1: [
+    { month: 3, name: '신학기 오픈닝', type: 'bundle', channel: 'own_mall', discount: 0.15, description: '토너+선크림 묶음 15% 할인' },
+    { month: 5, name: '어린이날 기획전', type: 'flash', channel: 'coupang', discount: 0.25, description: '전 품목 25% 플래시' },
+    { month: 7, name: '썸머 보너스 위크', type: 'season', channel: 'instagram', discount: 0.20, description: '선크림 세일 프로모션' },
+    { month: 9, name: '추석 연휴 선물세트', type: 'bundle', channel: 'naver', discount: 0.12, description: '선물세트 구성 12% 할인' },
+    { month: 11, name: '블랙프라이데이', type: 'flash', channel: 'own_mall', discount: 0.30, description: '블랙프라이데이 30% 세일' },
+    { month: 12, name: '연말 정리', type: 'markdown', channel: 'instagram', discount: 0.40, description: '연말 재고 정리 40% 마크다운' },
+  ],
+};
 
 // K-Beauty 시장 조사 데이터 (VW/GG)
 export const KBEAUTY_SURVEY_DATA = {

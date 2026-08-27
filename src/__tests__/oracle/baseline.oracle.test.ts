@@ -16,7 +16,7 @@
  */
 import { describe, it, expect } from 'vitest';
 import { simulate } from '../../lib/simulation';
-import { getAcmeSampleState, ACME_SIMULATION_CONFIG } from '../../lib/sampleData';
+import { getKBeautySampleState, KBEAUTY_DEFAULT_STATE } from '../../lib/sampleData';
 import type { SimulationState, ProductInfo, ChannelConfig } from '../../lib/types';
 
 const CHANNEL: ChannelConfig = {
@@ -51,11 +51,11 @@ const PRODUCT: ProductInfo = {
 } as ProductInfo;
 
 function minimalState(): SimulationState {
-  const base = getAcmeSampleState();
+  const base = getKBeautySampleState();
   return {
     ...base,
     config: {
-      ...ACME_SIMULATION_CONFIG,
+      ...KBEAUTY_DEFAULT_STATE.config,
       channels: [CHANNEL],
       targetMultiplier: undefined,
       // Neutralize implicit labor so the worksheet holds (zero-labor oracle).
@@ -67,7 +67,7 @@ function minimalState(): SimulationState {
           Mfg: { initialCount: 0, triggerType: 'volume', triggerThreshold: 1, leaderSpan: 5, hiringLag: 0 },
           Admin: { initialCount: 0, triggerType: 'fixed', triggerThreshold: 0, leaderSpan: 10, hiringLag: 0 },
         },
-        salaryMatrix: ACME_SIMULATION_CONFIG.laborScaling.salaryMatrix,
+        salaryMatrix: KBEAUTY_DEFAULT_STATE.config.laborScaling.salaryMatrix,
       },
     },
     products: [PRODUCT],

@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { calculateRequiredCount, calculateHeadcountBreakdown } from '../lib/engine/labor';
-import { getAcmeSampleState } from '../lib/sampleData';
+import { getKBeautySampleState } from '../lib/sampleData';
 import { SimulationConfig } from '../lib/types';
 
 // ============================================================
@@ -9,7 +9,7 @@ import { SimulationConfig } from '../lib/types';
 
 describe('[Ref: BIZ_LOGIC.Section_3.2] Labor Scaling & Hierarchy', () => {
 
-  const state = getAcmeSampleState();
+  const state = getKBeautySampleState();
   const config = state.config as SimulationConfig;
 
   it('[Ref: BIZ_LOGIC.Section_3.2.1] fixed trigger should always return initialCount regardless of metric', () => {
