@@ -16,9 +16,9 @@ import {
   getChannelMonthlyQty,
   getYearlyQty
 } from './engine/formulas';
-import { 
-  calculateRequiredCount, 
-  calculateHeadcountBreakdown 
+import {
+  calculateRequiredCountWithLag,
+  calculateHeadcountBreakdown
 } from './engine/labor';
 import { 
   calculateTax 
@@ -99,6 +99,9 @@ export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
     Admin: config.laborScaling.rules.Admin.initialCount
   };
 
+  // [LABOR] 월별 트리거 지표 이력 — hiring lag 산출용 ([Ref: biz_logic.Section_3.2 hiring-lag])
+  const laborMetricHistory: Array<{ revenue: number; volume: number }> = [];
+
   // 월별 루프 (1~60개월)
   for (let year = 1; year <= years; year++) {
     // 연간 누적 손익·세금 (YTD 누적 방식)
@@ -165,12 +168,13 @@ export async function simulate(state: SimulationState): Promise<MonthlyData[]> {
         totalCogsMaterialFixed += (monthNumber >= productLaunchMonth && monthNumber <= productDiscontinueMonth) ? depr : 0;
       }
 
-      // [LABOR] Scaling Logic
+      // [LABOR] Scaling Logic — hiring lag: HC_t derives from Metric_{t-L} ([Ref: biz_logic.Section_3.2 hiring-lag])
       if (config.laborScaling.enabled) {
-        // [TODO] Implement Hiring Lag logic
-        currentStaff.Sales = calculateRequiredCount('Sales', { revenue: totalRevenue, volume: totalQty }, config);
-        currentStaff.Mfg = calculateRequiredCount('Mfg', { revenue: totalRevenue, volume: totalQty }, config);
-        currentStaff.Admin = calculateRequiredCount('Admin', { revenue: totalRevenue, volume: totalQty }, config);
+        currentStaff.Sales = calculateRequiredCountWithLag('Sales', laborMetricHistory, monthNumber, config);
+        currentStaff.Mfg = calculateRequiredCountWithLag('Mfg', laborMetricHistory, monthNumber, config);
+        currentStaff.Admin = calculateRequiredCountWithLag('Admin', laborMetricHistory, monthNumber, config);
+        // 현재 월 지표를 이력에 적체 (다음 월부터 lag 조회 대상)
+        laborMetricHistory.push({ revenue: totalRevenue, volume: totalQty });
       }
 
       // [LABOR] Cost Calculation

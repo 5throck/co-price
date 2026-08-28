@@ -34,3 +34,5 @@ Required fields per entry:
 | [2026-05-24](2026-05-24.md) | revert: restore codegraph MCP config to global .mcp.json |
 | [2026-05-25](2026-05-25.md) | refactor: sync hybrid scripting settings and remove cmd files |
 | [2026-08-25](2026-08-25.md) | fix: docs-vs-code audit remediation (GUA-01/03, BEP, precision, financials persistence, currency.ts encoding) |
+| [2026-08-27](2026-08-27.md) | chore: template-readiness fixes for co-price variant |
+| [2026-08-28](2026-08-28.md) | feat: hiring lag engine (PRD v4.1) + governance P2 variant.json normalization |

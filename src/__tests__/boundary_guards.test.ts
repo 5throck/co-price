@@ -71,9 +71,11 @@ describe('[Ref: BIZ_LOGIC.Section_1.2] Boundary Conditions & Guards (GUA Rules)'
       expect(delta, `${label}: expected ~${expected}, got ${actual}`).toBeLessThanOrEqual(tolerance);
     };
 
+    // Regenerated 2026-08-28: hiring lag ([Ref: BIZ_LOGIC.Section_3.2 hiring-lag]) delays
+    // Sales/Mfg onboarding by 2 months (PRD v4.1 Planned) — M1 Mfg labor (in COGS) reduced.
     expectWithin(m1.revenue, 132561.57, 'M1 Revenue');
-    expectWithin(m1.grossProfit, 45117.38, 'M1 Gross Profit');
-    expectWithin(Math.abs(m1.operatingProfit), 8018.72, 'M1 |Operating Profit|');
+    expectWithin(m1.grossProfit, 74107.50, 'M1 Gross Profit');
+    expectWithin(Math.abs(m1.operatingProfit), 37008.84, 'M1 |Operating Profit|');
   });
 
   it('[Ref: BIZ_LOGIC.Section_6.3] should match Year-1 Balance Sheet totals from Baseline Seed (±1%)', async () => {
@@ -87,10 +89,12 @@ describe('[Ref: BIZ_LOGIC.Section_1.2] Boundary Conditions & Guards (GUA Rules)'
       expect(delta, `${label}: expected ~${expected}, got ${actual}`).toBeLessThanOrEqual(tolerance);
     };
 
-    expectWithin(m12.totalAssets, 2611919.00, 'Y1 Total Assets');
-    expectWithin(m12.totalLiabilities, 727563.87, 'Y1 Total Liabilities');
-    expectWithin(m12.totalEquity, 1884355.14, 'Y1 Total Equity');
-    expectWithin(m12.cash, 737377.36, 'Y1 End Cash');
+    // Regenerated 2026-08-28: hiring lag ([Ref: BIZ_LOGIC.Section_3.2 hiring-lag]) —
+    // lower Y1 labor cost raises retained earnings / cash; BS balances (A = L + E).
+    expectWithin(m12.totalAssets, 2777687.53, 'Y1 Total Assets');
+    expectWithin(m12.totalLiabilities, 714680.99, 'Y1 Total Liabilities');
+    expectWithin(m12.totalEquity, 2063006.54, 'Y1 Total Equity');
+    expectWithin(m12.cash, 903145.88, 'Y1 End Cash');
 
     // Strict BS balance check
     const delta = Math.abs(m12.totalAssets - (m12.totalLiabilities + m12.totalEquity));
