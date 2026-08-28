@@ -4,10 +4,10 @@
 
 ## 목적
 
--
+co-price 시뮬레이터를 위한 가격 워터폴(정가 → 송장상 할인 → 송장외 할인 → Pocket Price → Pocket Margin)을 구축하고 감사하며, 누수(leakage)를 정량화하고 각 단계를 KBEAUTY_TRADE_TERMS 및 KBEAUTY_COSTS에 연결합니다. 엔진 가드레일 GUA-PW1(원가 하한)과 GUA-PW2(스택 40% 상한) 위반을 표시합니다.
 
 - **스코프(scope)**: `co-price`
-- **버전**: 1.0.0"
+- **버전**: 1.0.0
 
 ## 사용 시점
 
