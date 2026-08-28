@@ -67,6 +67,18 @@ $$HC_{total} = HC_{initial} + \lfloor \frac{Metric_{current}}{Threshold} \rfloor
 - $HC_{member} = \text{round}(\frac{HC_{total} - HC_{ceo}}{1 + 1/Span})$
 - $HC_{leader} = HC_{total} - HC_{ceo} - HC_{member}$
 
+**Hiring Lag (Onboarding Delay):**
+Per-rule `hiringLag` ($L$ months; sample default $L = 2$ for revenue/volume triggers,
+$L = 0$ for fixed) delays onboarding: required headcount in month $t$ is derived from
+the trigger metric lagged by $L$ months. $L = 0$ reduces to the instantaneous rule above.
+
+$$HC_{t} = HC_{initial} + \lfloor \frac{Metric_{t-L}}{Threshold} \rfloor \quad (t > L)$$
+
+$$HC_{t} = HC_{initial} \quad (t \leq L \;\text{— warm-up: no additions until the lag window fills})$$
+
+- `triggerType: fixed` is exempt: $HC_{t} = HC_{initial}$ regardless of lag.
+- Pure function of the lagged metric — no hysteresis: $HC_{t}$ may shrink when $Metric_{t-L}$ falls.
+
 ---
 
 ## 4. Financial Statement Engineering (P&L to CF)

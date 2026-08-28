@@ -9,6 +9,15 @@ Versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+- **[2026-08-28]**: fix: use mathjs fDiv for hiring-lag headcount precision
+
+### Added
+- **[2026-08-28]**: feat: hiring lag engine — labor scaling now derives headcount from the 2-month-lagged trigger metric (`hiringLag`, PRD v4.1); warm-up keeps base staff during the first L months. Baseline Seed spot-check values regenerated accordingly.
+
+### Changed
+- **[2026-08-28]**: chore: governance P2 — variant.json roster normalization (15-agent `agents` array, 22-skill `skills` registry incl. cost-shock-analysis, lifecycle timestamps); Variant Readiness Gate passes with zero warnings.
+
 ### Added
 - **[2026-08-25]**: feat: pricing policies UI + simulate path injection
 
