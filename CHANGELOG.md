@@ -9,6 +9,9 @@ Versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+- **[2026-08-28]**: fix: restore Co Price Context tail in CLAUDE.md and resync common sections (correction to PR #66)
+
 ### Changed
 - **[2026-08-28]**: docs: move co-price CLAUDE.md customization into co-price.context.md; sync harness-verification SKILL.md
 
