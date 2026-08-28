@@ -158,7 +158,7 @@ Versions follow [Semantic Versioning](https://semver.org/).
 - **[2026-08-25]**: `src/lib/schemas.ts`: Add GUA-03 Zod refinement (`ZChannelConfigList`) — channel `mixRatio` sums must equal 1.0 within ±0.001 for global and per-product channel lists
 - **[2026-08-25]**: `src/lib/simulation.ts`: `calculateBEP` now uses full Annual_Fixed_Cost (depreciation + Y1 labor + fixed SG&A allocated by revenue share) per BIZ_LOGIC Section_5; orchestrator runs on `structuredClone(state)` to enforce immutability
 - **[2026-08-25]**: `src/app/actions/financials.ts`: Rewrite persistence against normalized Prisma schema (FinancialStatement month=0 + IncomeStatement/BalanceSheet/CashFlowStatement upserts); old code targeted removed JSON-aggregation columns
-- **[2026-08-25]**: `src/lib/i18n/currency.ts`: Restore corrupted UTF-8 currency symbols (₩/€/฿) and Korean unit suffixes (억/만) that broke TypeScript compilation
+- **[2026-08-25]**: `src/lib/i18n/currency.ts`: Restore corrupted UTF-8 currency symbols (₩/€/฿) and Korean unit suffixes (eok/man) that broke TypeScript compilation
 
 ### Added (2026-08-25 Engine Precision & Tests)
 - **[2026-08-25]**: `src/lib/engine/precision.ts`: mathjs BigNumber helpers (fAdd/fSub/fMul/fDiv/fPow) enforcing MAT-01; adopted by formulas, tax accumulations, and orchestrator
@@ -191,9 +191,9 @@ Versions follow [Semantic Versioning](https://semver.org/).
 
 
 ### Added (2026-05-23 Project Structure Compliance)
-- **[2026-05-23]**: `SECURITY.md`: Security vulnerability reporting policy (CONSTITUTION 짠1 required file)
-- **[2026-05-23]**: `.github/pull_request_template.md`: Standard PR body template (CONSTITUTION 짠1 required file)
-- **[2026-05-23]**: `.env.sample`: Environment variable template (CONSTITUTION 짠1 required file)
+- **[2026-05-23]**: `SECURITY.md`: Security vulnerability reporting policy (CONSTITUTION §1 required file)
+- **[2026-05-23]**: `.github/pull_request_template.md`: Standard PR body template (CONSTITUTION §1 required file)
+- **[2026-05-23]**: `.env.sample`: Environment variable template (CONSTITUTION §1 required file)
 
 ### Changed
 - **[2026-05-23]**: Add ## Environment Setup, rewrite CLAUDE.md and GEMINI.md, fix Git workflow order in docs/context.md

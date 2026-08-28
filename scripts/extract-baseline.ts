@@ -1,3 +1,4 @@
+// @version 1.0.0
 // Baseline Seed Extraction Script
 // Run: bun scripts/extract-baseline.ts
 import { simulate } from '../src/lib/simulation';

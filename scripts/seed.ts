@@ -1,3 +1,4 @@
+// @version 1.0.0
 import { PrismaClient } from "../src/generated/prisma";
 import { PrismaBetterSqlite3 } from "@prisma/adapter-better-sqlite3";
 import path from "path";

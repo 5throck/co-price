@@ -1,3 +1,4 @@
+// @version 1.0.0
 /**
  * setup.ts — post-scaffold environment setup (Node/bun stack port of the former
  * multi-stack setup.ps1/.sh pair; this project is Node-only).

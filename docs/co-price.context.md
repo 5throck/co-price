@@ -53,7 +53,7 @@ authoritative definitions in `agents/*.md`.
 
 ## Skills
 
-Active registry with owners: [`skills/README.md`](skills/README.md).
+Active registry with owners: [`skills/README.md`](../skills/README.md).
 Highlights: `harness-verification` (5-gate engine certification), `van-westendorp-psm`
 and `gabor-granger` (pricing research), `prisma-7`, `i18n-audit`.
 Planned v10.1 additions are listed there and in `variant.json → skill_manifest`.

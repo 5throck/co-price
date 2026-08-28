@@ -39,10 +39,10 @@ anything reaches a client. Simulation is the product; the engagement is how it s
 
   | Cycle stage | Delivery stage | Duty |
   |---|---|---|
-  | 0 목표·제약 / 1 진단 / 2 선정 | **Diagnose** | frame objectives & constraints; commission diagnostics; re-score trade lines |
-  | 3 배분 / 4 Terms 설계 / 5 Price 경로 설계 | **Design** | approve policy drafts (TradeTerm + ConsumerPricePlan) |
-  | 6 사전검증 | **Validate** | gate the snapshot tri-view before execution |
-  | 7 집행 / 8 평가·귀환 | **Deliver** | oversee rollout, then netROI review feeding the next cycle |
+  | 0 Objectives·Constraints / 1 Diagnosis / 2 Selection | **Diagnose** | frame objectives & constraints; commission diagnostics; re-score trade lines |
+  | 3 Allocation / 4 Terms Design / 5 Price-path Design | **Design** | approve policy drafts (TradeTerm + ConsumerPricePlan) |
+  | 6 Pre-validation | **Validate** | gate the snapshot tri-view before execution |
+  | 7 Execution / 8 Evaluation·Return | **Deliver** | oversee rollout, then netROI review feeding the next cycle |
 
 - Decompose each engagement into the four stages with explicit exit criteria:
   *Diagnose* (diagnostics + market intel complete), *Design* (strategy options drafted),

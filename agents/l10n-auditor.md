@@ -35,7 +35,7 @@ the PR does not ship.
 
 - Run the i18n audit harness after every locale-key change: key parity en↔each, value
   type consistency, placeholder/interpolation preservation.
-- Enforce glossary adherence for financial terms (e.g., 'Retained Earnings' → 정의된 용어
+- Enforce glossary adherence for financial terms (e.g., 'Retained Earnings' → the defined Korean glossary term
   exactly as `glossary.md` specifies).
 - Review new v10.1 string batches (copilot panel, Cost Shock, scorecard, VW/GG panels)
   for translatability before freeze — flag concatenation anti-patterns.

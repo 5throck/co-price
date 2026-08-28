@@ -1,3 +1,4 @@
+// @version 1.0.0
 import { PrismaClient } from '../src/generated/prisma';
 
 async function verifyDeletion() {
