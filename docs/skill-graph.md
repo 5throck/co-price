@@ -8,7 +8,6 @@
 
 | Skill | Layer | Required-by Agents | Phases | Relates-to |
 |-------|-------|-------------------|--------|------------|
-| `accessibility-audit` | L3 | — | — | — |
 | `agent-lifecycle-manager` | L3 | — | — | — |
 | `api-documentation` | L3 | — | — | — |
 | `competitive-intelligence` | L3 | — | — | — |
@@ -31,25 +30,20 @@
 | `insight-synthesis` | L3 | — | — | — |
 | `map-channel-enforcement` | L3 | — | — | — |
 | `math-function-plotter` | L3 | — | — | — |
-| `mece-logic-auditor` | L3 | — | — | — |
 | `meeting-facilitation` | L3 | — | — | — |
 | `pdf-export` | L3 | — | — | — |
-| `presenter-mode` | L3 | — | — | — |
 | `price-waterfall-analysis` | L3 | — | — | — |
 | `pricing-governance` | L3 | — | — | — |
 | `pricing-playbook` | L3 | — | — | — |
 | `prisma-7` | L3 | — | — | — |
 | `project-review` | L3 | — | — | — |
 | `research-analysis` | L3 | — | — | — |
-| `sarif-exporter` | L3 | — | — | — |
 | `scenario-comparison` | L3 | — | — | — |
 | `script-lifecycle-manager` | L3 | — | — | — |
 | `security-scan` | L3 | — | — | — |
 | `sheet-model` | L3 | — | — | — |
 | `skill-lifecycle-manager` | L3 | — | — | — |
 | `standup-synthesizer` | L3 | — | — | — |
-| `stride-threat-matrix` | L3 | — | — | — |
-| `swe-solve` | L3 | — | — | — |
 | `sync` | L3 | — | — | — |
 | `team-builder` | L3 | — | — | — |
 | `trade-promotion-roi` | L3 | — | — | — |
