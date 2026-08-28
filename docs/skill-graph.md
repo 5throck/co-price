@@ -47,7 +47,6 @@
 | `security-scan` | L3 | — | — | — |
 | `sheet-model` | L3 | — | — | — |
 | `skill-lifecycle-manager` | L3 | — | — | — |
-| `sound-synth` | L3 | — | — | — |
 | `standup-synthesizer` | L3 | — | — | — |
 | `stride-threat-matrix` | L3 | — | — | — |
 | `swe-solve` | L3 | — | — | — |

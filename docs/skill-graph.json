@@ -297,11 +297,6 @@
       "layer": "L3"
     },
     {
-      "id": "sound-synth",
-      "type": "skill",
-      "layer": "L3"
-    },
-    {
       "id": "standup-synthesizer",
       "type": "skill",
       "layer": "L3"
@@ -522,6 +517,12 @@
       "type": "references",
       "from": "meeting-facilitation",
       "to": "team-builder",
+      "source": "prose"
+    },
+    {
+      "type": "references",
+      "from": "pm",
+      "to": "decision-record",
       "source": "prose"
     },
     {
