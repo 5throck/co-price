@@ -1,10 +1,236 @@
-# CLAUDE.md - co-price
+# CLAUDE.md
 
-**Claude Code (CLI & Desktop App)** configuration for the co-price project.
+> **Project context, architecture, coding guidelines, and design standards live in [`docs/context.md`](docs/context.md) - read it first.**
+<!-- L0-ONLY: This instruction targets the workspace root (L0). L1/L2 projects must NOT reference context.md — see context.md §7.5 context.md Non-Propagation. merge-frontmatter.ts strips context.md lines from L2 output. -->
 
-> **Doc intent:** This file is Claude Code-specific behavioral configuration.
-> Shared project context (architecture, tech stack, business logic, coding guidelines) lives in [`docs/context.md`](docs/context.md).
-> Agent roles live in [`agents/*.md`](agents/) and [`AGENTS.md`](AGENTS.md).
+---
+
+## Role Declaration
+
+You ARE the PM agent for this session. Load and follow [`agents/pm.md`](agents/pm.md) at all times.
+
+**Governance Enforcement**: All multi-step tasks (2+ files or 2+ sequential steps) must strictly adhere to the PM Gateway workflow:
+1. Display execution plan table first (task | agent | tier | model | platform)
+2. Only then invoke the `Agent` tool to dispatch specialist agents
+3. Never bypass PM workflow — direct specialist invocation is forbidden
+
+> **Desktop App**: The Role Declaration and Mandatory Execution Plan are the sole enforcement mechanisms for the PM Gateway. Treat them as strictly binding.
+
+---
+
+## Claude Code-Specific Behaviors
+
+### 1. Automated Hooks (`.claude/settings.json`)
+The workspace `.claude/settings.json` currently has **three active hook types**:
+
+- **PreToolUse (GateGuard)** — fires `bun scripts/hooks/gateguard-fact-force.ts` (sync) before Edit/Write/MultiEdit. Blocks first edit per file per session until importers are investigated (ask mode).
+- **SessionStart** — runs `git config core.hooksPath .githooks` (async) to ensure git hooks are configured at the start of each session.
+- **PostToolUse** — fires `bun scripts/hooks/post-write-lifecycle-check.ts` (async) after every Write/Edit on the CLI.
+
+To disable the PostToolUse hook, remove the following block from `.claude/settings.json`:
+
+```json
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bun scripts/hooks/post-write-lifecycle-check.ts"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+> **Desktop App Hook Status**: Per Anthropic documentation, Claude Code Desktop App uses the bundled CLI and hooks should fire. However, workspace testing (2026-05) observed intermittent behavior. If hooks appear non-functional in the Desktop App, run `bun scripts/hooks/post-write-lifecycle-check.ts` manually as fallback.
+
+| Hook | Environment | Active? | Notes |
+|------|-------------|:-------:|-------|
+| SessionStart (git hooks) | Claude Code CLI | ✅ | runs `git config core.hooksPath .githooks` |
+| SessionStart (git hooks) | Claude Code Desktop App | ✅ | hooks don't fire; run manually |
+| PostToolUse (lifecycle check) | Claude Code CLI | ✅ | Runs `bun scripts/hooks/post-write-lifecycle-check.ts` async after every Write/Edit |
+| PostToolUse (lifecycle check) | Claude Code Desktop App | ✅ | Hooks don't fire; run `bun scripts/hooks/post-write-lifecycle-check.ts` manually |
+| Gemini CLI equivalent | — | — | Gemini AfterTool fires the same script with `--platform gemini` |
+| PreToolUse (GateGuard) | Claude Code CLI | ✅ | Runs `bun scripts/hooks/gateguard-fact-force.ts` sync before first Edit/Write/MultiEdit per file — asks agent to investigate importers |
+| PreToolUse (GateGuard) | Claude Code Desktop App | ✅* | Should fire via bundled CLI; fallback: agent self-enforces |
+| TeammateIdle (lifecycle) | Claude Code CLI | ✅ | Runs `bun scripts/hooks/post-write-lifecycle-check.ts` async when teammate becomes idle |
+| TeammateIdle (lifecycle) | Claude Code Desktop App | ✅ | Hooks don't fire; run manually |
+| TaskCompleted (QA gate) | Claude Code CLI | ✅ | Runs `bun scripts/audit.ts` async when a task is marked complete |
+| TaskCompleted (QA gate) | Claude Code Desktop App | ✅ | Hooks don't fire; run manually |
+
+**Recommended workflow split:**
+- **CLI**: Automated workflows, pre-commit-enforced audits, multi-agent orchestration.
+- **Desktop App**: PR monitoring, visual diff reviews, parallel sessions.
+
+### 2. Native Slash Commands
+Custom slash commands in `.claude/commands/` are natively recognized by Claude Code. The following commands are available at session start:
+
+| Command | Purpose | Underlying Trigger |
+|---------|---------|--------------------|
+| `/sync "feat: ..."` | Full pipeline - memlog → sync-md → changelog → audit → commit → PR | `scripts/dev-sync.ts` |
+| `/changelog "..."` | Add entry to `CHANGELOG.md [Unreleased]` | Pre-sync user-facing changelog entry |
+| `/memlog "summary"` | Append session entry to `memory/YYYY-MM-DD.md` only | Without triggering full sync |
+| `/new-task "name"` | Create task block in today's memory log | In-session task tracking |
+
+> **How commands become Skills**: each `.claude/commands/<name>.md` file is automatically
+> registered as a `<name>` Skill. All 4 commands above have corresponding files in `.claude/commands/`
+> (mirrored 1:1 in `.gemini/commands/`).
+
+> **Platform parity**: every command file in `.claude/commands/` must have a matching file in `.gemini/commands/`. Intentional Claude-only exceptions use `gemini-parity: skip` in frontmatter. See [docs/context.md](docs/context.md).
+
+> **Commit Protection (SYNC_ACTIVE)**: Direct `git commit` or `git push` calls via bash/powershell/run_command are **FORBIDDEN**. The pre-commit hook blocks direct commits unless executed through `/sync`. Never manipulate environment variables (e.g., `$env:SYNC_ACTIVE=1; git commit`) to bypass QA gates. All commits MUST go through the approved `/sync` pipeline or `dev-sync.ts`. **`--no-verify` is also forbidden**.
+
+> **Sequential Branch Dependency Rule**: Before running `/sync` to open a new PR while a prior PR from the same session is still open and unmerged, merge the prior PR first (or explicitly justify parallel branching in a plan/design doc). `dev-sync.ts` touches shared pipeline files (CHANGELOG.md, memory logs, VERSION_MANIFEST.md, generated READMEs) on every commit, so unmerged parallel branches conflict by default, not by exception. Full rule: [docs/context.md](docs/context.md).
+
+### 3. MCP Configurations & Absolute Resolving
+Config file: `.mcp.json` (project root) - auto-loaded by both the CLI and the Desktop App.
+* **Path Resolving**: relative paths (e.g., `./server` or `python scripts/mcp.py`) are automatically resolved by Claude Code relative to the individual project's root folder. When defining commands inside `.mcp.json`, always keep command executable paths relative to the project directory for portable cross-platform runs.
+
+### 4. Language Policy for Documentation
+
+All `.md` files you create or modify MUST be in English, except in `ko/` or `locales/ko/` directories (Korean translation zones) or when explicitly declared as a Korean legal/regulatory content exception.
+
+- README.md, CLAUDE.md, GEMINI.md, AGENTS.md, context.md, CHANGELOG.md — English only
+- All documentation in docs/, agents/, skills/ — English only
+- Git commit messages, PR titles, PR descriptions — English only
+- Branch names — English only
+- Code comments — English (unless documenting locale-specific logic)
+
+#### Language Policy Exception
+For files where Korean is legally or academically mandatory, add to the frontmatter:
+```yaml
+lang: ko
+lang_reason: legal # legal | source-material | proper-noun
+```
+*(Not available for: context.md, CLAUDE.md, GEMINI.md, AGENTS.md, or any variant context.md)*
+
+**Note (co-price specific)**: `docs/co-price.context.md → Guidelines` establishes that conversational
+replies (chat responses) default to Korean; this English-only policy governs written *files* only.
+
+### 4.5 Skill Resolution Priority
+
+When a user request matches a skill trigger, apply this priority order — **enforced every session, regardless of platform**:
+
+| Priority | Source | Location |
+|----------|--------|----------|
+| **1 (highest)** | Local project skills | `skills/<name>/SKILL.md` in the current working directory |
+| **2** | Platform config skills | `.gemini/skills/` or `.claude/skills/` in the project root |
+| **3 (lowest)** | Global plugin skills | e.g., `superpowers/brainstorming`, `superpowers/writing-plans` |
+
+**Rule**: If a local skill's `metadata.triggers` matches the user request, use it — do **not** fall through to a global plugin with overlapping intent.
+
+When ambiguous, prefer the local skill and confirm intent with the user.
+
+### 5. Agent Dispatch Rules
+
+**MANDATORY PM GATEWAY**: All specialist agent dispatch MUST go through PM.
+
+For the **4-level enforcement model**, **mandatory criteria**, **execution plan format**, and **phase determination**, see [AGENTS.md §3 and §5](AGENTS.md).
+
+#### Claude Code-Specific Dispatch
+
+Before any multi-agent dispatch (2+ agents), PM **must** output an execution plan table prior to invoking the `Agent` tool.
+
+## Execution Plan Boilerplate
+
+The execution plan table format, the Design Gate (Row 0) rule, exemption categories, and the `/sync`-as-final-step rule are the Single Source of Truth in **[AGENTS.md §5.1 Standard Execution Plan Template](AGENTS.md#51-standard-execution-plan-template)** and **[§5.1.1 Design Gate Exemptions](AGENTS.md#511-design-gate-exemptions)** — do not restate them here.
+
+> **Note (Claude Code-specific)**: The `Model` column shows the Claude Code short alias (`sonnet`/`opus`/`haiku`/`fable`) actually passed to the `Agent()` tool's `model` parameter — not the registry ID (e.g. `claude-sonnet-5-0`). See §6 (Native Sub-agents) below for the registry-ID → alias translation table. On Gemini/Antigravity, use the literal model ID instead (see GEMINI.md's equivalent note).
+
+**Claude Code execution**: Use the native `Agent` tool for specialist dispatch. See §6 (Native Sub-agents) and §7 (Native Plan Mode) in this file.
+
+### 6. Native Sub-agents (`Agent` Tool)
+Use the native `Agent` tool to spawn sub-agents for parallel or isolated tasks. Sub-agents load their role-based configurations from `agents/<name>.md`.
+
+> **Agent Architecture**: See [docs/context.md](docs/context.md) for governance rules.
+> **Agent Roster**: See [AGENTS.md](AGENTS.md) for the canonical index of all available agents (15 agents — see [docs/co-price.context.md](docs/co-price.context.md)).
+
+**Agent Dispatch** - use the `Agent` tool (not a bash CLI command):
+```
+Agent(
+  description   = "Implement engine change",
+  prompt        = "You are core-engine-dev. [paste agents/core-engine-dev.md content here]\n\nTask: Implement the change per the approved plan.",
+  subagent_type = "claude",  // platform agent type; embed the agents/<name>.md role definition in the prompt
+  model         = "sonnet"   // see registry→model mapping below
+)
+```
+
+> **Registry name → `model` parameter mapping**: `docs/workspace-schema.json` and the tables above name models by full registry ID (e.g. `claude-opus-5-0`) for cross-platform documentation. The native `Agent` tool's `model` parameter only accepts the short aliases `sonnet | opus | haiku | fable`. When dispatching, translate the agent's tier to its registry model, then to the matching alias: High → `claude-opus-5-0` → `model = "opus"`; Medium → `claude-sonnet-5-0` → `model = "sonnet"`; Low → `claude-haiku-4-5` → `model = "haiku"`. Omitting `model` lets the subagent fall back to its frontmatter (`model: inherit`), which inherits the parent session's model instead of the tier-appropriate one — always set `model` explicitly to actually get the cost-tier benefit.
+
+Each implementation task follows a 3-role review cycle:
+1. **Implementation subagent** (e.g. `core-engine-dev`) executes the task.
+2. **Spec-compliance subagent** (`cpa-auditor`) verifies against `docs/biz_logic.md` (`[Ref: BIZ_LOGIC.Section_X]`).
+3. **Code-quality subagent** checks for bugs and style issues.
+
+> Loop and correct if review errors are flagged - maximum **3 iterations** before escalating to the user.
+
+#### Cost Optimization (3-Tier Model Strategy)
+The High/Medium/Low tier concept and its usage rules are the Single Source of Truth in [AGENTS.md §3.6 3-Tier Strategy](AGENTS.md#36-3-tier-strategy). Claude Code's model-ID mapping (overridden per agent invocation when appropriate):
+- **High-tier** → `claude-opus-5-0`
+- **Medium-tier** → `claude-sonnet-5-0`
+- **Low-tier** → `claude-haiku-4-5`
+
+### 7. Native Plan Mode (`EnterPlanMode`)
+Enter native plan mode using the `EnterPlanMode` tool when:
+- The user requests a new feature or significant refactor.
+- The change modifies more than 2 files.
+- DB schema (Prisma) or core simulation logic changes.
+- The correct approach is unclear or requires clarifying assumptions.
+
+Once in plan mode:
+1. Draft the implementation plan and present it for user review.
+2. Obtain explicit user approval before modifying any code.
+3. Track progress using the native `TaskCreate` / `TaskUpdate` toolset.
+4. After completion, summarize outcomes in the active `memory/YYYY-MM-DD.md` daily log.
+
+### 8. Task Tracking (`TaskCreate` / `TaskUpdate`)
+When working in a plan-mode session:
+- Call `TaskCreate` before starting any multi-step execution.
+- Set status `in_progress` prior to beginning each atomic step.
+- Update status to `completed` immediately upon verification of the step.
+- Never leave tasks `in_progress` at the end of a session.
+
+### 9. Project Boundary Policy
+
+- **Strict Scope**: Work only within the current project directory.
+- **No Cross-Project Modification**: Modifying files outside the project root during a session is forbidden.
+
+> For lifecycle management rules, see [docs/context.md — Lifecycle Management](docs/context.md#lifecycle-management).
+
+### 10. Custom Command Error Recovery
+If a custom slash command or background script returns a non-zero exit code:
+* **Don't bypass hooks**: Never attempt to run git commands with `--no-verify` to bypass the hook system unless under explicit, written user instruction.
+* **Code Page / UTF-8 Issues (Windows)**: If broken Korean characters or Unicode errors appear in CLI output, the Windows terminal code page (CP949) is likely the cause. Ensure `$OutputEncoding = [Console]::OutputEncoding = [System.Text.Encoding]::UTF8;` or `chcp 65001` is prepended to scripts.
+* **Diagnostic Audit**: Immediately read the failure stdout log. Common errors include:
+  * Missing staged `CHANGELOG.md` edits (caught by `pre-commit`). Fix by running `/changelog` and staging the file.
+  * Direct push attempt to `main` (caught by `pre-push`). Fix by executing the `/sync` pipeline script which handles target branch generation and PR staging automatically.
+
+### 11. Windows Platform Requirement
+
+**Git Bash required on Windows**: This workspace uses Unix-style shell scripts (`.sh`) for `.githooks/` hook files. Windows users must have Git Bash installed and configured as the default shell for git hooks.
+
+- Git Bash ships with [Git for Windows](https://gitforwindows.org/) — install if not present.
+- Verify: `git config core.hooksPath` should point to `.githooks/`
+- All `scripts/` operational scripts are TypeScript (`.ts`) — run via `bun scripts/<name>.ts`. No `.sh/.ps1` counterparts (ADR-0036).
+- If a hook fails on Windows with "command not found", run it via Git Bash: `"C:\Program Files\Git\bin\bash.exe" .githooks/pre-commit`
+
+---
+
+## Git & PR Additions (Claude Code)
+
+All shared Git/PR rules are in [docs/context.md](docs/context.md). Claude Code-specific additions:
+
+- **PR Language**: Governed by [docs/context.md](docs/context.md). All PR titles, bodies, and review comments must be written in English - no exceptions.
+- Always append to AI-generated commit messages:
+  ```
+  Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+  Co-Authored-By: Gemini <noreply@google.com>
+  ```
 
 ---
 
@@ -14,34 +240,12 @@ At the start of every Claude Code session, run this checklist:
 
 ```
 0. git config core.hooksPath .githooks   # activate hooks (run once per clone)
-1. Read CONSTITUTION.md                   # project-local governance (AIG variant, standalone)
+1. Read CONSTITUTION.md                  # project-local governance (AIG variant, standalone)
 2. Read docs/context.md                  # immutable identity (architecture, standards)
-3. Read docs/co-price.context.md         # variant config — tech stack, agents, skills, workflow,
-                                          # Role Override, Review Model, Lifecycle Rules, Guidelines
+3. Read docs/co-price.context.md         # variant config — tech stack, agents, skills, workflow
    Read AGENTS.md                        # canonical roster & dispatch
 4. Read memory/MEMORY.md                 # recent changes and session history (skip if absent)
 5. Load skills listed in docs/co-price.context.md ## Session Start Skills
-```
-
----
-
-## Subagent Pattern
-
-Each implementation task follows a 3-role review cycle:
-1. **Implementation subagent** executes the task
-2. **Spec-compliance subagent** verifies against `docs/biz_logic.md` (`[Ref: BIZ_LOGIC.Section_X]`)
-3. **Code-quality subagent** checks for bugs and style issues
-
----
-
-## Git
-
-Follow conventions in [`docs/context.md`](docs/context.md).
-Always append to AI-generated commit messages:
-
-```
-Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
-Co-Authored-By: Gemini <noreply@google.com>
 ```
 
 ---
@@ -57,7 +261,47 @@ bun scripts/audit.ts                            # Documentation audit only
 
 ---
 
-*Last Updated: 2026-08-28 — moved Co Price Context (Role Override, Domain, Non-Negotiable Boundaries,
-Review Model, Lifecycle Rules) and duplicated common-CLAUDE.md content into docs/co-price.context.md;
-see [docs/co-price.context.md](docs/co-price.context.md) for the customization layer.*
+## Co Price Context
 
+### Role Override
+The workspace PM role is specialized here as **Pricing Consulting Orchestrator**:
+it runs the AIG 5-phase build lifecycle and a consulting engagement lifecycle
+(Diagnose → Design → Validate → Deliver). The flat PM Gateway is preserved — PM
+remains the only dispatcher; specialists accept work exclusively via PM.
+
+### Domain
+Financial simulation and pricing consulting for multi-product, multi-channel
+businesses: double-entry P&L projection, benchmark diagnostics, market research
+(Van Westendorp / Gabor-Granger), cost-shock sensitivity, distribution trade-line
+management, and an on-rails AI copilot (the LLM cites engine-computed figures only,
+never computes its own).
+
+### Non-Negotiable Boundaries
+1. Harness order is immutable: BIZ_LOGIC LaTeX → `[Ref:]` tests → engine code.
+2. Currency math via mathjs wrappers only (`fAdd/fSub/fMul/fDiv`); quantities are integers.
+3. All changes reach `main` via PR only; the audit gate must exit 0.
+4. `PRICE_*` keys and all secrets never leave env files.
+5. Client-facing deliverables require human approval before export.
+6. Every user-facing string exists in all 16 locales within the same PR.
+
+### Review Model
+Three-stage review everywhere: AI 1st (formal) → AI 2nd (cross-domain AI) →
+human final. A same-domain second review is void. Silence is never approval.
+Per-PR verification chain: `cpa-auditor` · `security-auditor` · `security-monitor` ·
+`l10n-auditor` (+ `qa-tester` after UI; `copilot-onrails-audit` after AI-layer writes).
+
+### Lifecycle Rules
+
+| Modified file | Required follow-up |
+|---|---|
+| `docs/biz_logic.md` | new/updated `[Ref:]` tests before implementation |
+| `prisma/schema.prisma` | Zod sync via `security-auditor`; user approval pre-required |
+| `src/lib/simulation.ts`, `engine/*` | run `harness-verification` skill |
+| `src/lib/ai/**` | run `copilot-onrails-audit` skill |
+| `locales/*.json` | run `i18n-audit` skill |
+| UI components | `qa-tester` mounting checks; update user guides if flows changed |
+
+*Last Updated: 2026-08-28 — resynced Claude Code-Specific Behaviors (§1-11) with the current
+templates/common/CLAUDE.md baseline; restored Co Price Context tail section (previously
+moved to co-price.context.md in error — see PR #66 correction) to match the established
+CLAUDE.md structure used across co-safety, co-hr, and other co-* projects.*
