@@ -2,4 +2,4 @@ variant=co-price
 version=0.6.0
 platform=both
 country=none
-upgraded=2026-08-28T11:45:24.893Z
+upgraded=2026-08-28T13:31:50.994Z

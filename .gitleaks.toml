@@ -21,7 +21,7 @@ regexes = [
   '''YOUR_SECRET''',
   # gitleaks:allow inline marker (single-line suppression)
   '''gitleaks:allow''',
-  # co-price scenario type identifiers (i18n key names, not secrets)
+  # Preserved from this project's prior .gitleaks.toml (not in the current common template):
   '''scenario_b2[bc]''',
 ]
 paths = [
