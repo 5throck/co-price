@@ -1,0 +1,600 @@
+{
+  "version": 1,
+  "nodes": [
+    {
+      "id": "accessibility-audit",
+      "type": "skill",
+      "layer": "L3"
+    },
+    {
+      "id": "adr:0001",
+      "type": "adr",
+      "layer": "L3"
+    },
+    {
+      "id": "adr:0002",
+      "type": "adr",
+      "layer": "L3"
+    },
+    {
+      "id": "adr:0003",
+      "type": "adr",
+      "layer": "L3"
+    },
+    {
+      "id": "adr:0004",
+      "type": "adr",
+      "layer": "L3"
+    },
+    {
+      "id": "adr:0005",
+      "type": "adr",
+      "layer": "L3"
+    },
+    {
+      "id": "agent-lifecycle-manager",
+      "type": "skill",
+      "layer": "L3"
+    },
+    {
+      "id": "api-documentation",
+      "type": "skill",
+      "layer": "L3"
+    },
+    {
+      "id": "competitive-intelligence",
+      "type": "skill",
+      "layer": "L3"
+    },
+    {
+      "id": "core-engine-dev",
+      "type": "agent",
+      "layer": "L3"
+    },
+    {
+      "id": "cost-asset-mgmt",
+      "type": "agent",
+      "layer": "L3"
+    },
+    {
+      "id": "cost-shock-analysis",
+      "type": "skill",
+      "layer": "L3"
+    },
+    {
+      "id": "cpa-auditor",
+      "type": "agent",
+      "layer": "L3"
+    },
+    {
+      "id": "decision-record",
+      "type": "skill",
+      "layer": "L3"
+    },
+    {
+      "id": "devops-admin",
+      "type": "agent",
+      "layer": "L3"
+    },
+    {
+      "id": "documentation-writing",
+      "type": "skill",
+      "layer": "L3"
+    },
+    {
+      "id": "double-entry-reconciliation",
+      "type": "skill",
+      "layer": "L3"
+    },
+    {
+      "id": "engagement-director",
+      "type": "agent",
+      "layer": "L3"
+    },
+    {
+      "id": "evidence-ledger",
+      "type": "skill",
+      "layer": "L3"
+    },
+    {
+      "id": "excel-export",
+      "type": "skill",
+      "layer": "L3"
+    },
+    {
+      "id": "executive-presentation",
+      "type": "skill",
+      "layer": "L3"
+    },
+    {
+      "id": "explain-me",
+      "type": "skill",
+      "layer": "L3"
+    },
+    {
+      "id": "finance-strategy-lead",
+      "type": "agent",
+      "layer": "L3"
+    },
+    {
+      "id": "financial-statement-prep",
+      "type": "skill",
+      "layer": "L3"
+    },
+    {
+      "id": "gabor-granger",
+      "type": "skill",
+      "layer": "L3"
+    },
+    {
+      "id": "gateguard",
+      "type": "skill",
+      "layer": "L3"
+    },
+    {
+      "id": "harness-verification",
+      "type": "skill",
+      "layer": "L3"
+    },
+    {
+      "id": "i18n-audit",
+      "type": "skill",
+      "layer": "L3"
+    },
+    {
+      "id": "i18n-formatting",
+      "type": "skill",
+      "layer": "L3"
+    },
+    {
+      "id": "i18n-layout",
+      "type": "skill",
+      "layer": "L3"
+    },
+    {
+      "id": "i18n-locale-config",
+      "type": "skill",
+      "layer": "L3"
+    },
+    {
+      "id": "i18n-specialist",
+      "type": "agent",
+      "layer": "L3"
+    },
+    {
+      "id": "insight-synthesis",
+      "type": "skill",
+      "layer": "L3"
+    },
+    {
+      "id": "l10n-auditor",
+      "type": "agent",
+      "layer": "L3"
+    },
+    {
+      "id": "lead-architect",
+      "type": "agent",
+      "layer": "L3"
+    },
+    {
+      "id": "map-channel-enforcement",
+      "type": "skill",
+      "layer": "L3"
+    },
+    {
+      "id": "market-intelligence-analyst",
+      "type": "agent",
+      "layer": "L3"
+    },
+    {
+      "id": "math-function-plotter",
+      "type": "skill",
+      "layer": "L3"
+    },
+    {
+      "id": "mece-logic-auditor",
+      "type": "skill",
+      "layer": "L3"
+    },
+    {
+      "id": "meeting-facilitation",
+      "type": "skill",
+      "layer": "L3"
+    },
+    {
+      "id": "pdf-export",
+      "type": "skill",
+      "layer": "L3"
+    },
+    {
+      "id": "pm",
+      "type": "agent",
+      "layer": "L3"
+    },
+    {
+      "id": "presenter-mode",
+      "type": "skill",
+      "layer": "L3"
+    },
+    {
+      "id": "price-waterfall-analysis",
+      "type": "skill",
+      "layer": "L3"
+    },
+    {
+      "id": "pricing-governance",
+      "type": "skill",
+      "layer": "L3"
+    },
+    {
+      "id": "pricing-playbook",
+      "type": "skill",
+      "layer": "L3"
+    },
+    {
+      "id": "pricing-strategist",
+      "type": "agent",
+      "layer": "L3"
+    },
+    {
+      "id": "prisma-7",
+      "type": "skill",
+      "layer": "L3"
+    },
+    {
+      "id": "project-review",
+      "type": "skill",
+      "layer": "L3"
+    },
+    {
+      "id": "qa-tester",
+      "type": "agent",
+      "layer": "L3"
+    },
+    {
+      "id": "research-analysis",
+      "type": "skill",
+      "layer": "L3"
+    },
+    {
+      "id": "sarif-exporter",
+      "type": "skill",
+      "layer": "L3"
+    },
+    {
+      "id": "scenario-comparison",
+      "type": "skill",
+      "layer": "L3"
+    },
+    {
+      "id": "script-lifecycle-manager",
+      "type": "skill",
+      "layer": "L3"
+    },
+    {
+      "id": "security-auditor",
+      "type": "agent",
+      "layer": "L3"
+    },
+    {
+      "id": "security-monitor",
+      "type": "agent",
+      "layer": "L3"
+    },
+    {
+      "id": "security-scan",
+      "type": "skill",
+      "layer": "L3"
+    },
+    {
+      "id": "sheet-model",
+      "type": "skill",
+      "layer": "L3"
+    },
+    {
+      "id": "skill-lifecycle-manager",
+      "type": "skill",
+      "layer": "L3"
+    },
+    {
+      "id": "sound-synth",
+      "type": "skill",
+      "layer": "L3"
+    },
+    {
+      "id": "standup-synthesizer",
+      "type": "skill",
+      "layer": "L3"
+    },
+    {
+      "id": "stride-threat-matrix",
+      "type": "skill",
+      "layer": "L3"
+    },
+    {
+      "id": "swe-solve",
+      "type": "skill",
+      "layer": "L3"
+    },
+    {
+      "id": "sync",
+      "type": "skill",
+      "layer": "L3"
+    },
+    {
+      "id": "team-builder",
+      "type": "skill",
+      "layer": "L3"
+    },
+    {
+      "id": "trade-promotion-roi",
+      "type": "skill",
+      "layer": "L3"
+    },
+    {
+      "id": "translate",
+      "type": "skill",
+      "layer": "L3"
+    },
+    {
+      "id": "ui-component-design",
+      "type": "skill",
+      "layer": "L3"
+    },
+    {
+      "id": "update-bun-packages",
+      "type": "skill",
+      "layer": "L3"
+    },
+    {
+      "id": "ux-specialist",
+      "type": "agent",
+      "layer": "L3"
+    },
+    {
+      "id": "validate-docs-links",
+      "type": "skill",
+      "layer": "L3"
+    },
+    {
+      "id": "van-westendorp-psm",
+      "type": "skill",
+      "layer": "L3"
+    },
+    {
+      "id": "zod-contract-gate",
+      "type": "skill",
+      "layer": "L3"
+    }
+  ],
+  "edges": [
+    {
+      "type": "references",
+      "from": "competitive-intelligence",
+      "to": "gabor-granger",
+      "source": "prose"
+    },
+    {
+      "type": "references",
+      "from": "competitive-intelligence",
+      "to": "van-westendorp-psm",
+      "source": "prose"
+    },
+    {
+      "type": "references",
+      "from": "cpa-auditor",
+      "to": "double-entry-reconciliation",
+      "source": "prose"
+    },
+    {
+      "type": "references",
+      "from": "decision-record",
+      "to": "evidence-ledger",
+      "source": "prose"
+    },
+    {
+      "type": "references",
+      "from": "engagement-director",
+      "to": "pdf-export",
+      "source": "prose"
+    },
+    {
+      "type": "references",
+      "from": "evidence-ledger",
+      "to": "decision-record",
+      "source": "prose"
+    },
+    {
+      "type": "references",
+      "from": "finance-strategy-lead",
+      "to": "price-waterfall-analysis",
+      "source": "prose"
+    },
+    {
+      "type": "references",
+      "from": "i18n-formatting",
+      "to": "i18n-layout",
+      "source": "prose"
+    },
+    {
+      "type": "references",
+      "from": "i18n-formatting",
+      "to": "i18n-locale-config",
+      "source": "prose"
+    },
+    {
+      "type": "references",
+      "from": "i18n-formatting",
+      "to": "translate",
+      "source": "prose"
+    },
+    {
+      "type": "references",
+      "from": "i18n-layout",
+      "to": "i18n-formatting",
+      "source": "prose"
+    },
+    {
+      "type": "references",
+      "from": "i18n-layout",
+      "to": "i18n-locale-config",
+      "source": "prose"
+    },
+    {
+      "type": "references",
+      "from": "i18n-layout",
+      "to": "translate",
+      "source": "prose"
+    },
+    {
+      "type": "references",
+      "from": "i18n-locale-config",
+      "to": "i18n-formatting",
+      "source": "prose"
+    },
+    {
+      "type": "references",
+      "from": "i18n-locale-config",
+      "to": "i18n-layout",
+      "source": "prose"
+    },
+    {
+      "type": "references",
+      "from": "i18n-locale-config",
+      "to": "translate",
+      "source": "prose"
+    },
+    {
+      "type": "references",
+      "from": "i18n-specialist",
+      "to": "i18n-formatting",
+      "source": "prose"
+    },
+    {
+      "type": "references",
+      "from": "i18n-specialist",
+      "to": "i18n-layout",
+      "source": "prose"
+    },
+    {
+      "type": "references",
+      "from": "i18n-specialist",
+      "to": "i18n-locale-config",
+      "source": "prose"
+    },
+    {
+      "type": "references",
+      "from": "i18n-specialist",
+      "to": "translate",
+      "source": "prose"
+    },
+    {
+      "type": "references",
+      "from": "map-channel-enforcement",
+      "to": "pricing-governance",
+      "source": "prose"
+    },
+    {
+      "type": "references",
+      "from": "market-intelligence-analyst",
+      "to": "trade-promotion-roi",
+      "source": "prose"
+    },
+    {
+      "type": "references",
+      "from": "mece-logic-auditor",
+      "to": "executive-presentation",
+      "source": "prose"
+    },
+    {
+      "type": "references",
+      "from": "mece-logic-auditor",
+      "to": "insight-synthesis",
+      "source": "prose"
+    },
+    {
+      "type": "references",
+      "from": "meeting-facilitation",
+      "to": "project-review",
+      "source": "prose"
+    },
+    {
+      "type": "references",
+      "from": "meeting-facilitation",
+      "to": "team-builder",
+      "source": "prose"
+    },
+    {
+      "type": "references",
+      "from": "presenter-mode",
+      "to": "explain-me",
+      "source": "prose"
+    },
+    {
+      "type": "references",
+      "from": "price-waterfall-analysis",
+      "to": "pricing-governance",
+      "source": "prose"
+    },
+    {
+      "type": "references",
+      "from": "pricing-strategist",
+      "to": "map-channel-enforcement",
+      "source": "prose"
+    },
+    {
+      "type": "references",
+      "from": "pricing-strategist",
+      "to": "pricing-governance",
+      "source": "prose"
+    },
+    {
+      "type": "references",
+      "from": "sarif-exporter",
+      "to": "security-scan",
+      "source": "prose"
+    },
+    {
+      "type": "references",
+      "from": "sarif-exporter",
+      "to": "stride-threat-matrix",
+      "source": "prose"
+    },
+    {
+      "type": "references",
+      "from": "stride-threat-matrix",
+      "to": "sarif-exporter",
+      "source": "prose"
+    },
+    {
+      "type": "references",
+      "from": "stride-threat-matrix",
+      "to": "security-scan",
+      "source": "prose"
+    },
+    {
+      "type": "references",
+      "from": "team-builder",
+      "to": "agent-lifecycle-manager",
+      "source": "prose"
+    },
+    {
+      "type": "references",
+      "from": "team-builder",
+      "to": "insight-synthesis",
+      "source": "prose"
+    },
+    {
+      "type": "references",
+      "from": "team-builder",
+      "to": "skill-lifecycle-manager",
+      "source": "prose"
+    },
+    {
+      "type": "references",
+      "from": "trade-promotion-roi",
+      "to": "insight-synthesis",
+      "source": "prose"
+    }
+  ]
+}

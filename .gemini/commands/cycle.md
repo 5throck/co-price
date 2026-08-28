@@ -1,4 +1,9 @@
+---
 description: Commercial Operating Cycle(8단계 폐루프) 실행 — 목표를 인자로 받아 PM이 단계별 게이트를 운영합니다.
+lang: ko
+lang_reason: source-material
+---
+
 
 # Commercial Operating Cycle — 목표: $ARGUMENTS
 

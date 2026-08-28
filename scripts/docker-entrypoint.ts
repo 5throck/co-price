@@ -1,3 +1,4 @@
+// @version 1.0.0
 /**
  * Docker container entrypoint (TS port of the former docker-entrypoint.sh).
  * Runner stage executes it with bun (binary copied from oven/bun).

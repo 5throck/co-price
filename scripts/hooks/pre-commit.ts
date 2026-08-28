@@ -1,115 +1,331 @@
+#!/usr/bin/env bun
 /**
- * pre-commit hook — ported from .githooks/pre-commit (bash) to TypeScript.
- * Invoked via the bash shim at .githooks/pre-commit.
+ * pre-commit.ts — TS-based pre-commit hook.
+ * Replaces the legacy bash/ps1 hooks.
+ * @version 1.5.10
  */
-import { execFileSync, spawnSync } from 'node:child_process';
-import { readFileSync, writeFileSync } from 'node:fs';
-import { shOut } from '../lib/repo';
 
-const git = (args: string): string => {
-  try {
-    return execFileSync('git', args.split(' '), { encoding: 'utf8' });
-  } catch {
-    return '';
-  }
-};
+import { $ } from "bun";
+import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { hasNonEnglish } from "../lib/language-guard.ts";
 
-const staged = shOut('git diff --cached --name-only').split('\n').filter(Boolean);
-if (staged.length === 0 || staged.every((f) => f.startsWith('memory/'))) process.exit(0);
+async function main() {
+  const stagedOutput = await $`git diff --cached --name-only`.text();
+  const staged = stagedOutput.split('\n').filter(Boolean);
+  if (staged.length === 0) process.exit(0);
 
-const today = new Date().toISOString().slice(0, 10);
+  const memoryOnly = staged.every(f => f.startsWith('memory/'));
 
-// ── 1-A. Auto-date "Last Updated:" in staged markdown ───────────────────────
-for (const f of staged.filter((f) => f.toLowerCase().endsWith('.md'))) {
-  try {
-    const c = readFileSync(f, 'utf8');
-    if (/Last Updated: \d{4}-\d{2}-\d{2}/.test(c)) {
-      writeFileSync(f, c.replace(/Last Updated: \d{4}-\d{2}-\d{2}/g, `Last Updated: ${today}`), 'utf8');
-      execFileSync('git', ['add', f]);
-    }
-  } catch { /* deleted file etc. */ }
-}
+  console.log("=== TS Pre-commit Hook ===");
 
-// ── 1-B. Auto-date [Unreleased] changelog bullets lacking a date stamp ──────
-if (staged.includes('CHANGELOG.md')) {
-  let cl = readFileSync('CHANGELOG.md', 'utf8');
-  let inUnreleased = false;
-  cl = cl
-    .split('\n')
-    .map((line) => {
-      if (/^## \[Unreleased\]/.test(line)) inUnreleased = true;
-      else if (/^## \[/.test(line)) inUnreleased = false;
-      if (
-        inUnreleased &&
-        /^(\s*-\s+)/.test(line) &&
-        !/^\s*-\s+\*\*\[\d{4}-\d{2}-\d{2}\]\*\*: /.test(line)
-      ) {
-        return line.replace(/^(\s*-\s+)/, `$1**[${today}]**: `);
-      }
-      return line;
-    })
-    .join('\n');
-  writeFileSync('CHANGELOG.md', cl, 'utf8');
-  execFileSync('git', ['add', 'CHANGELOG.md']);
-}
-
-// ── 2. Block .env staging ────────────────────────────────────────────────────
-if (staged.some((f) => /^\.env$|^\.env\.[^s]|\/\.env$|\/\.env\.[^s]/.test(f))) {
-  console.error('\x1b[31m[FAIL]\x1b[0m Attempt to commit .env file detected.');
-  console.error('       Use .env.sample instead and add real files to .gitignore.');
-  process.exit(1);
-}
-
-// ── 3. Documentation audit ───────────────────────────────────────────────────
-{
-  const r = spawnSync('bun', ['scripts/audit.ts'], { stdio: 'inherit' });
-  if ((r.status ?? 1) !== 0) process.exit(1);
-}
-
-// ── 4. Secret scan (gitleaks preferred, regex fallback) ──────────────────────
-console.log('\n=== Secret scan ===');
-const hasGitleaks = spawnSync('gitleaks', ['version'], { stdio: 'ignore' }).status === 0;
-if (hasGitleaks) {
-  const args = ['protect', '--staged', '--no-banner', '--log-level', 'error'];
-  if (exists('.gitleaks.toml')) args.push('--config', '.gitleaks.toml');
-  const r = spawnSync('gitleaks', args, { stdio: 'inherit' });
-  if ((r.status ?? 1) !== 0) {
-    console.error('\x1b[31m[FAIL]\x1b[0m gitleaks detected potential secrets — commit blocked.');
+  if (process.env.SYNC_ACTIVE !== "1") {
+    console.error("\x1b[31m[FAIL]\x1b[0m Direct git commits are restricted. Please use the /sync skill to commit and push changes.");
+    console.error("\x1b[33m[WARN]\x1b[0m --no-verify is FORBIDDEN in this workspace — it bypasses secret scanning and all quality gates. Use /sync instead.");
     process.exit(1);
   }
-  console.log('\x1b[32m[PASS]\x1b[0m gitleaks: no secrets detected');
-} else {
-  const diff = shOut('git diff --cached -U0');
-  const added = diff.split('\n').filter((l) => l.startsWith('+') && !l.startsWith('+++'));
-  const patterns: [string, RegExp][] = [
-    ['Private key header', /-----BEGIN (RSA |EC |DSA |OPENSSH )?PRIVATE KEY/],
-    ['AWS Access Key ID', /AKIA[0-9A-Z]{16}/],
-    ['GitHub PAT (classic)', /ghp_[0-9a-zA-Z]{36}/],
-    ['OpenAI API key', /sk-[0-9a-zA-Z]{48}/],
-    ['Anthropic API key', /sk-ant-[0-9a-zA-Z_-]{90,}/],
-    [
-      'Generic secret assignment',
-      /(password|passwd|secret|api_key|apikey|access_token|auth_token)\s*=\s*['"][^'"]{8,}['"]/,
-    ],
-  ];
-  let found = 0;
-  for (const line of added) {
-    for (const [label, rx] of patterns) {
-      if (rx.test(line)) {
-        console.error(`\x1b[31m[FAIL]\x1b[0m Possible secret — ${label}`);
-        found++;
-      }
+
+  // The context file name is unique per /sync run (embeds the context UUID) so that
+  // two overlapping runs (e.g. concurrent Agent Teams teammates) can't collide on a
+  // shared fixed filename and validate one run's commit against another's token.
+  const expectedContext = process.env.DEV_SYNC_CONTEXT;
+  const contextFile = process.env.DEV_SYNC_CONTEXT_FILE;
+  if (!expectedContext || !contextFile || !existsSync(contextFile) || readFileSync(contextFile, 'utf-8') !== expectedContext) {
+    console.error("\x1b[31m[FAIL]\x1b[0m Execution context validation failed. Direct environment variable manipulation detected.");
+    console.error("\x1b[33m[WARN]\x1b[0m Please use the /sync skill to commit and push changes.");
+    process.exit(1);
+  }
+
+  // 1. Auto-update Markdown "Last Updated" dates
+  const mdStaged = staged.filter(f => f.toLowerCase().endsWith('.md'));
+  if (mdStaged.length > 0) {
+    const today = new Date().toISOString().slice(0, 10);
+    for (const file of mdStaged) {
+      try {
+        let content = readFileSync(file, 'utf-8');
+        if (content.includes('Last Updated:')) {
+          content = content.replace(/Last Updated: \d{4}-\d{2}-\d{2}/g, `Last Updated: ${today}`);
+          writeFileSync(file, content, 'utf-8');
+          await $`git add ${file}`;
+        }
+      } catch (e) { /* ignore */ }
     }
   }
-  if (found > 0) process.exit(1);
-  console.log('\x1b[32m[PASS]\x1b[0m fallback secret scan: clean');
+
+  // 1-A. Auto-date CHANGELOG.md [Unreleased]
+  if (staged.includes('CHANGELOG.md')) {
+    const today = new Date().toISOString().slice(0, 10);
+    let content = readFileSync('CHANGELOG.md', 'utf-8');
+    let lines = content.split('\n');
+    let inUnreleased = false;
+    for (let i = 0; i < lines.length; i++) {
+      if (lines[i].startsWith('## [Unreleased]')) inUnreleased = true;
+      else if (lines[i].startsWith('## [') && !lines[i].startsWith('## [Unreleased]')) inUnreleased = false;
+      
+      if (inUnreleased && /^\s*-\s+/.test(lines[i]) && !lines[i].match(/\*\*\[\d{4}-\d{2}-\d{2}\]\*\*: /)) {
+        lines[i] = lines[i].replace(/^(\s*-\s+)/, `$1**[${today}]**: `);
+      }
+    }
+    writeFileSync('CHANGELOG.md', lines.join('\n'), 'utf-8');
+    await $`git add CHANGELOG.md`;
+  }
+
+  // 2. Block .env files
+  const envStaged = staged.filter(f => /^\.env$|^\.env\.[^s]|(\/|\\)\.env$|(\/|\\)\.env\.[^s]/.test(f));
+  if (envStaged.length > 0) {
+    console.error("\x1b[31m[FAIL]\x1b[0m Attempt to commit .env file detected.");
+    process.exit(1);
+  }
+
+  // 2-A. Block merge conflict markers
+  const textStaged = staged.filter(f => !f.match(/\.(png|jpg|jpeg|gif|ico|pdf|zip|tar|gz|mp4|webm|bin|exe|dll)$/i));
+  for (const file of textStaged) {
+    if (!existsSync(file)) continue;
+    try {
+      const content = readFileSync(file, 'utf-8');
+      if (/^<<<<<<<\s/m.test(content) || /^=======\r?\n/m.test(content) || /^>>>>>>>\s/m.test(content)) {
+        if (/^<<<<<<<\s/m.test(content) || /^>>>>>>>\s/m.test(content)) {
+          console.error(`\x1b[31m[FAIL]\x1b[0m Merge conflict marker detected in ${file}`);
+          process.exit(1);
+        }
+      }
+    } catch { /* ignore binary read errors */ }
+  }
+
+  // 2-B. Enforce English Only in PR Artifacts (CHANGELOG only)
+  // Files ending in _ko.md are intentionally Korean — skip them
+  // memory/ files are exempt (may contain Korean meeting transcripts and daily logs)
+  // Detection (Korean/Japanese/Chinese) lives in scripts/lib/language-guard.ts, shared
+  // with dev-sync.ts and gen-pr-body.ts so the three enforcement points can't drift.
+  // Only newly *added* lines (via the staged diff) are checked — scanning the whole
+  // file would false-positive on pre-existing legitimate non-English content elsewhere
+  // in CHANGELOG.md (e.g. CJK glyph names quoted in an unrelated font-rendering fix).
+  const docsToCheck = staged.filter(f => /^CHANGELOG\.md$/.test(f.replace(/\\/g, '/')) && !/_ko\.md$/.test(f.replace(/\\/g, '/')));
+  for (const file of docsToCheck) {
+    if (!existsSync(file)) continue;
+    const diff = await $`git diff --cached -U0 -- ${file}`.text();
+    const addedLines = diff.split('\n').filter(l => l.startsWith('+') && !l.startsWith('+++')).map(l => l.slice(1)).join('\n');
+    if (hasNonEnglish(addedLines)) {
+      console.error(`\x1b[31m[FAIL]\x1b[0m Non-English characters detected in newly added lines of ${file}`);
+      process.exit(1);
+    }
+  }
+
+  // 3. Memory Cleanup & Validation
+  const memoryStaged = staged.filter(f => /^memory\//.test(f.replace(/\\/g, '/')));
+  if (memoryStaged.length > 0) {
+    console.log("\n=== Memory Format Validation ===");
+    try {
+      await $`bun scripts/verify-memory.ts --verify ${memoryStaged}`.quiet();
+    } catch {
+      console.log("\x1b[33m[WARN]\x1b[0m Memory format: some entries use legacy format");
+    }
+  }
+
+  // 3.5. Lifecycle-only audit (fast pre-commit check)
+  let lifecycleOk = true;
+  if (!memoryOnly) {
+    console.log("\n=== Lifecycle Audit (Pre-commit Gatekeeper) ===");
+    try {
+      await $`bun scripts/audit.ts --lifecycle-only`;
+      console.log("\x1b[32m[PASS]\x1b[0m Lifecycle audit: all lifecycle checks passed");
+    } catch {
+      console.error("\x1b[31m[FAIL]\x1b[0m Lifecycle audit detected drift - commit blocked.");
+      console.error("\x1b[33m[INFO]\x1b[0m Run 'bun scripts/audit.ts --lifecycle-only' to see details.");
+      lifecycleOk = false;
+      process.exit(1);
+    }
+  }
+
+  // 4. Audits (only if lifecycle check passed)
+  // When running via /sync (SYNC_ACTIVE=1), dev-sync.ts already ran full audit before commit — skip here to avoid triple execution.
+  const auditAlreadyRan = process.env.SYNC_ACTIVE === "1";
+  if (!memoryOnly && lifecycleOk && !auditAlreadyRan) {
+    console.log("\n=== Workspace Audit ===");
+    try {
+      await $`bun scripts/audit.ts`;
+    } catch {
+      process.exit(1);
+    }
+  } else if (auditAlreadyRan) {
+    console.log("\n=== Workspace Audit === [skipped — already ran in dev-sync pipeline]");
+  }
+
+  const templateStaged = staged.filter(f => /^templates\//.test(f.replace(/\\/g, '/')));
+  if (templateStaged.length > 0 && existsSync('scripts/validate-templates.ts')) {
+    console.log("\n=== Template Lifecycle Validation ===");
+    try {
+      await $`bun scripts/validate-templates.ts`;
+      console.log("\x1b[32m[PASS]\x1b[0m Template validation: all checks passed");
+    } catch {
+      console.error("\x1b[31m[FAIL]\x1b[0m Template validation failed - commit blocked.");
+      process.exit(1);
+    }
+  }
+
+  // 5. README sync check
+  const readmeStaged = staged.some(f => /README(\_ko)?\.md$/.test(f));
+  if (readmeStaged) {
+    console.log("\n=== README Synchronization ===");
+    try {
+      await $`bun scripts/verify-readme-sync.ts --pre-commit`;
+      console.log("\x1b[32m[PASS]\x1b[0m README sync: all hashes match");
+    } catch {
+      console.error("\x1b[31m[FAIL]\x1b[0m README sync check failed — commit blocked.");
+      process.exit(1);
+    }
+  }
+
+  // 6. Lifecycle compliance check (Tier 1 Gatekeeper)
+  const scriptStaged = staged.filter(f => /^scripts\/.*\.ts$/.test(f.replace(/\\/g, '/')));
+  const scriptsMdStaged = staged.includes('scripts/SCRIPTS.md');
+
+  if (scriptStaged.length > 0 && !scriptsMdStaged) {
+    console.log("\n=== Lifecycle Compliance Check ===");
+    console.error("\x1b[31m[FAIL]\x1b[0m scripts/*.ts files were modified but scripts/SCRIPTS.md was not updated.");
+    console.error("");
+    console.error("Modified script files:");
+    for (const script of scriptStaged) {
+      console.error(`  - ${script}`);
+    }
+    console.error("");
+    console.error("Required actions:");
+    console.error("  1. Register new scripts in scripts/SCRIPTS.md");
+    console.error("  2. Bump version for modified scripts in scripts/SCRIPTS.md");
+    console.error("  3. Stage the updated scripts/SCRIPTS.md:");
+    console.error("     git add scripts/SCRIPTS.md");
+    console.error("");
+    process.exit(1);
+  }
+
+  // 6c. Check A version blocking: @version in scripts/*.ts must match SCRIPTS.md
+  const scriptOrMdStaged = staged.some(f => {
+    const normalized = f.replace(/\\/g, '/');
+    return /^scripts\/.*\.ts$/.test(normalized) || normalized === 'scripts/SCRIPTS.md';
+  });
+
+  if (scriptOrMdStaged) {
+    console.log("\n=== Script Version Sync Check (Check A) ===");
+    try {
+      const auditResult = await $`bun scripts/lifecycle-sync-audit.ts --json`.quiet().nothrow();
+      const raw = auditResult.stdout.toString().trim();
+      let checkAErrors: Array<{ file: string; message: string; fixData?: { scriptName: string; fileVersion: string; registryVersion: string } }> = [];
+      try {
+        const parsed = JSON.parse(raw);
+        const results: Array<{ level: string; file: string; message: string; fix?: string; fixData?: { scriptName: string; fileVersion: string; registryVersion: string } }> = parsed.results ?? [];
+        checkAErrors = results.filter(r => r.level === 'error' && r.message.includes('Check A:'));
+      } catch {
+        console.error("\x1b[33m[WARN]\x1b[0m lifecycle-sync-audit.ts returned non-JSON output — skipping Check A version block");
+      }
+      if (checkAErrors.length > 0) {
+        console.error("\x1b[31m[FAIL]\x1b[0m Script @version / SCRIPTS.md mismatch detected:");
+        console.error("");
+        for (const err of checkAErrors) {
+          const fd = err.fixData;
+          if (fd) {
+            console.error(`[FAIL] ${err.file}: @version ${fd.fileVersion} does not match SCRIPTS.md entry ${fd.registryVersion}`);
+            console.error(`  → Fix: ${existsSync('scripts/fix-script-versions.ts') ? `bun scripts/fix-script-versions.ts --script ${fd.scriptName}` : `update the @version header in ${fd.scriptName} to match SCRIPTS.md`}`);
+          } else {
+            console.error(`[FAIL] ${err.file}: ${err.message}`);
+          }
+        }
+        console.error("");
+        process.exit(1);
+      } else {
+        console.log("\x1b[32m[PASS]\x1b[0m Check A: all script @version tags match SCRIPTS.md");
+      }
+    } catch {
+      console.error("\x1b[33m[WARN]\x1b[0m Could not run lifecycle-sync-audit.ts — Check A skipped");
+    }
+  }
+
+  // 6b. Platform Skill/Command lifecycle check (non-blocking WARN)
+  const claudeSkillStaged = staged.filter(f => /^\.claude\/skills\/[^/]+\/SKILL\.md$/.test(f.replace(/\\/g, '/')));
+  const geminiSkillStaged = staged.filter(f => /^\.gemini\/skills\/[^/]+\/SKILL\.md$/.test(f.replace(/\\/g, '/')));
+  const claudeCommandStaged = staged.filter(f => /^\.claude\/commands\/[^/]+\.md$/.test(f.replace(/\\/g, '/')));
+  const geminiCommandStaged = staged.filter(f => /^\.gemini\/commands\/[^/]+\.md$/.test(f.replace(/\\/g, '/')));
+
+  for (const f of [...claudeSkillStaged, ...geminiSkillStaged]) {
+    try {
+      const content = readFileSync(f, 'utf-8');
+      if (!/^version:\s*\d+\.\d+\.\d+/m.test(content)) {
+        console.error(`\x1b[33m[WARN]\x1b[0m ${f}: missing 'version:' in frontmatter — add version: 1.0.0 for new skills`);
+      }
+    } catch { /* file may be deleted */ }
+  }
+
+  for (const f of claudeCommandStaged) {
+    const commonPath = f.replace(/^\.claude\//, 'templates/common/.claude/').replace(/\\/g, '/');
+    if (!existsSync(commonPath)) {
+      console.error(`\x1b[33m[WARN]\x1b[0m ${f} — templates/common counterpart missing: ${commonPath}`);
+      console.error(`       Run platform-command-lifecycle-manager skill to propagate.`);
+    }
+  }
+
+  for (const f of geminiCommandStaged) {
+    const commonPath = f.replace(/^\.gemini\//, 'templates/common/.gemini/').replace(/\\/g, '/');
+    if (!existsSync(commonPath)) {
+      console.error(`\x1b[33m[WARN]\x1b[0m ${f} — templates/common counterpart missing: ${commonPath}`);
+      console.error(`       Run platform-command-lifecycle-manager skill to propagate.`);
+    }
+  }
+
+  // 7. Secret scan
+  console.log("\n=== Secret scan ===");
+
+  // Regex fallback always runs for defense-in-depth
+  const regexScanPassed = (() => {
+    const diff = $`git diff --cached -U0`.nothrow().quiet();
+    // We need the text synchronously; use sync-safe approach
+    const patterns = [
+      /(password|passwd|secret|api_key|apikey|access_token|auth_token)\s*=\s*['"][^'"]{8,}['"]/i,
+      /AKIA[0-9A-Z]{16}/,
+      /ghp_[0-9a-zA-Z]{36}/,
+      /sk-[0-9a-zA-Z]{48}/,
+      /sk-ant-[a-zA-Z0-9\-_]{95,}/,    // H-07: Anthropic API keys (sk-ant-api03-...)
+      /sk-proj-[a-zA-Z0-9\-_]{48,}/,   // H-07: Anthropic project keys
+      /gho_[A-Za-z0-9]{30,}/,          // GitHub OAuth tokens (shorter than ghp_)
+      /github_pat_[A-Za-z0-9_]{20,}/,  // GitHub fine-grained PATs
+      /xox[baprs]-[A-Za-z0-9-]{10,}/,  // Slack tokens
+    ];
+    return async () => {
+      const diffText = await diff.text();
+      const added = diffText.split('\n').filter(l => l.startsWith('+') && !l.startsWith('+++')).join('\n');
+      for (const p of patterns) {
+        if (p.test(added)) {
+          return false;
+        }
+      }
+      return true;
+    };
+  })();
+
+  // Check gitleaks availability
+  const gitleaksCheck = await $`which gitleaks 2>/dev/null`.nothrow().quiet();
+  if (gitleaksCheck.exitCode === 0) {
+    try {
+      const configArg = existsSync('.gitleaks.toml') ? ['--config', '.gitleaks.toml'] : [];
+      const gitleaksResult = await $`gitleaks protect --staged --no-banner --log-level error ${configArg[0] ?? ''} ${configArg[1] ?? ''}`.nothrow().quiet();
+      if (gitleaksResult.exitCode !== 0) {
+        console.error("\x1b[31m[FAIL]\x1b[0m Secrets detected by gitleaks! Commit blocked.");
+        process.exit(1);
+      }
+      console.log("\x1b[32m[PASS]\x1b[0m gitleaks: no secrets detected");
+    } catch (err) {
+      console.warn('\x1b[33m[WARN]\x1b[0m gitleaks execution error -- using regex fallback');
+    }
+  } else {
+    console.warn('\x1b[33m[WARN]\x1b[0m gitleaks not installed -- using regex fallback');
+  }
+
+  // Regex fallback runs regardless for defense-in-depth
+  if (!(await regexScanPassed())) {
+    console.error("\x1b[31m[FAIL]\x1b[0m Possible secret detected by regex. Commit blocked.");
+    process.exit(1);
+  }
+  console.log("\x1b[32m[PASS]\x1b[0m Regex secret scan: nothing detected");
 }
 
-function exists(p: string): boolean {
-  try {
-    readFileSync(p);
-    return true;
-  } catch {
-    return false;
-  }
-}
+main().catch(err => {
+  console.error("Hook error:", err);
+  process.exit(1);
+});

@@ -1,4 +1,6 @@
 ---
+lang: ko
+lang_reason: proper-noun
 description: Run the Commercial Operating Cycle (8-step closed loop) for a stated objective
 allowed-tools: Read, Grep, Glob, Task
 ---

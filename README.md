@@ -1,3 +1,6 @@
+---
+content_hash: 0e7be1636307c52a44e3cce958946ab2b2453c77291caf1c8584ecb87328793c
+---
 # co-price
 
 **Closed-loop platform for distribution, pricing, and promotion strategy & execution**

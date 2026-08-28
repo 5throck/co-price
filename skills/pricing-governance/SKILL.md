@@ -43,7 +43,7 @@ Turn the policy (`channel-pricing-promotion-policy.md`) and rules
 
 ## Output
 An approved/denied decision with a logged exception (who / why / until when) and the
-guardrail status. Stage 6 (사전검증) user gate consumes this before promotion.
+guardrail status. Stage 6 (pre-validation) user gate consumes this before promotion.
 
 ## References
 - `docs/pricing-governance-rules.md` §1–§5 (matrix, corridors, give-get, taxonomy, log)
