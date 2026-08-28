@@ -4,10 +4,10 @@
 
 ## 목적
 
--
+Onyx 2.0 Strategic Financial Aesthetics 디자인 시스템을 React 컴포넌트에 적용합니다: docs/design.md 기준의 토큰, 타이포그래피, 글래스모피즘, 대시보드 카드 표준을 다룹니다.
 
 - **스코프(scope)**: `co-price`
-- **버전**: 2.0.0"
+- **버전**: 2.0.0
 
 ## 사용 시점
 
