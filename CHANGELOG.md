@@ -9,6 +9,9 @@ Versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+- **[2026-08-28]**: docs: move co-price CLAUDE.md customization into co-price.context.md; sync harness-verification SKILL.md
+
 ### Fixed
 - **[2026-08-28]**: fix: use mathjs fDiv for hiring-lag headcount precision
 
