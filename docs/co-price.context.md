@@ -135,3 +135,65 @@ Analysis rides the snapshot tri-view double waterfall
 (list → consumer promo → shelf → supply rate → trade discount → net supply).
 
 ---
+
+## Development Workflow
+
+Implementation follows the Harness Engineering order (non-negotiable):
+`docs/biz_logic.md` LaTeX spec → `[Ref: biz_logic.Section_X]` Vitest tests (red) →
+engine implementation (green) → Harness Pass Certificate (CPA).
+
+Two lifecycles run in parallel:
+1. **Build** (AIG 5-phase): parallel triage → design approval (DB/core changes need
+   user sign-off) → serial engine→UI implementation → verification chain → sync.
+2. **Consulting engagement**: Diagnose → Design → Validate → Deliver; client-facing
+   artifacts require a recorded human approval before export.
+
+All changes reach `main` via PR only. Direct pushes to main are blocked by pre-push hook.
+Use `bun scripts/dev-sync.ts "feat: …"` (or the `/sync` slash command) to commit, audit, and open a PR.
+
+<!-- VARIANT-INJECT: guidelines [REQUIRED] -->
+## Guidelines
+
+- Currency math via `mathjs` wrappers only (`fAdd/fSub/fMul/fDiv`); quantities are integers.
+- Every user-facing string exists in all 16 locales within the same PR.
+- `PRICE_*` keys and all secrets never leave env files; never log secrets.
+- Client-facing deliverables require human approval before export.
+- Conversational replies in Korean by default; code/docs/logs in English.
+<!-- END VARIANT-INJECT -->
+
+## File Organization Policy
+
+- `src/lib/engine/*` — drift-free math/pricing engine (BIZ_LOGIC-backed, `[Ref:]`-tested).
+- `src/components/dashboard/*` — Onyx 2.0 dashboard tabs (incl. GovernanceTab).
+- `agents/*.md` — agent roster definitions (PM-dispatched only).
+- `skills/*/SKILL.md` — variant-specific skills (22 registered in `variant.json`).
+- `docs/biz_logic.md` — immutable business-logic spec; `docs/co-price.context.md` — variant customization layer.
+- `prisma/schema.prisma` — data model (Zod synced via `security-auditor`).
+
+## Domain Rules
+
+- Pricing architecture uses corridors, fences, and a MAP stance owned by `pricing-strategist`.
+- Margin & waterfall floors are owned by `finance-strategy-lead`; trade-promotion netROI gate ≥ 2.0×.
+- Channel strategy & Deal Desk process owned by `engagement-director` + `cpa-auditor` (exception log).
+- The LLM copilot cites engine-computed figures only; it never computes its own numbers.
+- Educational simulator only — no real customer/financial data; all samples are synthetic.
+
+## Review Model
+
+Three-stage review everywhere: AI 1st (formal) → AI 2nd (cross-domain AI) →
+human final. A same-domain second review is void. Silence is never approval.
+Per-PR verification chain: `cpa-auditor` · `security-auditor` · `security-monitor` ·
+`l10n-auditor` (+ `qa-tester` after UI; `copilot-onrails-audit` after AI-layer writes).
+
+## Lifecycle Rules
+
+| Modified file | Required follow-up |
+|---|---|
+| `docs/biz_logic.md` | new/updated `[Ref:]` tests before implementation |
+| `prisma/schema.prisma` | Zod sync via `security-auditor`; user approval pre-required |
+| `src/lib/simulation.ts`, `engine/*` | run `harness-verification` skill |
+| `src/lib/ai/**` | run `copilot-onrails-audit` skill |
+| `locales/*.json` | run `i18n-audit` skill |
+| UI components | `qa-tester` mounting checks; update user guides if flows changed |
+
+---

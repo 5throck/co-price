@@ -77,3 +77,25 @@ On logic drift (code ≠ spec):
 ## Output
 Harness Pass Certificate block (gates passed, seed hash, tolerances) or a rejection list of
 failing `[Ref:]` anchors.
+
+## Context
+
+See [docs/co-price.context.md](../docs/co-price.context.md) for project context and the consulting engagement lifecycle.
+
+## When to Use
+
+- When a co-price task requires **5-gate engine certification pipeline** within the engagement lifecycle.
+
+## Execution Steps
+
+1. **Receive dispatch** from PM with task parameters and document anchors.
+2. **Execute** the skill procedure against the artifacts named in the task scope.
+3. **Report** results to the dispatching agent with evidence links.
+
+## Output Format
+
+Structured markdown report delivered to the dispatching agent, citing document anchors (for example `[Ref: biz_logic.*]`) where applicable.
+
+## Related Skills
+
+- Owner agent: `cpa-auditor`. See `variant.json` skills registry for the full co-price skill set.
