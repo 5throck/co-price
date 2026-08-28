@@ -2,11 +2,6 @@
   "version": 1,
   "nodes": [
     {
-      "id": "accessibility-audit",
-      "type": "skill",
-      "layer": "L3"
-    },
-    {
       "id": "adr:0001",
       "type": "adr",
       "layer": "L3"
@@ -192,11 +187,6 @@
       "layer": "L3"
     },
     {
-      "id": "mece-logic-auditor",
-      "type": "skill",
-      "layer": "L3"
-    },
-    {
       "id": "meeting-facilitation",
       "type": "skill",
       "layer": "L3"
@@ -209,11 +199,6 @@
     {
       "id": "pm",
       "type": "agent",
-      "layer": "L3"
-    },
-    {
-      "id": "presenter-mode",
-      "type": "skill",
       "layer": "L3"
     },
     {
@@ -257,11 +242,6 @@
       "layer": "L3"
     },
     {
-      "id": "sarif-exporter",
-      "type": "skill",
-      "layer": "L3"
-    },
-    {
       "id": "scenario-comparison",
       "type": "skill",
       "layer": "L3"
@@ -298,16 +278,6 @@
     },
     {
       "id": "standup-synthesizer",
-      "type": "skill",
-      "layer": "L3"
-    },
-    {
-      "id": "stride-threat-matrix",
-      "type": "skill",
-      "layer": "L3"
-    },
-    {
-      "id": "swe-solve",
       "type": "skill",
       "layer": "L3"
     },
@@ -497,18 +467,6 @@
     },
     {
       "type": "references",
-      "from": "mece-logic-auditor",
-      "to": "executive-presentation",
-      "source": "prose"
-    },
-    {
-      "type": "references",
-      "from": "mece-logic-auditor",
-      "to": "insight-synthesis",
-      "source": "prose"
-    },
-    {
-      "type": "references",
       "from": "meeting-facilitation",
       "to": "project-review",
       "source": "prose"
@@ -527,12 +485,6 @@
     },
     {
       "type": "references",
-      "from": "presenter-mode",
-      "to": "explain-me",
-      "source": "prose"
-    },
-    {
-      "type": "references",
       "from": "price-waterfall-analysis",
       "to": "pricing-governance",
       "source": "prose"
@@ -547,30 +499,6 @@
       "type": "references",
       "from": "pricing-strategist",
       "to": "pricing-governance",
-      "source": "prose"
-    },
-    {
-      "type": "references",
-      "from": "sarif-exporter",
-      "to": "security-scan",
-      "source": "prose"
-    },
-    {
-      "type": "references",
-      "from": "sarif-exporter",
-      "to": "stride-threat-matrix",
-      "source": "prose"
-    },
-    {
-      "type": "references",
-      "from": "stride-threat-matrix",
-      "to": "sarif-exporter",
-      "source": "prose"
-    },
-    {
-      "type": "references",
-      "from": "stride-threat-matrix",
-      "to": "security-scan",
       "source": "prose"
     },
     {
