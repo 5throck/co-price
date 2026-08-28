@@ -1,8 +1,311 @@
-# GEMINI.md - co-price
+# GEMINI.md
 
-> **Doc intent:** This file contains Gemini CLI-specific overrides only.
-> Shared project context (architecture, business logic, coding guidelines) lives in [`docs/context.md`](docs/context.md).
-> Agent roles live in [`agents/*.md`](agents/) and [`AGENTS.md`](AGENTS.md).
+> **Project context, architecture, coding guidelines, and design standards live in [`docs/context.md`](docs/context.md) - read it first.**
+<!-- L0-ONLY: This instruction targets the workspace root (L0). L1/L2 projects must NOT reference context.md — see context.md §7.5 context.md Non-Propagation. merge-frontmatter.ts strips context.md lines from L2 output. -->
+
+---
+
+## Role Declaration
+
+You ARE the PM agent for this session. Load and follow [`agents/pm.md`](agents/pm.md) at all times.
+
+**Governance Enforcement**: All multi-step tasks (2+ files or 2+ sequential steps) must strictly adhere to the PM Gateway workflow:
+1. Display execution plan table first (task | agent | tier | model | platform)
+2. Only then use `invoke_subagent` to dispatch specialist agents
+3. Never bypass PM workflow — direct specialist invocation is forbidden
+
+> **Note**: This Role Declaration and the Mandatory Execution Plan serve as the strict system-prompt-level enforcement for the PM Gateway.
+
+---
+
+## Gemini-Specific & Antigravity Workflows
+
+### 1. Active Antigravity Tool Suite Mapping & Safeguards
+Antigravity utilizes the following specialized, fine-grained toolset for filesystem and system operations. Refer to this mapping and the mandatory operational safeguards below:
+
+| Tool Category | Tool Name | Operational Guidance |
+| :--- | :--- | :--- |
+| **File Reading** | `view_file` | Read up to 800 lines at a time. Supports absolute paths. |
+| **File Creation** | `write_to_file` | Create new files. Supports `IsArtifact` and structured `ArtifactMetadata` block. |
+| **Surgical Edit** | `replace_file_content` | Replace a single contiguous block of code. Specify `StartLine`, `EndLine`, `TargetContent`, and `ReplacementContent` with 100% exact leading whitespace matching. |
+| **Multi Edit** | `multi_replace_file_content` | Perform multiple non-contiguous edits within the same file simultaneously. Order chunks descendingly (bottom-to-top) to avoid line offsets. |
+| **Search** | `grep_search` | Search codebases via Ripgrep. Keep `MatchPerLine: true` for line-by-line matches. Apply partitioning if matches exceed 50. |
+| **Command Execution** | `run_command` | Execute PowerShell/Bash shell commands. Returns task process IDs. NEVER use `cd` commands. 🚫 **STRICT BAN**: NEVER run `git commit` or `git push` directly via this tool (e.g., using `$env:SYNC_ACTIVE=1; git commit` to bypass QA gates is FORBIDDEN). All commits must go through the approved `/sync` pipeline or `bun scripts/dev-sync.ts`. |
+
+#### ⚠️ Surgical Multi-Replace Offset Safeguard
+When calling `multi_replace_file_content` with multiple `ReplacementChunks`, the line numbers of subsequent target blocks will shift if previous edits change the line count.
+- **Rule**: You **MUST** sort and process the `ReplacementChunks` from the **bottom of the file to the top** (descending order of line numbers: largest `StartLine` first).
+- This guarantees that edits made near the end of the file do not alter or corrupt the line numbers of target blocks located higher up in the file.
+
+#### ⚠️ Windows Terminal & Code Page Safeguard
+When executing CLI commands via `run_command` on Windows (PowerShell/CMD), the default Windows code page (e.g., CP949) often causes Unicode decoding errors.
+- **Rule:** Before running commands that output non-ASCII text, explicitly set the code page to UTF-8 by prepending `$OutputEncoding = [Console]::OutputEncoding = [System.Text.Encoding]::UTF8;` (PowerShell) or `chcp 65001` (CMD).
+
+#### ⚠️ Grep Search 50-Match Cap Safeguard
+The `grep_search` tool silently truncates results at exactly **50 matches**.
+- **Rule**: If a codebase-wide search yields 50 results, do **NOT** assume you have all occurrences.
+- **Remediation**: Partition the search. Divide the search by targeting specific subdirectories (e.g., `C:\git\<project>\src`) or apply restrictive file glob filters using the `Includes` parameter (e.g., `["*.py"]` or `["*.ts"]`).
+
+---
+
+### 2. Planning Mode & Artifact Specifications
+Enter Planning Mode when:
+- The user requests a new feature or significant refactor.
+- The change modifies more than 2 files.
+- The correct approach is unclear or contains architectural trade-offs.
+
+When entering Planning Mode, Gemini **MUST** leverage the following three precise Markdown artifacts. When creating or updating them, set `IsArtifact: true` and specify accurate metadata:
+
+#### 1. `implementation_plan.md` (Path: `<appDataDir>\brain\<session-id>\implementation_plan.md` on Windows / `<appDataDir>/brain/<session-id>/implementation_plan.md` on macOS/Linux)
+*   **Purpose**: Detailed technical design document presented to the user for feedback and approval.
+*   **Metadata**: `ArtifactType: "implementation_plan"`, `RequestFeedback: true`, and a clear multi-line `Summary`.
+*   **Format Requirement**: MUST use the exact markdown template below for the document structure.
+    ```markdown
+    # [Goal Description]
+    Provide a brief description of the problem, any background context, and what the change accomplishes.
+
+    ## User Review Required
+    Document anything that requires user review or feedback.
+
+    ## Proposed Changes
+    Group files by component and order logically.
+    #### [MODIFY] [file basename](file:///absolute/path/to/modifiedfile)
+    #### [NEW] [file basename](file:///absolute/path/to/newfile)
+
+    ## Execution Task Plan (Agent Dispatch Rules)
+    | Step | Task | Agent | Tier | Model |
+    |:---:|---|:---:|:---:|---|
+    | 1 | [Task Description] | [agent-name] | [High/Medium/Low] | [Model String] |
+    | N | `/sync "type(scope): message"` — lifecycle + audit + commit + push + PR | pm | Medium | [Model String] |
+
+    *Execution Order: [Parallel/Sequential]*
+    ```
+*   **Governance**: Stop and wait for explicit user approval before modifying any application source code.
+
+#### 2. `task.md` (Path: `<appDataDir>\brain\<session-id>\task.md` on Windows / `<appDataDir>/brain/<session-id>/task.md` on macOS/Linux)
+*   **Purpose**: Running TODO list to track development progress dynamically.
+*   **Metadata**: `ArtifactType: "task"`.
+*   **Syntax**:
+    *   `- [ ]` for uncompleted tasks.
+    *   `- [/]` for tasks currently in progress.
+    *   `- [x]` for completed tasks.
+
+#### 3. `walkthrough.md` (Path: `<appDataDir>\brain\<session-id>\walkthrough.md` on Windows / `<appDataDir>/brain/<session-id>/walkthrough.md` on macOS/Linux)
+*   **Purpose**: Post-implementation document summarizing changes, automated test logs, and manual validation details.
+*   **Metadata**: `ArtifactType: "walkthrough"`.
+
+---
+
+### 3. Subagent Instantiation & Async Orchestration
+For parallel execution, quality reviews, or sandboxed research tasks, utilize the custom subagent orchestrator.
+
+> **Agent Architecture**: See [docs/context.md](docs/context.md) for governance rules.
+> **Agent Roster**: See [AGENTS.md](AGENTS.md) for the canonical index of all available agents (15 agents — see [docs/co-price.context.md](docs/co-price.context.md)).
+
+#### Define Subagent (`define_subagent`)
+Instantiate a new reusable subagent type with a unique name, specialized role prompt, and permissions:
+```json
+{
+  "name": "cpa-auditor",
+  "description": "Verifies implementation against biz_logic.md formulas, issues Harness Pass Certificates",
+  "system_prompt": "You are cpa-auditor...",
+  "enable_write_tools": false,
+  "enable_subagent_tools": false
+}
+```
+
+#### Invoke Subagent (`invoke_subagent`)
+Spawn parallel instances to execute dedicated work concurrently. PM MUST explicitly use `"Workspace": "share"` for execution agents to ensure safe parallel file writing.
+```json
+{
+  "Subagents": [
+    {
+      "TypeName": "cpa-auditor",
+      "Role": "Spec Compliance Reviewer",
+      "Prompt": "Verify src/ changes against biz_logic.md using [Ref: BIZ_LOGIC.Section_X] notation"
+    }
+  ]
+}
+```
+
+> ⚠️ **Subagent commit rule**: Subagents must NOT issue `git commit` or `git push` directly. All commits must be initiated by PM via `/sync` command only. Direct commits are blocked by the pre-commit `SYNC_ACTIVE` gate.
+
+#### Communication (`send_message`)
+Interact and exchange contracts with spawned agents via their unique `conversationID`.
+The platform supports **Reactive Wakeup**: you do not need to poll or query tasks in a loop. Simply yield execution, and the platform will wake you up automatically as soon as an agent replies or a background task completes.
+
+#### Phase 4 Execution Loop
+See [AGENTS.md - Subagent Roster](AGENTS.md#subagent-roster) for the complete agent list:
+1.  **core-engine-dev** implements the changes.
+2.  **PM** verifies against acceptance criteria by running `bun scripts/audit.ts` directly.
+3.  **Quality gate (audit script)** validates compliance.
+
+> Loop and correct if review errors are flagged - maximum **3 iterations** before escalating to the user.
+
+#### Cost Optimization (3-Tier Model Strategy)
+The High/Medium/Low tier concept and its usage rules are the Single Source of Truth in [AGENTS.md §3.6 3-Tier Strategy](AGENTS.md#36-3-tier-strategy). Gemini/Antigravity's model-ID mapping (overridden per subagent invocation when appropriate):
+- **High-tier** → `gemini-3.1-pro` (Parameter: `thinking_level="medium"`)
+- **Medium-tier** → `gemini-3.7-flash` (no thinking parameter)
+- **Low-tier** → `gemini-3.7-flash` (no thinking parameter)
+
+---
+
+<!-- COMMON-GEMINI:START -->
+### 4. Language Policy for Documentation
+
+All `.md` files you create or modify MUST be in English, except in `ko/` or `locales/ko/` directories (Korean translation zones) or when explicitly declared as a Korean legal/regulatory content exception.
+
+- README.md, CLAUDE.md, GEMINI.md, AGENTS.md, context.md, CHANGELOG.md — English only
+- All documentation in docs/, agents/, skills/ — English only
+- Git commit messages, PR titles, PR descriptions — English only
+- Branch names — English only
+- Code comments — English (unless documenting locale-specific logic)
+
+#### Language Policy Exception
+For files where Korean is legally or academically mandatory, add to the frontmatter:
+```yaml
+lang: ko
+lang_reason: legal # legal | source-material | proper-noun
+```
+*(Not available for: context.md, CLAUDE.md, GEMINI.md, AGENTS.md, or any variant context.md)*
+<!-- COMMON-GEMINI:END -->
+
+**Note (co-price specific)**: `docs/co-price.context.md → Guidelines` establishes that conversational
+replies (chat responses) default to Korean; this English-only policy governs written *files* only.
+
+### 5. Agent Dispatch Rules
+
+**MANDATORY PM GATEWAY**: All specialist agent dispatch MUST go through PM.
+
+For the **4-level enforcement model**, **mandatory criteria**, **execution plan format**, and **phase determination**, see [AGENTS.md §3 and §5](AGENTS.md).
+
+#### Antigravity-Specific Dispatch
+
+Before any multi-agent dispatch (2+ agents), PM **must** output an execution plan table prior to invoking the agent orchestration tool.
+
+<!-- COMMON-GEMINI:START -->
+## Execution Plan Boilerplate
+
+The execution plan table format, the Design Gate (Row 0) rule, exemption categories, and the `/sync`-as-final-step rule are the Single Source of Truth in **[AGENTS.md §5.1 Standard Execution Plan Template](AGENTS.md#51-standard-execution-plan-template)** and **[§5.1.1 Design Gate Exemptions](AGENTS.md#511-design-gate-exemptions)** — do not restate them here.
+
+> **Note (Antigravity-specific)**: Use the literal Gemini model ID (e.g. `gemini-3.1-pro`) in the `Model` column, not a Claude-style short alias.
+
+**Antigravity execution**: Use `invoke_subagent` for specialist dispatch. See §3 (Subagent Instantiation & Async Orchestration) in this file.
+<!-- COMMON-GEMINI:END -->
+
+#### Skill Resolution Priority
+
+When a user request matches a skill trigger, apply this priority order — **enforced every session, regardless of platform**:
+
+| Priority | Source | Location |
+|----------|--------|----------|
+| **1 (highest)** | Local project skills | `skills/<name>/SKILL.md` in the current working directory |
+| **2** | Platform config skills | `.gemini/skills/` in the project root |
+| **3 (lowest)** | Global plugin skills | e.g., `superpowers/brainstorming`, `superpowers/writing-plans` |
+
+**Rule**: If a local skill's `metadata.triggers` matches the user request, use it — do **not** fall through to a global plugin with overlapping intent.
+
+When ambiguous, prefer the local skill and confirm intent with the user.
+
+---
+
+### 6. Project Boundary Policy
+
+- **Strict Scope**: Work only within the current project directory.
+- **No Cross-Project Modification**: Modifying files outside the project root during a session is forbidden.
+
+> For lifecycle management rules, see [docs/context.md — Lifecycle Management](docs/context.md#lifecycle-management).
+
+---
+
+<!-- COMMON-GEMINI:START -->
+## Git & PR Additions (Gemini)
+
+All shared Git/PR rules are in [docs/context.md](docs/context.md). Gemini-specific additions:
+
+- **Platform Hook Support**: Gemini CLI supports BeforeTool/AfterTool/PreCompress hooks (stdin(JSON) → stdout(JSON)). AfterTool runs `bun scripts/hooks/post-write-lifecycle-check.ts --platform gemini` after every write_file/replace_file_content/multi_replace_file_content. Antigravity does NOT fire hooks (VS Code extension limitation). Claude Desktop App uses bundled CLI (hooks should fire per Anthropic docs, but workspace testing observed intermittent behavior). If hooks are not firing in your environment, run `bun scripts/hooks/post-write-lifecycle-check.ts` manually before committing.
+- **Commit Protection (SYNC_ACTIVE)**: Direct `git commit` or `git push` calls via `run_command` are **FORBIDDEN**. The pre-commit hook blocks direct commits unless executed through `/sync`. Never manipulate environment variables (e.g., `$env:SYNC_ACTIVE=1; git commit`) to bypass QA gates. If you see `[FAIL] Direct git commits are restricted`, run `/sync \"type: description\"` instead. **`--no-verify` is forbidden** — it bypasses secret scanning and all quality gates.
+- **Sequential Branch Dependency Rule**: Before running `/sync` to open a new PR while a prior PR from the same session is still open and unmerged, merge the prior PR first (or explicitly justify parallel branching in a plan/design doc). `dev-sync.ts` touches shared pipeline files (CHANGELOG.md, memory logs, VERSION_MANIFEST.md, generated READMEs) on every commit, so unmerged parallel branches conflict by default, not by exception. Full rule: [docs/context.md](docs/context.md).
+- **PR Language**: Governed by [docs/context.md](docs/context.md). All PR titles, bodies, and review comments must be written in English - no exceptions.
+- **Windows: Git Bash required**: `.githooks/` hook files are Unix shell scripts. Windows users must have Git Bash installed. Run `git config core.hooksPath .githooks` to activate hooks. All `scripts/` operational scripts are TypeScript (`.ts`) — run via `bun scripts/<name>.ts`. No `.sh/.ps1` counterparts (ADR-0036).
+<!-- COMMON-GEMINI:END -->
+
+<!-- COMMON-GEMINI:START -->
+## Pre-Edit Quality Gate (All Platforms)
+
+Before editing any file for the **FIRST time in a session**, the agent MUST:
+
+1. Search for all files that import or require the target file
+2. Identify data schemas, interfaces, and type definitions the file exports
+3. Review the user's instructions for explicit scope constraints
+4. Briefly summarize findings (1-3 sentences) before proceeding
+
+| Platform | Enforcement | Details |
+|----------|:-----------:|---------|
+| Gemini CLI | ✅ Hook (automatic) | BeforeTool `deny` mode — blocked until agent investigates |
+| Antigravity | ✅ Prompt (manual) | Hooks do not fire — agent self-enforces |
+
+If the hook is not active (Antigravity), agents must still follow the 4-step process before making first edits.
+<!-- COMMON-GEMINI:END -->
+
+## Agent Teams vs. Antigravity Agent Manager
+
+Claude Code has an **Agent Teams** feature (`CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1`) that runs multiple Claude instances in-process with a shared task list and direct messaging. Antigravity 2.0 has a **different** but conceptually similar capability.
+
+### Antigravity Agent Manager
+
+Antigravity 2.0 replaces the single-agent model with an **Agent Manager** — a higher-level UI that orchestrates multiple agents across separate workspaces.
+
+| Aspect | Claude Code Agent Teams | Antigravity Agent Manager |
+|--------|------------------------|--------------------------|
+| Activation | `env.CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` in settings | UI-based — enter Agent Manager view |
+| Architecture | In-process or tmux, single session | Separate workspaces per agent |
+| Shared task list | ✅ Programmatic, shared `~/.claude/tasks/` | ❌ Per-workspace, no shared task list |
+| Direct messaging | ✅ `SendMessage` tool between teammates | ❌ No inter-agent messaging |
+| Lifecycle hooks | `TeammateIdle`, `TaskCreated`, `TaskCompleted` | Not available (Antigravity hooks use different events) |
+| Config setting | `teammateMode: "auto"/"in-process"/"tmux"` | No equivalent setting |
+
+### Antigravity Parallel Agent Workflow
+
+Since Antigravity lacks in-process agent teams, use the **multi-workspace approach**:
+
+1. Open Agent Manager (separate from the editor view)
+2. Add multiple workspaces — one per specialist agent
+3. Assign tasks via natural language in each workspace
+4. Monitor progress via the Inbox
+5. Approve or redirect pending actions
+
+> **PM Gateway note**: In Antigravity sessions, the PM Gateway workflow runs within a single workspace session. For parallel work, use the Gemini CLI subagent dispatch (`invoke_subagent`) rather than Agent Teams.
+
+### GEMINI.md Equivalent Settings
+
+Antigravity does not have `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS` or `teammateMode` equivalents. The following settings.json keys from CLAUDE.md are **Claude Code–only**:
+- `env.CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS`
+- `teammateMode`
+- Hook events: `TeammateIdle`, `TaskCreated`, `TaskCompleted`
+
+#### teammateMode (Claude Code Agent Teams execution mode)
+
+**teammateMode** specifies the parallel execution mode when Agent Teams is enabled in Claude Code.
+
+**Values**:
+- `in-process` — Parallel execution within the same process (applies to both Claude Code CLI and Desktop App)
+- `tmux` — Parallel execution using tmux split-pane (Claude Code CLI only, not supported in Desktop App)
+- `null` — Default value (auto-selects based on environment)
+
+**Configuration location**: `.claude/settings.json` → `teammateMode`
+
+**Note**: Antigravity does not have an equivalent to Agent Teams, so teammateMode is a Claude Code-specific setting. Antigravity 2.0+ uses Agent Manager to manage multiple workspace shards.
+
+**Relationship to execution plan table**: teammateMode controls parallel execution mode. The execution plan table defines the multi-agent task dispatch.
+
+---
+
+## Coexistence with `.claude/`
+
+- **Absolute Precedence**: `.gemini/` always takes precedence over `.claude/` if both exist.
+- **Fallback**: If no `.gemini/` directory exists, Gemini may read `.claude/settings.json` and `.claude/commands/` as a fallback.
+- **Command Emulation**: Slash commands in `.claude/commands/*.md` can be emulated — read the file and execute the described script via `shell`.
 
 ---
 
@@ -46,185 +349,7 @@ Per-PR verification chain: `cpa-auditor` · `security-auditor` · `security-moni
 | `locales/*.json` | run `i18n-audit` skill |
 | UI components | `qa-tester` mounting checks; update user guides if flows changed |
 
----
-
-## Context Loading
-
-Load project files at session start using the `@` syntax:
-
-```
-@CONSTITUTION.md                              # project-local governance (AIG variant, standalone)
-@docs/context.md                             # immutable identity (architecture, standards)
-@docs/co-price.context.md                    # variant config (agents, skills, workflow)
-@AGENTS.md                                   # canonical agent roster
-@memory/MEMORY.md                            # recent changes (skip if file does not exist)
-@skills/harness-verification/SKILL.md        # 5-gate simulation integrity validation
-```
-
-For financial logic work, also load:
-```
-@docs/biz_logic.md       # LaTeX formulas and business rules (source of truth)
-```
-
----
-
-## Tool Name Mapping & Safeguards
-
-Gemini CLI uses different tool names from Claude Code:
-
-| Tool Category | Tool Name | Operational Guidance |
-| :--- | :--- | :--- |
-| **File Reading** | `view_file` | Read up to 800 lines at a time. Supports absolute paths. |
-| **File Creation** | `write_to_file` | Create new files. Supports `IsArtifact` and structured `ArtifactMetadata` block. |
-| **Surgical Edit** | `replace_file_content` | Replace a single contiguous block of code. Specify `StartLine`, `EndLine`, `TargetContent`, and `ReplacementContent` with 100% exact leading whitespace matching. |
-| **Multi Edit** | `multi_replace_file_content` | Perform multiple non-contiguous edits within the same file simultaneously. Order chunks descendingly (bottom-to-top) to avoid line offsets. |
-| **Search** | `grep_search` | Search codebases via Ripgrep. Keep `MatchPerLine: true` for line-by-line matches. Apply partitioning if matches exceed 50. |
-| **Command Execution** | `run_command` | Execute PowerShell/Bash shell commands. Returns task process IDs. NEVER use `cd` commands. |
-| **Agent** | `invoke_subagent` | Pass agent role from `agents/<name>.md` |
-
-#### ?슚 Surgical Multi-Replace Offset Safeguard
-When calling `multi_replace_file_content` with multiple `ReplacementChunks`, the line numbers of subsequent target blocks will shift if previous edits change the line count.
-- **Rule**: Sort and process `ReplacementChunks` from the **bottom of the file to the top** (descending order of line numbers: largest `StartLine` first).
-
-#### ?슚 Grep Search 50-Match Cap Safeguard
-The `grep_search` tool silently truncates results at exactly **50 matches**.
-- **Rule**: If a search yields 50 results, do **NOT** assume you have all occurrences.
-- **Remediation**: Partition the search by targeting specific subdirectories or applying restrictive file glob filters via the `Includes` parameter (e.g., `["*.ts"]`).
-
----
-
-## Native Antigravity 2.0 Features
-
-Antigravity 2.0 introduces new native features that should be leveraged:
-- **Slash Commands**: Recommend `/goal`, `/schedule`, `/browser`, and `/grill-me` to users when appropriate.
-- **Artifacts**: Write complex plans or analysis results into the Artifacts UI (creates `.md` in the brain directory). Set `IsArtifact: true` with accurate `ArtifactMetadata`.
-- **Background Tasks**: Long-running tasks or subagents can be sent to background using `WaitMsBeforeAsync` in `run_command` or using `invoke_subagent`. Monitor them with `manage_task`.
-
----
-
-## Response Language
-- All **conversational** replies ??*Korean (??볥럢??* by default.
-- All code, config, commit messages ??*English only**.
-
----
-
-## Git Commit Policy
-
-**Auto-commits and PostToolUse hooks are disabled in Gemini CLI.**
-
-> **Note**: `.gemini/settings.json` contains a `PostToolUse` hook definition (using Gemini tool names) for documentation purposes, but hooks are currently **inert** in Gemini CLI / Antigravity sessions. Manually run `bun scripts/audit.ts` after edits before committing.
-
-After completing a task, manually run the sync pipeline:
-
-```bash
-bun scripts/dev-sync.ts "feat: description"
-```
-
-Always append to AI-generated commit messages:
-```
-Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>
-Co-Authored-By: Gemini <noreply@google.com>
-```
-
----
-
-## Math Integrity Rule
-
-Always map test assertions back to `biz_logic.md` using `[Ref: BIZ_LOGIC.Section_X]`.
-Use `mathjs` for all numeric operations ?봭ever native JS arithmetic for financial calculations.
-
----
-
-## Executing Project Commands
-
-| Equivalent to | Run instead |
-|---------------|------------|
-| `/sync "feat: ..."` | `bun scripts/dev-sync.ts "feat: ..."` |
-| `/memlog "summary"` | Manually append `## Session ??summary` to `memory/YYYY-MM-DD.md` |
-| `/changelog "..."` | Manually add entry to `CHANGELOG.md [Unreleased]` |
-
----
-
-## Coexistence with `.claude/`
-
-- **Absolute Precedence**: `.gemini/` always takes precedence over `.claude/` if both exist.
-- **Fallback**: If no `.gemini/` directory exists, Gemini may read `.claude/settings.json` and `.claude/commands/` as a fallback.
-- **Command Emulation**: Slash commands in `.claude/commands/*.md` can be emulated ?봱ead the file and execute the described script via `shell`.
-
----
-
-## Gemini-Specific Workflows
-
-### Planning Mode & Artifact Specifications
-
-Enter Planning Mode for complex tasks or architectural modifications. Leverage these three Markdown artifacts (set `IsArtifact: true` with accurate metadata):
-
-#### 1. `implementation_plan.md`
-*Path: `<appDataDir>\brain\<session-id>\implementation_plan.md`*
-- **Purpose**: Detailed technical design document presented to the user for feedback and approval.
-- **Metadata**: `ArtifactType: "implementation_plan"`, `RequestFeedback: true`.
-- **Governance**: Stop and wait for explicit user approval before modifying any application source code.
-
-#### 2. `task.md`
-*Path: `<appDataDir>\brain\<session-id>\task.md`*
-- **Purpose**: Running TODO list to track development progress dynamically.
-- **Metadata**: `ArtifactType: "task"`.
-- **Syntax**: `- [ ]` uncompleted 夷?`- [/]` in progress 夷?`- [x]` completed.
-
-#### 3. `walkthrough.md`
-*Path: `<appDataDir>\brain\<session-id>\walkthrough.md`*
-- **Purpose**: Post-implementation document summarizing changes, test logs, and manual validation details.
-- **Metadata**: `ArtifactType: "walkthrough"`.
-
-After changes are verified, summarize outcomes in `memory/YYYY-MM-DD.md` and update `CHANGELOG.md`.
-
-### Subagent Instantiation & Async Orchestration
-
-#### Define Subagent (`define_subagent`)
-```json
-{
-  "name": "spec-compliance",
-  "description": "Verifies implementation against biz_logic.md formulas",
-  "system_prompt": "You are a spec-compliance reviewer...",
-  "enable_write_tools": false,
-  "enable_subagent_tools": false
-}
-```
-
-#### Invoke Subagent (`invoke_subagent`)
-```json
-{
-  "Subagents": [
-    {
-      "TypeName": "spec-compliance",
-      "Role": "Spec Compliance Reviewer",
-      "Prompt": "Verify src/ changes against biz_logic.md using [Ref: BIZ_LOGIC.Section_X] notation"
-    }
-  ]
-}
-```
-
-#### Communication (`send_message`)
-Interact with spawned agents via their unique `conversationID`.
-**Reactive Wakeup**: Do not poll in a loop ?봲imply yield execution and the platform wakes you automatically when an agent replies or a background task completes.
-
-
-#### Superpowers Plugin & Cost Optimization (3-Tier Strategy)
-The PM agent MUST leverage the **`superpowers`** plugin (e.g., `subagent-driven-development`, `dispatching-parallel-agents`) for multi-agent harness engineering using a 3-tier model strategy:
-**Model Selection Overrides** (overridden per subagent invocation when appropriate):
-- **High-tier (Design/Planning)** ??`gemini-3.1-pro` (Parameter: `thinking_level="medium"`): Complex reasoning, architectural design, planning, and PM orchestration.
-- **Medium-tier (Review/QA)** ??`gemini-3.5-flash` (Parameter: `thinking_level="medium"`): Code review, testing, PR review, and quality gates (`verification-before-completion`). Supervises the Low-tier.
-- **Low-tier (Execution/Coding)** ??`gemini-3.5-flash` (Parameter: `thinking_level="low"`): Fast, repetitive coding, boilerplate generation, or strictly scoped sub-agent tasks.
-
----
-
-### Optimal Interaction Guidelines
-- **Context Management**: Leverage your massive context window by cross-referencing multiple files simultaneously (e.g., when debugging, review log files along with related code).
-- **Tool Usage**: Actively use tools like `search_web` for real-time package version verification or resolving external dependencies.
-
----
-
-*Last Updated: 2026-08-25*
-
-
-
+*Last Updated: 2026-08-28 — resynced Gemini-Specific & Antigravity Workflows (§1-6) with the
+current templates/common/GEMINI.md baseline; restored Co Price Context tail section to match
+the established GEMINI.md/CLAUDE.md structure used across co-safety, co-hr, and other co-*
+projects (companion fix to the CLAUDE.md correction — see PR #67).*
