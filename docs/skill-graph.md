@@ -24,9 +24,9 @@
 | `gateguard` | L3 | — | — | — | — | — |
 | `harness-verification` | L3 | — | — | double-entry-reconciliation (follows), i18n-audit (composes_with), i18n-audit (composes_with), pricing-playbook (composes_with), prisma-7 (composes_with), scenario-comparison (composes_with), ui-component-design (composes_with) | — | — |
 | `i18n-audit` | L3 | — | — | cost-shock-analysis (follows), pricing-playbook (composes_with) | — | — |
-| `i18n-formatting` | L3 | i18n-specialist | — | — | — | — |
-| `i18n-layout` | L3 | i18n-specialist | — | — | — | — |
-| `i18n-locale-config` | L3 | i18n-specialist | — | — | — | — |
+| `i18n-formatting` | L3 | — | — | — | — | — |
+| `i18n-layout` | L3 | — | — | — | — | — |
+| `i18n-locale-config` | L3 | — | — | — | — | — |
 | `insight-synthesis` | L3 | — | — | — | — | — |
 | `map-channel-enforcement` | L3 | — | — | — | — | — |
 | `math-function-plotter` | L3 | — | — | — | — | — |
