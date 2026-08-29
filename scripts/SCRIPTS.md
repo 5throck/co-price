@@ -21,7 +21,7 @@
 | `clear-pm-approval.ts` | L0 | 1.0.0 | active | — | — | common | — |
 | `compile-tokens.ts` | L0 | 1.1.0 | active | — | — | common | — |
 | `delete_test_user.ts` | L0 | 1.0.0 | active | — | — | common | — |
-| `dev-sync.ts` | L0 | 1.7.8 | active | — | — | common | — |
+| `dev-sync.ts` | L0 | 1.8.0 | active | — | — | common | — |
 | `dispatch-parallel.ts` | L0 | 1.0.1 | active | — | — | common | — |
 | `dispatch-serial.ts` | L0 | 1.0.1 | active | — | — | common | — |
 | `dispatch.ts` | L0 | 1.0.0 | active | — | — | common | — |
@@ -29,7 +29,7 @@
 | `extract-baseline.ts` | L0 | 1.0.0 | active | — | — | common | — |
 | `gen-pr-body.ts` | L0 | 1.2.0 | active | — | — | common | — |
 | `generate-ide-rules.ts` | L0 | 1.0.0 | active | — | — | common | — |
-| `generate-skill-graph.ts` | L0 | 1.7.1 | active | — | — | common | — |
+| `generate-skill-graph.ts` | L0 | 1.8.3 | active | — | — | common | — |
 | `validate-procedures.ts` | L0 | 1.1.0 | active | —| —| L0+L1 | —|
 | `helpers/context-sections.ts` | L0 | 1.0.0 | active | — | — | common | — |
 | `helpers/extends-validator.ts` | L0 | 1.0.1 | active | — | — | common | — |
@@ -83,7 +83,7 @@
 | `verify-scripts.ts` | L0 | 1.4.1 | active | — | — | common | — |
 | `verify-skill-graph.ts` | L0 | 1.5.0 | active | — | — | common | — |
 | `validate-decisions.ts` | L0 | 1.0.0 | active | —| —| L0+L1 | —|
-| `verify-skills.ts` | L0 | 1.2.0 | active | — | — | common | — |
+| `verify-skills.ts` | L0 | 1.3.0 | active | — | — | common | — |
 
 ---
 
