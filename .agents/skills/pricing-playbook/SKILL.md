@@ -1,23 +1,17 @@
 ---
 name: pricing-playbook
-description: >-
-  Designs and evaluates the two-layer pricing strategy set — wholesale trade
-  terms (quantity tiers, revenue rebates, promotion allowances) and consumer
-  shelf strategies (EDLP, High-Low cycles, lifecycle Markdown, rule-based
-  Dynamic pricing) per channel scope — then measures them via scenario tri-view.
-version: "1.0.0"
-last_reviewed: "2026-08-25"
-status: active
 scope: co-price
+description: Standardized pricing methodology and process guide
+version: "1.0.0"
+last_reviewed: 2026-08-25
+status: active
 owner: pricing-strategist
 prerequisites: biz_logic.md §9; PricingPolicy persistence; snapshot comparison actions
-metadata:
-  type: process
-  triggers:
-    - "pricing playbook"
-    - "high-low strategy"
-    - "markdown plan"
-    - "dynamic pricing rules"
+relates_to:
+  - skill: scenario-comparison
+    type: enables
+inputs: [elasticity-reading, price-corridor]
+outputs: [pricing-policy-set, scenario-snapshots]
 ---
 
 # Pricing Strategy Playbook Skill
@@ -51,3 +45,24 @@ the snapshot comparison engine.
 - Every figure cites a computation-ledger id; no invented numbers.
 - Wholesale stack is hard-capped at 40% (GUA-PW2) — proposals above it are invalid.
 - Conflicting consumer scopes are configuration errors, not features to average.
+## Context
+
+See [docs/co-price.context.md](../docs/co-price.context.md) for project context and the consulting engagement lifecycle.
+
+## When to Use
+
+- When a co-price task requires **Standardized pricing methodology and process guide** within the engagement lifecycle.
+
+## Execution Steps
+
+1. **Receive dispatch** from PM with task parameters and document anchors.
+2. **Execute** the skill procedure against the artifacts named in the task scope.
+3. **Report** results to the dispatching agent with evidence links.
+
+## Output Format
+
+Structured markdown report delivered to the dispatching agent, citing document anchors (for example `[Ref: biz_logic.*]`) where applicable.
+
+## Related Skills
+
+- Owner agent: `pricing-strategist`. See `variant.json` skills registry for the full co-price skill set.

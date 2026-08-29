@@ -1,21 +1,15 @@
 ---
 name: executive-presentation
-description: >-
-  Packages approved engagement deliverables into an executive-ready narrative —
-  print-pipeline PDF report structure, KPI hierarchy, disclaimer placement, and
-  bilingual (en/ko) title conventions.
-version: "1.0.0"
-last_reviewed: "2026-08-25"
-status: active
 scope: co-price
+description: C-level presentation and decision deck design
+version: "1.0.0"
+last_reviewed: 2026-08-25
+status: active
 owner: ux-specialist
 prerequisites: engagement-director approval entry; all figures ledger-cited
-metadata:
-  type: process
-  triggers:
-    - "executive report"
-    - "board deck content"
-    - "client-ready summary"
+relates_to:
+  - skill: harness-verification
+    type: follows
 ---
 
 # Executive Presentation Skill
@@ -41,3 +35,24 @@ data dump. Pairs with the H-3 print pipeline (`window.print()` → PDF).
 ## Boundaries
 - No new analysis in this layer — packaging of approved artifacts only.
 - Client-facing copy requires engagement-director approval entry (who/when).
+## Context
+
+See [docs/co-price.context.md](../docs/co-price.context.md) for project context and the consulting engagement lifecycle.
+
+## When to Use
+
+- When a co-price task requires **C-level presentation and decision deck design** within the engagement lifecycle.
+
+## Execution Steps
+
+1. **Receive dispatch** from PM with task parameters and document anchors.
+2. **Execute** the skill procedure against the artifacts named in the task scope.
+3. **Report** results to the dispatching agent with evidence links.
+
+## Output Format
+
+Structured markdown report delivered to the dispatching agent, citing document anchors (for example `[Ref: biz_logic.*]`) where applicable.
+
+## Related Skills
+
+- Owner agent: `ux-specialist`. See `variant.json` skills registry for the full co-price skill set.

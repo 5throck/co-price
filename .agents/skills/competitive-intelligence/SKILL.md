@@ -1,21 +1,19 @@
 ---
 name: competitive-intelligence
-description: >-
-  Quantifies segment structure, competitive intensity and market situation for the
-  Commercial Operating Cycle's Diagnose stage — competitor price index, GTN band,
-  and segment attractiveness inputs feeding trade-line selection.
-version: "1.0.0"
-last_reviewed: "2026-08-25"
-status: active
 scope: co-price
+description: Systematic market and competitive analysis
+version: "1.0.0"
+last_reviewed: 2026-08-25
+status: active
 owner: market-intelligence-analyst
 prerequisites: CompetitorPrice observations ingested; diagnostics GTN band available
-metadata:
-  type: process
-  triggers:
-    - "competitive intelligence"
-    - "segment analysis"
-    - "competitive intensity"
+relates_to:
+  - skill: van-westendorp-psm
+    type: follows
+  - skill: gabor-granger
+    type: composes_with
+  - skill: price-waterfall-analysis
+    type: composes_with
 ---
 
 # Competitive Intelligence Skill
@@ -42,3 +40,24 @@ hard they are to compete in, and where our pricing posture stands versus the mar
 - Every market claim carries source + retrieval date (provenance rule).
 - No strategy conclusions here — evidence only; selection belongs to
   `pricing-strategist` at stage 2.
+## Context
+
+See [docs/co-price.context.md](../docs/co-price.context.md) for project context and the consulting engagement lifecycle.
+
+## When to Use
+
+- When a co-price task requires **Systematic market and competitive analysis** within the engagement lifecycle.
+
+## Execution Steps
+
+1. **Receive dispatch** from PM with task parameters and document anchors.
+2. **Execute** the skill procedure against the artifacts named in the task scope.
+3. **Report** results to the dispatching agent with evidence links.
+
+## Output Format
+
+Structured markdown report delivered to the dispatching agent, citing document anchors (for example `[Ref: biz_logic.*]`) where applicable.
+
+## Related Skills
+
+- Owner agent: `market-intelligence-analyst`. See `variant.json` skills registry for the full co-price skill set.

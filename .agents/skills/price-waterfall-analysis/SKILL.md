@@ -1,22 +1,19 @@
 ---
 name: price-waterfall-analysis
-description: >-
-  Builds and audits the price waterfall (List → on-invoice → off-invoice → Pocket
-  Price → Pocket Margin) for the co-price simulator, quantifies leakage, and ties the
-  steps to KBEAUTY_TRADE_TERMS and KBEAUTY_COSTS. Flags violations of the engine
-  guardrails GUA-PW1 (cost floor) and GUA-PW2 (stack 40% cap).
-version: "1.0.0"
-last_reviewed: "2026-08-27"
-status: active
 scope: co-price
+description: Pocket margin analysis and price waterfall diagnostics
+version: "1.0.0"
+last_reviewed: 2026-08-25
+status: active
 owner: finance-strategy-lead
 prerequisites: a populated simulation state (wholesaleParams + consumerParams + costs)
-metadata:
-  type: process
-  triggers:
-    - "price waterfall"
-    - "pocket margin analysis"
-    - "leakage diagnostic"
+relates_to:
+  - skill: prisma-7
+    type: composes_with
+  - skill: ui-component-design
+    type: follows
+  - skill: van-westendorp-psm
+    type: composes_with
 ---
 
 # Price Waterfall Analysis Skill
@@ -48,3 +45,24 @@ A waterfall table per channel/SKU and a leakage ranking. Feed the ranking into
 - `docs/channel-pricing-promotion-policy.md` §4 (waterfall is SSOT)
 - `docs/pricing-governance-rules.md` §6 (waterfall rules)
 - Engine guardrails: `GUA-PW1`, `GUA-PW2`
+## Context
+
+See [docs/co-price.context.md](../docs/co-price.context.md) for project context and the consulting engagement lifecycle.
+
+## When to Use
+
+- When a co-price task requires **Pocket margin analysis and price waterfall diagnostics** within the engagement lifecycle.
+
+## Execution Steps
+
+1. **Receive dispatch** from PM with task parameters and document anchors.
+2. **Execute** the skill procedure against the artifacts named in the task scope.
+3. **Report** results to the dispatching agent with evidence links.
+
+## Output Format
+
+Structured markdown report delivered to the dispatching agent, citing document anchors (for example `[Ref: biz_logic.*]`) where applicable.
+
+## Related Skills
+
+- Owner agent: `finance-strategy-lead`. See `variant.json` skills registry for the full co-price skill set.

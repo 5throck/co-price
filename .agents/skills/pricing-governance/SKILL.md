@@ -1,22 +1,21 @@
 ---
 name: pricing-governance
-description: >-
-  Operates the discount authority matrix, price corridors (target / guidance floor /
-  absolute floor), give-get rules, and the Deal Desk exception process for co-price.
-  Ensures every below-standard price is approved, time-bound, and logged, and that
-  guardrails (GUA-*) are enforced before any snapshot is promoted.
-version: "1.0.0"
-last_reviewed: "2026-08-27"
-status: active
 scope: co-price
+description: Pricing governance framework and corridor management
+version: "1.0.0"
+last_reviewed: 2026-08-25
+status: active
 owner: pricing-strategist
 prerequisites: a draft TradeTerm / ConsumerPricePlan under review
-metadata:
-  type: process
-  triggers:
-    - "discount governance"
-    - "authority matrix"
-    - "exception log"
+relates_to:
+  - skill: price-waterfall-analysis
+    type: follows
+  - skill: ui-component-design
+    type: composes_with
+inputs: [approval-record]
+outputs: [exception-log, guardrail-status]
+lang: ko
+lang_reason: proper-noun
 ---
 
 # Pricing Governance Skill
@@ -43,9 +42,30 @@ Turn the policy (`channel-pricing-promotion-policy.md`) and rules
 
 ## Output
 An approved/denied decision with a logged exception (who / why / until when) and the
-guardrail status. Stage 6 (pre-validation) user gate consumes this before promotion.
+guardrail status. Stage 6 (사전검증) user gate consumes this before promotion.
 
 ## References
 - `docs/pricing-governance-rules.md` §1–§5 (matrix, corridors, give-get, taxonomy, log)
 - `docs/channel-pricing-promotion-policy.md` §2 (ownership)
 - Engine guardrails: `GUA-01`, `GUA-03`, `GUA-PW1`, `GUA-PW2`
+## Context
+
+See [docs/co-price.context.md](../docs/co-price.context.md) for project context and the consulting engagement lifecycle.
+
+## When to Use
+
+- When a co-price task requires **Pricing governance framework and corridor management** within the engagement lifecycle.
+
+## Execution Steps
+
+1. **Receive dispatch** from PM with task parameters and document anchors.
+2. **Execute** the skill procedure against the artifacts named in the task scope.
+3. **Report** results to the dispatching agent with evidence links.
+
+## Output Format
+
+Structured markdown report delivered to the dispatching agent, citing document anchors (for example `[Ref: biz_logic.*]`) where applicable.
+
+## Related Skills
+
+- Owner agent: `pricing-strategist`. See `variant.json` skills registry for the full co-price skill set.

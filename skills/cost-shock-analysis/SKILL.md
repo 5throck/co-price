@@ -1,21 +1,29 @@
 ---
 name: cost-shock-analysis
-description: >-
-  Runs raw-material shock scenarios over the BOM cost base — tornado ranking of
-  Year-1 profit erosion per product, margin-neutral repricing guidance under two
-  policies, and the FX-band overlay for export quotes.
-version: "1.0.0"
-last_reviewed: "2026-08-25"
-status: active
 scope: co-price
+description: Raw-material cost shock sensitivity analysis
+version: "1.0.0"
+last_reviewed: 2026-08-25
+status: active
 owner: cost-asset-mgmt
 prerequisites: BOM composition per product; current supply prices; export quotes for FX overlay
-metadata:
-  type: process
-  triggers:
-    - "cost shock"
-    - "raw material sensitivity"
-    - "margin neutral repricing"
+relates_to:
+  - skill: prisma-7
+    type: composes_with
+  - skill: pricing-governance
+    type: composes_with
+  - skill: price-waterfall-analysis
+    type: composes_with
+  - skill: harness-verification
+    type: composes_with
+  - skill: double-entry-reconciliation
+    type: composes_with
+  - skill: harness-verification
+    type: follows
+  - skill: financial-statement-prep
+    type: composes_with
+  - skill: pricing-playbook
+    type: composes_with
 ---
 
 # Cost Shock Analysis Skill
@@ -43,3 +51,24 @@ the export leg under FX bands.
 - Uplift is GUIDANCE only — application flows through cycle stages 4–7 gates.
 - Sell-through-based markdown triggers (roadmap) will consume the same shocked cost
   base; keep material names canonical across BOM and shock inputs.
+## Context
+
+See [docs/co-price.context.md](../docs/co-price.context.md) for project context and the consulting engagement lifecycle.
+
+## When to Use
+
+- When a co-price task requires **Raw-material cost shock sensitivity analysis** within the engagement lifecycle.
+
+## Execution Steps
+
+1. **Receive dispatch** from PM with task parameters and document anchors.
+2. **Execute** the skill procedure against the artifacts named in the task scope.
+3. **Report** results to the dispatching agent with evidence links.
+
+## Output Format
+
+Structured markdown report delivered to the dispatching agent, citing document anchors (for example `[Ref: biz_logic.*]`) where applicable.
+
+## Related Skills
+
+- Owner agent: `cost-asset-mgmt`. See `variant.json` skills registry for the full co-price skill set.

@@ -1,20 +1,21 @@
 ---
 name: double-entry-reconciliation
-description: >-
-  Enforces Assets = Liabilities + Equity every simulated month with retained-earnings
-  roll-forward and cash-flow articulation checks; mandatory after any BS/IS/CF math change.
-version: "2.0.0"
-last_reviewed: "2026-08-25"
-status: active
 scope: co-price
+description: Double-entry bookkeeping integrity verification
+version: "2.0.0"
+last_reviewed: 2026-08-25
+status: active
 owner: cpa-auditor
 prerequisites: simulation output with MonthlyData series available
-metadata:
-  type: quality
-  triggers:
-    - "A=L+E check"
-    - "balance sheet drift"
-    - "reconcile statements"
+relates_to:
+  - skill: i18n-audit
+    type: follows
+  - skill: harness-verification
+    type: composes_with
+  - skill: financial-statement-prep
+    type: composes_with
+  - skill: pricing-playbook
+    type: composes_with
 ---
 
 # Skill: Double-Entry Reconciliation
@@ -60,3 +61,24 @@ if (m_current.cash !== expectedCash) throw new Error("Cash flow does not articul
 
 ## 4. Execution
 If the CPA Auditor detects a violation of these rules, they MUST REJECT the code and instruct the Core Engine Developer to fix the math to ensure zero leakage in the financial model.
+## Context
+
+See [docs/co-price.context.md](../docs/co-price.context.md) for project context and the consulting engagement lifecycle.
+
+## When to Use
+
+- When a co-price task requires **Double-entry bookkeeping integrity verification** within the engagement lifecycle.
+
+## Execution Steps
+
+1. **Receive dispatch** from PM with task parameters and document anchors.
+2. **Execute** the skill procedure against the artifacts named in the task scope.
+3. **Report** results to the dispatching agent with evidence links.
+
+## Output Format
+
+Structured markdown report delivered to the dispatching agent, citing document anchors (for example `[Ref: biz_logic.*]`) where applicable.
+
+## Related Skills
+
+- Owner agent: `cpa-auditor`. See `variant.json` skills registry for the full co-price skill set.

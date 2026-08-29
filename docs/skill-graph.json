@@ -27,6 +27,11 @@
       "layer": "L3"
     },
     {
+      "id": "adr:0006",
+      "type": "adr",
+      "layer": "L3"
+    },
+    {
       "id": "agent-lifecycle-manager",
       "type": "skill",
       "layer": "L3"
@@ -119,7 +124,15 @@
     {
       "id": "gabor-granger",
       "type": "skill",
-      "layer": "L3"
+      "layer": "L3",
+      "inputs": [
+        "survey-responses-gg"
+      ],
+      "outputs": [
+        "demand-curve",
+        "optimal-price",
+        "elasticity-reading"
+      ]
     },
     {
       "id": "gateguard",
@@ -209,12 +222,27 @@
     {
       "id": "pricing-governance",
       "type": "skill",
-      "layer": "L3"
+      "layer": "L3",
+      "inputs": [
+        "approval-record"
+      ],
+      "outputs": [
+        "exception-log",
+        "guardrail-status"
+      ]
     },
     {
       "id": "pricing-playbook",
       "type": "skill",
-      "layer": "L3"
+      "layer": "L3",
+      "inputs": [
+        "elasticity-reading",
+        "price-corridor"
+      ],
+      "outputs": [
+        "pricing-policy-set",
+        "scenario-snapshots"
+      ]
     },
     {
       "id": "pricing-strategist",
@@ -244,7 +272,14 @@
     {
       "id": "scenario-comparison",
       "type": "skill",
-      "layer": "L3"
+      "layer": "L3",
+      "inputs": [
+        "scenario-snapshots"
+      ],
+      "outputs": [
+        "tri-view-comparison",
+        "approval-record"
+      ]
     },
     {
       "id": "script-lifecycle-manager",
@@ -324,7 +359,14 @@
     {
       "id": "van-westendorp-psm",
       "type": "skill",
-      "layer": "L3"
+      "layer": "L3",
+      "inputs": [
+        "survey-responses-vw"
+      ],
+      "outputs": [
+        "price-corridor",
+        "opp-price-point"
+      ]
     },
     {
       "id": "zod-contract-gate",
@@ -334,16 +376,158 @@
   ],
   "edges": [
     {
+      "type": "composes_with",
+      "from": "agent-lifecycle-manager",
+      "to": "skill-lifecycle-manager",
+      "source": "relates_to",
+      "symmetric": true,
+      "provenance": {
+        "file": "skills/agent-lifecycle-manager/SKILL.md",
+        "field": "relates_to",
+        "index": 0
+      }
+    },
+    {
+      "type": "composes_with",
+      "from": "competitive-intelligence",
+      "to": "gabor-granger",
+      "source": "relates_to",
+      "symmetric": true,
+      "provenance": {
+        "file": "skills/competitive-intelligence/SKILL.md",
+        "field": "relates_to",
+        "index": 1
+      }
+    },
+    {
       "type": "references",
       "from": "competitive-intelligence",
       "to": "gabor-granger",
       "source": "prose"
     },
     {
+      "type": "composes_with",
+      "from": "competitive-intelligence",
+      "to": "price-waterfall-analysis",
+      "source": "relates_to",
+      "symmetric": true,
+      "provenance": {
+        "file": "skills/competitive-intelligence/SKILL.md",
+        "field": "relates_to",
+        "index": 2
+      }
+    },
+    {
+      "type": "follows",
+      "from": "competitive-intelligence",
+      "to": "van-westendorp-psm",
+      "source": "relates_to",
+      "provenance": {
+        "file": "skills/competitive-intelligence/SKILL.md",
+        "field": "relates_to",
+        "index": 0
+      }
+    },
+    {
       "type": "references",
       "from": "competitive-intelligence",
       "to": "van-westendorp-psm",
       "source": "prose"
+    },
+    {
+      "type": "composes_with",
+      "from": "cost-shock-analysis",
+      "to": "double-entry-reconciliation",
+      "source": "relates_to",
+      "symmetric": true,
+      "provenance": {
+        "file": "skills/cost-shock-analysis/SKILL.md",
+        "field": "relates_to",
+        "index": 4
+      }
+    },
+    {
+      "type": "composes_with",
+      "from": "cost-shock-analysis",
+      "to": "financial-statement-prep",
+      "source": "relates_to",
+      "symmetric": true,
+      "provenance": {
+        "file": "skills/cost-shock-analysis/SKILL.md",
+        "field": "relates_to",
+        "index": 6
+      }
+    },
+    {
+      "type": "composes_with",
+      "from": "cost-shock-analysis",
+      "to": "harness-verification",
+      "source": "relates_to",
+      "symmetric": true,
+      "provenance": {
+        "file": "skills/cost-shock-analysis/SKILL.md",
+        "field": "relates_to",
+        "index": 3
+      }
+    },
+    {
+      "type": "follows",
+      "from": "cost-shock-analysis",
+      "to": "harness-verification",
+      "source": "relates_to",
+      "provenance": {
+        "file": "skills/cost-shock-analysis/SKILL.md",
+        "field": "relates_to",
+        "index": 5
+      }
+    },
+    {
+      "type": "composes_with",
+      "from": "cost-shock-analysis",
+      "to": "price-waterfall-analysis",
+      "source": "relates_to",
+      "symmetric": true,
+      "provenance": {
+        "file": "skills/cost-shock-analysis/SKILL.md",
+        "field": "relates_to",
+        "index": 2
+      }
+    },
+    {
+      "type": "composes_with",
+      "from": "cost-shock-analysis",
+      "to": "pricing-governance",
+      "source": "relates_to",
+      "symmetric": true,
+      "provenance": {
+        "file": "skills/cost-shock-analysis/SKILL.md",
+        "field": "relates_to",
+        "index": 1
+      }
+    },
+    {
+      "type": "composes_with",
+      "from": "cost-shock-analysis",
+      "to": "pricing-playbook",
+      "source": "relates_to",
+      "symmetric": true,
+      "provenance": {
+        "file": "skills/cost-shock-analysis/SKILL.md",
+        "field": "relates_to",
+        "index": 7
+      }
+    },
+    {
+      "type": "composes_with",
+      "from": "cost-shock-analysis",
+      "to": "prisma-7",
+      "source": "relates_to",
+      "symmetric": true,
+      "provenance": {
+        "file": "skills/cost-shock-analysis/SKILL.md",
+        "field": "relates_to",
+        "index": 0
+      }
     },
     {
       "type": "references",
@@ -358,6 +542,53 @@
       "source": "prose"
     },
     {
+      "type": "composes_with",
+      "from": "double-entry-reconciliation",
+      "to": "financial-statement-prep",
+      "source": "relates_to",
+      "symmetric": true,
+      "provenance": {
+        "file": "skills/double-entry-reconciliation/SKILL.md",
+        "field": "relates_to",
+        "index": 2
+      }
+    },
+    {
+      "type": "composes_with",
+      "from": "double-entry-reconciliation",
+      "to": "harness-verification",
+      "source": "relates_to",
+      "symmetric": true,
+      "provenance": {
+        "file": "skills/double-entry-reconciliation/SKILL.md",
+        "field": "relates_to",
+        "index": 1
+      }
+    },
+    {
+      "type": "follows",
+      "from": "double-entry-reconciliation",
+      "to": "i18n-audit",
+      "source": "relates_to",
+      "provenance": {
+        "file": "skills/double-entry-reconciliation/SKILL.md",
+        "field": "relates_to",
+        "index": 0
+      }
+    },
+    {
+      "type": "composes_with",
+      "from": "double-entry-reconciliation",
+      "to": "pricing-playbook",
+      "source": "relates_to",
+      "symmetric": true,
+      "provenance": {
+        "file": "skills/double-entry-reconciliation/SKILL.md",
+        "field": "relates_to",
+        "index": 3
+      }
+    },
+    {
       "type": "references",
       "from": "engagement-director",
       "to": "pdf-export",
@@ -370,12 +601,233 @@
       "source": "prose"
     },
     {
+      "type": "follows",
+      "from": "executive-presentation",
+      "to": "harness-verification",
+      "source": "relates_to",
+      "provenance": {
+        "file": "skills/executive-presentation/SKILL.md",
+        "field": "relates_to",
+        "index": 0
+      }
+    },
+    {
       "type": "references",
       "from": "finance-strategy-lead",
       "to": "price-waterfall-analysis",
       "source": "prose"
     },
     {
+      "type": "composes_with",
+      "from": "financial-statement-prep",
+      "to": "harness-verification",
+      "source": "relates_to",
+      "symmetric": true,
+      "provenance": {
+        "file": "skills/financial-statement-prep/SKILL.md",
+        "field": "relates_to",
+        "index": 0
+      }
+    },
+    {
+      "type": "follows",
+      "from": "financial-statement-prep",
+      "to": "harness-verification",
+      "source": "relates_to",
+      "provenance": {
+        "file": "skills/financial-statement-prep/SKILL.md",
+        "field": "relates_to",
+        "index": 5
+      }
+    },
+    {
+      "type": "composes_with",
+      "from": "financial-statement-prep",
+      "to": "i18n-audit",
+      "source": "relates_to",
+      "symmetric": true,
+      "provenance": {
+        "file": "skills/financial-statement-prep/SKILL.md",
+        "field": "relates_to",
+        "index": 1
+      }
+    },
+    {
+      "type": "follows",
+      "from": "financial-statement-prep",
+      "to": "pricing-playbook",
+      "source": "relates_to",
+      "provenance": {
+        "file": "skills/financial-statement-prep/SKILL.md",
+        "field": "relates_to",
+        "index": 2
+      }
+    },
+    {
+      "type": "composes_with",
+      "from": "financial-statement-prep",
+      "to": "prisma-7",
+      "source": "relates_to",
+      "symmetric": true,
+      "provenance": {
+        "file": "skills/financial-statement-prep/SKILL.md",
+        "field": "relates_to",
+        "index": 4
+      }
+    },
+    {
+      "type": "composes_with",
+      "from": "financial-statement-prep",
+      "to": "scenario-comparison",
+      "source": "relates_to",
+      "symmetric": true,
+      "provenance": {
+        "file": "skills/financial-statement-prep/SKILL.md",
+        "field": "relates_to",
+        "index": 3
+      }
+    },
+    {
+      "type": "follows",
+      "from": "gabor-granger",
+      "to": "price-waterfall-analysis",
+      "source": "relates_to",
+      "provenance": {
+        "file": "skills/gabor-granger/SKILL.md",
+        "field": "relates_to",
+        "index": 2
+      }
+    },
+    {
+      "type": "enables",
+      "from": "gabor-granger",
+      "to": "pricing-playbook",
+      "source": "relates_to",
+      "provenance": {
+        "file": "skills/gabor-granger/SKILL.md",
+        "field": "relates_to",
+        "index": 1
+      }
+    },
+    {
+      "type": "composes_with",
+      "from": "gabor-granger",
+      "to": "van-westendorp-psm",
+      "source": "relates_to",
+      "symmetric": true,
+      "provenance": {
+        "file": "skills/gabor-granger/SKILL.md",
+        "field": "relates_to",
+        "index": 0
+      }
+    },
+    {
+      "type": "follows",
+      "from": "harness-verification",
+      "to": "double-entry-reconciliation",
+      "source": "relates_to",
+      "provenance": {
+        "file": "skills/harness-verification/SKILL.md",
+        "field": "relates_to",
+        "index": 0
+      }
+    },
+    {
+      "type": "composes_with",
+      "from": "harness-verification",
+      "to": "i18n-audit",
+      "source": "relates_to",
+      "symmetric": true,
+      "provenance": {
+        "file": "skills/harness-verification/SKILL.md",
+        "field": "relates_to",
+        "index": 1
+      }
+    },
+    {
+      "type": "composes_with",
+      "from": "harness-verification",
+      "to": "i18n-audit",
+      "source": "relates_to",
+      "symmetric": true,
+      "provenance": {
+        "file": "skills/harness-verification/SKILL.md",
+        "field": "relates_to",
+        "index": 3
+      }
+    },
+    {
+      "type": "composes_with",
+      "from": "harness-verification",
+      "to": "pricing-playbook",
+      "source": "relates_to",
+      "symmetric": true,
+      "provenance": {
+        "file": "skills/harness-verification/SKILL.md",
+        "field": "relates_to",
+        "index": 2
+      }
+    },
+    {
+      "type": "composes_with",
+      "from": "harness-verification",
+      "to": "prisma-7",
+      "source": "relates_to",
+      "symmetric": true,
+      "provenance": {
+        "file": "skills/harness-verification/SKILL.md",
+        "field": "relates_to",
+        "index": 5
+      }
+    },
+    {
+      "type": "composes_with",
+      "from": "harness-verification",
+      "to": "scenario-comparison",
+      "source": "relates_to",
+      "symmetric": true,
+      "provenance": {
+        "file": "skills/harness-verification/SKILL.md",
+        "field": "relates_to",
+        "index": 4
+      }
+    },
+    {
+      "type": "composes_with",
+      "from": "harness-verification",
+      "to": "ui-component-design",
+      "source": "relates_to",
+      "symmetric": true,
+      "provenance": {
+        "file": "skills/harness-verification/SKILL.md",
+        "field": "relates_to",
+        "index": 6
+      }
+    },
+    {
+      "type": "follows",
+      "from": "i18n-audit",
+      "to": "cost-shock-analysis",
+      "source": "relates_to",
+      "provenance": {
+        "file": "skills/i18n-audit/SKILL.md",
+        "field": "relates_to",
+        "index": 0
+      }
+    },
+    {
+      "type": "composes_with",
+      "from": "i18n-audit",
+      "to": "pricing-playbook",
+      "source": "relates_to",
+      "symmetric": true,
+      "provenance": {
+        "file": "skills/i18n-audit/SKILL.md",
+        "field": "relates_to",
+        "index": 1
+      }
+    },
+    {
       "type": "references",
       "from": "i18n-formatting",
       "to": "i18n-layout",
@@ -386,6 +838,17 @@
       "from": "i18n-formatting",
       "to": "i18n-locale-config",
       "source": "prose"
+    },
+    {
+      "type": "used_by",
+      "from": "i18n-formatting",
+      "to": "i18n-specialist",
+      "source": "required_skills",
+      "provenance": {
+        "file": "agents/i18n-specialist.md",
+        "field": "required_skills",
+        "index": 1
+      }
     },
     {
       "type": "references",
@@ -406,6 +869,17 @@
       "source": "prose"
     },
     {
+      "type": "used_by",
+      "from": "i18n-layout",
+      "to": "i18n-specialist",
+      "source": "required_skills",
+      "provenance": {
+        "file": "agents/i18n-specialist.md",
+        "field": "required_skills",
+        "index": 2
+      }
+    },
+    {
       "type": "references",
       "from": "i18n-layout",
       "to": "translate",
@@ -422,6 +896,17 @@
       "from": "i18n-locale-config",
       "to": "i18n-layout",
       "source": "prose"
+    },
+    {
+      "type": "used_by",
+      "from": "i18n-locale-config",
+      "to": "i18n-specialist",
+      "source": "required_skills",
+      "provenance": {
+        "file": "agents/i18n-specialist.md",
+        "field": "required_skills",
+        "index": 0
+      }
     },
     {
       "type": "references",
@@ -490,6 +975,75 @@
       "source": "prose"
     },
     {
+      "type": "composes_with",
+      "from": "price-waterfall-analysis",
+      "to": "prisma-7",
+      "source": "relates_to",
+      "symmetric": true,
+      "provenance": {
+        "file": "skills/price-waterfall-analysis/SKILL.md",
+        "field": "relates_to",
+        "index": 0
+      }
+    },
+    {
+      "type": "follows",
+      "from": "price-waterfall-analysis",
+      "to": "ui-component-design",
+      "source": "relates_to",
+      "provenance": {
+        "file": "skills/price-waterfall-analysis/SKILL.md",
+        "field": "relates_to",
+        "index": 1
+      }
+    },
+    {
+      "type": "composes_with",
+      "from": "price-waterfall-analysis",
+      "to": "van-westendorp-psm",
+      "source": "relates_to",
+      "symmetric": true,
+      "provenance": {
+        "file": "skills/price-waterfall-analysis/SKILL.md",
+        "field": "relates_to",
+        "index": 2
+      }
+    },
+    {
+      "type": "follows",
+      "from": "pricing-governance",
+      "to": "price-waterfall-analysis",
+      "source": "relates_to",
+      "provenance": {
+        "file": "skills/pricing-governance/SKILL.md",
+        "field": "relates_to",
+        "index": 0
+      }
+    },
+    {
+      "type": "composes_with",
+      "from": "pricing-governance",
+      "to": "ui-component-design",
+      "source": "relates_to",
+      "symmetric": true,
+      "provenance": {
+        "file": "skills/pricing-governance/SKILL.md",
+        "field": "relates_to",
+        "index": 1
+      }
+    },
+    {
+      "type": "enables",
+      "from": "pricing-playbook",
+      "to": "scenario-comparison",
+      "source": "relates_to",
+      "provenance": {
+        "file": "skills/pricing-playbook/SKILL.md",
+        "field": "relates_to",
+        "index": 0
+      }
+    },
+    {
       "type": "references",
       "from": "pricing-strategist",
       "to": "map-channel-enforcement",
@@ -500,6 +1054,86 @@
       "from": "pricing-strategist",
       "to": "pricing-governance",
       "source": "prose"
+    },
+    {
+      "type": "follows",
+      "from": "prisma-7",
+      "to": "pricing-governance",
+      "source": "relates_to",
+      "provenance": {
+        "file": "skills/prisma-7/SKILL.md",
+        "field": "relates_to",
+        "index": 0
+      }
+    },
+    {
+      "type": "composes_with",
+      "from": "prisma-7",
+      "to": "ui-component-design",
+      "source": "relates_to",
+      "symmetric": true,
+      "provenance": {
+        "file": "skills/prisma-7/SKILL.md",
+        "field": "relates_to",
+        "index": 1
+      }
+    },
+    {
+      "type": "enables",
+      "from": "research-analysis",
+      "to": "documentation-writing",
+      "source": "relates_to",
+      "provenance": {
+        "file": "skills/research-analysis/SKILL.md",
+        "field": "relates_to",
+        "index": 0
+      }
+    },
+    {
+      "type": "enables",
+      "from": "scenario-comparison",
+      "to": "pricing-governance",
+      "source": "relates_to",
+      "provenance": {
+        "file": "skills/scenario-comparison/SKILL.md",
+        "field": "relates_to",
+        "index": 0
+      }
+    },
+    {
+      "type": "follows",
+      "from": "scenario-comparison",
+      "to": "prisma-7",
+      "source": "relates_to",
+      "provenance": {
+        "file": "skills/scenario-comparison/SKILL.md",
+        "field": "relates_to",
+        "index": 1
+      }
+    },
+    {
+      "type": "composes_with",
+      "from": "scenario-comparison",
+      "to": "ui-component-design",
+      "source": "relates_to",
+      "symmetric": true,
+      "provenance": {
+        "file": "skills/scenario-comparison/SKILL.md",
+        "field": "relates_to",
+        "index": 2
+      }
+    },
+    {
+      "type": "composes_with",
+      "from": "skill-lifecycle-manager",
+      "to": "script-lifecycle-manager",
+      "source": "relates_to",
+      "symmetric": true,
+      "provenance": {
+        "file": "skills/skill-lifecycle-manager/SKILL.md",
+        "field": "relates_to",
+        "index": 0
+      }
     },
     {
       "type": "references",
@@ -524,6 +1158,62 @@
       "from": "trade-promotion-roi",
       "to": "insight-synthesis",
       "source": "prose"
+    },
+    {
+      "type": "composes_with",
+      "from": "translate",
+      "to": "documentation-writing",
+      "source": "relates_to",
+      "symmetric": true,
+      "provenance": {
+        "file": "skills/translate/SKILL.md",
+        "field": "relates_to",
+        "index": 0
+      }
+    },
+    {
+      "type": "follows",
+      "from": "ui-component-design",
+      "to": "cost-shock-analysis",
+      "source": "relates_to",
+      "provenance": {
+        "file": "skills/ui-component-design/SKILL.md",
+        "field": "relates_to",
+        "index": 0
+      }
+    },
+    {
+      "type": "follows",
+      "from": "ui-component-design",
+      "to": "financial-statement-prep",
+      "source": "relates_to",
+      "provenance": {
+        "file": "skills/ui-component-design/SKILL.md",
+        "field": "relates_to",
+        "index": 1
+      }
+    },
+    {
+      "type": "follows",
+      "from": "van-westendorp-psm",
+      "to": "gabor-granger",
+      "source": "relates_to",
+      "provenance": {
+        "file": "skills/van-westendorp-psm/SKILL.md",
+        "field": "relates_to",
+        "index": 1
+      }
+    },
+    {
+      "type": "enables",
+      "from": "van-westendorp-psm",
+      "to": "pricing-playbook",
+      "source": "relates_to",
+      "provenance": {
+        "file": "skills/van-westendorp-psm/SKILL.md",
+        "field": "relates_to",
+        "index": 0
+      }
     }
   ]
 }

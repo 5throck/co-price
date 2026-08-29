@@ -1,21 +1,21 @@
 ---
 name: scenario-comparison
-description: >-
-  Packages the snapshot A/B tri-view comparison (revenue / OP margin / units by year)
-  into a decision-ready validation artifact for cycle stage 6 — including delta
-  reading rules and the user-approval checklist.
-version: "1.0.0"
-last_reviewed: "2026-08-25"
-status: active
 scope: co-price
+description: Multi-scenario pricing comparison and evaluation
+version: "1.0.0"
+last_reviewed: 2026-08-25
+status: active
 owner: engagement-director
 prerequisites: two approved ScenarioSnapshots; engine re-simulation via compareSnapshotsAction
-metadata:
-  type: quality
-  triggers:
-    - "compare snapshots"
-    - "tri-view"
-    - "validate scenario"
+relates_to:
+  - skill: pricing-governance
+    type: enables
+  - skill: prisma-7
+    type: follows
+  - skill: ui-component-design
+    type: composes_with
+inputs: [scenario-snapshots]
+outputs: [tri-view-comparison, approval-record]
 ---
 
 # Scenario Comparison Validation Skill
@@ -45,3 +45,24 @@ execute.
 - The comparison proves *difference*, not correctness — correctness comes from the
   Harness Pass Certificate on the underlying engine.
 - Never average or stitch results across different engine versions.
+## Context
+
+See [docs/co-price.context.md](../docs/co-price.context.md) for project context and the consulting engagement lifecycle.
+
+## When to Use
+
+- When a co-price task requires **Multi-scenario pricing comparison and evaluation** within the engagement lifecycle.
+
+## Execution Steps
+
+1. **Receive dispatch** from PM with task parameters and document anchors.
+2. **Execute** the skill procedure against the artifacts named in the task scope.
+3. **Report** results to the dispatching agent with evidence links.
+
+## Output Format
+
+Structured markdown report delivered to the dispatching agent, citing document anchors (for example `[Ref: biz_logic.*]`) where applicable.
+
+## Related Skills
+
+- Owner agent: `engagement-director`. See `variant.json` skills registry for the full co-price skill set.

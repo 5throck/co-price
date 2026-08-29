@@ -1,20 +1,17 @@
 ---
 name: ui-component-design
-description: >-
-  Applies the Onyx 2.0 Strategic Financial Aesthetics design system to React components:
-  tokens, typography, glassmorphism, and dashboard card standards per docs/design.md.
-version: "2.0.0"
-last_reviewed: "2026-08-25"
-status: active
 scope: co-price
+description: Onyx 2.0 component design patterns
+version: "2.0.0"
+last_reviewed: 2026-08-25
+status: active
 owner: ux-specialist
 prerequisites: docs/design.md token sheet; i18n keys prepared for new strings
-metadata:
-  type: process
-  triggers:
-    - "create component"
-    - "Onyx tokens"
-    - "dashboard card design"
+relates_to:
+  - skill: cost-shock-analysis
+    type: follows
+  - skill: financial-statement-prep
+    type: follows
 ---
 
 # UI Component Design Skill (`ui-component-design`)
@@ -65,3 +62,24 @@ Applies the **Onyx 2.0 Strategic Financial Aesthetics (SFA)** design system to R
 
 ## 6. Expected Output
 A production-ready `.tsx` component using the Onyx 2.0 design system tokens, with no inline styles and no hardcoded color values.
+## Context
+
+See [docs/co-price.context.md](../docs/co-price.context.md) for project context and the consulting engagement lifecycle.
+
+## When to Use
+
+- When a co-price task requires **Onyx 2.0 component design patterns** within the engagement lifecycle.
+
+## Execution Steps
+
+1. **Receive dispatch** from PM with task parameters and document anchors.
+2. **Execute** the skill procedure against the artifacts named in the task scope.
+3. **Report** results to the dispatching agent with evidence links.
+
+## Output Format
+
+Structured markdown report delivered to the dispatching agent, citing document anchors (for example `[Ref: biz_logic.*]`) where applicable.
+
+## Related Skills
+
+- Owner agent: `ux-specialist`. See `variant.json` skills registry for the full co-price skill set.

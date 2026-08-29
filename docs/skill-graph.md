@@ -6,53 +6,53 @@
 
 ## Skill Catalog
 
-| Skill | Layer | Required-by Agents | Phases | Relates-to |
-|-------|-------|-------------------|--------|------------|
-| `agent-lifecycle-manager` | L3 | — | — | — |
-| `api-documentation` | L3 | — | — | — |
-| `competitive-intelligence` | L3 | — | — | — |
-| `cost-shock-analysis` | L3 | — | — | — |
-| `decision-record` | L3 | — | — | — |
-| `documentation-writing` | L3 | — | — | — |
-| `double-entry-reconciliation` | L3 | — | — | — |
-| `evidence-ledger` | L3 | — | — | — |
-| `excel-export` | L3 | — | — | — |
-| `executive-presentation` | L3 | — | — | — |
-| `explain-me` | L3 | — | — | — |
-| `financial-statement-prep` | L3 | — | — | — |
-| `gabor-granger` | L3 | — | — | — |
-| `gateguard` | L3 | — | — | — |
-| `harness-verification` | L3 | — | — | — |
-| `i18n-audit` | L3 | — | — | — |
-| `i18n-formatting` | L3 | — | — | — |
-| `i18n-layout` | L3 | — | — | — |
-| `i18n-locale-config` | L3 | — | — | — |
-| `insight-synthesis` | L3 | — | — | — |
-| `map-channel-enforcement` | L3 | — | — | — |
-| `math-function-plotter` | L3 | — | — | — |
-| `meeting-facilitation` | L3 | — | — | — |
-| `pdf-export` | L3 | — | — | — |
-| `price-waterfall-analysis` | L3 | — | — | — |
-| `pricing-governance` | L3 | — | — | — |
-| `pricing-playbook` | L3 | — | — | — |
-| `prisma-7` | L3 | — | — | — |
-| `project-review` | L3 | — | — | — |
-| `research-analysis` | L3 | — | — | — |
-| `scenario-comparison` | L3 | — | — | — |
-| `script-lifecycle-manager` | L3 | — | — | — |
-| `security-scan` | L3 | — | — | — |
-| `sheet-model` | L3 | — | — | — |
-| `skill-lifecycle-manager` | L3 | — | — | — |
-| `standup-synthesizer` | L3 | — | — | — |
-| `sync` | L3 | — | — | — |
-| `team-builder` | L3 | — | — | — |
-| `trade-promotion-roi` | L3 | — | — | — |
-| `translate` | L3 | — | — | — |
-| `ui-component-design` | L3 | — | — | — |
-| `update-bun-packages` | L3 | — | — | — |
-| `validate-docs-links` | L3 | — | — | — |
-| `van-westendorp-psm` | L3 | — | — | — |
-| `zod-contract-gate` | L3 | — | — | — |
+| Skill | Layer | Required-by Agents | Phases | Relates-to | Inputs | Outputs |
+|-------|-------|-------------------|--------|------------|--------|---------|
+| `agent-lifecycle-manager` | L3 | — | — | skill-lifecycle-manager (composes_with) | — | — |
+| `api-documentation` | L3 | — | — | — | — | — |
+| `competitive-intelligence` | L3 | — | — | gabor-granger (composes_with), price-waterfall-analysis (composes_with), van-westendorp-psm (follows) | — | — |
+| `cost-shock-analysis` | L3 | — | — | double-entry-reconciliation (composes_with), financial-statement-prep (composes_with), harness-verification (composes_with), harness-verification (follows), price-waterfall-analysis (composes_with), pricing-governance (composes_with), pricing-playbook (composes_with), prisma-7 (composes_with) | — | — |
+| `decision-record` | L3 | — | — | — | — | — |
+| `documentation-writing` | L3 | — | — | — | — | — |
+| `double-entry-reconciliation` | L3 | — | — | financial-statement-prep (composes_with), harness-verification (composes_with), i18n-audit (follows), pricing-playbook (composes_with) | — | — |
+| `evidence-ledger` | L3 | — | — | — | — | — |
+| `excel-export` | L3 | — | — | — | — | — |
+| `executive-presentation` | L3 | — | — | harness-verification (follows) | — | — |
+| `explain-me` | L3 | — | — | — | — | — |
+| `financial-statement-prep` | L3 | — | — | harness-verification (composes_with), harness-verification (follows), i18n-audit (composes_with), pricing-playbook (follows), prisma-7 (composes_with), scenario-comparison (composes_with) | — | — |
+| `gabor-granger` | L3 | — | — | price-waterfall-analysis (follows), pricing-playbook (enables), van-westendorp-psm (composes_with) | survey-responses-gg | demand-curve, optimal-price, elasticity-reading |
+| `gateguard` | L3 | — | — | — | — | — |
+| `harness-verification` | L3 | — | — | double-entry-reconciliation (follows), i18n-audit (composes_with), i18n-audit (composes_with), pricing-playbook (composes_with), prisma-7 (composes_with), scenario-comparison (composes_with), ui-component-design (composes_with) | — | — |
+| `i18n-audit` | L3 | — | — | cost-shock-analysis (follows), pricing-playbook (composes_with) | — | — |
+| `i18n-formatting` | L3 | i18n-specialist | — | — | — | — |
+| `i18n-layout` | L3 | i18n-specialist | — | — | — | — |
+| `i18n-locale-config` | L3 | i18n-specialist | — | — | — | — |
+| `insight-synthesis` | L3 | — | — | — | — | — |
+| `map-channel-enforcement` | L3 | — | — | — | — | — |
+| `math-function-plotter` | L3 | — | — | — | — | — |
+| `meeting-facilitation` | L3 | — | — | — | — | — |
+| `pdf-export` | L3 | — | — | — | — | — |
+| `price-waterfall-analysis` | L3 | — | — | prisma-7 (composes_with), ui-component-design (follows), van-westendorp-psm (composes_with) | — | — |
+| `pricing-governance` | L3 | — | — | price-waterfall-analysis (follows), ui-component-design (composes_with) | approval-record | exception-log, guardrail-status |
+| `pricing-playbook` | L3 | — | — | scenario-comparison (enables) | elasticity-reading, price-corridor | pricing-policy-set, scenario-snapshots |
+| `prisma-7` | L3 | — | — | pricing-governance (follows), ui-component-design (composes_with) | — | — |
+| `project-review` | L3 | — | — | — | — | — |
+| `research-analysis` | L3 | — | — | documentation-writing (enables) | — | — |
+| `scenario-comparison` | L3 | — | — | pricing-governance (enables), prisma-7 (follows), ui-component-design (composes_with) | scenario-snapshots | tri-view-comparison, approval-record |
+| `script-lifecycle-manager` | L3 | — | — | — | — | — |
+| `security-scan` | L3 | — | — | — | — | — |
+| `sheet-model` | L3 | — | — | — | — | — |
+| `skill-lifecycle-manager` | L3 | — | — | script-lifecycle-manager (composes_with) | — | — |
+| `standup-synthesizer` | L3 | — | — | — | — | — |
+| `sync` | L3 | — | — | — | — | — |
+| `team-builder` | L3 | — | — | — | — | — |
+| `trade-promotion-roi` | L3 | — | — | — | — | — |
+| `translate` | L3 | — | — | documentation-writing (composes_with) | — | — |
+| `ui-component-design` | L3 | — | — | cost-shock-analysis (follows), financial-statement-prep (follows) | — | — |
+| `update-bun-packages` | L3 | — | — | — | — | — |
+| `validate-docs-links` | L3 | — | — | — | — | — |
+| `van-westendorp-psm` | L3 | — | — | gabor-granger (follows), pricing-playbook (enables) | survey-responses-vw | price-corridor, opp-price-point |
+| `zod-contract-gate` | L3 | — | — | — | — | — |
 
 ## Lifecycle Phase Grouping
 
@@ -70,6 +70,19 @@ Skills used in specific lifecycle phases (from `variant.json` `skill_manifest`):
 | `supersedes` | Supersession — overrides (manual) or decision-record prose labels |
 | `references` | Backtick reference in SKILL.md/agent/ADR body prose, or DEC `knowledge_refs[]` naming an ADR |
 | `cites_skill` | Decision record `skills_used[]` validated against the skill set (ADR-0061 amendment 2026-08-25) |
+| `composes_with` | Typed `relates_to` entry — symmetric, used together in the same phase/workflow (ADR-0060 Amendment 3) |
+| `follows` | Typed `relates_to` entry — sequential/ordering relation, no dependency implication (ADR-0060 Amendment 3) |
+| `enables` | Typed `relates_to` entry — this skill's output unlocks another skill/workflow (ADR-0060 Amendment 3) |
+| `step_uses_skill` | Procedure step → skill, derived from procedure schema.yaml (Procedure Schema v1.0) |
+| `step_by_agent` | Procedure step → agent, derived from procedure schema.yaml (Procedure Schema v1.0) |
+| `produces` | Procedure or skill → output_type node, derived per the INV-4 rule (Procedure Schema v1.0) |
+
+`composes_with` edges carry `symmetric: true` in the JSON and are stored once
+(source→target as declared); consumers MUST treat them as traversable both ways.
+Every edge additionally carries a JSON-only `provenance: {file, field, index?}`
+object recording exactly which frontmatter field/entry produced it (not rendered
+in this table). `inputs`/`outputs` are opaque per-skill labels, shown in the Skill
+Catalog table above — not skill references and not yet resolved as graph edges.
 
 ## Decisions & ADRs
 
@@ -80,3 +93,4 @@ Skills used in specific lifecycle phases (from `variant.json` `skill_manifest`):
 | `adr:0003` | adr | — | — | — |
 | `adr:0004` | adr | — | — | — |
 | `adr:0005` | adr | — | — | — |
+| `adr:0006` | adr | — | — | — |
