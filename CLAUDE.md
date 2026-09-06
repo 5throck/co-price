@@ -108,33 +108,6 @@ Config file: `.mcp.json` (project root) - auto-loaded by both the CLI and the De
 **Relationship to execution plan table**: teammateMode controls parallel execution mode. The execution plan table defines the multi-agent task dispatch.
 <!-- COMMON-CLAUDE:END -->
 
-**Note (co-price specific)**: `docs/co-price.context.md → Guidelines` establishes that conversational
-replies (chat responses) default to Korean; this English-only policy governs written *files* only.
-
-### 4.5 Skill Resolution Priority
-
-When a user request matches a skill trigger, apply this priority order — **enforced every session, regardless of platform**:
-
-| Priority | Source | Location |
-|----------|--------|----------|
-| **1 (highest)** | Local project skills | `skills/<name>/SKILL.md` in the current working directory |
-| **2** | Platform config skills | `.gemini/skills/` or `.claude/skills/` in the project root |
-| **3 (lowest)** | Global plugin skills | e.g., `superpowers/brainstorming`, `superpowers/writing-plans` |
-
-**Rule**: If a local skill's `metadata.triggers` matches the user request, use it — do **not** fall through to a global plugin with overlapping intent.
-
-When ambiguous, prefer the local skill and confirm intent with the user.
-
-### 5. Agent Dispatch Rules
-
-**MANDATORY PM GATEWAY**: All specialist agent dispatch MUST go through PM.
-
-For the **4-level enforcement model**, **mandatory criteria**, **execution plan format**, and **phase determination**, see [AGENTS.md §3 and §5](AGENTS.md).
-
-#### Claude Code-Specific Dispatch
-
-Before any multi-agent dispatch (2+ agents), PM **must** output an execution plan table prior to invoking the `Agent` tool.
-
 <!-- COMMON-CLAUDE:START -->
 ### 4. Language Policy for Documentation
 
@@ -154,37 +127,6 @@ lang_reason: legal # legal | source-material | proper-noun
 ```
 *(Not available for: context.md, CLAUDE.md, GEMINI.md, AGENTS.md, or any variant context.md)*
 <!-- COMMON-CLAUDE:END -->
-
-### 6. Native Sub-agents (`Agent` Tool)
-Use the native `Agent` tool to spawn sub-agents for parallel or isolated tasks. Sub-agents load their role-based configurations from `agents/<name>.md`.
-
-> **Agent Architecture**: See [docs/context.md](docs/context.md) for governance rules.
-> **Agent Roster**: See [AGENTS.md](AGENTS.md) for the canonical index of all available agents (15 agents — see [docs/co-price.context.md](docs/co-price.context.md)).
-
-**Agent Dispatch** - use the `Agent` tool (not a bash CLI command):
-```
-Agent(
-  description   = "Implement engine change",
-  prompt        = "You are core-engine-dev. [paste agents/core-engine-dev.md content here]\n\nTask: Implement the change per the approved plan.",
-  subagent_type = "claude",  // platform agent type; embed the agents/<name>.md role definition in the prompt
-  model         = "sonnet"   // see registry→model mapping below
-)
-```
-
-> **Registry name → `model` parameter mapping**: `docs/workspace-schema.json` and the tables above name models by full registry ID (e.g. `claude-opus-5-0`) for cross-platform documentation. The native `Agent` tool's `model` parameter only accepts the short aliases `sonnet | opus | haiku | fable`. When dispatching, translate the agent's tier to its registry model, then to the matching alias: High → `claude-opus-5-0` → `model = "opus"`; Medium → `claude-sonnet-5-0` → `model = "sonnet"`; Low → `claude-haiku-4-5` → `model = "haiku"`. Omitting `model` lets the subagent fall back to its frontmatter (`model: inherit`), which inherits the parent session's model instead of the tier-appropriate one — always set `model` explicitly to actually get the cost-tier benefit.
-
-Each implementation task follows a 3-role review cycle:
-1. **Implementation subagent** (e.g. `core-engine-dev`) executes the task.
-2. **Spec-compliance subagent** (`cpa-auditor`) verifies against `docs/biz_logic.md` (`[Ref: BIZ_LOGIC.Section_X]`).
-3. **Code-quality subagent** checks for bugs and style issues.
-
-> Loop and correct if review errors are flagged - maximum **3 iterations** before escalating to the user.
-
-#### Cost Optimization (3-Tier Model Strategy)
-The High/Medium/Low tier concept and its usage rules are the Single Source of Truth in [AGENTS.md §3.6 3-Tier Strategy](AGENTS.md#36-3-tier-strategy). Claude Code's model-ID mapping (overridden per agent invocation when appropriate):
-- **High-tier** → `claude-opus-5-0`
-- **Medium-tier** → `claude-sonnet-5-0`
-- **Low-tier** → `claude-haiku-4-5`
 
 <!-- COMMON-CLAUDE:START -->
 ## Execution Plan Boilerplate
@@ -239,8 +181,6 @@ If a custom slash command or background script returns a non-zero exit code:
   * Direct push attempt to `main` (caught by `pre-push`). Fix by executing the `/sync` pipeline script which handles target branch generation and PR staging automatically.
 <!-- COMMON-CLAUDE:END -->
 
----
-
 <!-- COMMON-CLAUDE:START -->
 ### 11. Windows Platform Requirement
 
@@ -250,6 +190,16 @@ If a custom slash command or background script returns a non-zero exit code:
 - Verify: `git config core.hooksPath` should point to `.githooks/`
 - All `scripts/` operational scripts are TypeScript (`.ts`) — run via `bun scripts/<name>.ts`. No `.sh/.ps1` counterparts (ADR-0036).
 - If a hook fails on Windows with "command not found", run it via Git Bash: `"C:\Program Files\Git\bin\bash.exe" .githooks/pre-commit`
+<!-- COMMON-CLAUDE:END -->
+
+<!-- COMMON-CLAUDE:START -->
+## Git & PR Additions (Claude Code)
+
+All shared Git/PR rules are in [docs/context.md](docs/context.md). Claude Code-specific additions:
+
+- **PR Language**: Governed by [docs/context.md](docs/context.md). All PR titles, bodies, and review comments must be written in English - no exceptions.
+
+*Last Updated: 2026-09-06 — removed redundant N-1/N boilerplate rows; /sync already covers lifecycle + audit + commit + push + PR; previous: 2026-06-21 inlined N-1/N rows*
 <!-- COMMON-CLAUDE:END -->
 
 - Always append to AI-generated commit messages:
@@ -327,7 +277,7 @@ Per-PR verification chain: `cpa-auditor` · `security-auditor` · `security-moni
 | `locales/*.json` | run `i18n-audit` skill |
 | UI components | `qa-tester` mounting checks; update user guides if flows changed |
 
-*Last Updated: 2026-08-28 — resynced Claude Code-Specific Behaviors (§1-11) with the current
+*Last Updated: 2026-09-06 — resynced Claude Code-Specific Behaviors (§1-11) with the current
 templates/common/CLAUDE.md baseline; restored Co Price Context tail section (previously
 moved to co-price.context.md in error — see PR #66 correction) to match the established
 CLAUDE.md structure used across co-safety, co-hr, and other co-* projects.*
