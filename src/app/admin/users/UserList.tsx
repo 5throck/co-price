@@ -1,8 +1,9 @@
 "use client";
 
 import React, { useState, useTransition } from "react";
-import { CheckCircle2, XCircle, Clock, ShieldCheck, Mail, Calendar, Building2, GitFork, ChevronRight } from "lucide-react";
-import { updateUserStatusAction } from "@/app/actions/admin";
+import { CheckCircle2, XCircle, Clock, ShieldCheck, Mail, Calendar, Search, ChevronRight } from "lucide-react";
+import { updateUserStatusAction, deleteUserAction } from "@/app/actions/admin";
+import ConfirmationModal from "@/components/ConfirmationModal";
 
 interface UserWithCounts {
   id: string;
@@ -18,6 +19,41 @@ interface UserWithCounts {
 export default function UserList({ initialUsers, currentUserId }: { initialUsers: UserWithCounts[], currentUserId?: string }) {
   const [users, setUsers] = useState(initialUsers);
   const [isPending, startTransition] = useTransition();
+  const [query, setQuery] = useState("");
+  const [statusFilter, setStatusFilter] = useState<"ALL" | "APPROVED" | "PENDING" | "REJECTED">("ALL");
+  const [deleteTarget, setDeleteTarget] = useState<UserWithCounts | null>(null);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
+
+  const handleDelete = async () => {
+    if (!deleteTarget) return;
+    startTransition(async () => {
+      const res = await deleteUserAction(deleteTarget.id);
+      if (res.success) {
+        setUsers((prev) => prev.filter((u) => u.id !== deleteTarget.id));
+        setDeleteTarget(null);
+        setDeleteError(null);
+      } else {
+        setDeleteError(
+          res.error === "CANNOT_DELETE_SELF"
+            ? "You cannot delete your own account."
+            : res.error === "LAST_ADMIN"
+              ? "Cannot delete the last remaining admin."
+              : "Delete failed."
+        );
+      }
+    });
+  };
+
+  const filtered = users.filter((u) => {
+    const q = query.trim().toLowerCase();
+    const matchesQuery =
+      !q || u.email.toLowerCase().includes(q) || (u.name ?? "").toLowerCase().includes(q);
+    const matchesStatus =
+      statusFilter === "ALL" ||
+      u.status === statusFilter ||
+      (statusFilter === "REJECTED" && u.status === "DISABLED");
+    return matchesQuery && matchesStatus;
+  });
 
   const handleUpdateStatus = async (userId: string, status: "APPROVED" | "REJECTED" | "DISABLED") => {
     startTransition(async () => {
@@ -31,7 +67,36 @@ export default function UserList({ initialUsers, currentUserId }: { initialUsers
   };
 
   return (
-    <div className="bg-white/5 border border-white/10 rounded-[2.5rem] overflow-hidden backdrop-blur-2xl">
+    <div className="space-y-6">
+      <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 px-5 py-3 bg-white/5 border border-white/10 rounded-2xl group focus-within:border-blue-500/50 transition-all">
+          <Search size={16} className="text-gray-600 group-focus-within:text-blue-400" />
+          <input
+            type="text"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search name or email..."
+            className="bg-transparent border-none outline-none text-xs text-white font-bold placeholder:text-gray-700 w-56 uppercase tracking-widest"
+          />
+        </div>
+        <div className="flex items-center gap-2">
+          {(["ALL", "APPROVED", "PENDING", "REJECTED"] as const).map((s) => (
+            <button
+              key={s}
+              onClick={() => setStatusFilter(s)}
+              className={`px-4 py-2.5 rounded-2xl text-[9px] font-black uppercase tracking-widest border transition-all ${
+                statusFilter === s
+                  ? "bg-blue-600/20 border-blue-500/40 text-blue-300"
+                  : "bg-white/5 border-white/10 text-gray-500 hover:text-white hover:bg-white/10"
+              }`}
+            >
+              {s}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="bg-white/5 border border-white/10 rounded-[2.5rem] overflow-hidden backdrop-blur-2xl">
       <table className="w-full text-left border-collapse">
         <thead>
           <tr className="border-b border-white/5">
@@ -43,7 +108,14 @@ export default function UserList({ initialUsers, currentUserId }: { initialUsers
           </tr>
         </thead>
         <tbody className="divide-y divide-white/5">
-          {users.map((user) => (
+          {filtered.length === 0 && (
+            <tr>
+              <td colSpan={5} className="p-10 text-center text-xs font-black uppercase tracking-widest text-gray-600">
+                No users match the current search
+              </td>
+            </tr>
+          )}
+          {filtered.map((user) => (
             <tr key={user.id} className="group hover:bg-white/4 transition-all duration-300">
               <td className="p-8">
                 <div className="flex items-center gap-4">
@@ -110,7 +182,7 @@ export default function UserList({ initialUsers, currentUserId }: { initialUsers
                 </div>
               </td>
               <td className="p-8 text-right">
-                {user.id !== currentUserId && (
+                    {user.id !== currentUserId && (
                   <div className="flex items-center justify-end gap-2">
                     {user.status === "APPROVED" ? (
                       <button
@@ -129,6 +201,13 @@ export default function UserList({ initialUsers, currentUserId }: { initialUsers
                         {user.status === "PENDING" ? "Approve" : "Restore"}
                       </button>
                     )}
+                    <button
+                      disabled={isPending}
+                      onClick={() => { setDeleteError(null); setDeleteTarget(user); }}
+                      className="px-4 py-2 bg-white/5 hover:bg-red-500/20 border border-white/10 hover:border-red-500/40 text-gray-400 hover:text-red-400 rounded-xl text-[9px] font-black uppercase tracking-widest transition-all"
+                    >
+                      Delete
+                    </button>
                   </div>
                 )}
               </td>
@@ -136,6 +215,25 @@ export default function UserList({ initialUsers, currentUserId }: { initialUsers
           ))}
         </tbody>
       </table>
+      </div>
+
+      <ConfirmationModal
+        isOpen={deleteTarget !== null}
+        onClose={() => { setDeleteTarget(null); setDeleteError(null); }}
+        onConfirm={handleDelete}
+        title="Delete User"
+        description={
+          `Permanently delete ${deleteTarget?.name || deleteTarget?.email}? ` +
+          "All associated companies, projects, and simulation data will be removed. This cannot be undone."
+        }
+        confirmText="Delete Permanently"
+        cancelText="Cancel"
+        isPending={isPending}
+        variant="danger"
+      />
+      {deleteError && (
+        <p className="text-xs font-bold text-red-400">{deleteError}</p>
+      )}
     </div>
   );
 }

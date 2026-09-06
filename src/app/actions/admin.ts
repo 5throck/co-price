@@ -46,12 +46,41 @@ export async function getUsersAction() {
 
 export async function updateUserStatusAction(userId: string, status: 'APPROVED' | 'REJECTED' | 'PENDING' | 'DISABLED') {
   await ensureAdmin();
-  
+
   await prisma.user.update({
     where: { id: userId },
     data: { status }
   });
-  
+
+  revalidatePath('/admin/users');
+  return { success: true };
+}
+
+export async function deleteUserAction(userId: string) {
+  await ensureAdmin();
+  const session = await getServerSession(authOptions);
+  const selfId = (session?.user as any)?.id;
+
+  if (userId === selfId) {
+    return { success: false, error: 'CANNOT_DELETE_SELF' };
+  }
+
+  const target = await prisma.user.findUnique({
+    where: { id: userId },
+    select: { id: true, role: true },
+  });
+  if (!target) return { success: false, error: 'NOT_FOUND' };
+
+  if (target.role === 'ADMIN') {
+    const adminCount = await prisma.user.count({ where: { role: 'ADMIN' } });
+    if (adminCount <= 1) {
+      return { success: false, error: 'LAST_ADMIN' };
+    }
+  }
+
+  // Companies → Projects → snapshots/surveys cascade via FK onDelete: Cascade.
+  await prisma.user.delete({ where: { id: userId } });
+
   revalidatePath('/admin/users');
   return { success: true };
 }

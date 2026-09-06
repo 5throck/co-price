@@ -4,7 +4,7 @@
 //              Sales Agent, Global Strategy Agent
 // ============================================================
 
-export type Locale = 'en' | 'ko' | 'de' | 'fr' | 'es' | 'it' | 'ar' | 'zh' | 'ja' | 'th' | 'id' | 'vi' | 'pt' | 'ms' | 'zhtw';
+export type Locale = 'en' | 'ko' | 'de' | 'fr' | 'es' | 'it' | 'ar' | 'zh' | 'ja' | 'th' | 'id' | 'vi' | 'pt' | 'ms' | 'zhtw' | 'ru';
 export type Region = 
   | 'GLOBAL' | 'NORTH_AMERICA' | 'SOUTH_AMERICA' 
   | 'EUROPE' | 'MIDDLE_EAST' 

@@ -21,6 +21,7 @@
   "nav_settings": "System Config",
   "nav_glossary": "Glossary",
   "nav_governance": "Governance",
+  "nav_evaluation": "Evaluation (Stage 8)",
   "nav_wholesale_retail": "Wholesale/Retail Pricing",
   "nav_scenario_library": "Scenario Library",
   "nav_whatif": "What-If Analysis",
@@ -494,8 +495,7 @@
   "industry_tech_tip_3": "Post-launch customer support and warranty costs must be factored in.",
   "industry_mfg_tip_1": "Standard industrial goods usually target 2.5x - 3.0x multipliers.",
   "industry_mfg_tip_2": "Specialized machinery with low volume can reach 4.0x or higher.",
-  "industry_mfg_tip_3": "Focus on process optimization to reduce the \"Multiplier Pressure\" while maintaining profit."
-,
+  "industry_mfg_tip_3": "Focus on process optimization to reduce the \"Multiplier Pressure\" while maintaining profit.",
   "copilot_title": "AI Pricing Copilot",
   "copilot_open": "Open AI Copilot",
   "copilot_placeholder": "Ask about pricing, margins, scenarios…",
@@ -508,8 +508,7 @@
   "copilot_unavailable": "Copilot is not configured.",
   "copilot_q_gap": "How do my price multipliers compare to industry?",
   "copilot_q_bep": "When do we reach break-even?",
-  "copilot_q_waterfall": "Which channels leak the most list price?"
-,
+  "copilot_q_waterfall": "Which channels leak the most list price?",
   "nav_scenario": "Scenario Compare",
   "nav_market": "Market Data",
   "snap_title": "Scenario Snapshots",
@@ -539,8 +538,7 @@
   "mk_manual_title": "Add competitor price manually",
   "mk_ph_product": "Product name",
   "mk_ph_channel": "Channel name",
-  "mk_ph_price": "Price"
-,
+  "mk_ph_price": "Price",
   "nav_pricing": "Pricing Policies",
   "pol_title": "Pricing Policies — PRICE & TERMS tracks",
   "pol_plan_title": "Consumer price plan (PRICE track)",
@@ -550,10 +548,9 @@
   "pol_add_btn": "Add policy",
   "pol_scope_all": "Scope: all channels",
   "mk_imported_x": "{n} rows imported",
-  
   "learning_mode_title": "Learning Mode",
   "learning_mode_beginner": "Beginner",
-  "learning_mode_intermediate": "Intermediate", 
+  "learning_mode_intermediate": "Intermediate",
   "learning_mode_advanced": "Advanced",
   "learning_mode_help_on": "Help ON",
   "learning_mode_help_off": "Help OFF",
@@ -563,7 +560,6 @@
   "learning_guide_next": "Next",
   "learning_guide_finish": "Finish",
   "learning_guide_step": "Step {current} of {total}",
-  
   "scenario_library_title": "Scenario Library",
   "scenario_library_subtitle": "Pre-configured learning scenarios for different business models",
   "scenario_b2b_wholesale_name": "B2B Wholesale Basics",
@@ -596,7 +592,6 @@
   "scenario_costopt_obj1": "Classify fixed and variable costs",
   "scenario_costopt_obj2": "Calculate break-even point",
   "scenario_costopt_obj3": "Optimize cost allocation",
-  
   "whatif_title": "What-If Analysis",
   "whatif_subtitle": "See how parameter changes affect your simulation results",
   "whatif_supply_price": "Supply Price",
@@ -611,8 +606,18 @@
   "whatif_discount_rate": "Discount Rate",
   "whatif_discount_rate_desc": "Average discount offered",
   "whatif_discount_rate_impact": "Discounts increase volume but reduce margin per unit",
-  
   "glossary_tooltip_title": "Glossary Tooltip",
   "glossary_tooltip_related": "Related Terms",
-  "glossary_tooltip_learn_more": "Click to learn more in Glossary"
+  "glossary_tooltip_learn_more": "Click to learn more in Glossary",
+  "stage0_objectives": "Objectives & Constraints",
+  "stage1_diagnosis": "Market Diagnosis",
+  "stage2_selection": "Portfolio Selection",
+  "stage3_allocation": "Channel Allocation",
+  "stage4_terms": "Trade Terms Design",
+  "stage5_pricepath": "Price-Path Design",
+  "stage6_validation": "Pre-Validation",
+  "stage7_execution": "Execution & Governance",
+  "stage8_evaluation": "Evaluation",
+  "nav_reports": "Reports",
+  "nav_reference": "Reference"
 }

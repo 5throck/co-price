@@ -23,6 +23,8 @@ regexes = [
   '''gitleaks:allow''',
   # Preserved from this project's prior .gitleaks.toml (not in the current common template):
   '''scenario_b2[bc]''',
+  # i18n navigation group keys in SimulationDashboard.tsx (stage6_validation etc.)
+  '''stage\d_[a-z_]+''',
 ]
 paths = [
   '''\.env\.sample''',

@@ -96,7 +96,7 @@ export async function getProjectStateAction(projectId: string, defaultState: Sim
  * Also triggers a background recalculation of financial reports.
  */
 export async function saveProjectStateAction(projectId: string, state: SimulationState) {
-  if (!projectId || projectId.startsWith('p_init') || projectId.startsWith('acme')) {
+  if (!projectId || projectId.startsWith('p_init') || projectId.startsWith('acme') || projectId === 'kbeauty') {
     return { success: false, message: 'Transient project ID. Save ignored.' };
   }
 

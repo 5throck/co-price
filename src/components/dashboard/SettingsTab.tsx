@@ -32,6 +32,7 @@ const DEFAULT_MAPPINGS: Record<string, { region: string; currencyCode: string }>
   pt: { region: "PT", currencyCode: "EUR" },
   ms: { region: "MY", currencyCode: "MYR" },
   zhtw: { region: "TW", currencyCode: "TWD" },
+  ru: { region: "KR", currencyCode: "USD" },
 };
 
 export default function SettingsTab({ state, onStateChange }: Props) {
@@ -113,6 +114,7 @@ export default function SettingsTab({ state, onStateChange }: Props) {
               <option value="th">ไทย (Thai)</option>
               <option value="id">Bahasa Indonesia</option>
               <option value="ms">Bahasa Melayu</option>
+              <option value="ru">Русский (Russian)</option>
             </select>
           </div>
           <div className="space-y-4">

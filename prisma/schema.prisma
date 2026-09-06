@@ -231,6 +231,14 @@ model ExchangeRate {
   @@index([code])
 }
 
+// ── Admin master data (industry defaults editable by admins) ──────────────
+model MasterConfig {
+  id        String   @id @default(cuid())
+  key       String   @unique // e.g. "industry.fashion.targetMultiplier"
+  value     String // JSON-encoded scalar or object
+  updatedAt DateTime @updatedAt
+}
+
 // ── v10.1 Consulting Layer (ADR-0004; batch design approved 2026-08-25) ──
 
 model ScenarioSnapshot {

@@ -109,6 +109,15 @@ export async function saveCompetitorPriceAction(
 ): Promise<ImportResult> {
   await requireOwnedProject(projectId);
   const row = competitorRowSchema.parse(input);
+  // Optional provenance URL from web price research — stored in `source`.
+  const sourceUrl =
+    typeof (input as { sourceUrl?: unknown })?.sourceUrl === 'string'
+      ? (input as { sourceUrl: string }).sourceUrl.trim()
+      : '';
+  const source =
+    sourceUrl.length > 0 && /^https?:\/\/\S+$/.test(sourceUrl) && sourceUrl.length <= 500
+      ? sourceUrl
+      : 'manual';
   await prisma.competitorPrice.create({
     data: {
       projectId,
@@ -118,7 +127,7 @@ export async function saveCompetitorPriceAction(
       price: row.price,
       currency: row.currency,
       observedAt: new Date(`${row.observedAt}T00:00:00Z`),
-      source: 'manual',
+      source,
     },
   });
   return { inserted: 1, errors: [] };

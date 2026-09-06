@@ -1,7 +1,7 @@
 import React from "react";
 import { getUsersAction } from "@/app/actions/admin";
 import UserList from "./UserList";
-import { Users, ShieldCheck, Mail, Calendar, Search, Filter } from "lucide-react";
+import { Users, ShieldCheck } from "lucide-react";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 
@@ -22,20 +22,7 @@ export default async function UsersPage() {
           </p>
         </div>
         
-        {/* Search & Filter Mockup */}
-        <div className="flex items-center gap-3">
-          <div className="flex items-center gap-3 px-5 py-3 bg-white/5 border border-white/10 rounded-2xl group focus-within:border-blue-500/50 transition-all">
-            <Search size={16} className="text-gray-600 group-focus-within:text-blue-400" />
-            <input 
-              type="text" 
-              placeholder="Search Identity..." 
-              className="bg-transparent border-none outline-none text-xs text-white font-bold placeholder:text-gray-700 w-48 uppercase tracking-widest"
-            />
-          </div>
-          <button className="p-3 bg-white/5 border border-white/10 rounded-2xl text-gray-500 hover:text-white hover:bg-white/10 transition-all">
-            <Filter size={18} />
-          </button>
-        </div>
+        {/* Search & filter now live inside the interactive UserList */}
       </header>
 
       {/* User Stats Summary */}

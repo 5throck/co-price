@@ -21,6 +21,7 @@
   "nav_settings": "시스템 설정 (Settings)",
   "nav_glossary": "주요 용어집 (Glossary)",
   "nav_governance": "거버넌스 (Governance)",
+  "nav_evaluation": "평가 (Stage 8)",
   "nav_wholesale_retail": "도매/소매 가격 정책",
   "nav_scenario_library": "시나리오 라이브러리",
   "nav_whatif": "왓이프 분석",
@@ -494,8 +495,7 @@
   "industry_tech_tip_3": "출시 후 사후 서비스(AS) 및 보증 비용을 원가 구조에 반드시 반영해야 합니다.",
   "industry_mfg_tip_1": "일반적인 산업용 소모품은 2.5배 - 3.0배 수준을 지향합니다.",
   "industry_mfg_tip_2": "생산량이 적은 특수 기계류는 4.0배 이상의 높은 배수를 설정하기도 합니다.",
-  "industry_mfg_tip_3": "이익 유지를 위해 공정 최적화로 \"배수 압박\"을 낮추는 것이 핵심 전략입니다."
-,
+  "industry_mfg_tip_3": "이익 유지를 위해 공정 최적화로 \"배수 압박\"을 낮추는 것이 핵심 전략입니다.",
   "copilot_title": "AI 가격 코파일럿",
   "copilot_open": "AI 코파일럿 열기",
   "copilot_placeholder": "가격·마진·시나리오를 물어보세요…",
@@ -508,8 +508,7 @@
   "copilot_unavailable": "코파일럿이 구성되지 않았습니다.",
   "copilot_q_gap": "우리 가격 배수는 업계 대비 어떤가요?",
   "copilot_q_bep": "손익분기점은 언제 도달하나요?",
-  "copilot_q_waterfall": "어느 채널이 리스트가를 가장 많이 누출하나요?"
-,
+  "copilot_q_waterfall": "어느 채널이 리스트가를 가장 많이 누출하나요?",
   "nav_scenario": "시나리오 비교",
   "nav_market": "시장 데이터",
   "snap_title": "시나리오 스냅샷",
@@ -539,8 +538,7 @@
   "mk_manual_title": "경쟁사 가격 수기 등록",
   "mk_ph_product": "제품명",
   "mk_ph_channel": "채널명",
-  "mk_ph_price": "가격"
-,
+  "mk_ph_price": "가격",
   "nav_pricing": "가격 정책",
   "pol_title": "가격 정책 — PRICE · TERMS 트랙",
   "pol_plan_title": "소비자가 플랜 (PRICE 트랙)",
@@ -550,10 +548,9 @@
   "pol_add_btn": "정책 추가",
   "pol_scope_all": "범위: 전체 채널",
   "mk_imported_x": "{n}행 가져옴",
-  
   "learning_mode_title": "학습 모드",
   "learning_mode_beginner": "초급",
-  "learning_mode_intermediate": "중급", 
+  "learning_mode_intermediate": "중급",
   "learning_mode_advanced": "고급",
   "learning_mode_help_on": "도움말 켜기",
   "learning_mode_help_off": "도움말 끄기",
@@ -563,7 +560,6 @@
   "learning_guide_next": "다음",
   "learning_guide_finish": "완료",
   "learning_guide_step": "단계 {current} / {total}",
-  
   "scenario_library_title": "시나리오 라이브러리",
   "scenario_library_subtitle": "다양한 비즈니스 모델을 위한 미리 구성된 학습 시나리오",
   "scenario_b2b_wholesale_name": "B2B 도매 기초",
@@ -596,7 +592,6 @@
   "scenario_costopt_obj1": "고정비와 변동비 분류",
   "scenario_costopt_obj2": "손익분기점 계산",
   "scenario_costopt_obj3": "비용 배분 최적화",
-  
   "whatif_title": "왓이프 분석",
   "whatif_subtitle": "파라미터 변경이 시뮬레이션 결과에 미치는 영향을 확인하세요",
   "whatif_supply_price": "공급 가격",
@@ -611,8 +606,18 @@
   "whatif_discount_rate": "할인율",
   "whatif_discount_rate_desc": "제공되는 평균 할인율",
   "whatif_discount_rate_impact": "할인은 물량을 늘리지만 단위당 마진 감소",
-  
   "glossary_tooltip_title": "용어 툴팁",
   "glossary_tooltip_related": "관련 용어",
-  "glossary_tooltip_learn_more": "용어집에서 더 알아보기"
+  "glossary_tooltip_learn_more": "용어집에서 더 알아보기",
+  "stage0_objectives": "목표 및 제약",
+  "stage1_diagnosis": "시장 진단",
+  "stage2_selection": "포트폴리오 선택",
+  "stage3_allocation": "채널 배분",
+  "stage4_terms": "거래조건 설계",
+  "stage5_pricepath": "가격경로 설계",
+  "stage6_validation": "사전 검증",
+  "stage7_execution": "실행 및 거버넌스",
+  "stage8_evaluation": "평가",
+  "nav_reports": "리포트",
+  "nav_reference": "참조"
 }

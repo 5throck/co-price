@@ -2,13 +2,14 @@
 
 import React from "react";
 import { useSession, signOut } from "next-auth/react";
-import { LayoutDashboard, Users, LogOut, ShieldCheck, Activity, ChevronRight } from "lucide-react";
+import { LayoutDashboard, Users, LogOut, ShieldCheck, Activity, ChevronRight, Database } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const ADMIN_NAV = [
   { id: "overview", label: "System Overview", icon: <LayoutDashboard size={18} />, href: "/admin/dashboard" },
   { id: "users", label: "User Directory", icon: <Users size={18} />, href: "/admin/users" },
+  { id: "master-data", label: "Master Data", icon: <Database size={18} />, href: "/admin/master-data" },
 ];
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {

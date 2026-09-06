@@ -4,7 +4,7 @@ import React, { useState, useMemo, useCallback, useRef } from "react";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { signOut } from "next-auth/react";
-import { LayoutDashboard, TrendingUp, Users, Receipt, Settings, LogOut, Building2, Languages, Banknote, GitFork, FlaskConical, Factory, CreditCard, GitGraph, Settings2, Package, Layers, ShoppingCart, LayoutGrid, Landmark, Wallet, Globe, BookOpen, ShieldCheck, Database, Printer, Calculator, Store, Scale } from "lucide-react";
+import { LayoutDashboard, Activity, TrendingUp, Users, Receipt, Settings, LogOut, Building2, Languages, Banknote, GitFork, FlaskConical, Factory, CreditCard, GitGraph, Settings2, Package, Layers, ShoppingCart, LayoutGrid, Landmark, Wallet, Globe, BookOpen, ShieldCheck, Database, Printer, Calculator, Store, Scale } from "lucide-react";
 import Link from "next/link";
 import { simulate, calculateVDT } from "@/lib/simulation";
 import { SimulationState, CurrencyInfo, MonthlyData, VDTDriver } from "@/lib/types";
@@ -23,6 +23,7 @@ import FinancialReportTab from "./dashboard/FinancialReportTab";
 import PriceMatrixTab from "./dashboard/IntelligenceMatrix";
 import GlossaryTab from "./dashboard/GlossaryTab";
 import GovernanceTab from "./dashboard/GovernanceTab";
+import EvaluationTab from "./dashboard/EvaluationTab";
 import BEPAnalysisTab from "./dashboard/BEPAnalysisTab";
 import CopilotPanel from "@/features/copilot";
 import ScenarioTab from "@/features/scenario";
@@ -38,43 +39,60 @@ import WhatIfPanel from "./common/WhatIfPanel";
 import { LearningGuide } from "./common/LearningMode";
 
 
-type TabId = 
-  | "dashboard" 
+type TabId =
+  | "dashboard"
   | "sales_lifecycle" | "sales_policy" | "sales_allocation" | "sales_pricing" | "sales_matrix"
   | "cost_production" | "cost_labor" | "cost_expenses" | "cost_bep"
   | "fin_is" | "fin_bs" | "fin_cfs"
   | "vdt" | "settings" | "company" | "glossary" | "scenario" | "market" | "pricing" | "wholesale_retail"
-  | "scenario_library" | "whatif" | "governance";
+  | "scenario_library" | "whatif" | "governance" | "evaluation";
 
-const TABS: { id: TabId; labelKey: string; icon: React.ReactNode; groupKey?: string }[] = [
+// Sidebar organized by the Commercial Operating Cycle (COC) workflow —
+// stages 0-8 in execution order, then reports & reference.
+
+/** In-memory sample/demo project ids — never persisted to the DB. */
+const isTransientProjectId = (id: string) =>
+  !id ||
+  id.startsWith('p_init') ||
+  id.startsWith('acme') ||
+  id === 'kbeauty';
+const TABS: { id: TabId; labelKey: string; icon: React.ReactNode; groupKey?: string; stage?: number }[] = [
   { id: "dashboard", labelKey: "nav_dashboard", icon: <LayoutDashboard size={16} /> },
-  
-  { id: "sales_lifecycle", labelKey: "nav_sales_lifecycle", icon: <Package size={16} />, groupKey: "nav_sales_plan" },
-  { id: "sales_policy", labelKey: "nav_sales_policy", icon: <Globe size={16} />, groupKey: "nav_sales_plan" },
-  { id: "sales_allocation", labelKey: "nav_sales_allocation", icon: <Layers size={16} />, groupKey: "nav_sales_plan" },
-  { id: "sales_pricing", labelKey: "nav_sales_pricing", icon: <ShoppingCart size={16} />, groupKey: "nav_sales_plan" },
-  { id: "sales_matrix", labelKey: "nav_sales_matrix", icon: <LayoutGrid size={16} />, groupKey: "nav_sales_plan" },
-  
-  { id: "cost_labor", labelKey: "nav_cost_labor", icon: <Users size={16} />, groupKey: "nav_cost_structure" },
-  { id: "cost_production", labelKey: "nav_cost_production", icon: <Factory size={16} />, groupKey: "nav_cost_structure" },
-  { id: "cost_expenses", labelKey: "nav_cost_expenses", icon: <CreditCard size={16} />, groupKey: "nav_cost_structure" },
-  { id: "cost_bep", labelKey: "nav_cost_bep", icon: <TrendingUp size={16} />, groupKey: "nav_cost_structure" },
 
-  { id: "fin_is", labelKey: "nav_fin_is", icon: <TrendingUp size={16} />, groupKey: "nav_financial_reports" },
-  { id: "fin_bs", labelKey: "nav_fin_bs", icon: <Landmark size={16} />, groupKey: "nav_financial_reports" },
-  { id: "fin_cfs", labelKey: "nav_fin_cfs", icon: <Wallet size={16} />, groupKey: "nav_financial_reports" },
-  
-  { id: "vdt", labelKey: "nav_vdt", icon: <GitGraph size={16} /> },
-  { id: "scenario", labelKey: "nav_scenario", icon: <GitFork size={16} /> },
-  { id: "market", labelKey: "nav_market", icon: <Database size={16} /> },
-  { id: "pricing", labelKey: "nav_pricing", icon: <Calculator size={16} /> },
-  { id: "wholesale_retail", labelKey: "nav_wholesale_retail", icon: <Store size={16} /> },
-  { id: "scenario_library", labelKey: "nav_scenario_library", icon: <BookOpen size={16} /> },
-  { id: "whatif", labelKey: "nav_whatif", icon: <FlaskConical size={16} /> },
-  { id: "company", labelKey: "nav_company", icon: <Building2 size={16} />, groupKey: "nav_configuration" },
-  { id: "settings", labelKey: "nav_settings", icon: <Settings size={16} />, groupKey: "nav_configuration" },
-  { id: "glossary", labelKey: "nav_glossary", icon: <BookOpen size={16} />, groupKey: "nav_configuration" },
-  { id: "governance", labelKey: "nav_governance", icon: <Scale size={16} />, groupKey: "nav_configuration" },
+  { id: "company", labelKey: "nav_company", icon: <Building2 size={16} />, groupKey: "stage0_objectives", stage: 0 },
+  { id: "settings", labelKey: "nav_settings", icon: <Settings size={16} />, groupKey: "stage0_objectives" },
+  { id: "cost_labor", labelKey: "nav_cost_labor", icon: <Users size={16} />, groupKey: "stage0_objectives" },
+  { id: "cost_production", labelKey: "nav_cost_production", icon: <Factory size={16} />, groupKey: "stage0_objectives" },
+  { id: "cost_expenses", labelKey: "nav_cost_expenses", icon: <CreditCard size={16} />, groupKey: "stage0_objectives" },
+
+  { id: "market", labelKey: "nav_market", icon: <Database size={16} />, groupKey: "stage1_diagnosis", stage: 1 },
+
+  { id: "sales_lifecycle", labelKey: "nav_sales_lifecycle", icon: <Package size={16} />, groupKey: "stage2_selection", stage: 2 },
+  { id: "sales_matrix", labelKey: "nav_sales_matrix", icon: <LayoutGrid size={16} />, groupKey: "stage2_selection" },
+
+  { id: "sales_policy", labelKey: "nav_sales_policy", icon: <Globe size={16} />, groupKey: "stage3_allocation", stage: 3 },
+  { id: "sales_allocation", labelKey: "nav_sales_allocation", icon: <Layers size={16} />, groupKey: "stage3_allocation" },
+
+  { id: "wholesale_retail", labelKey: "nav_wholesale_retail", icon: <Store size={16} />, groupKey: "stage4_terms", stage: 4 },
+
+  { id: "pricing", labelKey: "nav_pricing", icon: <Calculator size={16} />, groupKey: "stage5_pricepath", stage: 5 },
+  { id: "sales_pricing", labelKey: "nav_sales_pricing", icon: <ShoppingCart size={16} />, groupKey: "stage5_pricepath" },
+
+  { id: "scenario", labelKey: "nav_scenario", icon: <GitFork size={16} />, groupKey: "stage6_validation", stage: 6 },
+  { id: "whatif", labelKey: "nav_whatif", icon: <FlaskConical size={16} />, groupKey: "stage6_validation" },
+  { id: "cost_bep", labelKey: "nav_cost_bep", icon: <TrendingUp size={16} />, groupKey: "stage6_validation" },
+  { id: "scenario_library", labelKey: "nav_scenario_library", icon: <BookOpen size={16} />, groupKey: "stage6_validation" },
+
+  { id: "governance", labelKey: "nav_governance", icon: <Scale size={16} />, groupKey: "stage7_execution", stage: 7 },
+
+  { id: "evaluation", labelKey: "nav_evaluation", icon: <Activity size={16} />, groupKey: "stage8_evaluation", stage: 8 },
+
+  { id: "fin_is", labelKey: "nav_fin_is", icon: <TrendingUp size={16} />, groupKey: "nav_reports" },
+  { id: "fin_bs", labelKey: "nav_fin_bs", icon: <Landmark size={16} />, groupKey: "nav_reports" },
+  { id: "fin_cfs", labelKey: "nav_fin_cfs", icon: <Wallet size={16} />, groupKey: "nav_reports" },
+  { id: "vdt", labelKey: "nav_vdt", icon: <GitGraph size={16} />, groupKey: "nav_reports" },
+
+  { id: "glossary", labelKey: "nav_glossary", icon: <BookOpen size={16} />, groupKey: "nav_reference" },
 ];
 
 export default function SimulationDashboard({ initialProjectId }: { initialProjectId?: string }) {
@@ -99,7 +117,7 @@ export default function SimulationDashboard({ initialProjectId }: { initialProje
   // 1. Initial Load: Fetch state from DB if we have a real project ID
   useEffect(() => {
     const projectId = initialProjectId || state.project?.id;
-    if (projectId && !projectId.startsWith('p_init') && !projectId.startsWith('acme')) {
+    if (projectId && !isTransientProjectId(projectId)) {
       getProjectStateAction(projectId, DEFAULT_STATE).then((savedState: SimulationState) => {
          setState(savedState);
          lastSavedStateRef.current = JSON.stringify(savedState);
@@ -110,7 +128,7 @@ export default function SimulationDashboard({ initialProjectId }: { initialProje
   // 2. Auto-Save: Debounced effect when state changes
   useEffect(() => {
     const projectId = state.project?.id;
-    if (!projectId || projectId.startsWith('p_init') || projectId.startsWith('acme')) {
+    if (!projectId || isTransientProjectId(projectId)) {
       return;
     }
 
@@ -129,7 +147,7 @@ export default function SimulationDashboard({ initialProjectId }: { initialProje
         setTimeout(() => setSaveStatus('idle'), 3000);
       } else {
         setSaveStatus('error');
-        console.error("Auto-save failed:", res.error);
+        console.error("Auto-save failed:", (res as { error?: unknown; message?: unknown }).error ?? (res as { message?: unknown }).message);
       }
     }, 2000); // 2 second debounce
 
@@ -299,10 +317,17 @@ export default function SimulationDashboard({ initialProjectId }: { initialProje
             return (
               <React.Fragment key={tab.id}>
                 {showGroup && (
-                  <p className="text-[9px] font-black text-white/30 uppercase tracking-[0.3em] px-3.5 mt-5 mb-1.5 flex items-center gap-2">
-                    <span className="w-1 h-1 bg-primary/40 rounded-full" />
-                    {t(tab.groupKey!)}
-                  </p>
+                  <div className="flex items-center gap-2 px-3.5 mt-5 mb-1.5">
+                    <span className="w-1 h-1 bg-primary/40 rounded-full shrink-0" />
+                    {typeof tab.stage === "number" && (
+                      <span className="px-1.5 py-0.5 rounded-md bg-primary/15 text-primary text-[8px] font-black tracking-[0.15em] shrink-0 border border-primary/20">
+                        STAGE {tab.stage}
+                      </span>
+                    )}
+                    <p className="text-[9px] font-black text-white/30 uppercase tracking-[0.3em] truncate">
+                      {t(tab.groupKey!)}
+                    </p>
+                  </div>
                 )}
                 <button
                   onClick={() => setActiveTab(tab.id)}
@@ -431,6 +456,7 @@ export default function SimulationDashboard({ initialProjectId }: { initialProje
         )}
         {activeTab === "glossary" && <GlossaryTab />}
         {activeTab === "governance" && <GovernanceTab />}
+        {activeTab === "evaluation" && <EvaluationTab projectId={activeProjectId ?? undefined} state={state} />}
         {activeTab === "scenario" && <ScenarioTab projectId={activeProjectId ?? undefined} />}
         {activeTab === "market" && <MarketDataTab projectId={activeProjectId ?? undefined} />}
         {activeTab === "pricing" && <PoliciesTab projectId={activeProjectId ?? undefined} />}

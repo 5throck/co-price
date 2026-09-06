@@ -63,10 +63,24 @@ export default async function AdminDashboard() {
             </h2>
           </div>
           
-          <div className="h-64 flex items-center justify-center border border-white/5 rounded-[1.5rem] bg-black/20">
-             <span className="text-[10px] font-black text-gray-700 uppercase tracking-[0.5em]">
-               System Analytics Loading...
-             </span>
+          <div className="h-64 flex items-end justify-center gap-10 border border-white/5 rounded-[1.5rem] bg-black/20 px-10 py-6">
+            {[
+              { label: "Users", value: stats.userCount, cls: "bg-blue-500/60" },
+              { label: "Companies", value: stats.companyCount, cls: "bg-purple-500/60" },
+              { label: "Projects", value: stats.projectCount, cls: "bg-emerald-500/60" },
+            ].map((bar) => {
+              const max = Math.max(stats.userCount, stats.companyCount, stats.projectCount, 1);
+              return (
+                <div key={bar.label} className="flex flex-col items-center justify-end h-full gap-3">
+                  <p className="text-sm font-black text-white tabular-nums">{bar.value}</p>
+                  <div
+                    className={`w-24 rounded-t-xl ${bar.cls}`}
+                    style={{ height: `${Math.max((bar.value / max) * 100, 4)}%` }}
+                  />
+                  <p className="text-[9px] font-black uppercase tracking-widest text-gray-500">{bar.label}</p>
+                </div>
+              );
+            })}
           </div>
         </div>
 
