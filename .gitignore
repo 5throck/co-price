@@ -137,3 +137,6 @@ memory/archive/
 # Ignore test temp directories
 tests/.temp/
 <!-- /WORKSPACE-MANAGED -->
+
+# Browser tool runtime logs (ephemeral)
+.openchrome/
