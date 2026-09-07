@@ -179,3 +179,33 @@ Use `bun scripts/dev-sync.ts "feat: …"` (or the `/sync` slash command) to comm
 - Educational simulator only — no real customer/financial data; all samples are synthetic.
 
 ---
+
+## Governance & Integrity Rules
+
+> Absorbed from the retired project-local `CONSTITUTION.md` (deleted 2026-09-08).
+> This project is self-governing: it depends on no external workspace constitution.
+> On any conflict, the more specific project document wins.
+
+### Single Sources of Truth
+
+| Document | Authority |
+|---|---|
+| `docs/context.md` | Project-wide rules, tech stack, workflow |
+| `docs/biz_logic.md` | Mathematical formulas & business rules (**constitution** for engine logic) |
+| `docs/erd.md` | Data architecture (Prisma + SimulationState JSON) |
+| `AGENTS.md` | Agent roster, dispatch protocol, role boundaries |
+
+### Integrity Rules
+
+- Double-entry invariant: Assets = Liabilities + Equity must hold per month.
+- Boundary guards GUA-01…GUA-04 (`docs/biz_logic.md §1.2`) are enforced at engine level.
+- Structural changes MUST pass the `bun run test` harness suite before Git synchronization.
+- Traceability: Vitest descriptions MUST carry `[Ref: BIZ_LOGIC.Section_X]` tags; no engine
+  modification without an accompanying tagged test.
+
+### Documentation Integrity
+
+- `README.md` changes require a simultaneous `README_ko.md` sync.
+- `CHANGELOG.md` records *what* changed (user-facing); `memory/` logs record *how* and
+  *why* (developer-facing). Significant architectural decisions are logged in
+  `memory/YYYY-MM-DD.md` and indexed in `memory/MEMORY.md`.
