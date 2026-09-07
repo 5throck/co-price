@@ -85,7 +85,7 @@ bun run build
 | 문서 | 목적 |
 |------|------|
 | [AGENTS.md](./AGENTS.md) | 에이전트 명단, 디스패치 프로토콜 |
-| [CONSTITUTION.md](./CONSTITUTION.md) | 프로젝트 거버넌스 및 재무 무결성 규칙 |
+| [co-price.context.md](./docs/co-price.context.md) | 프로젝트 거버넌스 및 재무 무결성 규칙 (variant 레이어) |
 | [biz_logic.md](./docs/biz_logic.md) | 수학 공식 및 비즈니스 규칙 |
 | [architecture.md](./docs/architecture.md) | 기술 설계도 및 데이터 흐름 |
 | [erd.md](./docs/erd.md) | 데이터베이스 스키마 |

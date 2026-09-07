@@ -23,7 +23,7 @@ lifecycle:
   phase: production
   created: 2026-08-25
   last_updated: 2026-08-25
-  governance: CONSTITUTION.md
+  governance: docs/context.md
 ---
 
 ## Role

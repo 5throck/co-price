@@ -19,7 +19,7 @@ workspace common. Do **not** assume reconcile pruning rules apply to them.
 | `scripts/audit.ts` | TS port (retired ps1/sh 2026-08-25) | diverged - must survive reconcile |
 | `scripts/sync-md.ts` | TS port (retired ps1/sh 2026-08-25) | diverged - must survive reconcile |
 | `CLAUDE.md`, `GEMINI.md` | workspace structure + variant context | diverged (must survive reconcile) |
-| `CONSTITUTION.md` | project-local adaptation of master standards | variant-owned |
+| `docs/co-price.context.md` | governance & integrity rules (ex-CONSTITUTION content, 2026-09-08) | variant-owned |
 | `agents/*.md` (12) | variant-authored (AIG roster) | variant-owned |
 | `skills/*` (10) | variant-authored | variant-owned |
 | `docs/*` (BIZ_LOGIC, context, ERD, …) | variant-authored | variant-owned |

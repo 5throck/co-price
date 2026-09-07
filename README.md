@@ -88,7 +88,7 @@ bun run build
 | Document | Purpose |
 |---|---|
 | [AGENTS.md](./AGENTS.md) | Agent roster, dispatch protocol |
-| [CONSTITUTION.md](./CONSTITUTION.md) | Project governance and financial integrity rules |
+| [co-price.context.md](./docs/co-price.context.md) | Governance & integrity rules (variant layer) |
 | [biz_logic.md](./docs/biz_logic.md) | Mathematical formulas and business rules |
 | [architecture.md](./docs/architecture.md) | Technical architecture and data flows |
 | [erd.md](./docs/erd.md) | Database schema |

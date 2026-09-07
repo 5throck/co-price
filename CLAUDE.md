@@ -216,7 +216,7 @@ At the start of every Claude Code session, run this checklist:
 
 ```
 0. git config core.hooksPath .githooks   # activate hooks (run once per clone)
-1. Read CONSTITUTION.md                  # project-local governance (AIG variant, standalone)
+1. Read docs/context.md + docs/co-price.context.md   # project governance & integrity rules
 2. Read docs/context.md                  # immutable identity (architecture, standards)
 3. Read docs/co-price.context.md         # variant config — tech stack, agents, skills, workflow
    Read AGENTS.md                        # canonical roster & dispatch
