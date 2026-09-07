@@ -4,6 +4,7 @@
 
 | Date | Summary |
 |------|---------|
+| [2026-09-08](2026-09-08.md) | chore: add .claude launch config and ignore .openchrome runtime logs |
 | [2026-09-06](2026-09-06.md) | feat: master data admin module and evaluation tab; untrack build artifacts |
 | [2026-08-29](2026-08-29.md) | chore(deps): update in-range packages and sync bun.lock |
 | [2026-08-29](2026-08-29.md) | fix(skills): translate README_ko purpose sections and fix broken references - Translate 47 README_ko.md Purpose sections (22 had a corrupted empty purpose + stray trailing quote on the version line, 25 had truncated English-only text) - Fix harness-verification/SKILL.md relative path to docs/co-price.context.md (was one level short) - Fix swe-solve references to test-driven-development/systematic-debugging to point at the superpowers global plugin skills instead of nonexistent local files |

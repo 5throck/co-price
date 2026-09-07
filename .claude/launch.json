@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "co-price-dev",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["--max-old-space-size=4096", "node_modules/next/dist/bin/next", "dev"],
+      "port": 9981,
+      "autoPort": true
+    }
+  ]
+}
