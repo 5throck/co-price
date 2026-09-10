@@ -385,6 +385,16 @@
       "layer": "L3"
     },
     {
+      "id": "procedure.co-price.pricing-security-bootstrap",
+      "type": "procedure",
+      "layer": "L3"
+    },
+    {
+      "id": "procedure.co-price.pricing-security-closeout",
+      "type": "procedure",
+      "layer": "L3"
+    },
+    {
       "id": "procedure.co-price.release-assurance",
       "type": "procedure",
       "layer": "L3"
@@ -1432,6 +1442,54 @@
       "source": "procedure_schema"
     },
     {
+      "type": "step_uses_skill",
+      "from": "procedure.co-price.pricing-security-bootstrap",
+      "to": "harness-verification",
+      "source": "procedure_schema"
+    },
+    {
+      "type": "produces",
+      "from": "procedure.co-price.pricing-security-bootstrap",
+      "to": "output_type.security_review_notes",
+      "source": "procedure_schema"
+    },
+    {
+      "type": "enables",
+      "from": "procedure.co-price.pricing-security-bootstrap",
+      "to": "procedure.co-price.pricing-analysis",
+      "source": "procedure_schema"
+    },
+    {
+      "type": "step_by_agent",
+      "from": "procedure.co-price.pricing-security-bootstrap",
+      "to": "security-monitor",
+      "source": "procedure_schema"
+    },
+    {
+      "type": "step_uses_skill",
+      "from": "procedure.co-price.pricing-security-closeout",
+      "to": "harness-verification",
+      "source": "procedure_schema"
+    },
+    {
+      "type": "produces",
+      "from": "procedure.co-price.pricing-security-closeout",
+      "to": "output_type.security_attestation",
+      "source": "procedure_schema"
+    },
+    {
+      "type": "follows",
+      "from": "procedure.co-price.pricing-security-closeout",
+      "to": "procedure.co-price.engagement-review",
+      "source": "procedure_schema"
+    },
+    {
+      "type": "step_by_agent",
+      "from": "procedure.co-price.pricing-security-closeout",
+      "to": "security-monitor",
+      "source": "procedure_schema"
+    },
+    {
       "type": "step_by_agent",
       "from": "procedure.co-price.release-assurance",
       "to": "cost-asset-mgmt",
@@ -1610,6 +1668,12 @@
       "from": "procedure.co-price.scenario-modeling",
       "to": "ux-specialist",
       "source": "procedure_schema"
+    },
+    {
+      "type": "references",
+      "from": "project-review",
+      "to": "validate-docs-links",
+      "source": "prose"
     },
     {
       "type": "enables",

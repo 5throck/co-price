@@ -10,12 +10,12 @@
 |--------|--------|---------|--------|--------------|-------------------|-------|------|
 | `agent-create.ts` | L0 | 1.0.1 | active | — | — | common | — |
 | `agent-delete.ts` | L0 | 1.0.1 | active | — | — | common | — |
-| `agent-lifecycle-audit.ts` | L0 | 1.1.5 | active | — | — | common | — |
+| `agent-lifecycle-audit.ts` | L0 | 1.2.0 | active | — | — | common | — |
 | `agent-list.ts` | L0 | 1.1.0 | active | — | — | common | — |
 | `agent-verify.ts` | L0 | 1.0.2 | active | — | — | common | — |
 | `analyze-git-history.ts` | L0 | 1.0.2 | active | — | — | common | — |
 | `archive-memory.ts` | L0 | 1.0.0 | active | — | — | common | — |
-| `audit.ts` | L0 | 2.29.2 | active | — | — | common | — |
+| `audit.ts` | L0 | 2.32.0 | active | — | — | common | — |
 | `audit-variant.ts` | L0 | 1.0.0 | active | — | — | variant | variant-specific audit hook (skill-graph drift gate) |
 | `check-orphans.ts` | L0 | 1.0.0 | active | — | — | common | — |
 | `cleanup-completed-md.ts` | L0 | 1.1.0 | active | — | — | common | — |
@@ -23,16 +23,16 @@
 | `compile-tokens.ts` | L0 | 1.2.0 | active | — | — | common | — |
 | `delete_test_user.ts` | L0 | 1.0.0 | active | — | — | common | — |
 | `dev-sync.ts` | L0 | 1.9.0 | active | — | — | common | — |
-| `dispatch-parallel.ts` | L0 | 1.1.0 | active | — | — | common | — |
-| `dispatch-serial.ts` | L0 | 1.1.0 | active | — | — | common | — |
-| `dispatch.ts` | L0 | 1.1.0 | active | — | — | common | — |
+| `dispatch-parallel.ts` | L0 | 1.1.1 | active | — | — | common | — |
+| `dispatch-serial.ts` | L0 | 1.1.1 | active | — | — | common | — |
+| `dispatch.ts` | L0 | 1.1.1 | active | — | — | common | — |
 | `docker-entrypoint.ts` | L0 | 1.0.0 | active | — | — | common | — |
 | `extract-baseline.ts` | L0 | 1.0.0 | active | — | — | common | — |
 | `gen-pr-body.ts` | L0 | 1.2.0 | active | — | — | common | — |
 | `generate-ide-rules.ts` | L0 | 1.0.0 | active | — | — | common | — |
-| `generate-skill-graph.ts` | L0 | 1.8.3 | active | — | — | common | — |
+| `generate-skill-graph.ts` | L0 | 1.8.5 | active | — | — | common | — |
 | `validate-procedures.ts` | L0 | 1.1.0 | active | —| —| L0+L1 | —|
-| `helpers/context-sections.ts` | L0 | 1.0.0 | active | — | — | common | — |
+| `helpers/context-sections.ts` | L0 | 1.1.0 | active | — | — | common | — |
 | `helpers/extends-validator.ts` | L0 | 1.0.1 | active | — | — | common | — |
 | `helpers/merge-frontmatter.ts` | L0 | 1.8.6 | active | — | — | common | — |
 | `helpers/pm-md-parser.ts` | L0 | 1.1.0 | active | — | — | common | — |
@@ -61,33 +61,33 @@
 | `seed.ts` | L0 | 1.0.0 | active | — | — | common | — |
 | `setup-github-branch-protection.ts` | L0 | 1.0.1 | active | — | — | common | — |
 | `setup.ts` | L0 | 1.0.0 | active | — | — | common | — |
-| `skill-lifecycle-audit.ts` | L0 | 1.3.0 | active | — | — | common | — |
+| `skill-lifecycle-audit.ts` | L0 | 1.4.0 | active | — | — | common | — |
 | `sync-agent-status.ts` | L0 | 1.0.1 | active | — | — | common | — |
 | `sync-md.ts` | L0 | 1.3.0 | active | — | — | common | — |
 | `sync-skill-status.ts` | L0 | 1.0.1 | active | — | — | common | — |
 | `sync-skills.ts` | L0 | 1.4.1 | active | — | — | common | — |
 | `team-builder.ts` | L0 | 1.2.1 | active | — | — | common | — |
-| `test-runner.ts` | L0 | 1.1.0 | active | — | — | common | — |
+| `test-runner.ts` | L0 | 1.1.1 | active | — | — | common | — |
 | `translate-readme.ts` | L0 | 1.0.0 | active | — | — | common | — |
-| `validate-agents.ts` | L0 | 1.0.5 | active | — | — | common | — |
+| `validate-agents.ts` | L0 | 1.1.0 | active | — | — | common | — |
 | `validate-doc-folder.ts` | L0 | 1.1.0 | active | — | — | common | — |
 | `validate-docs-links.ts` | L0 | 1.0.0 | active | — | — | common | — |
 | `validate-md-language.ts` | L0 | 1.9.0 | active | — | — | common | — |
 | `validate-model-registry.ts` | L0 | 1.1.0 | active | — | — | common | — |
 | `validate-pm-extends.ts` | L0 | 0.3.1 | active | — | — | common | — |
-| `validate-skills.ts` | L0 | 1.3.1 | active | — | — | common | — |
+| `validate-skills.ts` | L0 | 1.4.0 | active | — | — | common | — |
 | `verify-agent-deliverables.ts` | L0 | 1.0.1 | active | — | — | common | — |
 | `verify-db-cascade.ts` | L0 | 1.0.0 | active | — | — | common | — |
-| `verify-memory.ts` | L0 | 1.1.0 | active | — | — | common | — |
+| `verify-memory.ts` | L0 | 1.2.0 | active | — | — | common | — |
 | `verify-platform-lifecycle.ts` | L0 | 1.1.2 | active | — | — | common | — |
 | `verify-readme-sync.ts` | L0 | 1.4.0 | active | — | — | common | — |
-| `verify-scripts.ts` | L0 | 1.4.2 | active | — | — | common | — |
+| `verify-scripts.ts` | L0 | 1.6.0 | active | — | — | common | — |
 | `verify-skill-graph.ts` | L0 | 1.5.0 | active | — | — | common | — |
 | `validate-decisions.ts` | L0 | 1.0.0 | active | —| —| L0+L1 | —|
 | `verify-skills.ts` | L0 | 1.3.0 | active | — | — | common | — |
 | `design-lint.ts` | L0 | 1.0.0 | active | —| —| L0+L1 | —|
 | `skill-session-review.ts` | L0 | 1.0.0 | active | `--date`, `--json`, `--dry-run` | —| L0+L1 | —|
-| `upgrade-project.ts` | L0 | 1.18.0 | active | `--variant`, `--platform`, `--dry-run`, `--prune-removed`, `--rollback`, `--yes` | —| L3 | —|
+| `upgrade-project.ts` | L0 | 1.20.0 | active | `--variant`, `--platform`, `--dry-run`, `--prune-removed`, `--rollback`, `--yes` | —| L3 | —|
 | `handbook/apply-handbook-theme.ts` | L0 | 1.0.0 | active | — | — | common | — |
 | `handbook/build-search-index.ts` | L0 | 1.0.0 | active | — | — | common | — |
 | `handbook/check-a11y.ts` | L0 | 1.0.0 | active | — | — | common | — |
@@ -114,6 +114,10 @@
 | `tests/apply-handbook-theme.test.ts` | L0 | 1.0.1 | active | — | — | common | — |
 | `tests/check-structure.test.ts` | L0 | 1.0.0 | active | — | — | common | — |
 | `tests/deploy-readme-patch.test.ts` | L0 | 1.0.0 | active | — | — | common | — |
+| `resolve-variants.ts` | L0 | 1.0.3 | active | —| —| L0+L1 | —|
+| `validate-variant-readiness.ts` | L0 | 1.1.0 | active | —| —| L0+L1 | —|
+| `validate-templates.ts` | L0 | 1.21.3 | active | —| —| L0+L1 | —|
+| `helpers/upgrade-versions.ts` | L0+L1 | 1.0.1 | active | —| —| L0+L1 | —|
 
 ---
 
