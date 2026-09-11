@@ -28,6 +28,12 @@
 | `i18n-layout` | L3 | — | — | — | — | — |
 | `i18n-locale-config` | L3 | — | — | — | — | — |
 | `insight-synthesis` | L3 | — | — | — | — | — |
+| `k-dart` | L3 | — | — | k-ecos (composes_with), k-kosis (composes_with), k-law | — | — |
+| `k-ecos` | L3 | — | — | k-dart (composes_with), k-kosis (composes_with), k-opendata (composes_with) | — | — |
+| `k-kosis` | L3 | — | — | k-dart (composes_with), k-ecos (composes_with), k-law | — | — |
+| `k-krx` | L3 | — | — | k-dart (composes_with), k-ecos (composes_with), k-kosis (composes_with), k-opendata (composes_with) | — | — |
+| `k-law` | L3 | — | — | k-dart, k-kosis | — | — |
+| `k-opendata` | L3 | — | — | k-ecos (composes_with), k-kosis | — | — |
 | `map-channel-enforcement` | L3 | — | — | — | — | — |
 | `math-function-plotter` | L3 | — | — | — | — | — |
 | `meeting-facilitation` | L3 | — | — | — | — | — |

@@ -170,6 +170,36 @@
       "layer": "L3"
     },
     {
+      "id": "k-dart",
+      "type": "skill",
+      "layer": "L3"
+    },
+    {
+      "id": "k-ecos",
+      "type": "skill",
+      "layer": "L3"
+    },
+    {
+      "id": "k-kosis",
+      "type": "skill",
+      "layer": "L3"
+    },
+    {
+      "id": "k-krx",
+      "type": "skill",
+      "layer": "L3"
+    },
+    {
+      "id": "k-law",
+      "type": "skill",
+      "layer": "L3"
+    },
+    {
+      "id": "k-opendata",
+      "type": "skill",
+      "layer": "L3"
+    },
+    {
       "id": "l10n-auditor",
       "type": "agent",
       "layer": "L3"
@@ -1101,6 +1131,277 @@
       "type": "references",
       "from": "i18n-locale-config",
       "to": "translate",
+      "source": "prose"
+    },
+    {
+      "type": "composes_with",
+      "from": "k-dart",
+      "to": "k-ecos",
+      "source": "relates_to",
+      "symmetric": true,
+      "provenance": {
+        "file": "skills/k-dart/SKILL.md",
+        "field": "relates_to",
+        "index": 0
+      }
+    },
+    {
+      "type": "composes_with",
+      "from": "k-dart",
+      "to": "k-kosis",
+      "source": "relates_to",
+      "symmetric": true,
+      "provenance": {
+        "file": "skills/k-dart/SKILL.md",
+        "field": "relates_to",
+        "index": 1
+      }
+    },
+    {
+      "type": "relates_to",
+      "from": "k-dart",
+      "to": "k-law",
+      "source": "relates_to",
+      "provenance": {
+        "file": "skills/k-dart/SKILL.md",
+        "field": "relates_to",
+        "index": 2
+      }
+    },
+    {
+      "type": "composes_with",
+      "from": "k-ecos",
+      "to": "k-dart",
+      "source": "relates_to",
+      "symmetric": true,
+      "provenance": {
+        "file": "skills/k-ecos/SKILL.md",
+        "field": "relates_to",
+        "index": 0
+      }
+    },
+    {
+      "type": "references",
+      "from": "k-ecos",
+      "to": "k-dart",
+      "source": "prose"
+    },
+    {
+      "type": "composes_with",
+      "from": "k-ecos",
+      "to": "k-kosis",
+      "source": "relates_to",
+      "symmetric": true,
+      "provenance": {
+        "file": "skills/k-ecos/SKILL.md",
+        "field": "relates_to",
+        "index": 1
+      }
+    },
+    {
+      "type": "references",
+      "from": "k-ecos",
+      "to": "k-kosis",
+      "source": "prose"
+    },
+    {
+      "type": "composes_with",
+      "from": "k-ecos",
+      "to": "k-opendata",
+      "source": "relates_to",
+      "symmetric": true,
+      "provenance": {
+        "file": "skills/k-ecos/SKILL.md",
+        "field": "relates_to",
+        "index": 2
+      }
+    },
+    {
+      "type": "references",
+      "from": "k-ecos",
+      "to": "k-opendata",
+      "source": "prose"
+    },
+    {
+      "type": "composes_with",
+      "from": "k-kosis",
+      "to": "k-dart",
+      "source": "relates_to",
+      "symmetric": true,
+      "provenance": {
+        "file": "skills/k-kosis/SKILL.md",
+        "field": "relates_to",
+        "index": 0
+      }
+    },
+    {
+      "type": "references",
+      "from": "k-kosis",
+      "to": "k-dart",
+      "source": "prose"
+    },
+    {
+      "type": "composes_with",
+      "from": "k-kosis",
+      "to": "k-ecos",
+      "source": "relates_to",
+      "symmetric": true,
+      "provenance": {
+        "file": "skills/k-kosis/SKILL.md",
+        "field": "relates_to",
+        "index": 1
+      }
+    },
+    {
+      "type": "references",
+      "from": "k-kosis",
+      "to": "k-law",
+      "source": "prose"
+    },
+    {
+      "type": "relates_to",
+      "from": "k-kosis",
+      "to": "k-law",
+      "source": "relates_to",
+      "provenance": {
+        "file": "skills/k-kosis/SKILL.md",
+        "field": "relates_to",
+        "index": 2
+      }
+    },
+    {
+      "type": "composes_with",
+      "from": "k-krx",
+      "to": "k-dart",
+      "source": "relates_to",
+      "symmetric": true,
+      "provenance": {
+        "file": "skills/k-krx/SKILL.md",
+        "field": "relates_to",
+        "index": 0
+      }
+    },
+    {
+      "type": "references",
+      "from": "k-krx",
+      "to": "k-dart",
+      "source": "prose"
+    },
+    {
+      "type": "composes_with",
+      "from": "k-krx",
+      "to": "k-ecos",
+      "source": "relates_to",
+      "symmetric": true,
+      "provenance": {
+        "file": "skills/k-krx/SKILL.md",
+        "field": "relates_to",
+        "index": 1
+      }
+    },
+    {
+      "type": "references",
+      "from": "k-krx",
+      "to": "k-ecos",
+      "source": "prose"
+    },
+    {
+      "type": "composes_with",
+      "from": "k-krx",
+      "to": "k-kosis",
+      "source": "relates_to",
+      "symmetric": true,
+      "provenance": {
+        "file": "skills/k-krx/SKILL.md",
+        "field": "relates_to",
+        "index": 2
+      }
+    },
+    {
+      "type": "references",
+      "from": "k-krx",
+      "to": "k-kosis",
+      "source": "prose"
+    },
+    {
+      "type": "composes_with",
+      "from": "k-krx",
+      "to": "k-opendata",
+      "source": "relates_to",
+      "symmetric": true,
+      "provenance": {
+        "file": "skills/k-krx/SKILL.md",
+        "field": "relates_to",
+        "index": 3
+      }
+    },
+    {
+      "type": "references",
+      "from": "k-krx",
+      "to": "k-opendata",
+      "source": "prose"
+    },
+    {
+      "type": "relates_to",
+      "from": "k-law",
+      "to": "k-dart",
+      "source": "relates_to",
+      "provenance": {
+        "file": "skills/k-law/SKILL.md",
+        "field": "relates_to",
+        "index": 0
+      }
+    },
+    {
+      "type": "relates_to",
+      "from": "k-law",
+      "to": "k-kosis",
+      "source": "relates_to",
+      "provenance": {
+        "file": "skills/k-law/SKILL.md",
+        "field": "relates_to",
+        "index": 1
+      }
+    },
+    {
+      "type": "references",
+      "from": "k-opendata",
+      "to": "k-dart",
+      "source": "prose"
+    },
+    {
+      "type": "composes_with",
+      "from": "k-opendata",
+      "to": "k-ecos",
+      "source": "relates_to",
+      "symmetric": true,
+      "provenance": {
+        "file": "skills/k-opendata/SKILL.md",
+        "field": "relates_to",
+        "index": 0
+      }
+    },
+    {
+      "type": "references",
+      "from": "k-opendata",
+      "to": "k-kosis",
+      "source": "prose"
+    },
+    {
+      "type": "relates_to",
+      "from": "k-opendata",
+      "to": "k-kosis",
+      "source": "relates_to",
+      "provenance": {
+        "file": "skills/k-opendata/SKILL.md",
+        "field": "relates_to",
+        "index": 1
+      }
+    },
+    {
+      "type": "references",
+      "from": "k-opendata",
+      "to": "k-law",
       "source": "prose"
     },
     {

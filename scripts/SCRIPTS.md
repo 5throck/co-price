@@ -73,7 +73,7 @@
 | `verify-memory.ts` | L0 | 1.2.0 | active | — | — | common | — |
 | `verify-platform-lifecycle.ts` | L0 | 1.1.2 | active | — | — | common | — |
 | `verify-readme-sync.ts` | L0 | 1.4.0 | active | — | — | common | — |
-| `verify-scripts.ts` | L0 | 1.6.0 | active | — | — | common | — |
+| `verify-scripts.ts` | L0 | 1.6.1 | active | — | — | common | — |
 | `verify-skill-graph.ts` | L0 | 1.6.0 | active | — | — | common | — |
 | `validate-decisions.ts` | L0 | 1.0.0 | active | —| —| L0+L1 | —|
 | `verify-skills.ts` | L0 | 1.3.0 | active | — | — | common | — |

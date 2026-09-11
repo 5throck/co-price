@@ -63,6 +63,14 @@
     }
   },
   "skill_manifest": {
+    "allowlist": [
+      "k-dart",
+      "k-ecos",
+      "k-kosis",
+      "k-krx",
+      "k-law",
+      "k-opendata"
+    ],
     "variant_specific": [
       {
         "name": "harness-verification",

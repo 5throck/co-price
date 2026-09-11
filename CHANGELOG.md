@@ -9,6 +9,9 @@ Versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- **[2026-09-12]**: feat(country): **Adopt the KR country profile — flip from region-neutral (`country=none`) to KR.** `variant.json` registers the `k-*` country-scoped skill family in `skill_manifest.allowlist` (the documented adoption path for brand-new common assets); `docs/countries/KR.md` (draft — pricing-domain adaptation of the fleet country-profile skeleton: KFTC / Monopoly Regulation and Fair Trade Act pricing-conduct cautions incl. RPM and reference-price substantiation, VAT display conventions, KOSIS/ECOS data mapping) + `ACTIVE.md` jurisdiction pointer added; `.env.sample` gains the KR country block (6 registry keys) via the upgrader's country-aware MERGE delivery with all 16 project-only keys preserved verbatim.
+
 ### Fixed
 - **[2026-08-28]**: fix: resync GEMINI.md and restore COMMON-CLAUDE markers in CLAUDE.md (companion fix for upgrade-project.ts drift)
 
