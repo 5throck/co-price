@@ -91,29 +91,28 @@ export const priceAiEnvSchema = z.object({
 
 export type PriceAiEnv = z.infer<typeof priceAiEnvSchema>;
 
-function readProviderCred(env: Record<string, string | undefined>, p: ProviderId) {
-  const up = p.toUpperCase();
-  return {
-    apiKey: env[`PRICE_${up}_API_KEY`],
-    model: env[`PRICE_${up}_MODEL`],
-    baseUrl: env[`PRICE_${up}_BASE_URL`],
-  };
+/** Absent or empty-string env values count as unset (registry defaults apply). */
+function envValue(env: Record<string, string | undefined>, key: string): string | undefined {
+  const v = env[key]?.trim();
+  return v ? v : undefined;
 }
 
 /**
- * Parses PRICE_* variables into the validated contract shape.
- * Missing/invalid values throw Zod errors — callers treat them as ConfigError.
+ * Parses the flat PRICE_AI_* variables into the validated contract shape:
+ * one active provider quadruple (PROVIDER / API_KEY / BASE_URL / MODEL).
+ * The failover chain is a runtime capability (ADR-0003) not exposed via env,
+ * so `fallbacks` stays empty. Missing/invalid values throw Zod errors —
+ * callers treat them as ConfigError.
  */
 export function parsePriceAiEnv(env: Record<string, string | undefined>): PriceAiEnv {
-  const raw = {
-    provider: env.PRICE_PROVIDER ?? '',
-    fallbacks: (env.PRICE_FALLBACK_PROVIDERS ?? '')
-      .split(',')
-      .map((s) => s.trim().toLowerCase())
-      .filter((s): s is ProviderId => (PROVIDER_IDS as readonly string[]).includes(s)),
-    credentials: Object.fromEntries(
-      PROVIDER_IDS.map((p) => [p, readProviderCred(env, p)]),
-    ),
-  };
-  return priceAiEnvSchema.parse(raw);
+  const provider = envValue(env, 'PRICE_AI_PROVIDER') ?? '';
+  const credentials: PriceAiEnvDraft['credentials'] = { ...emptyCredentials };
+  if ((PROVIDER_IDS as readonly string[]).includes(provider)) {
+    credentials[provider as ProviderId] = {
+      apiKey: envValue(env, 'PRICE_AI_API_KEY'),
+      model: envValue(env, 'PRICE_AI_MODEL'),
+      baseUrl: envValue(env, 'PRICE_AI_BASE_URL'),
+    };
+  }
+  return priceAiEnvSchema.parse({ provider, fallbacks: [], credentials });
 }

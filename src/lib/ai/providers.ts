@@ -95,7 +95,7 @@ export function buildWireRequest(
 ): WireRequest {
   const spec = PROVIDER_REGISTRY[provider];
   const { apiKey, model, baseUrl } = credentialFor(env, provider);
-  if (!apiKey) throw new ConfigError(`${provider}: PRICE_${provider.toUpperCase()}_API_KEY missing`);
+  if (!apiKey) throw new ConfigError(`${provider}: PRICE_AI_API_KEY missing`);
 
   const temperature = opts.temperature ?? 0.3;
   const maxTokens = opts.maxOutputTokens ?? 1024;

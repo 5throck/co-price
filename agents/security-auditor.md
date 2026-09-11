@@ -38,8 +38,8 @@ schemas or it does not pass at all.
   (mix-ratio sums, percentage ranges, integer quantity rules).
 - Guard new v10.1 surfaces: `/api/copilot/chat` (payload size, rate limit, provider allow-
   list), CSV imports for `SurveyResponse`/`CompetitorPrice`, snapshot persistence payloads.
-- Define and review the `PRICE_*` env Zod schema (`priceAiEnvSchema`) — presence checks
-  per referenced provider, URL format validation, key format sanity without logging values.
+- Define and review the `PRICE_AI_*` env Zod schema (`priceAiEnvSchema`) — provider
+  enum check, URL format validation, key format sanity without logging values.
 - Review prompt-injection defenses: simulation-state data injected into copilot context
   must be delimited as data with instruction-ignore rules; adversarial strings from state
   fields must never reach the system prompt.

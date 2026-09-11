@@ -11,7 +11,7 @@ Audience: administrators and operators. For end-user workflows see
 
 - [ ] Install Bun ≥ 1.x and Node ≥ 20.
 - [ ] `bun install`
-- [ ] `cp .env.example .env` and fill in:
+- [ ] `cp .env.sample .env` and fill in:
   - `NEXTAUTH_SECRET` (generate with `openssl rand -base64 32`)
   - `NEXTAUTH_URL` (public base URL in production)
   - `DATABASE_URL` (SQLite file for dev; managed DB for production)
@@ -19,7 +19,9 @@ Audience: administrators and operators. For end-user workflows see
 - [ ] Seed the initial admin: `bunx prisma db seed`
   - Creates `super@sim.net` / `price` with `mustChangePassword: true`.
 - [ ] **Immediately log in and change the seeded admin password.**
-- [ ] (Optional) Configure AI copilot `PRICE_*` variables — see `.env.example`.
+- [ ] (Optional) Configure the AI copilot flat quadruple in `.env` — see `.env.sample`:
+  `PRICE_AI_PROVIDER` + `PRICE_AI_API_KEY` (required); `PRICE_AI_BASE_URL` /
+  `PRICE_AI_MODEL` are optional registry-default overrides.
   Without them the Copilot panel returns `503 Copilot is not configured`;
   everything else works.
 
@@ -68,7 +70,7 @@ user-generated financial simulations (tenant isolation via Prisma
 
 - **DB disconnected** (`/api/health` fails): check `DATABASE_URL` path and
   disk space; restart app after fixing.
-- **Copilot 503**: `PRICE_*` env vars missing/invalid — see `.env.example`.
+- **Copilot 503**: `PRICE_AI_*` env vars missing/invalid — see `.env.sample`.
 - **Login loop / 401 on actions**: `NEXTAUTH_SECRET` changed → all sessions
   invalidated; users just sign in again.
 - **Simulation throws Zod guard error (GUA-*)**: the UI keeps the last valid
