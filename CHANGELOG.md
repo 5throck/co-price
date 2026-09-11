@@ -9,6 +9,9 @@ Versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+- **[2026-09-12]**: refactor(ai): **Simplify the copilot env contract to a flat single-provider quadruple.** `PRICE_PROVIDER`/`PRICE_FALLBACK_PROVIDERS` + per-provider `PRICE_{P}_API_KEY|MODEL|BASE_URL` (13 vars) collapse to `PRICE_AI_PROVIDER|API_KEY|BASE_URL|MODEL` (4 vars; base URL/model default from `PROVIDER_REGISTRY`). Failover + circuit-breaker runtime unchanged (env exposes chain length 1); `parsePriceAiEnv` gains its first Vitest coverage (`copilot_env.test.ts`); ADR-0003 amendment, operations checklist, and security-auditor charter updated in lockstep.
+
 ### Fixed
 - **[2026-09-12]**: fix(docs): **Restore the v10.1 execution plan (`memory/co-price-plan.md`) — accidentally deleted in PR #80 ("untrack build artifacts", 2026-09-06).** Recovered verbatim (66 lines, Approved 2026-08-25) from git history at `00b4119`. This also re-validates the `../memory/co-price-plan.md` link in `docs/prd.md` and the `designDoc` pointer in `variant.json`, which had been ghost references since the deletion.
 
