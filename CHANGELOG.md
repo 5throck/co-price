@@ -9,6 +9,9 @@ Versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+- **[2026-09-12]**: fix(docs): **Restore the v10.1 execution plan (`memory/co-price-plan.md`) — accidentally deleted in PR #80 ("untrack build artifacts", 2026-09-06).** Recovered verbatim (66 lines, Approved 2026-08-25) from git history at `00b4119`. This also re-validates the `../memory/co-price-plan.md` link in `docs/prd.md` and the `designDoc` pointer in `variant.json`, which had been ghost references since the deletion.
+
 ### Added
 - **[2026-09-12]**: feat(country): **Adopt the KR country profile — flip from region-neutral (`country=none`) to KR.** `variant.json` registers the `k-*` country-scoped skill family in `skill_manifest.allowlist` (the documented adoption path for brand-new common assets); `docs/countries/KR.md` (draft — pricing-domain adaptation of the fleet country-profile skeleton: KFTC / Monopoly Regulation and Fair Trade Act pricing-conduct cautions incl. RPM and reference-price substantiation, VAT display conventions, KOSIS/ECOS data mapping) + `ACTIVE.md` jurisdiction pointer added; `.env.sample` gains the KR country block (6 registry keys) via the upgrader's country-aware MERGE delivery with all 16 project-only keys preserved verbatim.
 
