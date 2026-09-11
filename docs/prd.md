@@ -28,18 +28,17 @@ All mathematical formulas, calculation rules, and simulation constraints are syn
 - **[DONE] Proxy Security**: Dynamic `__Secure-` cookie protocol for Cloudflare/Proxy environments.
 - **[DONE] Multi-Regional Tax v4.5**: Engine supporting 20+ regional tax logic sets.
 - **[DONE] Variant Conversion P1 (2026-08-25)**: Workspace governance markers; bun as single package manager (ADR-0001, ADR-0002).
-- **[DONE] Governance P2 (2026-08-28)**: variant.json roster normalization (15-agent `agents` array, 22-skill `skills` registry); Variant Readiness Gate 0 warnings; promotion checklist verified.
-- **[DONE] Diagnostics Engine**: Benchmark gap scoring, price waterfall, G/B/B validation, Floor/Target/Stretch guidance (`diagnostics.ts` + harness tests).
-- **[DONE] On-Rails AI Copilot**: Multi-provider advisory chat citing engine-computed figures only (`src/lib/ai/*`, ADR-0003, transport tests).
-- **[DONE] Scenario Comparison**: Side-by-side snapshots with margin/revenue/volume tri-view (`snapshot-compare.ts` + tests).
-- **[DONE] Market Research Modules**: Van Westendorp PSM + Gabor-Granger demand analytics (`vw-gg.ts` + tests).
-- **[DONE] Cost Shock Analysis**: Raw-material sensitivity tornado, margin-neutral repricing, FX bands (`sensitivity.ts` + tests).
-- **[DONE] Trade-line Management**: Wholesale/retail tiers, partner P&L simulation, scorecard, domestic–export dual pricing (`trade-terms.ts`, `partner-pnl.ts`, `export-pricing.ts` + tests).
-- **[DONE] Pricing Strategy Playbook (two-layer)**: Wholesale layer (quantity tiers, revenue rebates vs trade lines) and consumer layer (High-Low cycles, lifecycle Markdown, rule-based Dynamic pricing per channel) via §9.1/§9.2 dual price paths + double-waterfall scenario comparison (`trade-terms.ts`, `price-path.ts`, `price-injection.test.ts`).
-- **[DONE] Hiring Lag (2026-08-28)**: 2-month delay between headcount threshold crossing and onboarding — $M_{t}$ derives from $Metric_{t-2}$ (`labor.ts` `calculateRequiredCountWithLag`, `[Ref: BIZ_LOGIC.Section_3.2 hiring-lag]` tests; Baseline Seed regenerated).
 
-### **Remaining — v10.1**
-- **[PLANNED] Skill completion**: `pricing-diagnostic`, `copilot-onrails-audit` skills (registered as planned; SKILL.md authoring pending).
+### **Planned — v10.1 Consulting Evolution** (execution plan (memory/co-price-plan.md))
+- **[PLANNED] Governance P2**: Agent roster normalization (15 agents) + schema-compliant skills registry.
+- **[PLANNED] Diagnostics Engine**: Benchmark gap scoring, price waterfall, G/B/B validation, Floor/Target/Stretch guidance.
+- **[PLANNED] On-Rails AI Copilot**: Multi-provider advisory chat that cites engine-computed figures only (ADR-0003).
+- **[PLANNED] Scenario Comparison**: Side-by-side snapshots with margin/revenue/volume tri-view.
+- **[PLANNED] Market Research Modules**: Van Westendorp PSM + Gabor-Granger demand analytics.
+- **[PLANNED] Cost Shock Analysis**: Raw-material sensitivity tornado, margin-neutral repricing, FX bands.
+- **[PLANNED] Trade-line Management**: Wholesale/retail tiers, partner P&L simulation, scorecard, domestic–export dual pricing.
+- **[PLANNED] Pricing Strategy Playbook (two-layer)**: **Wholesale layer** (quantity tiers, revenue rebates vs trade lines) and **Consumer layer** (High-Low cycles, lifecycle Markdown, rule-based Dynamic pricing per channel) — modeled as separate policy paths over supply and shelf prices respectively, analyzed solo & combined via double-waterfall scenario comparison (integrated into 3-F-4 per decisions 2026-08-25).
+- **[PLANNED] Hiring Lag**: 2-month delay between headcount threshold crossing and onboarding ($M_{t}$ depends on $Metric_{t-2}$).
 
 ### **Backlog**
 - External market-price auto-ingestion (web scraping / price APIs).

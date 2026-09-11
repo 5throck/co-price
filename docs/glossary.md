@@ -1,3 +1,8 @@
+---
+lang: ko
+lang_reason: proper-noun
+---
+
 # Business Glossary (AIG Glossary)
 
 This document defines the standard definitions and calculation formulas for key business and financial terminology used in the **Pricing Management Simulation** platform. All terms are based on English (Master), and definitions have been verified by domain experts (Finance, CPA, Cost Lead).

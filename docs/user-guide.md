@@ -1,3 +1,8 @@
+---
+lang: ko
+lang_reason: proper-noun
+---
+
 # co-price User Guide
 
 > **Audience**: planners, finance strategists, and consultants using the platform.
@@ -66,28 +71,3 @@ templates (제조/유통 v2.5) are available for standard deliverables.
 | Stuck on "pending" after register | Ask an admin to approve the account. |
 | Mix ratio validation error | Channel mix ratios must sum to 100%. |
 | Charts empty | Ensure at least one enabled channel has quantity targets. |
-
-## 8. Evaluation (Stage 8)
-
-The **Evaluation** tab closes the Commercial Operating Cycle:
-
-- **Promotion ROI** — pick a baseline snapshot (no promotion) and a promotion
-  snapshot, enter the promotion window (global months), contribution rate and
-  trade spend. The app re-simulates both snapshots and reports incremental
-  revenue, lift %, gross/net ROI (8-week post-dip corrected), ROMI and an
-  outcome classification (True Incremental / Post-Dip / Forward Buying /
-  Insufficient Data). Create snapshots in the **Scenario** tab first.
-- **Cost-Shock Tornado** — enter a uniform raw-material shock % to rank
-  products by Year-1 profit erosion at unchanged supply prices.
-
-### Market Price Research (Stage 1)
-
-In the **Market Data** tab you can investigate competitor and external market
-prices before recording them:
-
-- **Research web prices** — enter the product name, then use the Google
-  Shopping / Amazon / Coupang buttons to open live price searches in a new tab.
-- **Record findings** — save observed prices with channel, region, currency,
-  observed date, and an optional **source URL** for provenance.
-- **Research log** — the latest recorded market prices are listed with links
-  back to their sources. CSV bulk import is also available.

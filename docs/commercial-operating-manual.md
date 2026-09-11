@@ -1,3 +1,8 @@
+---
+lang: ko
+lang_reason: proper-noun
+---
+
 # Commercial Operating Manual (Channel · Price · Promotion)
 
 > Step-by-step SOP for running the co-price Commercial Operating Cycle. The loop:

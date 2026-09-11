@@ -1,3 +1,8 @@
+---
+lang: ko
+lang_reason: proper-noun
+---
+
 # Pricing & Promotion Operating Rules
 
 > The "rules of the road" — concrete, enforceable rules that turn the policy

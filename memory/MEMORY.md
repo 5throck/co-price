@@ -4,6 +4,7 @@
 
 | Date | Summary |
 |------|---------|
+| [2026-09-12](2026-09-12.md) | chore: upgrade template to v0.6.0 (project-resync) |
 | [2026-09-08](2026-09-08.md) | chore: add .claude launch config and ignore .openchrome runtime logs |
 | [2026-09-06](2026-09-06.md) | feat: master data admin module and evaluation tab; untrack build artifacts |
 | [2026-08-29](2026-08-29.md) | chore(deps): update in-range packages and sync bun.lock |

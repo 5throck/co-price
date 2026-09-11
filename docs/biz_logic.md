@@ -1,3 +1,8 @@
+---
+lang: ko
+lang_reason: proper-noun
+---
+
 # Strategic Business Logic & Formulas (biz_logic.md) v4.1
 
 This document is the **Tactical Master Specification** for all business rules, mathematical formulas, and simulation constraints within the AIG platform. It serves as the primary reference for the simulation engine and financial auditors.
@@ -66,18 +71,6 @@ $$HC_{total} = HC_{initial} + \lfloor \frac{Metric_{current}}{Threshold} \rfloor
 - $HC_{ceo} = 1$ (Admin only), $0$ (otherwise).
 - $HC_{member} = \text{round}(\frac{HC_{total} - HC_{ceo}}{1 + 1/Span})$
 - $HC_{leader} = HC_{total} - HC_{ceo} - HC_{member}$
-
-**Hiring Lag (Onboarding Delay):**
-Per-rule `hiringLag` ($L$ months; sample default $L = 2$ for revenue/volume triggers,
-$L = 0$ for fixed) delays onboarding: required headcount in month $t$ is derived from
-the trigger metric lagged by $L$ months. $L = 0$ reduces to the instantaneous rule above.
-
-$$HC_{t} = HC_{initial} + \lfloor \frac{Metric_{t-L}}{Threshold} \rfloor \quad (t > L)$$
-
-$$HC_{t} = HC_{initial} \quad (t \leq L \;\text{— warm-up: no additions until the lag window fills})$$
-
-- `triggerType: fixed` is exempt: $HC_{t} = HC_{initial}$ regardless of lag.
-- Pure function of the lagged metric — no hysteresis: $HC_{t}$ may shrink when $Metric_{t-L}$ falls.
 
 ---
 

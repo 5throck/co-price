@@ -1,3 +1,6 @@
+---
+translated_from_hash: 790a5f12bf9211714478016d17450fff2abecd394409eb12b85336afa3fc6b6f
+---
 # co-price 사용자 가이드
 
 > **대상**: 플랫폼을 사용하는 기획자, 재무 전략가, 컨설턴트
