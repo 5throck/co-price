@@ -19,7 +19,7 @@
 | `cleanup-completed-md.ts` | L0 | 1.1.0 | active | — | — | common | — |
 | `clear-pm-approval.ts` | L0 | 1.0.0 | active | — | — | common | — |
 | `compile-tokens.ts` | L0 | 1.2.0 | active | — | — | common | — |
-| `dev-sync.ts` | L0 | 1.10.0 | active | — | — | common | — |
+| `dev-sync.ts` | L0 | 1.12.0 | active | — | — | common | — |
 | `dispatch-parallel.ts` | L0 | 1.1.1 | active | — | — | common | — |
 | `dispatch-serial.ts` | L0 | 1.1.1 | active | — | — | common | — |
 | `dispatch.ts` | L0 | 1.1.1 | active | — | — | common | — |
@@ -58,7 +58,7 @@
 | `sync-agent-status.ts` | L0 | 1.0.1 | active | — | — | common | — |
 | `sync-md.ts` | L0 | 1.3.0 | active | — | — | common | — |
 | `sync-skill-status.ts` | L0 | 1.0.1 | active | — | — | common | — |
-| `sync-skills.ts` | L0 | 1.5.0 | active | — | — | common | — |
+| `sync-skills.ts` | L0 | 1.6.0 | active | — | — | common | — |
 | `team-builder.ts` | L0 | 1.3.0 | active | — | — | common | — |
 | `test-runner.ts` | L0 | 1.1.1 | active | — | — | common | — |
 | `translate-readme.ts` | L0 | 1.0.0 | active | — | — | common | — |
@@ -111,6 +111,8 @@
 | `helpers/upgrade-versions.ts` | L0+L1 | 1.0.1 | active | —| —| L0+L1 | —|
 | `typecheck.ts` | L0 | 1.1.1 | active | —| —| L0+L1 | —|
 | `lib/local-date.ts` | L0 | 1.0.0 | active | —| —| L0+L1 | —|
+| `spec-register.ts` | L0 | 1.1.0 | active | `--file`, `--source`, `--update`, `--status`, `--list`, `--ref`, `--id` | —| L0+L1 | —|
+| `lib/git-status.ts` | L0 | 1.0.0 | active | —| —| L0+L1 | —|
 
 ---
 
