@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "graft": {
+      "command": "bunx",
+      "args": [
+        "@nanonets/graft",
+        "mcp"
+      ]
+    }
+  }
+}
