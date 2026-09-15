@@ -9,6 +9,8 @@ Versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- **[2026-09-15]**: chore(upgrade): synced template infrastructure via `upgrade-project.ts` (workspace common v0.6.0) — refreshed scripts, agent/skill mirrors (`.claude/`, `.gemini/`, `.codex/`, `.agents/`), `docs/context.md`, `AGENTS.md`, `.githooks/`, and `docs/workspace-schema.json` to pick up governance and lifecycle fixes landed upstream since the last upgrade at the same recorded template version.
+
 ### Changed
 - **[2026-09-12]**: refactor(ai): **Simplify the copilot env contract to a flat single-provider quadruple.** `PRICE_PROVIDER`/`PRICE_FALLBACK_PROVIDERS` + per-provider `PRICE_{P}_API_KEY|MODEL|BASE_URL` (13 vars) collapse to `PRICE_AI_PROVIDER|API_KEY|BASE_URL|MODEL` (4 vars; base URL/model default from `PROVIDER_REGISTRY`). Failover + circuit-breaker runtime unchanged (env exposes chain length 1); `parsePriceAiEnv` gains its first Vitest coverage (`copilot_env.test.ts`); ADR-0003 amendment, operations checklist, and security-auditor charter updated in lockstep.
 
