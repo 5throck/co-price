@@ -56,7 +56,6 @@
 | `translate` | L3 | — | — | documentation-writing (composes_with) | — | — |
 | `ui-component-design` | L3 | — | — | cost-shock-analysis (follows), financial-statement-prep (follows) | — | — |
 | `update-bun-packages` | L3 | — | — | — | — | — |
-| `validate-docs-links` | L3 | — | — | — | — | — |
 | `van-westendorp-psm` | L3 | — | — | gabor-granger (follows), pricing-playbook (enables) | survey-responses-vw | price-corridor, opp-price-point |
 | `zod-contract-gate` | L3 | — | — | — | — | — |
 

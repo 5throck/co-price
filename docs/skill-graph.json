@@ -532,11 +532,6 @@
       "layer": "L3"
     },
     {
-      "id": "validate-docs-links",
-      "type": "skill",
-      "layer": "L3"
-    },
-    {
       "id": "van-westendorp-psm",
       "type": "skill",
       "layer": "L3",
