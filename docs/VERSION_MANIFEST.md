@@ -1,6 +1,6 @@
 # VERSION_MANIFEST.md
 
-**Generated**: 2026-09-16T11:19:25.299Z
+**Generated**: 2026-09-20T01:26:45.194Z
 **Manifest Version**: 1.0
 **Location**: docs/VERSION_MANIFEST.md
 
@@ -28,7 +28,7 @@
 | l10n-auditor | agents/l10n-auditor.md | medium | inherit | 2026-09-07 |
 | lead-architect | agents/lead-architect.md | high | inherit | 2026-09-07 |
 | market-intelligence-analyst | agents/market-intelligence-analyst.md | high | inherit | 2026-09-07 |
-| pm | agents/pm.md | N/A | N/A | 2026-09-13 |
+| pm | agents/pm.md | N/A | N/A | 2026-09-16 |
 | pricing-strategist | agents/pricing-strategist.md | high | inherit | 2026-09-07 |
 | qa-tester | agents/qa-tester.md | high | inherit | 2026-09-07 |
 | security-auditor | agents/security-auditor.md | high | inherit | 2026-09-11 |
