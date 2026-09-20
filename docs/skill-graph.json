@@ -1,5 +1,6 @@
 {
   "version": 1,
+  "graph_profile": "deg/v1",
   "nodes": [
     {
       "id": "adr:0001",
@@ -492,6 +493,16 @@
       "layer": "L3"
     },
     {
+      "id": "stage.co-price.S1",
+      "type": "stage",
+      "layer": "L3"
+    },
+    {
+      "id": "stage.co-price.S2",
+      "type": "stage",
+      "layer": "L3"
+    },
+    {
       "id": "standup-synthesizer",
       "type": "skill",
       "layer": "L3"
@@ -561,6 +572,12 @@
         "field": "relates_to",
         "index": 0
       }
+    },
+    {
+      "type": "references",
+      "from": "agent-lifecycle-manager",
+      "to": "skill-lifecycle-manager",
+      "source": "prose"
     },
     {
       "type": "composes_with",
@@ -1426,7 +1443,19 @@
     {
       "type": "references",
       "from": "pm",
+      "to": "agent-lifecycle-manager",
+      "source": "prose"
+    },
+    {
+      "type": "references",
+      "from": "pm",
       "to": "decision-record",
+      "source": "prose"
+    },
+    {
+      "type": "references",
+      "from": "pm",
+      "to": "skill-lifecycle-manager",
       "source": "prose"
     },
     {
@@ -1567,7 +1596,8 @@
       "type": "step_by_agent",
       "from": "procedure.co-price.engagement-review",
       "to": "engagement-director",
-      "source": "procedure_schema"
+      "source": "procedure_schema",
+      "actor_type": "agent"
     },
     {
       "type": "step_uses_skill",
@@ -1597,19 +1627,28 @@
       "type": "step_by_agent",
       "from": "procedure.co-price.engagement-review",
       "to": "security-auditor",
-      "source": "procedure_schema"
+      "source": "procedure_schema",
+      "actor_type": "agent"
+    },
+    {
+      "type": "in_stage",
+      "from": "procedure.co-price.engagement-review",
+      "to": "stage.co-price.S2",
+      "source": "process_schema"
     },
     {
       "type": "step_by_agent",
       "from": "procedure.co-price.engine-implementation",
       "to": "core-engine-dev",
-      "source": "procedure_schema"
+      "source": "procedure_schema",
+      "actor_type": "agent"
     },
     {
       "type": "step_by_agent",
       "from": "procedure.co-price.engine-implementation",
       "to": "cost-asset-mgmt",
-      "source": "procedure_schema"
+      "source": "procedure_schema",
+      "actor_type": "agent"
     },
     {
       "type": "step_uses_skill",
@@ -1621,7 +1660,8 @@
       "type": "step_by_agent",
       "from": "procedure.co-price.engine-implementation",
       "to": "lead-architect",
-      "source": "procedure_schema"
+      "source": "procedure_schema",
+      "actor_type": "agent"
     },
     {
       "type": "produces",
@@ -1645,7 +1685,8 @@
       "type": "step_by_agent",
       "from": "procedure.co-price.engine-implementation",
       "to": "pricing-strategist",
-      "source": "procedure_schema"
+      "source": "procedure_schema",
+      "actor_type": "agent"
     },
     {
       "type": "step_uses_skill",
@@ -1666,6 +1707,12 @@
       "source": "procedure_schema"
     },
     {
+      "type": "in_stage",
+      "from": "procedure.co-price.engine-implementation",
+      "to": "stage.co-price.S1",
+      "source": "process_schema"
+    },
+    {
       "type": "step_uses_skill",
       "from": "procedure.co-price.engine-implementation",
       "to": "ui-component-design",
@@ -1675,7 +1722,8 @@
       "type": "step_by_agent",
       "from": "procedure.co-price.engine-implementation",
       "to": "ux-specialist",
-      "source": "procedure_schema"
+      "source": "procedure_schema",
+      "actor_type": "agent"
     },
     {
       "type": "step_uses_skill",
@@ -1693,7 +1741,8 @@
       "type": "step_by_agent",
       "from": "procedure.co-price.pricing-analysis",
       "to": "market-intelligence-analyst",
-      "source": "procedure_schema"
+      "source": "procedure_schema",
+      "actor_type": "agent"
     },
     {
       "type": "produces",
@@ -1717,19 +1766,28 @@
       "type": "step_by_agent",
       "from": "procedure.co-price.pricing-analysis",
       "to": "pricing-strategist",
-      "source": "procedure_schema"
+      "source": "procedure_schema",
+      "actor_type": "agent"
     },
     {
       "type": "step_by_agent",
       "from": "procedure.co-price.pricing-analysis",
       "to": "pricing-strategist",
-      "source": "procedure_schema"
+      "source": "procedure_schema",
+      "actor_type": "agent"
     },
     {
       "type": "step_by_agent",
       "from": "procedure.co-price.pricing-analysis",
       "to": "pricing-strategist",
-      "source": "procedure_schema"
+      "source": "procedure_schema",
+      "actor_type": "agent"
+    },
+    {
+      "type": "in_stage",
+      "from": "procedure.co-price.pricing-analysis",
+      "to": "stage.co-price.S1",
+      "source": "process_schema"
     },
     {
       "type": "step_uses_skill",
@@ -1759,7 +1817,14 @@
       "type": "step_by_agent",
       "from": "procedure.co-price.pricing-security-bootstrap",
       "to": "security-monitor",
-      "source": "procedure_schema"
+      "source": "procedure_schema",
+      "actor_type": "agent"
+    },
+    {
+      "type": "in_stage",
+      "from": "procedure.co-price.pricing-security-bootstrap",
+      "to": "stage.co-price.S1",
+      "source": "process_schema"
     },
     {
       "type": "step_uses_skill",
@@ -1783,13 +1848,21 @@
       "type": "step_by_agent",
       "from": "procedure.co-price.pricing-security-closeout",
       "to": "security-monitor",
-      "source": "procedure_schema"
+      "source": "procedure_schema",
+      "actor_type": "agent"
+    },
+    {
+      "type": "in_stage",
+      "from": "procedure.co-price.pricing-security-closeout",
+      "to": "stage.co-price.S2",
+      "source": "process_schema"
     },
     {
       "type": "step_by_agent",
       "from": "procedure.co-price.release-assurance",
       "to": "cost-asset-mgmt",
-      "source": "procedure_schema"
+      "source": "procedure_schema",
+      "actor_type": "agent"
     },
     {
       "type": "step_uses_skill",
@@ -1801,13 +1874,15 @@
       "type": "step_by_agent",
       "from": "procedure.co-price.release-assurance",
       "to": "cpa-auditor",
-      "source": "procedure_schema"
+      "source": "procedure_schema",
+      "actor_type": "agent"
     },
     {
       "type": "step_by_agent",
       "from": "procedure.co-price.release-assurance",
       "to": "devops-admin",
-      "source": "procedure_schema"
+      "source": "procedure_schema",
+      "actor_type": "agent"
     },
     {
       "type": "step_uses_skill",
@@ -1819,13 +1894,15 @@
       "type": "step_by_agent",
       "from": "procedure.co-price.release-assurance",
       "to": "engagement-director",
-      "source": "procedure_schema"
+      "source": "procedure_schema",
+      "actor_type": "agent"
     },
     {
       "type": "step_by_agent",
       "from": "procedure.co-price.release-assurance",
       "to": "finance-strategy-lead",
-      "source": "procedure_schema"
+      "source": "procedure_schema",
+      "actor_type": "agent"
     },
     {
       "type": "step_uses_skill",
@@ -1855,7 +1932,8 @@
       "type": "step_by_agent",
       "from": "procedure.co-price.release-assurance",
       "to": "l10n-auditor",
-      "source": "procedure_schema"
+      "source": "procedure_schema",
+      "actor_type": "agent"
     },
     {
       "type": "produces",
@@ -1885,13 +1963,21 @@
       "type": "step_by_agent",
       "from": "procedure.co-price.release-assurance",
       "to": "qa-tester",
-      "source": "procedure_schema"
+      "source": "procedure_schema",
+      "actor_type": "agent"
+    },
+    {
+      "type": "in_stage",
+      "from": "procedure.co-price.release-assurance",
+      "to": "stage.co-price.S1",
+      "source": "process_schema"
     },
     {
       "type": "step_by_agent",
       "from": "procedure.co-price.scenario-modeling",
       "to": "finance-strategy-lead",
-      "source": "procedure_schema"
+      "source": "procedure_schema",
+      "actor_type": "agent"
     },
     {
       "type": "step_uses_skill",
@@ -1909,7 +1995,8 @@
       "type": "step_by_agent",
       "from": "procedure.co-price.scenario-modeling",
       "to": "lead-architect",
-      "source": "procedure_schema"
+      "source": "procedure_schema",
+      "actor_type": "agent"
     },
     {
       "type": "produces",
@@ -1921,7 +2008,8 @@
       "type": "step_by_agent",
       "from": "procedure.co-price.scenario-modeling",
       "to": "pricing-strategist",
-      "source": "procedure_schema"
+      "source": "procedure_schema",
+      "actor_type": "agent"
     },
     {
       "type": "step_uses_skill",
@@ -1951,7 +2039,14 @@
       "type": "step_by_agent",
       "from": "procedure.co-price.scenario-modeling",
       "to": "security-auditor",
-      "source": "procedure_schema"
+      "source": "procedure_schema",
+      "actor_type": "agent"
+    },
+    {
+      "type": "in_stage",
+      "from": "procedure.co-price.scenario-modeling",
+      "to": "stage.co-price.S1",
+      "source": "process_schema"
     },
     {
       "type": "step_uses_skill",
@@ -1963,7 +2058,8 @@
       "type": "step_by_agent",
       "from": "procedure.co-price.scenario-modeling",
       "to": "ux-specialist",
-      "source": "procedure_schema"
+      "source": "procedure_schema",
+      "actor_type": "agent"
     },
     {
       "type": "enables",
@@ -2014,6 +2110,12 @@
       "type": "references",
       "from": "security-scan",
       "to": "update-bun-packages",
+      "source": "prose"
+    },
+    {
+      "type": "references",
+      "from": "skill-lifecycle-manager",
+      "to": "agent-lifecycle-manager",
       "source": "prose"
     },
     {
