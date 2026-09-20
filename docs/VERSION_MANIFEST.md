@@ -1,6 +1,6 @@
 # VERSION_MANIFEST.md
 
-**Generated**: 2026-09-20T07:33:44.621Z
+**Generated**: 2026-09-20T08:25:47.533Z
 **Manifest Version**: 1.0
 **Location**: docs/VERSION_MANIFEST.md
 
@@ -9,7 +9,7 @@
 ## Summary
 
 - **Agents**: 15
-- **Skills**: 52
+- **Skills**: 51
 - **Scripts**: 90 *(top-level CLI scripts; library/helper modules under `scripts/lib/`, `scripts/helpers/`, `scripts/hooks/`, and `scripts/validators/` plus experiment files under `scripts/experiments/` are excluded here — `scripts/SCRIPTS.md` is the full registry)*
 - **Commands**: 18
 
@@ -28,7 +28,7 @@
 | l10n-auditor | agents/l10n-auditor.md | medium | inherit | 2026-09-07 |
 | lead-architect | agents/lead-architect.md | high | inherit | 2026-09-07 |
 | market-intelligence-analyst | agents/market-intelligence-analyst.md | high | inherit | 2026-09-07 |
-| pm | agents/pm.md | N/A | N/A | 2026-09-16 |
+| pm | agents/pm.md | N/A | N/A | 2026-09-20 |
 | pricing-strategist | agents/pricing-strategist.md | high | inherit | 2026-09-07 |
 | qa-tester | agents/qa-tester.md | high | inherit | 2026-09-07 |
 | security-auditor | agents/security-auditor.md | high | inherit | 2026-09-11 |
@@ -91,7 +91,6 @@
 | translate | 1.0.1 | active | skills/translate/SKILL.md | workspace | translate, translation, Korean translation | pm |
 | ui-component-design | 2.0.0 | active | skills/ui-component-design/SKILL.md | workspace | N/A | ux-specialist |
 | update-bun-packages | 1.3.1 | active | skills/update-bun-packages/SKILL.md | workspace | update bun packages, upgrade bun packages, bun update, update dependencies, upgrade dependencies | pm |
-| validate-docs-links | 1.0.0 | active | .claude/skills/validate-docs-links/SKILL.md | both | validate links, check links, broken links, docs validation | pm |
 | van-westendorp-psm | 1.0.0 | active | skills/van-westendorp-psm/SKILL.md | workspace | N/A | market-intelligence-analyst |
 | zod-contract-gate | 1.0.0 | active | skills/zod-contract-gate/SKILL.md | workspace | zod-contract-gate, /zod-contract-gate, zod contract validation, schema contract gate, runtime schema validation | architect |
 
@@ -226,7 +225,7 @@
 **Checked**: Claude (.claude/) vs Gemini (.gemini/)
 
 - **Commands with parity**: 18 / 18
-- **Skills with parity**: 1 / 52 (common-template skills are parity-exempt)
+- **Skills with parity**: 0 / 51 (common-template skills are parity-exempt)
 
 ---
 
