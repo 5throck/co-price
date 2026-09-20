@@ -10,7 +10,7 @@
 |--------|--------|---------|--------|--------------|-------------------|-------|------|
 | `agent-create.ts` | L0 | 1.0.1 | active | — | — | common | — |
 | `agent-delete.ts` | L0 | 1.0.1 | active | — | — | common | — |
-| `agent-lifecycle-audit.ts` | L0 | 1.2.1 | active | — | — | common | — |
+| `agent-lifecycle-audit.ts` | L0 | 1.3.1 | active | — | — | common | — |
 | `agent-list.ts` | L0 | 1.1.0 | active | — | — | common | — |
 | `agent-verify.ts` | L0 | 1.0.2 | active | — | — | common | — |
 | `analyze-git-history.ts` | L0 | 1.0.2 | active | — | — | common | — |
@@ -54,7 +54,7 @@
 | `render-pdf-deck.ts` | L0 | 1.0.1 | active | — | — | common | — |
 | `retry-handler.ts` | L0 | 1.1.0 | active | — | — | common | — |
 | `setup-github-branch-protection.ts` | L0 | 1.0.1 | active | — | — | common | — |
-| `skill-lifecycle-audit.ts` | L0 | 1.4.1 | active | — | — | common | — |
+| `skill-lifecycle-audit.ts` | L0 | 1.5.0 | active | — | — | common | — |
 | `sync-md.ts` | L0 | 1.4.0 | active | — | — | common | — |
 | `sync-skill-status.ts` | L0 | 1.0.1 | active | — | — | common | — |
 | `sync-skills.ts` | L0 | 1.8.0 | active | — | — | common | — |

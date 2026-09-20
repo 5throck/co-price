@@ -4,10 +4,11 @@
 
 | Date | Summary |
 |------|---------|
+| [2026-09-21](2026-09-21.md) | chore(upgrade): fleet resync — lifecycle modernization wave |
 | [2026-09-20](2026-09-20.md) | chore: track graft ripgrep ignore file |
 | [2026-09-16](2026-09-16.md) | chore: sync template content — managed-block fix, mirror catch-up, validator refresh (2026-09-16 fleet resync) |
 | [2026-09-15](2026-09-15.md) | chore(upgrade): sync template infrastructure to v0.6.0 |
-| [2026-09-13](2026-09-13.md) | chore: sync template governance updates (ADR-0078 LLM work routing policy) |
+| 2026-09-13 | chore: sync template governance updates (ADR-0078 LLM work routing policy) |
 | [2026-09-12](2026-09-12.md) | chore: upgrade template to v0.6.0 (project-resync) |
 | [2026-09-08](2026-09-08.md) | chore: add .claude launch config and ignore .openchrome runtime logs |
 | [2026-09-06](2026-09-06.md) | feat: master data admin module and evaluation tab; untrack build artifacts |
