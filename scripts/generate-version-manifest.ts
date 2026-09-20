@@ -1,4 +1,35 @@
-// @version 1.5.0
+// @version 1.7.0
+// v1.7.0 (ADR-0081 / T-20260918-001): --check masks the "Last Modified" columns
+//           on BOTH comparison sides unconditionally — the shallow-only gating
+//           is gone. Rationale: the cells derive from committed `git log`, but
+//           dev-sync generates the manifest (step 4.7) before committing
+//           (step 6), so the committed manifest always records the PRE-PR date
+//           for every file the PR touches; a full-history CI merge preview then
+//           regenerates with the PR commit as last toucher and the date cells
+//           drift by one commit whenever the previous toucher predates the PR's
+//           day (observed: PR #954 first CI run failed on "1 differing line";
+//           recovery needed the eb6901ab convergence commit). Structural rows
+//           (name/file/tier/model/version/location/triggers) are still compared
+//           literally; published dates remain as informational content.
+//           isShallowRepository() is retained (exported, unit-pinned) for
+//           potential date-source work but is no longer consulted by --check.
+// v1.6.0 (T-20260916-013): shallow-tolerant --check. In a shallow checkout
+// v1.6.1 (T-20260917-review): parseAgentFrontmatter normalizes CRLF before tier/model regexes; on Windows working trees the nested `tier:` block parsed as tier=N/A and regenerated a drifting manifest. parseAgentFrontmatter is now exported for CRLF unit coverage.
+//           (actions/checkout default depth=1) `git log` has no history, so the
+//           per-file "Last Modified" dates fall back to checkout-time values and
+//           the committed manifest (generated locally with full history) then
+//           PERMANENTLY drifts against CI regeneration, failing the gate no
+//           matter what is committed (real case: co-safety Documentation Audit
+//           job — its ci.yml was fixed with fetch-depth: 0 during the fleet
+//           resync, PR #149). The comparator now detects a shallow repository
+//           (`git rev-parse --is-shallow-repository`) and switches to
+//           ignoreDateColumns mode: the volatile "Last Modified" cell (column
+//           index derived from each table's header row, never a hard-coded
+//           position) is masked on BOTH sides, so structural drift (rows
+//           added/removed, name/version/path changes) is still caught while the
+//           git-depth-dependent dates are ignored. Full-history behavior is
+//           byte-identical to v1.5.0 (dates compared). The audit.ts gate spawns
+//           `--check` and inherits the fix with no changes of its own.
 // v1.5.0 (T-20260915-004, finding M7): (a) scripts/experiments/** is excluded
 //           from the CLI script collection (count AND table) — experiment files
 //           without a CLI surface previously inflated the Scripts count (93 vs
@@ -12,6 +43,7 @@
 // v1.4.1 (previous)
 import * as fs from 'node:fs';
 import * as path from 'node:path';
+import { spawnSync } from 'node:child_process';
 import { $ } from 'bun';
 import * as yaml from 'js-yaml';
 
@@ -65,6 +97,24 @@ async function getGitTimestamp(filePath: string): Promise<string> {
     } catch { return 'N/A'; }
 }
 
+/**
+ * Shallow-repository detection (T-20260916-013): `git rev-parse
+ * --is-shallow-repository` prints "true" for a shallow clone (actions/checkout
+ * default depth=1) and "false" for a full one. Anything else — non-zero exit,
+ * empty/unexpected output, git missing (spawnSync throws → caught) — is treated
+ * as a FULL repository so behavior stays byte-identical to v1.5.0.
+ */
+export function isShallowRepository(): boolean {
+    try {
+        const { status, stdout } = spawnSync('git', ['rev-parse', '--is-shallow-repository'], {
+            encoding: 'utf-8',
+        });
+        return status === 0 && stdout.trim() === 'true';
+    } catch {
+        return false;
+    }
+}
+
 function normalizePath(p: string): string {
     return p.replace(/\\/g, '/');
 }
@@ -80,9 +130,13 @@ function scalarValue(raw: string): string {
     return (hash === -1 ? raw : raw.slice(0, hash)).trim().replace(/\s+/g, ' ');
 }
 
-function parseAgentFrontmatter(content: string): { tier?: string; model?: string } {
-    const tierMatch = /^tier:[ \t]*\n[ \t]+claude:[ \t]+(.+)$/m.exec(content);
-    const modelMatch = /^model:[ \t]+(.+)$/m.exec(content);
+export function parseAgentFrontmatter(content: string): { tier?: string; model?: string } {
+    // Normalize CRLF first (T-20260917-review): on Windows working trees the
+    // nested `tier:` block is `tier:\r\n  claude: ...` and a bare `\n` in the
+    // regex silently parsed tier as 'N/A', regenerating a drifting manifest.
+    const normalized = content.replace(/\r\n/g, '\n');
+    const tierMatch = /^tier:[ \t]*\n[ \t]+claude:[ \t]+(.+)$/m.exec(normalized);
+    const modelMatch = /^model:[ \t]+(.+)$/m.exec(normalized);
     return {
         tier: tierMatch ? scalarValue(tierMatch[1]) : 'N/A',
         model: modelMatch ? scalarValue(modelMatch[1]) : 'N/A',
@@ -159,7 +213,10 @@ function extractScriptDependencies(content: string): string[] {
 
 // Simple, single-action commands with no orchestration logic — intentionally
 // have no dedicated SKILL.md. See detectDrift() for rationale.
-const COMMAND_SKILL_EXEMPT = new Set(['changelog', 'meeting', 'memlog', 'new-task']);
+// commit-push-pr: pure redirect stub to /sync (workspace enforcement banner);
+// flagged as drift in variants that lack the source-command-<name> alias skill
+// (fixed at L0 because core scripts are immutable at L2/L3).
+const COMMAND_SKILL_EXEMPT = new Set(['changelog', 'meeting', 'memlog', 'new-task', 'commit-push-pr']);
 const SKILL_METADATA_EXEMPT = new Set([
     // ADR-0076 / 2026-09-12 graft wiring refresh: tool-owned Claude-only skill
     // with canonical graft frontmatter; workspace lifecycle fields are not
@@ -385,7 +442,8 @@ async function collectManifestData(): Promise<ManifestData> {
 
 // The only nondeterministic content in the rendered manifest is the generation
 // timestamp. `--check` normalizes that one line on BOTH sides so the comparison
-// is deterministic (T-20260915-004).
+// is deterministic (T-20260915-004). In shallow mode the volatile "Last
+// Modified" date cells are masked on BOTH sides too (T-20260916-013).
 const GENERATED_LINE_RE = /^\*\*Generated\*\*: .*$/;
 
 export function normalizeManifestForCompare(content: string): string {
@@ -395,22 +453,99 @@ export function normalizeManifestForCompare(content: string): string {
         .join('\n');
 }
 
+// ── Date-column masking (T-20260916-013) ─────────────────────────────────────
+// The per-row "Last Modified" value is derived from `git log`, which is
+// environment-dependent in a shallow clone (checkout-time fallback / N/A).
+// Masking is header-derived, never positional: for every markdown table, the
+// header row is scanned for a cell whose text is exactly "Last Modified"
+// (case-insensitive) and only that column's DATA cells are replaced. Tables
+// without such a header are returned untouched, so adding a date column to
+// another table later needs no comparator change.
+
+const DATE_COLUMN_HEADER_RE = /^last modified$/i;
+const MASKED_DATE_CELL = '<date>';
+
+/** Split a markdown table row into trimmed cells; null when not a table row. */
+function splitTableRow(line: string): string[] | null {
+    const trimmed = line.trim();
+    if (!trimmed.startsWith('|') || !trimmed.endsWith('|')) return null;
+    return trimmed.slice(1, -1).split('|').map(cell => cell.trim());
+}
+
+function isTableSeparatorRow(cells: string[]): boolean {
+    return cells.length > 0 && cells.every(cell => /^:?-+:?$/.test(cell));
+}
+
+/**
+ * Replace every "Last Modified" DATA cell with a constant placeholder. The
+ * column index comes from the current table's header row (first row of each
+ * contiguous table block); header and separator rows are never masked.
+ */
+export function maskDateColumns(content: string): string {
+    let dateColumnIndex = -1;
+    let sawHeader = false;
+    return content
+        .split('\n')
+        .map(line => {
+            const cells = splitTableRow(line);
+            if (!cells) {
+                // Blank line / heading / prose: the current table block ends.
+                dateColumnIndex = -1;
+                sawHeader = false;
+                return line;
+            }
+            if (!sawHeader) {
+                sawHeader = true;
+                dateColumnIndex = cells.findIndex(cell => DATE_COLUMN_HEADER_RE.test(cell));
+                return line;
+            }
+            if (isTableSeparatorRow(cells)) return line;
+            if (dateColumnIndex >= 0 && cells.length > dateColumnIndex) {
+                cells[dateColumnIndex] = MASKED_DATE_CELL;
+                return `| ${cells.join(' | ')} |`;
+            }
+            return line;
+        })
+        .join('\n');
+}
+
 export interface ManifestLineDiff {
     line: number;
     onDisk: string;
     regenerated: string;
 }
 
+export interface DiffManifestsOptions {
+    /**
+     * Date-masked mode (default behavior of --check since ADR-0081 /
+     * T-20260918-001): mask the volatile "Last Modified" cells on BOTH sides
+     * before comparing, so the git-log-derived dates — which always lag the
+     * generating PR's own commit by one commit — are ignored while structural
+     * drift (rows added/removed, name/version/path changes) is still caught.
+     * Default false at the function level (raw comparison remains available
+     * for tests); checkManifest() always passes true.
+     */
+    ignoreDateColumns?: boolean;
+    /** Max reported diffs (default 20). */
+    limit?: number;
+}
+
 /**
  * Line-wise comparison of the on-disk manifest against a fresh regeneration
- * (both timestamp-normalized). Line-wise — not LCS — is deliberate: manifest
+ * (both timestamp-normalized; date columns additionally masked on both sides in
+ * ignoreDateColumns mode). Line-wise — not LCS — is deliberate: manifest
  * drift is overwhelmingly in-place cell changes (version bumps, counts), and a
  * shifted insertion shows up as the shifted region, which is still actionable.
  * Output is capped at `limit` diffs to keep gate output concise.
  */
-export function diffManifests(onDisk: string, regenerated: string, limit = 20): ManifestLineDiff[] {
-    const diskLines = normalizeManifestForCompare(onDisk).split('\n');
-    const regenLines = normalizeManifestForCompare(regenerated).split('\n');
+export function diffManifests(onDisk: string, regenerated: string, options: DiffManifestsOptions = {}): ManifestLineDiff[] {
+    const limit = options.limit ?? 20;
+    const prepare = (content: string): string[] => {
+        const normalized = normalizeManifestForCompare(content);
+        return (options.ignoreDateColumns ? maskDateColumns(normalized) : normalized).split('\n');
+    };
+    const diskLines = prepare(onDisk);
+    const regenLines = prepare(regenerated);
     const diffs: ManifestLineDiff[] = [];
     const max = Math.max(diskLines.length, regenLines.length);
     for (let i = 0; i < max && diffs.length < limit; i++) {
@@ -558,7 +693,15 @@ async function checkManifest(): Promise<void> {
     const data = await collectManifestData();
     const regenerated = renderManifest(data);
     const onDisk = fs.readFileSync(MANIFEST_PATH, 'utf-8');
-    const diffs = diffManifests(onDisk, regenerated);
+    // Date-column masking (ADR-0081 / T-20260918-001): the "Last Modified"
+    // cells derive from committed `git log`, but the manifest is generated
+    // BEFORE the commit that touches these files (dev-sync step 4.7 vs 6), so
+    // the recorded dates always lag the PR's own commit by one commit and
+    // drift on CI merge previews across day boundaries. The comparison drops
+    // the date columns (masked on BOTH sides) unconditionally and verifies
+    // structural content only; published dates remain informational.
+    console.log(`ℹ️ Last Modified columns excluded from comparison (informational; ADR-0081/T-20260918-001)`);
+    const diffs = diffManifests(onDisk, regenerated, { ignoreDateColumns: true });
     if (diffs.length === 0) {
         console.log(`${GREEN}✓ VERSION_MANIFEST check: ${MANIFEST_PATH} matches the regenerated output${RESET}`);
         return;
