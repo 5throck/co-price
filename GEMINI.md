@@ -161,7 +161,7 @@ The High/Medium/Low tier concept and its usage rules are the Single Source of Tr
 <!-- COMMON-GEMINI:START -->
 ### 4. Language Policy for Documentation
 
-All `.md` files you create or modify MUST be in English, except in `ko/` or `locales/ko/` directories (Korean translation zones) or when explicitly declared as a Korean legal/regulatory content exception.
+All `.md` files you create or modify MUST be in English, except in recognized locale translation zones (`<lang-code>/` or `locales/<lang-code>/` directories, plus `*_&lt;lang-code&gt;` suffix files such as `README_ko.md` — see the AGENTS.md Language Policy) or when explicitly declared as a Korean legal/regulatory content exception.
 
 - README.md, CLAUDE.md, GEMINI.md, AGENTS.md, context.md, CHANGELOG.md — English only
 - All documentation in docs/, agents/, skills/ — English only
@@ -354,7 +354,7 @@ Per-PR verification chain: `cpa-auditor` · `security-auditor` · `security-moni
 | `locales/*.json` | run `i18n-audit` skill |
 | UI components | `qa-tester` mounting checks; update user guides if flows changed |
 
-*Last Updated: 2026-09-13 — resynced Gemini-Specific & Antigravity Workflows (§1-6) with the
+*Last Updated: 2026-09-22 — resynced Gemini-Specific & Antigravity Workflows (§1-6) with the
 current templates/common/GEMINI.md baseline; restored Co Price Context tail section to match
 the established GEMINI.md/CLAUDE.md structure used across co-safety, co-hr, and other co-*
 projects (companion fix to the CLAUDE.md correction — see PR #67).*

@@ -8,8 +8,10 @@
 
 | Skill | Layer | Required-by Agents | Phases | Relates-to | Inputs | Outputs |
 |-------|-------|-------------------|--------|------------|--------|---------|
+| `accessibility-audit` | L3 | — | — | — | — | — |
 | `agent-lifecycle-manager` | L3 | — | — | skill-lifecycle-manager (composes_with) | — | — |
 | `api-documentation` | L3 | — | — | — | — | — |
+| `ci-triage` | L3 | — | — | — | — | — |
 | `competitive-intelligence` | L3 | — | — | gabor-granger (composes_with), price-waterfall-analysis (composes_with), van-westendorp-psm (follows) | — | — |
 | `cost-shock-analysis` | L3 | — | — | double-entry-reconciliation (composes_with), financial-statement-prep (composes_with), harness-verification (composes_with), harness-verification (follows), price-waterfall-analysis (composes_with), pricing-governance (composes_with), pricing-playbook (composes_with), prisma-7 (composes_with) | — | — |
 | `decision-record` | L3 | — | — | — | — | — |
@@ -22,6 +24,8 @@
 | `financial-statement-prep` | L3 | — | — | harness-verification (composes_with), harness-verification (follows), i18n-audit (composes_with), pricing-playbook (follows), prisma-7 (composes_with), scenario-comparison (composes_with) | — | — |
 | `gabor-granger` | L3 | — | — | price-waterfall-analysis (follows), pricing-playbook (enables), van-westendorp-psm (composes_with) | survey-responses-gg | demand-curve, optimal-price, elasticity-reading |
 | `gateguard` | L3 | — | — | — | — | — |
+| `handbook` | L3 | — | — | — | — | — |
+| `handbook-sync-audit` | L3 | — | — | — | — | — |
 | `harness-verification` | L3 | — | — | double-entry-reconciliation (follows), i18n-audit (composes_with), i18n-audit (composes_with), pricing-playbook (composes_with), prisma-7 (composes_with), scenario-comparison (composes_with), ui-component-design (composes_with) | — | — |
 | `i18n-audit` | L3 | i18n-specialist | — | cost-shock-analysis (follows), pricing-playbook (composes_with) | — | — |
 | `i18n-formatting` | L3 | i18n-specialist | — | — | — | — |
@@ -49,12 +53,15 @@
 | `security-scan` | L3 | — | — | — | — | — |
 | `sheet-model` | L3 | — | — | — | — | — |
 | `skill-lifecycle-manager` | L3 | — | — | script-lifecycle-manager (composes_with) | — | — |
+| `source-command-commit-push-pr` | L3 | — | — | — | — | — |
 | `standup-synthesizer` | L3 | — | — | — | — | — |
 | `sync` | L3 | — | — | — | — | — |
 | `team-builder` | L3 | — | — | — | — | — |
+| `token-usage-lint` | L3 | — | — | ui-ux-design-intelligence (follows) | — | — |
 | `trade-promotion-roi` | L3 | — | — | — | — | — |
 | `translate` | L3 | — | — | documentation-writing (composes_with) | — | — |
 | `ui-component-design` | L3 | — | — | cost-shock-analysis (follows), financial-statement-prep (follows) | — | — |
+| `ui-ux-design-intelligence` | L3 | — | — | documentation-writing (follows) | — | — |
 | `update-bun-packages` | L3 | — | — | — | — | — |
 | `van-westendorp-psm` | L3 | — | — | gabor-granger (follows), pricing-playbook (enables) | survey-responses-vw | price-corridor, opp-price-point |
 | `zod-contract-gate` | L3 | — | — | — | — | — |

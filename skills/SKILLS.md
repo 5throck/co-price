@@ -113,3 +113,60 @@ This document defines the specialized skill sets used by **AIG Agents** and prov
 
 ---
 *Last updated: 2026-04-09*
+| `accessibility-audit` | 1.1.0 | active | pm | 2026-09-06 | — | Promoted from co-design (L2-as-basis per ADR-0068 plan): automated WCAG 2.1 AA audits via axe-core |
+| `agent-lifecycle-manager` | 1.3.0 | active | pm | 2026-09-21 | — | PM-led hiring/firing workflows + skill attach/detach rules |
+| `api-documentation` | 1.0.2 | active | pm | 2026-07-19 | — | Promoted from co-work/co-safety duplicate copies — generic REST/GraphQL/SDK documentation generation, not domain-specific |
+| `ci-triage` | 0.1.1 | active | pm | 2026-09-08 | — | CI failure triage and owner routing for scheduled health-check issues |
+| `competitive-intelligence` | 1.0.0 | active | market-intelligence-analyst | 2026-08-25 | — | co-consult only |
+| `cost-shock-analysis` | 1.0.0 | active | cost-asset-mgmt | 2026-08-25 | — | Added by fleet resync reconcile backfill (2026-09-22) |
+| `decision-record` | 1.1.0 | active | pm | 2026-08-25 | — | Added by fleet resync reconcile backfill (2026-09-22) |
+| `documentation-writing` | 1.0.3 | active | pm | 2026-07-19 | — | Promoted from co-work/co-safety duplicate copies — generic guide/manual/tutorial writing, not domain-specific |
+| `double-entry-reconciliation` | 2.0.0 | active | cpa-auditor | 2026-08-25 | — | Added by fleet resync reconcile backfill (2026-09-22) |
+| `evidence-ledger` | 1.1.0 | active | pm | 2026-08-25 | — | Added by fleet resync reconcile backfill (2026-09-22) |
+| `excel-export` | 2.0.0 | active | core-engine-dev | 2026-08-25 | — | Added by fleet resync reconcile backfill (2026-09-22) |
+| `executive-presentation` | 1.0.0 | active | ux-specialist | 2026-08-25 | — | co-consult only |
+| `explain-me` | 1.0.0 | experimental | pm | 2026-08-03 | — | Single-file interactive HTML report generation. Inspired by beret21/reportme (MIT). Korean loanword data in references/loanword-refinements.json |
+| `financial-statement-prep` | 2.0.0 | active | finance-strategy-lead | 2026-08-25 | — | Added by fleet resync reconcile backfill (2026-09-22) |
+| `gabor-granger` | 1.0.0 | active | market-intelligence-analyst | 2026-08-25 | — | Added by fleet resync reconcile backfill (2026-09-22) |
+| `gateguard` | 1.0.2 | active | pm | 2026-08-01 | — | Pre-edit fact-forcing quality gate — investigate importers, schemas, scope constraints before editing (Hook-Prompt-Skill 3-layer enforcement) |
+| `handbook` | 0.6.0 | active | pm | 2026-09-20 | — | Added by fleet resync reconcile backfill (2026-09-22) |
+| `handbook-sync-audit` | 1.0.5 | active | pm | 2026-08-29 | — | Added by fleet resync reconcile backfill (2026-09-22) |
+| `harness-verification` | 2.1.0 | active | cpa-auditor | 2026-08-25 | — | Added by fleet resync reconcile backfill (2026-09-22) |
+| `i18n-audit` | 2.1.0 | active | l10n-auditor | 2026-08-29 | — | Added by fleet resync reconcile backfill (2026-09-22) |
+| `i18n-formatting` | 1.0.0 | active | pm | 2026-08-24 | — | Added by fleet resync reconcile backfill (2026-09-22) |
+| `i18n-layout` | 1.0.0 | active | pm | 2026-08-24 | — | Added by fleet resync reconcile backfill (2026-09-22) |
+| `i18n-locale-config` | 1.0.0 | active | pm | 2026-08-24 | — | Added by fleet resync reconcile backfill (2026-09-22) |
+| `insight-synthesis` | 1.0.0 | active | engagement-director | 2026-08-25 | — | co-consult only |
+| `k-dart` | 2.1.2 | active | strategy-analyst | 2026-08-09 | — | Added by fleet resync reconcile backfill (2026-09-22) |
+| `k-ecos` | 1.0.0 | active | financial-analyst | 2026-09-11 | — | Added by fleet resync reconcile backfill (2026-09-22) |
+| `k-kosis` | 1.0.2 | active | financial-analyst | 2026-08-23 | — | Added by fleet resync reconcile backfill (2026-09-22) |
+| `k-krx` | 1.0.2 | active | financial-analyst | 2026-09-11 | — | Added by fleet resync reconcile backfill (2026-09-22) |
+| `k-law` | 1.0.2 | active | strategy-analyst | 2026-08-09 | — | Added by fleet resync reconcile backfill (2026-09-22) |
+| `k-opendata` | 1.2.2 | active | hs-classification-specialist | 2026-09-03 | — | Added by fleet resync reconcile backfill (2026-09-22) |
+| `map-channel-enforcement` | 1.0.0 | active | pricing-strategist | 2026-08-27 | — | Added by fleet resync reconcile backfill (2026-09-22) |
+| `math-function-plotter` | 2.0.0 | active | core-engine-dev | 2026-08-25 | — | Added by fleet resync reconcile backfill (2026-09-22) |
+| `meeting-facilitation` | 1.4.3 | active | pm | 2026-09-05 | — | Canonical meeting skill; `meeting` is a trigger alias, not a separate skill directory |
+| `pdf-export` | 1.1.0 | active | core-engine-dev | 2026-08-25 | — | co-deck only |
+| `price-waterfall-analysis` | 1.0.0 | active | finance-strategy-lead | 2026-08-25 | — | Added by fleet resync reconcile backfill (2026-09-22) |
+| `pricing-governance` | 1.0.0 | active | pricing-strategist | 2026-08-25 | — | Added by fleet resync reconcile backfill (2026-09-22) |
+| `pricing-playbook` | 1.0.0 | active | pricing-strategist | 2026-08-25 | — | Added by fleet resync reconcile backfill (2026-09-22) |
+| `prisma-7` | 2.0.0 | active | lead-architect | 2026-08-25 | — | Added by fleet resync reconcile backfill (2026-09-22) |
+| `project-review` | 1.3.0 | active | pm | 2026-09-14 | — | — |
+| `research-analysis` | 1.0.2 | active | pm | 2026-07-19 | — | Promoted from co-work/co-safety duplicate copies — generic research synthesis and evidence gathering, not domain-specific |
+| `scenario-comparison` | 1.0.0 | active | engagement-director | 2026-08-25 | — | Added by fleet resync reconcile backfill (2026-09-22) |
+| `script-lifecycle-manager` | 1.2.2 | active | pm | 2026-05-30 | — | — |
+| `security-scan` | 1.2.0 | active | pm | 2026-08-30 | — | Reassigned from security-expert — not defined in templates/common/agents/ or any variant, caused orphan on every propagated variant |
+| `sheet-model` | 2.0.0 | active | cpa-auditor | 2026-08-25 | — | Added by fleet resync reconcile backfill (2026-09-22) |
+| `skill-lifecycle-manager` | 1.5.0 | active | pm | 2026-09-21 | — | Skill Request Workflow (agent-initiated, PM-approved) + Deprecation & Removal |
+| `source-command-commit-push-pr` | 1.0.3 | active | pm | — | — | Redirects commit+push+PR requests to /sync (mirrored 2026-09-04 from .claude/skills) |
+| `standup-synthesizer` | 1.0.0 | active | pm | 2026-08-06 | — | Daily standup digest synthesizer aggregating commits, issues, PRs, and blockers |
+| `sync` | 1.6.0 | active | pm | 2026-09-17 | — | Full project sync pipeline — lifecycle, audit, publish, commit, push, PR. Reassigned from lifecycle-manager — same orphan cause as security-scan |
+| `team-builder` | 1.1.0 | active | pm | 2026-06-13 | — | — |
+| `token-usage-lint` | 1.1.0 | active | pm | 2026-09-06 | — | Promoted from co-design: token SSOT compliance lint; delegates to scripts/design-lint.ts (L0+L1) |
+| `trade-promotion-roi` | 1.0.0 | active | market-intelligence-analyst | 2026-08-25 | — | Added by fleet resync reconcile backfill (2026-09-22) |
+| `translate` | 1.0.3 | active | pm | 2026-08-24 | — | — |
+| `ui-component-design` | 2.0.0 | active | ux-specialist | 2026-08-25 | — | Added by fleet resync reconcile backfill (2026-09-22) |
+| `ui-ux-design-intelligence` | 1.0.1 | active | pm | 2026-09-06 | — | Promoted from co-design: component design, visual hierarchy, WCAG checklist; enabled by design-foundation |
+| `update-bun-packages` | 1.3.1 | active | pm | 2026-09-09 | — | Owns Bun dependency updates and root/common/variant alignment via sync-template-deps.ts --apply |
+| `van-westendorp-psm` | 1.0.0 | active | market-intelligence-analyst | 2026-08-25 | — | Added by fleet resync reconcile backfill (2026-09-22) |
+| `zod-contract-gate` | 1.0.2 | active | architect | 2026-08-06 | — | Defines Zod runtime schema validation patterns and contract safety rules |
