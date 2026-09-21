@@ -23,10 +23,10 @@
 | `gabor-granger` | L3 | — | — | price-waterfall-analysis (follows), pricing-playbook (enables), van-westendorp-psm (composes_with) | survey-responses-gg | demand-curve, optimal-price, elasticity-reading |
 | `gateguard` | L3 | — | — | — | — | — |
 | `harness-verification` | L3 | — | — | double-entry-reconciliation (follows), i18n-audit (composes_with), i18n-audit (composes_with), pricing-playbook (composes_with), prisma-7 (composes_with), scenario-comparison (composes_with), ui-component-design (composes_with) | — | — |
-| `i18n-audit` | L3 | — | — | cost-shock-analysis (follows), pricing-playbook (composes_with) | — | — |
-| `i18n-formatting` | L3 | — | — | — | — | — |
-| `i18n-layout` | L3 | — | — | — | — | — |
-| `i18n-locale-config` | L3 | — | — | — | — | — |
+| `i18n-audit` | L3 | i18n-specialist | — | cost-shock-analysis (follows), pricing-playbook (composes_with) | — | — |
+| `i18n-formatting` | L3 | i18n-specialist | — | — | — | — |
+| `i18n-layout` | L3 | i18n-specialist | — | — | — | — |
+| `i18n-locale-config` | L3 | i18n-specialist | — | — | — | — |
 | `insight-synthesis` | L3 | — | — | — | — | — |
 | `k-dart` | L3 | — | — | k-ecos (composes_with), k-kosis (composes_with), k-law | — | — |
 | `k-ecos` | L3 | — | — | k-dart (composes_with), k-kosis (composes_with), k-opendata (composes_with) | — | — |

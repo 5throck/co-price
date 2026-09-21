@@ -1,6 +1,6 @@
 # VERSION_MANIFEST.md
 
-**Generated**: 2026-09-21T03:32:37.352Z
+**Generated**: 2026-09-21T15:35:25.860Z
 **Manifest Version**: 1.0
 **Location**: docs/VERSION_MANIFEST.md
 
@@ -8,7 +8,7 @@
 
 ## Summary
 
-- **Agents**: 15
+- **Agents**: 16
 - **Skills**: 51
 - **Scripts**: 90 *(top-level CLI scripts; library/helper modules under `scripts/lib/`, `scripts/helpers/`, `scripts/hooks/`, and `scripts/validators/` plus experiment files under `scripts/experiments/` are excluded here — `scripts/SCRIPTS.md` is the full registry)*
 - **Commands**: 18
@@ -25,6 +25,7 @@
 | devops-admin | agents/devops-admin.md | high | inherit | 2026-09-20 |
 | engagement-director | agents/engagement-director.md | high | inherit | 2026-09-20 |
 | finance-strategy-lead | agents/finance-strategy-lead.md | high | inherit | 2026-09-20 |
+| i18n-specialist | agents/i18n-specialist.md | medium | inherit | 2026-08-29 |
 | l10n-auditor | agents/l10n-auditor.md | medium | inherit | 2026-09-20 |
 | lead-architect | agents/lead-architect.md | high | inherit | 2026-09-20 |
 | market-intelligence-analyst | agents/market-intelligence-analyst.md | high | inherit | 2026-09-20 |
