@@ -111,7 +111,7 @@ Config file: `.mcp.json` (project root) - auto-loaded by both the CLI and the De
 <!-- COMMON-CLAUDE:START -->
 ### 4. Language Policy for Documentation
 
-All `.md` files you create or modify MUST be in English, except in `ko/` or `locales/ko/` directories (Korean translation zones) or when explicitly declared as a Korean legal/regulatory content exception.
+All `.md` files you create or modify MUST be in English, except in recognized locale translation zones (`<lang-code>/` or `locales/<lang-code>/` directories, plus `*_&lt;lang-code&gt;` suffix files such as `README_ko.md` — see the AGENTS.md Language Policy) or when explicitly declared as a Korean legal/regulatory content exception.
 
 - README.md, CLAUDE.md, GEMINI.md, AGENTS.md, context.md, CHANGELOG.md — English only
 - All documentation in docs/, agents/, skills/ — English only
@@ -239,7 +239,7 @@ All shared Git/PR rules are in [docs/context.md](docs/context.md). Claude Code-s
 
 - **PR Language**: Governed by [docs/context.md](docs/context.md). All PR titles, bodies, and review comments must be written in English - no exceptions.
 
-*Last Updated: 2026-09-12 — removed redundant N-1/N boilerplate rows; /sync already covers lifecycle + audit + commit + push + PR; previous: 2026-06-21 inlined N-1/N rows*
+*Last Updated: 2026-09-22 — removed redundant N-1/N boilerplate rows; /sync already covers lifecycle + audit + commit + push + PR; previous: 2026-06-21 inlined N-1/N rows*
 <!-- COMMON-CLAUDE:END -->
 
 - Always append to AI-generated commit messages:
@@ -317,7 +317,7 @@ Per-PR verification chain: `cpa-auditor` · `security-auditor` · `security-moni
 | `locales/*.json` | run `i18n-audit` skill |
 | UI components | `qa-tester` mounting checks; update user guides if flows changed |
 
-*Last Updated: 2026-09-12 — resynced Claude Code-Specific Behaviors (§1-11) with the current
+*Last Updated: 2026-09-22 — resynced Claude Code-Specific Behaviors (§1-11) with the current
 templates/common/CLAUDE.md baseline; restored Co Price Context tail section (previously
 moved to co-price.context.md in error — see PR #66 correction) to match the established
 CLAUDE.md structure used across co-safety, co-hr, and other co-* projects.*

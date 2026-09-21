@@ -1,6 +1,6 @@
 # VERSION_MANIFEST.md
 
-**Generated**: 2026-09-21T15:35:25.860Z
+**Generated**: 2026-09-21T15:50:35.951Z
 **Manifest Version**: 1.0
 **Location**: docs/VERSION_MANIFEST.md
 
@@ -9,7 +9,7 @@
 ## Summary
 
 - **Agents**: 16
-- **Skills**: 51
+- **Skills**: 58
 - **Scripts**: 90 *(top-level CLI scripts; library/helper modules under `scripts/lib/`, `scripts/helpers/`, `scripts/hooks/`, and `scripts/validators/` plus experiment files under `scripts/experiments/` are excluded here — `scripts/SCRIPTS.md` is the full registry)*
 - **Commands**: 18
 
@@ -25,7 +25,7 @@
 | devops-admin | agents/devops-admin.md | high | inherit | 2026-09-20 |
 | engagement-director | agents/engagement-director.md | high | inherit | 2026-09-20 |
 | finance-strategy-lead | agents/finance-strategy-lead.md | high | inherit | 2026-09-20 |
-| i18n-specialist | agents/i18n-specialist.md | medium | inherit | 2026-08-29 |
+| i18n-specialist | agents/i18n-specialist.md | medium | inherit | 2026-09-21 |
 | l10n-auditor | agents/l10n-auditor.md | medium | inherit | 2026-09-20 |
 | lead-architect | agents/lead-architect.md | high | inherit | 2026-09-20 |
 | market-intelligence-analyst | agents/market-intelligence-analyst.md | high | inherit | 2026-09-20 |
@@ -43,8 +43,10 @@
 
 | Name | Version | Status | Location | Platform | Triggers | Owner |
 |------|---------|--------|----------|----------|----------|-------|
+| accessibility-audit | 1.1.0 | active | skills/accessibility-audit/SKILL.md | workspace | accessibility-audit, /accessibility-audit, axe-core audit, wcag accessibility check, wcag 2.1 aa | pm |
 | agent-lifecycle-manager | 1.3.0 | active | skills/agent-lifecycle-manager/SKILL.md | workspace | create agent, new agent, validate agents, agent lifecycle, manage agents, hire agent, fire agent, deprecate agent | pm |
 | api-documentation | 1.0.2 | active | skills/api-documentation/SKILL.md | workspace | api documentation, document api, api reference, developer documentation, rest api docs, graphql docs, sdk documentation | pm |
+| ci-triage | 0.1.1 | active | skills/ci-triage/SKILL.md | workspace | ci failure, triage failure, audit gate failed, scaffold failed, fix the pipeline | pm |
 | competitive-intelligence | 1.0.0 | active | skills/competitive-intelligence/SKILL.md | workspace | N/A | market-intelligence-analyst |
 | cost-shock-analysis | 1.0.0 | active | skills/cost-shock-analysis/SKILL.md | workspace | N/A | cost-asset-mgmt |
 | decision-record | 1.1.0 | active | skills/decision-record/SKILL.md | workspace | decision record, gate ruling, go/no-go decision, escalation decision, record a decision | pm |
@@ -58,6 +60,8 @@
 | gabor-granger | 1.0.0 | active | skills/gabor-granger/SKILL.md | workspace | N/A | market-intelligence-analyst |
 | gateguard | 1.0.2 | active | skills/gateguard/SKILL.md | workspace | gateguard, /gateguard, investigate file, check before edit, pre-edit check | pm |
 | graft | N/A | active | .claude/skills/graft/SKILL.md | claude | N/A | N/A |
+| handbook | 0.6.0 | active | skills/handbook/SKILL.md | workspace | make handbook, create handbook, build course site, companion handbook, update handbook, handbook sync, handbook maintenance | pm |
+| handbook-sync-audit | 1.0.5 | active | skills/handbook-sync-audit/SKILL.md | workspace | audit handbook, handbook parity check, handbook sync audit, textbook drift check | pm |
 | harness-verification | 2.1.0 | active | skills/harness-verification/SKILL.md | workspace | verify engine, harness pass, run verification protocol | cpa-auditor |
 | i18n-audit | 2.1.0 | active | skills/i18n-audit/SKILL.md | workspace | N/A | l10n-auditor |
 | i18n-formatting | 1.0.0 | active | skills/i18n-formatting/SKILL.md | workspace | date format, number format, currency format, unit conversion, paper size, korean numerals | pm |
@@ -85,12 +89,15 @@
 | security-scan | 1.2.0 | active | skills/security-scan/SKILL.md | workspace | security scan, scan for vulnerabilities, security check, run security | pm |
 | sheet-model | 2.0.0 | active | skills/sheet-model/SKILL.md | workspace | cross-validate spreadsheet, sheet vs engine, verify BEP externally | cpa-auditor |
 | skill-lifecycle-manager | 1.5.0 | active | skills/skill-lifecycle-manager/SKILL.md | workspace | create skill, new skill, validate skills, skill lifecycle, manage skills, skill request, deprecate skill, remove skill | pm |
+| source-command-commit-push-pr | 1.0.3 | active | skills/source-command-commit-push-pr/SKILL.md | workspace | commit-push-pr, commit and push, create PR | pm |
 | standup-synthesizer | 1.0.0 | active | skills/standup-synthesizer/SKILL.md | workspace | standup digest, daily standup, synthesize standup, work summary | pm |
 | sync | 1.6.0 | active | skills/sync/SKILL.md | workspace | sync, /sync, commit and push, create PR | pm |
 | team-builder | 1.1.0 | active | skills/team-builder/SKILL.md | workspace | build new agent team, create agent team, agent team setup, team builder | pm |
+| token-usage-lint | 1.1.0 | active | skills/token-usage-lint/SKILL.md | workspace | token lint, hardcoded color, design token compliance, raw hex values, hardcoded spacing | pm |
 | trade-promotion-roi | 1.0.0 | active | skills/trade-promotion-roi/SKILL.md | workspace | promotion roi, trade spend evaluation, post promo analysis | market-intelligence-analyst |
 | translate | 1.0.3 | active | skills/translate/SKILL.md | workspace | translate, translation, Korean translation | pm |
 | ui-component-design | 2.0.0 | active | skills/ui-component-design/SKILL.md | workspace | N/A | ux-specialist |
+| ui-ux-design-intelligence | 1.0.1 | active | skills/ui-ux-design-intelligence/SKILL.md | workspace | design system, ui design, ux design, component design, visual design, design tokens, interface design | pm |
 | update-bun-packages | 1.3.1 | active | skills/update-bun-packages/SKILL.md | workspace | update bun packages, upgrade bun packages, bun update, update dependencies, upgrade dependencies | pm |
 | van-westendorp-psm | 1.0.0 | active | skills/van-westendorp-psm/SKILL.md | workspace | N/A | market-intelligence-analyst |
 | zod-contract-gate | 1.0.2 | active | skills/zod-contract-gate/SKILL.md | workspace | zod-contract-gate, /zod-contract-gate, zod contract validation, schema contract gate, runtime schema validation | architect |
@@ -184,7 +191,7 @@
 | validate-process.ts | 1.0.0 | scripts/validate-process.ts | js-yaml |
 | validate-raci.ts | 1.2.0 | scripts/validate-raci.ts | js-yaml |
 | validate-skills.ts | 1.5.1 | scripts/validate-skills.ts | N/A |
-| validate-templates.ts | 1.36.0 | scripts/validate-templates.ts | js-yaml |
+| validate-templates.ts | 1.37.0 | scripts/validate-templates.ts | js-yaml |
 | validate-variant-readiness.ts | 1.1.0 | scripts/validate-variant-readiness.ts | N/A |
 | verify-agent-deliverables.ts | 1.0.1 | scripts/verify-agent-deliverables.ts | fs |
 | verify-memory.ts | 1.2.0 | scripts/verify-memory.ts | fs, path |
@@ -226,7 +233,7 @@
 **Checked**: Claude (.claude/) vs Gemini (.gemini/)
 
 - **Commands with parity**: 18 / 18
-- **Skills with parity**: 0 / 51 (common-template skills are parity-exempt)
+- **Skills with parity**: 0 / 58 (common-template skills are parity-exempt)
 
 ---
 

@@ -3,6 +3,11 @@
   "graph_profile": "deg/v1",
   "nodes": [
     {
+      "id": "accessibility-audit",
+      "type": "skill",
+      "layer": "L3"
+    },
+    {
       "id": "adr:0001",
       "type": "adr",
       "layer": "L3"
@@ -39,6 +44,11 @@
     },
     {
       "id": "api-documentation",
+      "type": "skill",
+      "layer": "L3"
+    },
+    {
+      "id": "ci-triage",
       "type": "skill",
       "layer": "L3"
     },
@@ -137,6 +147,16 @@
     },
     {
       "id": "gateguard",
+      "type": "skill",
+      "layer": "L3"
+    },
+    {
+      "id": "handbook",
+      "type": "skill",
+      "layer": "L3"
+    },
+    {
+      "id": "handbook-sync-audit",
       "type": "skill",
       "layer": "L3"
     },
@@ -494,6 +514,11 @@
     },
     {
       "id": "skill-lifecycle-manager",
+      "type": "skill",
+      "layer": "L3"
+    },
+    {
+      "id": "source-command-commit-push-pr",
       "type": "skill",
       "layer": "L3"
     },
@@ -1268,6 +1293,11 @@
       "layer": "L3"
     },
     {
+      "id": "token-usage-lint",
+      "type": "skill",
+      "layer": "L3"
+    },
+    {
       "id": "trade-promotion-roi",
       "type": "skill",
       "layer": "L3"
@@ -1279,6 +1309,11 @@
     },
     {
       "id": "ui-component-design",
+      "type": "skill",
+      "layer": "L3"
+    },
+    {
+      "id": "ui-ux-design-intelligence",
       "type": "skill",
       "layer": "L3"
     },
@@ -1327,6 +1362,12 @@
       "type": "references",
       "from": "agent-lifecycle-manager",
       "to": "skill-lifecycle-manager",
+      "source": "prose"
+    },
+    {
+      "type": "references",
+      "from": "ci-triage",
+      "to": "project-review",
       "source": "prose"
     },
     {
@@ -1716,6 +1757,24 @@
         "field": "relates_to",
         "index": 0
       }
+    },
+    {
+      "type": "references",
+      "from": "handbook",
+      "to": "handbook-sync-audit",
+      "source": "prose"
+    },
+    {
+      "type": "references",
+      "from": "handbook-sync-audit",
+      "to": "handbook",
+      "source": "prose"
+    },
+    {
+      "type": "references",
+      "from": "handbook-sync-audit",
+      "to": "project-review",
+      "source": "prose"
     },
     {
       "type": "follows",
@@ -4485,6 +4544,17 @@
       "source": "prose"
     },
     {
+      "type": "follows",
+      "from": "token-usage-lint",
+      "to": "ui-ux-design-intelligence",
+      "source": "relates_to",
+      "provenance": {
+        "file": "skills/token-usage-lint/SKILL.md",
+        "field": "relates_to",
+        "index": 0
+      }
+    },
+    {
       "type": "references",
       "from": "trade-promotion-roi",
       "to": "insight-synthesis",
@@ -4535,6 +4605,17 @@
       "from": "ui-component-design",
       "to": "output_type.ux_flows",
       "source": "procedure_schema"
+    },
+    {
+      "type": "follows",
+      "from": "ui-ux-design-intelligence",
+      "to": "documentation-writing",
+      "source": "relates_to",
+      "provenance": {
+        "file": "skills/ui-ux-design-intelligence/SKILL.md",
+        "field": "relates_to",
+        "index": 0
+      }
     },
     {
       "type": "follows",
