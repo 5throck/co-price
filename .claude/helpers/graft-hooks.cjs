@@ -1,10 +1,12 @@
 #!/usr/bin/env node
 const path = require('path');
 const fs = require('fs');
+const os = require('os');
 const { pathToFileURL } = require('url');
 const { execFileSync } = require('child_process');
 const dir = process.env.CLAUDE_PROJECT_DIR || process.cwd();
-const BAKED = "/Users/techcross/.bun/install/global/node_modules/@nanonets/graft/dist/claude";
+// Machine-local bake; empty by default so the committed copy stays machine-agnostic.
+const BAKED = process.env.GRAFT_DIST_CLAUDE || "";
 
 // The dist/claude dir of @nanonets/graft resolved from a base whose node_modules is searched.
 function fromPkg(base) {
@@ -55,7 +57,8 @@ function best(dirs, name) {
 
 function entry(name) {
   // Cheap candidates first, and only shell out to npm when every one of them misses.
-  const cheap = [BAKED, fromPkg(dir), fromPkg(path.join(path.dirname(process.execPath), '..', 'lib'))];
+  const bunGlobal = path.join(os.homedir(), '.bun', 'install', 'global', 'node_modules', '@nanonets', 'graft', 'dist', 'claude');
+  const cheap = [BAKED, fromPkg(dir), fromPkg(path.join(path.dirname(process.execPath), '..', 'lib')), bunGlobal];
   const hit = best(cheap, name);
   if (hit) return path.join(hit, name);
   const gr = globalRoot();

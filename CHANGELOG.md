@@ -9,6 +9,8 @@ Versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- **[2026-09-24]**: fix(tooling): make graft helper path resolution machine-agnostic — `.claude/helpers/graft-{hooks,statusline}.cjs` drop the hardcoded local absolute `BAKED` path (now a `GRAFT_DIST_CLAUDE` env override, empty by default) and add the bun global install dir as a resolution candidate; verified hooks + statusline resolve and render with bun-installed graft. Companion to the graft MCP config normalization that landed in the prior commit (`graft mcp` bare-command form, verified live).
+
 - **[2026-09-24]**: chore(repo): prune stale build artifacts and fix gitignore drift — deleted the stale `.next/dev` cache (219M, 2026-09-06) and `tsconfig.tsbuildinfo` from disk (both regenerable and ignored), and untracked `.openchrome/`, `scratch/` (one-off Prisma debug scripts), and `.gemini/settings.local.json` (permission allowlist only, no secrets; file kept on disk). These three paths were tracked despite existing ignore rules — tracked before the rules were added.
 
 - **[2026-09-21]**: chore(upgrade): fleet resync via upgrade-project 1.37.1 (workspace lifecycle-modernization wave, upstream #1003/#1004) — delivers the 19-skill patch-bump batch withheld by equal-version drift, whole-directory sub-file deliveries healing missing-reference gaps, the upstream stale-reference fixes, and the upgraded lifecycle gates (skill-lifecycle-audit 1.5.0; agent-lifecycle-audit 1.3.1).
