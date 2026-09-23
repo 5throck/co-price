@@ -4,11 +4,12 @@
 
 | Date | Summary |
 |------|---------|
+| [2026-09-24](2026-09-24.md) | chore: update |
 | [2026-09-23](2026-09-23.md) | chore(deps): bump dependency carets and refresh lockfile |
 | [2026-09-22](2026-09-22.md) | chore: fleet resync completion — upgrade wave + PM tier fix |
 | [2026-09-21](2026-09-21.md) | chore(upgrade): fleet resync — lifecycle modernization wave |
 | [2026-09-20](2026-09-20.md) | chore: track graft ripgrep ignore file |
-| [2026-09-16](2026-09-16.md) | chore: sync template content — managed-block fix, mirror catch-up, validator refresh (2026-09-16 fleet resync) |
+| 2026-09-16 | chore: sync template content — managed-block fix, mirror catch-up, validator refresh (2026-09-16 fleet resync) |
 | 2026-09-15 | chore(upgrade): sync template infrastructure to v0.6.0 |
 | 2026-09-13 | chore: sync template governance updates (ADR-0078 LLM work routing policy) |
 | [2026-09-12](2026-09-12.md) | chore: upgrade template to v0.6.0 (project-resync) |
