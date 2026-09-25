@@ -168,57 +168,7 @@ Skills backing these: `pricing-governance`, `price-waterfall-analysis`,
 
 ## §4: PM Subagent Dispatch Protocol
 
-<!-- VARIANT-SUBAGENT-ROSTER-START -->
-### Parallel Research & Strategy (Read-Only)
-
-| Subagent | Prompt file | Parallelizable | Write Allowed? |
-|----------|-------------|:--------------:|:--------------:|
-| `finance-strategy-lead` | `agents/finance-strategy-lead.md` | ✅ Always | ❌ No |
-| `cost-asset-mgmt` | `agents/cost-asset-mgmt.md` | ✅ Always | ❌ No |
-| `pricing-strategist` | `agents/pricing-strategist.md` | ✅ Analysis | ❌ No |
-| `market-intelligence-analyst` | `agents/market-intelligence-analyst.md` | ✅ Research | ❌ No |
-| `engagement-director` | `agents/engagement-director.md` | ✅ Planning | ❌ No |
-| `lead-architect` (Design) | `agents/lead-architect.md` | ✅ Design only | ❌ No |
-
-### Serial Execution & Verification (Write-Capable)
-
-| Subagent | Prompt file | Parallelizable | Write Allowed? |
-|----------|-------------|:--------------:|:--------------:|
-| `core-engine-dev` | `agents/core-engine-dev.md` | ❌ Never (Serial) | ✅ Yes |
-| `ux-specialist` | `agents/ux-specialist.md` | ❌ Never (Serial) | ✅ Yes |
-| `security-monitor` | `agents/security-monitor.md` | ❌ After write | ✅ Yes (Findings) |
-| `cpa-auditor` | `agents/cpa-auditor.md` | ❌ After write | ✅ Yes (Tests) |
-| `security-auditor` | `agents/security-auditor.md` | ❌ After write | ✅ Yes (Schemas) |
-| `l10n-auditor` | `agents/l10n-auditor.md` | ❌ After write | ✅ Yes (Locales) |
-| `qa-tester` | `agents/qa-tester.md` | ❌ After UI write | ✅ Yes (Tests) |
-| `devops-admin` | `agents/devops-admin.md` | ❌ Infrastructure | ✅ Yes (CI/CD) |
-<!-- VARIANT-SUBAGENT-ROSTER-END -->
-
-<!-- VARIANT-DISPATCH-TRIGGERS-START -->
-### Dispatch Triggers
-
-| Trigger phrases (examples) | Dispatch to |
-|---|---|
-| "design pricing strategy", "define P&L rules", "waterfall/dual-pricing spec" | `finance-strategy-lead` |
-| "define depreciation", "fixed costs", "cost shock bands" | `cost-asset-mgmt` |
-| "recommend a price", "discount ladder", "F/T/S guidance" | `pricing-strategist` |
-| "competitor prices", "run Van Westendorp / Gabor-Granger", "benchmark check" | `market-intelligence-analyst` |
-| "client engagement", "deliverable review", "scorecard session" | `engagement-director` |
-| "design DB", "modify Prisma schema", "AI transport contracts" | `lead-architect` |
-| "implement math logic", "build AI adapter", "engine module" | `core-engine-dev` |
-| "create zod schemas", "audit API boundary", "copilot route guards" | `security-auditor` |
-| "verify accounting logic", "check A=L+E", "harness certificate" | `cpa-auditor` |
-| "build UI component", "style dashboard", "user guide update" | `ux-specialist` |
-| "audit translations", "add locale strings", "glossary sync" | `l10n-auditor` |
-| "scan secrets/advisories", "pre-PR security check" | `security-monitor` |
-| "test UI", "E2E check", "streaming badge behavior" | `qa-tester` |
-| "setup CI/CD", "Docker/hook changes", "bun pipeline" | `devops-admin` |
-| "price waterfall", "pocket margin analysis", "leakage diagnostic" | `finance-strategy-lead` |
-| "discount governance", "authority matrix", "exception log" | `pricing-strategist` |
-| "MAP policy", "channel conflict", "3-strikes enforcement" | `pricing-strategist` + `security-auditor` |
-| "promotion ROI gate", "TPM evaluation", "netROI review" | `market-intelligence-analyst` |
-| "governance cadence", "weekly price review" | `engagement-director` |
-<!-- VARIANT-DISPATCH-TRIGGERS-END -->
+**Thin-dispatcher section (ADR-0090)**: dispatch protocol and role boundaries → [`docs/governance/agents/pm-gateway-workflow.md`](docs/governance/agents/pm-gateway-workflow.md) and [`docs/governance/agents/workflows.md`](docs/governance/agents/workflows.md).
 
 ## §5: Agent Role Boundary Matrix
 
@@ -314,76 +264,8 @@ registered here inside the `VARIANT-AGENTS` block.
 <!-- COMMON-AGENTS:START -->
 ## Language Policy
 
-**English-Only Documentation Rule**: All workspace documentation files (.md) must be written in English, with explicit exceptions for recognized locale translation zones and declared Korean legal/regulatory content (see Exceptions below).
+**Canonical home: [`CONSTITUTION.md §4.1`](CONSTITUTION.md)** (ADR-0090 W1b) — Read before writing documentation or commit messages.
 
-### English Documentation Requirement
-- All `.md` files outside locale translation zones (`<lang-code>/`, `locales/<lang-code>/`, and `*_&lt;lang-code&gt;` suffix files) MUST be in English
-- Applies to: README.md, CLAUDE.md, GEMINI.md, AGENTS.md, context.md, CHANGELOG.md, all documentation in docs/, agents/, skills/
-- Rationale: English documentation ensures global accessibility and cross-team collaboration
-
-### Translation Zones (Locale Exceptions)
-- `<lang-code>/` directories — language-specific documentation (e.g. `ko/`, `ja/`)
-- `locales/<lang-code>/` — locale translation files for internationalization (e.g. `locales/ko/`, `locales/zh-CN/`)
-- `*_&lt;lang-code&gt;.md` / `*_&lt;lang-code&gt;.yaml` suffix files — translation mirrors tracked by hash-sync (e.g. `README_ko.md`)
-- These are the ONLY locations where non-English `.md` files are permitted (except declared exceptions)
-- Recognized locale codes (from `docs/workspace-schema.json` `i18n.locale_codes` — 16 codes including `en`, the source language; `en` is not a translation-zone target):
-  `ko`, `ja`, `zh-CN`, `zh-TW`, `de`, `es`, `fr`, `pt`, `vi`, `ms`, `id`, `th`, `ru`, `it`, `ar` (+ `en`)
-
-### Language Policy Exception — Korean Legal/Regulatory Content
-The English-only policy admits a narrow exception for files where Korean is legally or academically mandatory. To declare an exception, add to the file's frontmatter:
-```yaml
-lang: ko
-lang_reason: legal   # legal | source-material | proper-noun
-```
-- `legal`: Statutory texts, ordinances, regulations, contracts where Korean original has legal force.
-- `source-material`: Primary source quotations where English translation would compromise academic accuracy or meaning.
-- `proper-noun`: Files dominated by Korean proper nouns (institution/place/person names).
-
-*Note: Exception is NOT available for: context.md, CLAUDE.md, GEMINI.md, AGENTS.md, or any variant context.md file. It IS available for `agents/*.md` and `skills/*.md` (with `lang_reason` declared).*
-
-### Korean Plain-Language Preference (`순우리말`-First)
-When writing Korean documentation or Korean translation output, prefer native Korean words (`순우리말`) over loanwords (`외래어`) whenever a natural, widely-understood native equivalent exists — e.g. prefer `만들기` over `크리에이션`, `알림` over `노티피케이션`, `모음` over `컬렉션` in general prose.
-- Loanwords effectively settled in Korean (`컴퓨터`, `데이터`, `소프트웨어`, `파일`) and established international technical terms remain permitted — clarity and standard terminology take precedence over forced nativization.
-- Applies immediately to new Korean-language content (including `ko/`, `locales/ko/`, `*_ko.md`, and `lang: ko` exception files).
-- Existing Korean documents are nativized incrementally: apply the preference to touched sections whenever a document is edited for other reasons; no bulk rewrites.
-
-### Enforcement
-- Pre-commit audit checks for Korean content outside ko/ and locales/ko/
-- PR reviews reject non-English documentation outside translation zones
-- Auditor validates compliance during Phase 6 QA gate
-
-### Git/PR Artifacts Language Rule
-- All commit messages: English
-- All PR titles: English
-- All PR descriptions: English
-- All branch names: English
-- Code comments: English (unless documenting locale-specific logic)
-
-### Pluggable Variant Audit Hooks and Integrity Protection
-- **Core Script Standardization**: The core synchronization and validation scripts (`scripts/dev-sync.ts` and `scripts/audit.ts`) must remain standardized and identical across all templates and variants. Direct modification of these core scripts in L2 projects is strictly forbidden.
-- **Variant-Specific Audit Hook**: Variant projects requiring custom verification checks must implement them in a pluggable hook script at the path declared in the variant's `variant.json` → `script_manifest` (conventionally `scripts/audit-variant.ts` or `scripts/<variant>/audit-variant.ts`).
-- **Integrity Enforcement**: During template reconciliation (`l3-to-variant-pipeline.ts`), any modified core scripts will be automatically detected and will fail the reconciliation.
-
-### Universal Design Gate (ADR-0074)
-
-Every code change at any tier (L0–L3) must carry spec activity: create/update a design doc at `docs/designs/<spec-id>-design.md` and register it (`bun scripts/spec-register.ts --file <design-doc> --source manual --status implemented`) before `/sync`. The sync-time spec-check (`audit.ts --spec-check`, dev-sync step 3.9) blocks commits without it; trivial changes use `--spec-exempt=E1..E5` (AGENTS.md §5.1.1). Project registries (`docs/specs/registry.json`) are add-if-missing seeds — upgrades never overwrite or prune project entries.
-
-### LLM Work Routing Policy (ADR-0078)
-
-Substantive LLM-assisted development work — generation or modification of code, documents, designs, tests, or scripts — MUST be routed through this project's agent team: `user → PM triage → Design Gate (unless exempt) → specialist dispatch → QA gate → /sync PR`. Querying an external LLM directly (e.g. a web chat) and landing its output in this repository is a policy violation. IDE inline completions and one-off Q&A that never land in the repository are exempt; repository-landing work uses the E1–E5 exemption codes only. An application calling LLM APIs at runtime is an architecture concern covered by the Design Gate (ADR-0074). Enforcement is structural via the existing hard gates — see ADR-0078 (workspace root, `docs/adr/0078-agent-mediated-llm-work-routing.md`) for the full decision.
-
-### Instruction Writing Standard (ASD-STE100, ADR-0079)
-
-Development-facing instruction text — requirement statements, task briefs, execution-plan task descriptions, agent dispatch prompts, design-doc requirement sections, API endpoint documentation, and how-to steps — follows ASD-STE100 (Simplified Technical English) structural rules, in every development domain (web, app, API, scripts, documents). Rules: one instruction per sentence (≤ 20 words procedural / ≤ 25 descriptive); active voice with imperative steps; present tense; one term = one meaning (use glossary/registry terms exactly); no idioms; positive phrasing preferred; minimal pronouns; lists for parallel items and tables for structured data. The STE dictionary is not adopted. Enforcement is advisory: PM conforms task briefs at triage; architect checks requirement sections at Design Gate review. Full policy: §3.10 (workspace root AGENTS.md) and ADR-0079 (`docs/adr/0079-simplified-english-development-instructions.md`).
-
-### PM Team-Management Authority (ADR-0080)
-
-PM owns team composition and skill-change rulings. Hiring and firing: PM decides timing and target from workflow signals — recurring unmatched work types, role overload, absorbed roles, the quarterly roster review — and records every decision (ADR-0061 decision record + memory log) before dispatch; the default exit for a fired agent is `status: deprecated`, and hard delete requires an explicit user request. Skill requests: agents file structured `create|attach|remove` request blocks with evidence in their task reports and memory logs; PM triages them and only approved requests are executed — agents never create, attach, or remove skills unilaterally. Procedures: `agent-lifecycle-manager` and `skill-lifecycle-manager` skills. Full decision: ADR-0080 in the workspace root `docs/adr/`.
-<!-- COMMON-AGENTS:END -->
-
-
-<!-- WORKSPACE-MANAGED: graft repo context graph -->
-<!-- graft:start -->
 ## Graft — repo context graph
 
 This repo is indexed in `graft/`: small linked markdown nodes that explain each
