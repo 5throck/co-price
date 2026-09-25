@@ -107,7 +107,7 @@ Catalog table above — not skill references and not yet resolved as graph edges
 | `adr:0004` | adr | — | — | — |
 | `adr:0005` | adr | — | — | — |
 | `adr:0006` | adr | — | — | — |
-| `doc:AGENTS.md` | doc | `agent-lifecycle-manager`, `harness-verification`, `i18n-audit`, `map-channel-enforcement`, `price-waterfall-analysis`, `pricing-governance`, `skill-lifecycle-manager` | — | — |
+| `doc:AGENTS.md` | doc | `agent-lifecycle-manager`, `harness-verification`, `i18n-audit`, `map-channel-enforcement`, `meeting-facilitation`, `price-waterfall-analysis`, `pricing-governance`, `skill-lifecycle-manager` | — | — |
 
 ## Korean Term Vocabulary (terms-ko.json)
 

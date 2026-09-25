@@ -4,6 +4,7 @@
 
 | Date | Summary |
 |------|---------|
+| [2026-09-26](2026-09-26.md) | docs(agents): add/normalize §6 Skills section and §7 alignment (workspace audit remediation) |
 | [2026-09-25](2026-09-25.md) | chore(upgrade): template sync 2026-09-25 — deliver audit helper chain (Design Gate repair) |
 | [2026-09-24](2026-09-24.md) | chore: update |
 | [2026-09-23](2026-09-23.md) | chore(deps): bump dependency carets and refresh lockfile |
