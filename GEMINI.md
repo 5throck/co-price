@@ -192,12 +192,12 @@ The execution plan table format, the Design Gate (Row 0) rule, exemption categor
 <!-- COMMON-GEMINI:END -->
 
 <!-- COMMON-GEMINI:START -->
-### 6. Workspace & Template Boundary Policy
+### 6. Project Boundary Policy
 
-- **Strict CWD Isolation**: When modifying templates (in `templates/`), you MUST strictly limit your working directory (CWD) to the specific template folder.
-- **No Cross-Modification**: Modifying workspace root files and template files in a single task or session is forbidden. Keep workspace root changes and template changes completely isolated.
+- **Strict Scope**: Work only within the current project directory.
+- **No Cross-Project Modification**: Modifying files outside the project root during a session is forbidden.
 
-> For L1-L2 Fork Model and lifecycle management rules, see [docs/context.md](docs/context.md) and [docs/context.md](docs/context.md).
+> For lifecycle management rules, see [docs/context.md — Lifecycle Management](docs/context.md#lifecycle-management).
 <!-- COMMON-GEMINI:END -->
 
 <!-- COMMON-GEMINI:START -->
@@ -354,7 +354,7 @@ Per-PR verification chain: `cpa-auditor` · `security-auditor` · `security-moni
 | `locales/*.json` | run `i18n-audit` skill |
 | UI components | `qa-tester` mounting checks; update user guides if flows changed |
 
-*Last Updated: 2026-09-23 — resynced Gemini-Specific & Antigravity Workflows (§1-6) with the
+*Last Updated: 2026-09-25 — resynced Gemini-Specific & Antigravity Workflows (§1-6) with the
 current templates/common/GEMINI.md baseline; restored Co Price Context tail section to match
 the established GEMINI.md/CLAUDE.md structure used across co-safety, co-hr, and other co-*
 projects (companion fix to the CLAUDE.md correction — see PR #67).*

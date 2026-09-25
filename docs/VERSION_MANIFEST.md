@@ -1,6 +1,6 @@
 # VERSION_MANIFEST.md
 
-**Generated**: 2026-09-23T23:13:51.505Z
+**Generated**: 2026-09-25T10:22:07.646Z
 **Manifest Version**: 1.0
 **Location**: docs/VERSION_MANIFEST.md
 
@@ -9,7 +9,7 @@
 ## Summary
 
 - **Agents**: 16
-- **Skills**: 58
+- **Skills**: 59
 - **Scripts**: 90 *(top-level CLI scripts; library/helper modules under `scripts/lib/`, `scripts/helpers/`, `scripts/hooks/`, and `scripts/validators/` plus experiment files under `scripts/experiments/` are excluded here — `scripts/SCRIPTS.md` is the full registry)*
 - **Commands**: 18
 
@@ -50,6 +50,7 @@
 | competitive-intelligence | 1.0.0 | active | skills/competitive-intelligence/SKILL.md | workspace | N/A | market-intelligence-analyst |
 | cost-shock-analysis | 1.0.0 | active | skills/cost-shock-analysis/SKILL.md | workspace | N/A | cost-asset-mgmt |
 | decision-record | 1.1.0 | active | skills/decision-record/SKILL.md | workspace | decision record, gate ruling, go/no-go decision, escalation decision, record a decision | pm |
+| design-foundation | 1.0.0 | active | skills/design-foundation/SKILL.md | workspace | design foundation, design principles, design guide, design tokens setup, design decision record | architect |
 | documentation-writing | 1.0.3 | active | skills/documentation-writing/SKILL.md | workspace | write documentation, create guide, draft communication, write manual, create tutorial, documentation, technical writing | pm |
 | double-entry-reconciliation | 2.0.0 | active | skills/double-entry-reconciliation/SKILL.md | workspace | N/A | cpa-auditor |
 | evidence-ledger | 1.1.0 | active | skills/evidence-ledger/SKILL.md | workspace | evidence ledger, citation ledger, claim verification, source verification, evidence tracking | pm |
@@ -119,7 +120,7 @@
 | apply-handbook-theme.test.ts | 1.0.1 | scripts/tests/apply-handbook-theme.test.ts | bun:test |
 | apply-handbook-theme.ts | 1.0.0 | scripts/handbook/apply-handbook-theme.ts | N/A |
 | archive-memory.ts | 1.1.0 | scripts/archive-memory.ts | N/A |
-| audit.ts | 2.39.0 | scripts/audit.ts | bun |
+| audit.ts | 2.45.0 | scripts/audit.ts | bun |
 | bootstrap-stages.ts | 1.0.0 | scripts/bootstrap-stages.ts | fs, js-yaml, path |
 | build-search-index.ts | 1.0.0 | scripts/handbook/build-search-index.ts | N/A |
 | check-a11y.ts | 1.0.0 | scripts/handbook/check-a11y.ts | N/A |
@@ -141,21 +142,21 @@
 | deploy-handbook.ts | 1.1.0 | scripts/handbook/deploy-handbook.ts | N/A |
 | deploy-readme-patch.test.ts | 1.0.0 | scripts/tests/deploy-readme-patch.test.ts | bun:test |
 | design-lint.ts | 1.0.0 | scripts/design-lint.ts | N/A |
-| dev-sync.ts | 1.16.0 | scripts/dev-sync.ts | bun |
+| dev-sync.ts | 1.19.0 | scripts/dev-sync.ts | bun |
 | dispatch-parallel.ts | 1.1.1 | scripts/dispatch-parallel.ts | N/A |
 | dispatch-serial.ts | 1.1.1 | scripts/dispatch-serial.ts | N/A |
 | dispatch.ts | 1.1.1 | scripts/dispatch.ts | N/A |
-| evidence-backport-scan.ts | 1.0.0 | scripts/evidence-backport-scan.ts | N/A |
+| evidence-backport-scan.ts | 1.1.0 | scripts/evidence-backport-scan.ts | N/A |
 | extract-copycode.ts | 1.0.0 | scripts/handbook/extract-copycode.ts | N/A |
 | gen-pr-body.ts | 1.2.0 | scripts/gen-pr-body.ts | bun |
 | generate-ide-rules.ts | 1.0.0 | scripts/generate-ide-rules.ts | N/A |
 | generate-raci.ts | 1.1.0 | scripts/generate-raci.ts | js-yaml |
 | generate-skill-graph.ts | 1.14.0 | scripts/generate-skill-graph.ts | js-yaml |
-| generate-version-manifest.ts | 1.7.1 | scripts/generate-version-manifest.ts | bun, js-yaml |
+| generate-version-manifest.ts | 1.8.0 | scripts/generate-version-manifest.ts | bun, js-yaml |
 | graph-delta-log.ts | 1.0.0 | scripts/graph-delta-log.ts | N/A |
 | handbook-doctor.ts | 1.0.0 | scripts/handbook/handbook-doctor.ts | N/A |
 | handbook-sync-audit.ts | 1.0.0 | scripts/handbook/handbook-sync-audit.ts | N/A |
-| lifecycle-sync-audit.ts | 1.15.0 | scripts/lifecycle-sync-audit.ts | js-yaml |
+| lifecycle-sync-audit.ts | 1.17.0 | scripts/lifecycle-sync-audit.ts | js-yaml |
 | lint-instructions.ts | 1.0.0 | scripts/lint-instructions.ts | N/A |
 | md-to-ooxml.ts | 1.2.0 | scripts/md-to-ooxml.ts | fs, path |
 | migrate-quality-gates.ts | 1.1.0 | scripts/migrate-quality-gates.ts | fs, js-yaml, path |
@@ -171,7 +172,7 @@
 | skill-session-review.ts | 1.1.0 | scripts/skill-session-review.ts | bun |
 | spec-register.ts | 1.3.0 | scripts/spec-register.ts | N/A |
 | sync-md.ts | 1.4.0 | scripts/sync-md.ts | N/A |
-| sync-skill-status.ts | 1.0.1 | scripts/sync-skill-status.ts | N/A |
+| sync-skill-status.ts | 1.1.0 | scripts/sync-skill-status.ts | N/A |
 | sync-skills.ts | 1.8.0 | scripts/sync-skills.ts | N/A |
 | team-builder.ts | 1.4.0 | scripts/team-builder.ts | N/A |
 | test-runner.ts | 1.4.0 | scripts/test-runner.ts | fs, os, path |
@@ -183,7 +184,7 @@
 | validate-doc-folder.ts | 1.1.0 | scripts/validate-doc-folder.ts | fs, path |
 | validate-docs-links.ts | 1.1.0 | scripts/validate-docs-links.ts | fs, path |
 | validate-handbook.ts | 1.1.0 | scripts/handbook/validate-handbook.ts | N/A |
-| validate-md-language.ts | 1.11.0 | scripts/validate-md-language.ts | fs |
+| validate-md-language.ts | 1.12.0 | scripts/validate-md-language.ts | fs |
 | validate-model-registry.ts | 1.4.0 | scripts/validate-model-registry.ts | N/A |
 | validate-nav.ts | 1.0.0 | scripts/handbook/validate-nav.ts | N/A |
 | validate-pm-extends.ts | 0.3.1 | scripts/validate-pm-extends.ts | N/A |
@@ -191,11 +192,11 @@
 | validate-process.ts | 1.0.0 | scripts/validate-process.ts | js-yaml |
 | validate-raci.ts | 1.2.0 | scripts/validate-raci.ts | js-yaml |
 | validate-skills.ts | 1.5.1 | scripts/validate-skills.ts | N/A |
-| validate-templates.ts | 1.38.1 | scripts/validate-templates.ts | js-yaml |
+| validate-templates.ts | 1.45.0 | scripts/validate-templates.ts | js-yaml |
 | validate-variant-readiness.ts | 1.1.0 | scripts/validate-variant-readiness.ts | N/A |
 | verify-agent-deliverables.ts | 1.0.1 | scripts/verify-agent-deliverables.ts | fs |
 | verify-memory.ts | 1.2.0 | scripts/verify-memory.ts | fs, path |
-| verify-platform-lifecycle.ts | 1.1.3 | scripts/verify-platform-lifecycle.ts | N/A |
+| verify-platform-lifecycle.ts | 1.2.0 | scripts/verify-platform-lifecycle.ts | N/A |
 | verify-readme-sync.ts | 1.4.0 | scripts/verify-readme-sync.ts | bun, fs, path |
 | verify-scripts.ts | 1.8.0 | scripts/verify-scripts.ts | fs, path |
 | verify-skill-graph.ts | 1.6.0 | scripts/verify-skill-graph.ts | N/A |
@@ -207,33 +208,35 @@
 
 | Name | File | Platform | Skill Integration |
 |------|------|----------|-------------------|
-| celebrate | .claude/commands/celebrate.md | both | N/A |
-| changelog | .claude/commands/changelog.md | both | N/A |
-| cycle | .claude/commands/cycle.md | both | N/A |
-| double-entry-reconciliation | .claude/commands/double-entry-reconciliation.md | both | N/A |
-| excel-export | .claude/commands/excel-export.md | both | N/A |
-| financial-statement-prep | .claude/commands/financial-statement-prep.md | both | N/A |
-| harness-verification | .claude/commands/harness-verification.md | both | N/A |
-| i18n-audit | .claude/commands/i18n-audit.md | both | N/A |
-| math-function-plotter | .claude/commands/math-function-plotter.md | both | N/A |
-| meeting | .claude/commands/meeting.md | both | N/A |
-| memlog | .claude/commands/memlog.md | both | N/A |
-| new-task | .claude/commands/new-task.md | both | N/A |
-| pdf-export | .claude/commands/pdf-export.md | both | N/A |
-| prisma-7 | .claude/commands/prisma-7.md | both | N/A |
-| security-check | .claude/commands/security-check.md | both | N/A |
-| sheet-model | .claude/commands/sheet-model.md | both | N/A |
-| sync | .claude/commands/sync.md | both | N/A |
-| ui-component-design | .claude/commands/ui-component-design.md | both | N/A |
+| celebrate | .claude/commands/celebrate.md | all | N/A |
+| changelog | .claude/commands/changelog.md | all | N/A |
+| cycle | .claude/commands/cycle.md | all | N/A |
+| double-entry-reconciliation | .claude/commands/double-entry-reconciliation.md | all | N/A |
+| excel-export | .claude/commands/excel-export.md | all | N/A |
+| financial-statement-prep | .claude/commands/financial-statement-prep.md | all | N/A |
+| harness-verification | .claude/commands/harness-verification.md | all | N/A |
+| i18n-audit | .claude/commands/i18n-audit.md | all | N/A |
+| math-function-plotter | .claude/commands/math-function-plotter.md | all | N/A |
+| meeting | .claude/commands/meeting.md | all | N/A |
+| memlog | .claude/commands/memlog.md | all | N/A |
+| new-task | .claude/commands/new-task.md | all | N/A |
+| pdf-export | .claude/commands/pdf-export.md | all | N/A |
+| prisma-7 | .claude/commands/prisma-7.md | all | N/A |
+| security-check | .claude/commands/security-check.md | all | N/A |
+| sheet-model | .claude/commands/sheet-model.md | all | N/A |
+| sync | .claude/commands/sync.md | all | N/A |
+| ui-component-design | .claude/commands/ui-component-design.md | all | N/A |
 
 ---
 
 ## Platform Parity Status
 
-**Checked**: Claude (.claude/) vs Gemini (.gemini/)
+**Checked**: Claude (.claude/), Gemini (.gemini/), Antigravity (.agents/), Codex (.codex/ prompts mapping)
 
-- **Commands with parity**: 18 / 18
-- **Skills with parity**: 0 / 58 (common-template skills are parity-exempt)
+- **Commands with parity (gemini mirror)**: 18 / 18
+- **Commands with codex prompts mapping**: 18 / 18
+- **Skills in all four mirrors**: 0 / 59
+- **Skills in claude+gemini only (both)**: 0 / 59 (common-template skills are parity-exempt)
 
 ---
 

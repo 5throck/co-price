@@ -170,3 +170,4 @@ This document defines the specialized skill sets used by **AIG Agents** and prov
 | `update-bun-packages` | 1.3.1 | active | pm | 2026-09-09 | — | Owns Bun dependency updates and root/common/variant alignment via sync-template-deps.ts --apply |
 | `van-westendorp-psm` | 1.0.0 | active | market-intelligence-analyst | 2026-08-25 | — | Added by fleet resync reconcile backfill (2026-09-22) |
 | `zod-contract-gate` | 1.0.2 | active | architect | 2026-08-06 | — | Defines Zod runtime schema validation patterns and contract safety rules |
+| `design-foundation` | 1.0.0 | active | architect | 2026-08-30 | — | — |
