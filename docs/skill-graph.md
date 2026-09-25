@@ -15,6 +15,7 @@
 | `competitive-intelligence` | L3 | — | — | gabor-granger (composes_with), price-waterfall-analysis (composes_with), van-westendorp-psm (follows) | — | — |
 | `cost-shock-analysis` | L3 | — | — | double-entry-reconciliation (composes_with), financial-statement-prep (composes_with), harness-verification (composes_with), harness-verification (follows), price-waterfall-analysis (composes_with), pricing-governance (composes_with), pricing-playbook (composes_with), prisma-7 (composes_with) | — | — |
 | `decision-record` | L3 | — | — | — | — | — |
+| `design-foundation` | L3 | — | — | accessibility-audit (composes_with), token-usage-lint (composes_with), ui-ux-design-intelligence (enables) | — | — |
 | `documentation-writing` | L3 | — | — | team-builder (composes_with) | — | — |
 | `double-entry-reconciliation` | L3 | — | — | financial-statement-prep (composes_with), harness-verification (composes_with), i18n-audit (follows), pricing-playbook (composes_with) | — | — |
 | `evidence-ledger` | L3 | — | — | — | — | — |
