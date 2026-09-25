@@ -1632,6 +1632,12 @@
     {
       "type": "cites_skill",
       "from": "doc:AGENTS.md",
+      "to": "meeting-facilitation",
+      "source": "workflow-doc"
+    },
+    {
+      "type": "cites_skill",
+      "from": "doc:AGENTS.md",
       "to": "price-waterfall-analysis",
       "source": "workflow-doc"
     },

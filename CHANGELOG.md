@@ -9,6 +9,8 @@ Versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- **[2026-09-25]**: docs(agents): add the missing `## §6: Skills` section (shared variant edition, byte-identical to the 5-variant standard) and align `## §7: Universal Baseline Behaviors` numbering. The template `templates/co-price/AGENTS.md` lacked §6 entirely — the only variant template without it — so this project inherited the absence and the skill-table integrity check (audit #29) silently skipped. Both gaps closed at source (template) and in this project copy.
+
 - **[2026-09-24]**: fix(tooling): make graft helper path resolution machine-agnostic — `.claude/helpers/graft-{hooks,statusline}.cjs` drop the hardcoded local absolute `BAKED` path (now a `GRAFT_DIST_CLAUDE` env override, empty by default) and add the bun global install dir as a resolution candidate; verified hooks + statusline resolve and render with bun-installed graft. Companion to the graft MCP config normalization that landed in the prior commit (`graft mcp` bare-command form, verified live).
 
 - **[2026-09-24]**: chore(repo): prune stale build artifacts and fix gitignore drift — deleted the stale `.next/dev` cache (219M, 2026-09-06) and `tsconfig.tsbuildinfo` from disk (both regenerable and ignored), and untracked `.openchrome/`, `scratch/` (one-off Prisma debug scripts), and `.gemini/settings.local.json` (permission allowlist only, no secrets; file kept on disk). These three paths were tracked despite existing ignore rules — tracked before the rules were added.
