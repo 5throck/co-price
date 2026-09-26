@@ -20,8 +20,8 @@ Audience: administrators and operators. For end-user workflows see
   - Creates `super@sim.net` / `price` with `mustChangePassword: true`.
 - [ ] **Immediately log in and change the seeded admin password.**
 - [ ] (Optional) Configure the AI copilot flat quadruple in `.env` — see `.env.sample`:
-  `PRICE_AI_PROVIDER` + `PRICE_AI_API_KEY` (required); `PRICE_AI_BASE_URL` /
-  `PRICE_AI_MODEL` are optional registry-default overrides.
+  `CO_PRICE_LLM_PROVIDER` + `CO_PRICE_LLM_API_KEY` (required); `CO_PRICE_LLM_BASE_URL` /
+  `CO_PRICE_LLM_MODEL` are optional registry-default overrides. (renamed from PRICE_AI_* per ADR-0091, 2026-09-26)
   Without them the Copilot panel returns `503 Copilot is not configured`;
   everything else works.
 
@@ -70,7 +70,7 @@ user-generated financial simulations (tenant isolation via Prisma
 
 - **DB disconnected** (`/api/health` fails): check `DATABASE_URL` path and
   disk space; restart app after fixing.
-- **Copilot 503**: `PRICE_AI_*` env vars missing/invalid — see `.env.sample`.
+- **Copilot 503**: `CO_PRICE_LLM_*` env vars missing/invalid — see `.env.sample`. (renamed from PRICE_AI_* per ADR-0091, 2026-09-26)
 - **Login loop / 401 on actions**: `NEXTAUTH_SECRET` changed → all sessions
   invalidated; users just sign in again.
 - **Simulation throws Zod guard error (GUA-*)**: the UI keeps the last valid
