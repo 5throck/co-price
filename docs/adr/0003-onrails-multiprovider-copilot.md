@@ -28,7 +28,7 @@ deepseek, with automatic failover.
 
 ### Transport: self-built adapter, zero new dependencies
 `src/lib/ai/*` implements a provider registry over plain `fetch`:
-- Flat single-provider env config `PRICE_AI_PROVIDER|API_KEY|BASE_URL|MODEL`,
+- Flat single-provider env config `PRICE_AI_PROVIDER|API_KEY|BASE_URL|MODEL` (renamed `CO_PRICE_LLM_*` per ADR-0091, 2026-09-26),
   Zod-validated at load (see Amendment below); base URL/model default from the
   provider registry.
 - OpenAI-compatible wire format reused for codex/zai/deepseek; native adapters for
@@ -70,7 +70,7 @@ deepseek, with automatic failover.
 The env contract was simplified from 13 per-provider variables
 (`PRICE_PROVIDER`, `PRICE_FALLBACK_PROVIDERS`, `PRICE_{P}_API_KEY|MODEL|BASE_URL`)
 to four (`PRICE_AI_PROVIDER`, `PRICE_AI_API_KEY`, `PRICE_AI_BASE_URL`,
-`PRICE_AI_MODEL`). The `PriceAiEnv` contract, ordered failover, and circuit
+`PRICE_AI_MODEL`; renamed `CO_PRICE_LLM_*` per ADR-0091, 2026-09-26). The `PriceAiEnv` contract, ordered failover, and circuit
 breakers are unchanged runtime capabilities — the env currently exposes a
 single active provider (chain length 1). Registry defaults
 (`PROVIDER_REGISTRY`) cover base URL and model, so only the provider and its
