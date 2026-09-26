@@ -1,8 +1,8 @@
 ---
 code: KR
 name: Republic of Korea
-status: draft
-last_verified:
+status: active
+last_verified: 2026-08-19
 lang: ko
 lang_reason: legal
 ---
@@ -15,7 +15,8 @@ lang_reason: legal
 >
 > Provenance: authored 2026-09-12 when this project adopted the KR country profile
 > (post-scaffold flip from region-neutral), adapted from the fleet country-profile
-> skeleton. `status: draft` until a verification pass against primary sources is done.
+> skeleton. Verified 2026-09-26 via the adopted `region-profiles/KR.yaml` layer
+> (provenance-validated statutory data, verified_on 2026-08-19 — ADR-0091); status promoted to `active`.
 
 ## Overview
 
@@ -64,6 +65,8 @@ Key cautions for pricing work:
 Korean (`ko`) is the operating language of statutes, regulator guidance, and most client work product; English (`en`) is common with multinational clients. Both are within the project's i18n locale codes (`i18n.locale_codes` in `docs/workspace-schema.json`) — this profile references those settings and never redefines them (country and language are separate axes). Where a deliverable cites law or regulator guidance, preserve statutory text verbatim in Korean.
 
 ## Tooling & Skill Mapping
+
+> Structured regulatory layer: [`region-profiles/KR.yaml`](../../region-profiles/KR.yaml) (ADR-0091) — provenance-validated sections for M&A, labor, tax, FX, sanctions, and more.
 
 | Skill | Use under KR |
 |-------|--------------|

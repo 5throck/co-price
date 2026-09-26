@@ -98,20 +98,20 @@ function envValue(env: Record<string, string | undefined>, key: string): string 
 }
 
 /**
- * Parses the flat PRICE_AI_* variables into the validated contract shape:
+ * Parses the flat CO_PRICE_LLM_* variables into the validated contract shape:
  * one active provider quadruple (PROVIDER / API_KEY / BASE_URL / MODEL).
  * The failover chain is a runtime capability (ADR-0003) not exposed via env,
  * so `fallbacks` stays empty. Missing/invalid values throw Zod errors —
  * callers treat them as ConfigError.
  */
-export function parsePriceAiEnv(env: Record<string, string | undefined>): PriceAiEnv {
-  const provider = envValue(env, 'PRICE_AI_PROVIDER') ?? '';
+export function parseCoPriceLlmEnv(env: Record<string, string | undefined>): PriceAiEnv {
+  const provider = envValue(env, 'CO_PRICE_LLM_PROVIDER') ?? '';
   const credentials: PriceAiEnvDraft['credentials'] = { ...emptyCredentials };
   if ((PROVIDER_IDS as readonly string[]).includes(provider)) {
     credentials[provider as ProviderId] = {
-      apiKey: envValue(env, 'PRICE_AI_API_KEY'),
-      model: envValue(env, 'PRICE_AI_MODEL'),
-      baseUrl: envValue(env, 'PRICE_AI_BASE_URL'),
+      apiKey: envValue(env, 'CO_PRICE_LLM_API_KEY'),
+      model: envValue(env, 'CO_PRICE_LLM_MODEL'),
+      baseUrl: envValue(env, 'CO_PRICE_LLM_BASE_URL'),
     };
   }
   return priceAiEnvSchema.parse({ provider, fallbacks: [], credentials });
