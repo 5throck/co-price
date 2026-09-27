@@ -145,13 +145,13 @@ This document defines the specialized skill sets used by **AIG Agents** and prov
 | `k-opendata` | 1.2.2 | active | hs-classification-specialist | 2026-09-03 | — | Added by fleet resync reconcile backfill (2026-09-22) |
 | `map-channel-enforcement` | 1.0.0 | active | pricing-strategist | 2026-08-27 | — | Added by fleet resync reconcile backfill (2026-09-22) |
 | `math-function-plotter` | 2.0.0 | active | core-engine-dev | 2026-08-25 | — | Added by fleet resync reconcile backfill (2026-09-22) |
-| `meeting-facilitation` | 1.4.3 | active | pm | 2026-09-05 | — | Canonical meeting skill; `meeting` is a trigger alias, not a separate skill directory |
+| `meeting-facilitation` | 1.4.4 | active | pm | 2026-09-26 | — | Canonical meeting skill; `meeting` is a trigger alias, not a separate skill directory |
 | `pdf-export` | 1.1.0 | active | core-engine-dev | 2026-08-25 | — | co-deck only |
 | `price-waterfall-analysis` | 1.0.0 | active | finance-strategy-lead | 2026-08-25 | — | Added by fleet resync reconcile backfill (2026-09-22) |
 | `pricing-governance` | 1.0.0 | active | pricing-strategist | 2026-08-25 | — | Added by fleet resync reconcile backfill (2026-09-22) |
 | `pricing-playbook` | 1.0.0 | active | pricing-strategist | 2026-08-25 | — | Added by fleet resync reconcile backfill (2026-09-22) |
 | `prisma-7` | 2.0.0 | active | lead-architect | 2026-08-25 | — | Added by fleet resync reconcile backfill (2026-09-22) |
-| `project-review` | 1.3.0 | active | pm | 2026-09-14 | — | — |
+| `project-review` | 1.3.1 | active | pm | 2026-09-26 | — | — |
 | `research-analysis` | 1.0.2 | active | pm | 2026-07-19 | — | Promoted from co-work/co-safety duplicate copies — generic research synthesis and evidence gathering, not domain-specific |
 | `scenario-comparison` | 1.0.0 | active | engagement-director | 2026-08-25 | — | Added by fleet resync reconcile backfill (2026-09-22) |
 | `script-lifecycle-manager` | 1.2.2 | active | pm | 2026-05-30 | — | — |
@@ -170,4 +170,4 @@ This document defines the specialized skill sets used by **AIG Agents** and prov
 | `update-bun-packages` | 1.3.1 | active | pm | 2026-09-09 | — | Owns Bun dependency updates and root/common/variant alignment via sync-template-deps.ts --apply |
 | `van-westendorp-psm` | 1.0.0 | active | market-intelligence-analyst | 2026-08-25 | — | Added by fleet resync reconcile backfill (2026-09-22) |
 | `zod-contract-gate` | 1.0.2 | active | architect | 2026-08-06 | — | Defines Zod runtime schema validation patterns and contract safety rules |
-| `design-foundation` | 1.0.0 | active | architect | 2026-08-30 | — | — |
+| `design-foundation` | 1.1.0 | active | architect | 2026-09-26 | — | — |
