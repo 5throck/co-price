@@ -1648,6 +1648,12 @@
       "source": "workflow-doc"
     },
     {
+      "type": "cites_skill",
+      "from": "doc:AGENTS.md",
+      "to": "skill-lifecycle-manager",
+      "source": "workflow-doc"
+    },
+    {
       "type": "composes_with",
       "from": "documentation-writing",
       "to": "team-builder",

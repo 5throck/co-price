@@ -1,6 +1,6 @@
 # VERSION_MANIFEST.md
 
-**Generated**: 2026-09-26T06:55:41.937Z
+**Generated**: 2026-09-27T01:07:30.048Z
 **Manifest Version**: 1.0
 **Location**: docs/VERSION_MANIFEST.md
 
@@ -9,8 +9,8 @@
 ## Summary
 
 - **Agents**: 16
-- **Skills**: 59
-- **Scripts**: 90 *(top-level CLI scripts; library/helper modules under `scripts/lib/`, `scripts/helpers/`, `scripts/hooks/`, and `scripts/validators/` plus experiment files under `scripts/experiments/` are excluded here — `scripts/SCRIPTS.md` is the full registry)*
+- **Skills**: 58
+- **Scripts**: 91 *(top-level CLI scripts; library/helper modules under `scripts/lib/`, `scripts/helpers/`, `scripts/hooks/`, and `scripts/validators/` plus experiment files under `scripts/experiments/` are excluded here — `scripts/SCRIPTS.md` is the full registry)*
 - **Commands**: 18
 
 ---
@@ -50,7 +50,7 @@
 | competitive-intelligence | 1.0.0 | active | skills/competitive-intelligence/SKILL.md | workspace | N/A | market-intelligence-analyst |
 | cost-shock-analysis | 1.0.0 | active | skills/cost-shock-analysis/SKILL.md | workspace | N/A | cost-asset-mgmt |
 | decision-record | 1.1.0 | active | skills/decision-record/SKILL.md | workspace | decision record, gate ruling, go/no-go decision, escalation decision, record a decision | pm |
-| design-foundation | 1.0.0 | active | skills/design-foundation/SKILL.md | workspace | design foundation, design principles, design guide, design tokens setup, design decision record | architect |
+| design-foundation | 1.1.0 | active | skills/design-foundation/SKILL.md | workspace | design foundation, design principles, design guide, design tokens setup, design decision record | architect |
 | documentation-writing | 1.0.3 | active | skills/documentation-writing/SKILL.md | workspace | write documentation, create guide, draft communication, write manual, create tutorial, documentation, technical writing | pm |
 | double-entry-reconciliation | 2.0.0 | active | skills/double-entry-reconciliation/SKILL.md | workspace | N/A | cpa-auditor |
 | evidence-ledger | 1.1.0 | active | skills/evidence-ledger/SKILL.md | workspace | evidence ledger, citation ledger, claim verification, source verification, evidence tracking | pm |
@@ -60,7 +60,6 @@
 | financial-statement-prep | 2.0.0 | active | skills/financial-statement-prep/SKILL.md | workspace | N/A | finance-strategy-lead |
 | gabor-granger | 1.0.0 | active | skills/gabor-granger/SKILL.md | workspace | N/A | market-intelligence-analyst |
 | gateguard | 1.0.2 | active | skills/gateguard/SKILL.md | workspace | gateguard, /gateguard, investigate file, check before edit, pre-edit check | pm |
-| graft | N/A | active | .claude/skills/graft/SKILL.md | claude | N/A | N/A |
 | handbook | 0.6.0 | active | skills/handbook/SKILL.md | workspace | make handbook, create handbook, build course site, companion handbook, update handbook, handbook sync, handbook maintenance | pm |
 | handbook-sync-audit | 1.0.5 | active | skills/handbook-sync-audit/SKILL.md | workspace | audit handbook, handbook parity check, handbook sync audit, textbook drift check | pm |
 | harness-verification | 2.1.0 | active | skills/harness-verification/SKILL.md | workspace | verify engine, harness pass, run verification protocol | cpa-auditor |
@@ -77,13 +76,13 @@
 | k-opendata | 1.2.2 | active | skills/k-opendata/SKILL.md | workspace | k-opendata, /k-opendata, 공공데이터포털, data.go.kr, `관세청`, `수출입무역통계`, `품목별 국가별 수출입실적`, Korea Customs Service trade statistics, HS code trade data | hs-classification-specialist |
 | map-channel-enforcement | 1.0.0 | active | skills/map-channel-enforcement/SKILL.md | workspace | MAP policy, channel conflict, 3-strikes enforcement | pricing-strategist |
 | math-function-plotter | 2.0.0 | active | skills/math-function-plotter/SKILL.md | workspace | plot formula, visualize BIZ_LOGIC, function graph | core-engine-dev |
-| meeting-facilitation | 1.4.3 | active | skills/meeting-facilitation/SKILL.md | workspace | meeting, agent discussion, collaborative decision, multi-agent coordination, facilitate meeting | pm |
+| meeting-facilitation | 1.4.4 | active | skills/meeting-facilitation/SKILL.md | workspace | meeting, agent discussion, collaborative decision, multi-agent coordination, facilitate meeting | pm |
 | pdf-export | 1.1.0 | active | skills/pdf-export/SKILL.md | workspace | Export to PDF, Generate PDF report, Create printable financial report | core-engine-dev |
 | price-waterfall-analysis | 1.0.0 | active | skills/price-waterfall-analysis/SKILL.md | workspace | N/A | finance-strategy-lead |
 | pricing-governance | 1.0.0 | active | skills/pricing-governance/SKILL.md | workspace | N/A | pricing-strategist |
 | pricing-playbook | 1.0.0 | active | skills/pricing-playbook/SKILL.md | workspace | N/A | pricing-strategist |
 | prisma-7 | 2.0.0 | active | skills/prisma-7/SKILL.md | workspace | N/A | lead-architect |
-| project-review | 1.3.0 | active | skills/project-review/SKILL.md | workspace | project review, review project, audit project, quality review | pm |
+| project-review | 1.3.1 | active | skills/project-review/SKILL.md | workspace | project review, review project, audit project, quality review | pm |
 | research-analysis | 1.0.2 | active | skills/research-analysis/SKILL.md | workspace | research, analyze, investigate, synthesize, evidence gathering, data analysis, literature review | pm |
 | scenario-comparison | 1.0.0 | active | skills/scenario-comparison/SKILL.md | workspace | N/A | engagement-director |
 | script-lifecycle-manager | 1.2.2 | active | skills/script-lifecycle-manager/SKILL.md | workspace | create script, update script, deprecate script, script lifecycle, manage scripts | pm |
@@ -120,7 +119,7 @@
 | apply-handbook-theme.test.ts | 1.0.1 | scripts/tests/apply-handbook-theme.test.ts | bun:test |
 | apply-handbook-theme.ts | 1.0.0 | scripts/handbook/apply-handbook-theme.ts | N/A |
 | archive-memory.ts | 1.1.0 | scripts/archive-memory.ts | N/A |
-| audit.ts | 2.45.0 | scripts/audit.ts | bun |
+| audit.ts | 2.46.0 | scripts/audit.ts | bun |
 | bootstrap-stages.ts | 1.0.0 | scripts/bootstrap-stages.ts | fs, js-yaml, path |
 | build-search-index.ts | 1.0.0 | scripts/handbook/build-search-index.ts | N/A |
 | check-a11y.ts | 1.0.0 | scripts/handbook/check-a11y.ts | N/A |
@@ -141,8 +140,8 @@
 | compile-tokens.ts | 1.2.0 | scripts/compile-tokens.ts | N/A |
 | deploy-handbook.ts | 1.1.0 | scripts/handbook/deploy-handbook.ts | N/A |
 | deploy-readme-patch.test.ts | 1.0.0 | scripts/tests/deploy-readme-patch.test.ts | bun:test |
-| design-lint.ts | 1.0.0 | scripts/design-lint.ts | N/A |
-| dev-sync.ts | 1.19.0 | scripts/dev-sync.ts | bun |
+| design-lint.ts | 2.0.0 | scripts/design-lint.ts | js-yaml |
+| dev-sync.ts | 1.21.0 | scripts/dev-sync.ts | bun |
 | dispatch-parallel.ts | 1.1.1 | scripts/dispatch-parallel.ts | N/A |
 | dispatch-serial.ts | 1.1.1 | scripts/dispatch-serial.ts | N/A |
 | dispatch.ts | 1.1.1 | scripts/dispatch.ts | N/A |
@@ -163,6 +162,7 @@
 | nav-utils.ts | 1.0.0 | scripts/handbook/nav-utils.ts | N/A |
 | qa-gate.ts | 1.3.0 | scripts/qa-gate.ts | bun |
 | readme-lifecycle-audit.ts | 1.0.4 | scripts/readme-lifecycle-audit.ts | N/A |
+| regenerate-agents-md.ts | 1.3.0 | scripts/regenerate-agents-md.ts | fs, path |
 | render-pdf-deck.ts | 1.0.1 | scripts/render-pdf-deck.ts | N/A |
 | resolve-variants.ts | 1.0.3 | scripts/resolve-variants.ts | fs, js-yaml, path |
 | retry-handler.ts | 1.1.0 | scripts/retry-handler.ts | N/A |
@@ -173,8 +173,8 @@
 | spec-register.ts | 1.3.0 | scripts/spec-register.ts | N/A |
 | sync-md.ts | 1.4.0 | scripts/sync-md.ts | N/A |
 | sync-skill-status.ts | 1.1.0 | scripts/sync-skill-status.ts | N/A |
-| sync-skills.ts | 1.8.0 | scripts/sync-skills.ts | N/A |
-| team-builder.ts | 1.4.0 | scripts/team-builder.ts | N/A |
+| sync-skills.ts | 1.10.0 | scripts/sync-skills.ts | N/A |
+| team-builder.ts | 1.4.1 | scripts/team-builder.ts | N/A |
 | test-runner.ts | 1.4.0 | scripts/test-runner.ts | fs, os, path |
 | translate-readme.ts | 1.0.0 | scripts/translate-readme.ts | bun, fs, path |
 | typecheck.ts | 1.1.1 | scripts/typecheck.ts | N/A |
@@ -182,7 +182,7 @@
 | validate-agents.ts | 1.3.2 | scripts/validate-agents.ts | N/A |
 | validate-decisions.ts | 1.0.0 | scripts/validate-decisions.ts | js-yaml |
 | validate-doc-folder.ts | 1.1.0 | scripts/validate-doc-folder.ts | fs, path |
-| validate-docs-links.ts | 1.1.0 | scripts/validate-docs-links.ts | fs, path |
+| validate-docs-links.ts | 1.2.0 | scripts/validate-docs-links.ts | fs, path |
 | validate-handbook.ts | 1.1.0 | scripts/handbook/validate-handbook.ts | N/A |
 | validate-md-language.ts | 1.12.0 | scripts/validate-md-language.ts | fs |
 | validate-model-registry.ts | 1.4.0 | scripts/validate-model-registry.ts | N/A |
@@ -192,13 +192,13 @@
 | validate-process.ts | 1.0.0 | scripts/validate-process.ts | js-yaml |
 | validate-raci.ts | 1.2.0 | scripts/validate-raci.ts | js-yaml |
 | validate-skills.ts | 1.5.1 | scripts/validate-skills.ts | N/A |
-| validate-templates.ts | 1.45.0 | scripts/validate-templates.ts | js-yaml |
+| validate-templates.ts | 1.48.0 | scripts/validate-templates.ts | js-yaml |
 | validate-variant-readiness.ts | 1.1.0 | scripts/validate-variant-readiness.ts | N/A |
 | verify-agent-deliverables.ts | 1.0.1 | scripts/verify-agent-deliverables.ts | fs |
 | verify-memory.ts | 1.2.0 | scripts/verify-memory.ts | fs, path |
-| verify-platform-lifecycle.ts | 1.2.0 | scripts/verify-platform-lifecycle.ts | N/A |
-| verify-readme-sync.ts | 1.4.0 | scripts/verify-readme-sync.ts | bun, fs, path |
-| verify-scripts.ts | 1.8.0 | scripts/verify-scripts.ts | fs, path |
+| verify-platform-lifecycle.ts | 1.6.0 | scripts/verify-platform-lifecycle.ts | N/A |
+| verify-readme-sync.ts | 1.4.1 | scripts/verify-readme-sync.ts | bun, fs, path |
+| verify-scripts.ts | 1.9.0 | scripts/verify-scripts.ts | fs, path |
 | verify-skill-graph.ts | 1.6.0 | scripts/verify-skill-graph.ts | N/A |
 | verify-skills.ts | 1.3.0 | scripts/verify-skills.ts | N/A |
 
@@ -235,8 +235,8 @@
 
 - **Commands with parity (gemini mirror)**: 18 / 18
 - **Commands with codex prompts mapping**: 18 / 18
-- **Skills in all four mirrors**: 0 / 59
-- **Skills in claude+gemini only (both)**: 0 / 59 (common-template skills are parity-exempt)
+- **Skills in all four mirrors**: 0 / 58
+- **Skills in claude+gemini only (both)**: 0 / 58 (common-template skills are parity-exempt)
 
 ---
 
