@@ -52,6 +52,7 @@
 | `scenario-comparison` | L3 | — | — | pricing-governance (enables), prisma-7 (follows), ui-component-design (composes_with) | scenario-snapshots | tri-view-comparison, approval-record |
 | `script-lifecycle-manager` | L3 | — | — | — | — | — |
 | `security-scan` | L3 | — | — | — | — | — |
+| `service-design` | L3 | — | — | accessibility-audit (follows), token-usage-lint (follows), ui-ux-design-intelligence (follows) | — | — |
 | `sheet-model` | L3 | — | — | — | — | — |
 | `skill-lifecycle-manager` | L3 | — | — | script-lifecycle-manager (composes_with) | — | — |
 | `source-command-commit-push-pr` | L3 | — | — | — | — | — |

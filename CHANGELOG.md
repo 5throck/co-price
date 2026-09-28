@@ -9,6 +9,8 @@ Versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- **[2026-09-28]**: chore(upgrade): **template upgrade — `Hermes.md` renamed to `HERMES.md` (upstream ADR-0093 Amendment 2).** Hermes Agent discovers its instruction file only as `.hermes.md`/`HERMES.md`, so the mixed-case file was skipped on case-sensitive Linux/Docker hosts. Also delivers the current template scripts, skills, and `.gitignore` (generated `.cursorrules`/`.clauderules` now ignored).
+
 - **[2026-09-25]**: docs(agents): add the missing `## §6: Skills` section (shared variant edition, byte-identical to the 5-variant standard) and align `## §7: Universal Baseline Behaviors` numbering. The template `templates/co-price/AGENTS.md` lacked §6 entirely — the only variant template without it — so this project inherited the absence and the skill-table integrity check (audit #29) silently skipped. Both gaps closed at source (template) and in this project copy.
 
 - **[2026-09-24]**: fix(tooling): make graft helper path resolution machine-agnostic — `.claude/helpers/graft-{hooks,statusline}.cjs` drop the hardcoded local absolute `BAKED` path (now a `GRAFT_DIST_CLAUDE` env override, empty by default) and add the bun global install dir as a resolution candidate; verified hooks + statusline resolve and render with bun-installed graft. Companion to the graft MCP config normalization that landed in the prior commit (`graft mcp` bare-command form, verified live).

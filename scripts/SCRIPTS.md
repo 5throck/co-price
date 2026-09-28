@@ -63,7 +63,7 @@
 | `translate-readme.ts` | L0 | 1.0.0 | active | — | — | common | — |
 | `validate-agents.ts` | L0 | 1.3.2 | active | — | — | common | — |
 | `validate-doc-folder.ts` | L0 | 1.1.0 | active | — | — | common | — |
-| `validate-docs-links.ts` | L0 | 1.2.0 | active | — | — | common | — |
+| `validate-docs-links.ts` | L0 | 1.3.0 | active | — | — | common | — |
 | `validate-md-language.ts` | L0 | 1.12.0 | active | — | — | common | — |
 | `validate-model-registry.ts` | L0 | 1.4.0 | active | — | — | common | — |
 | `validate-pm-extends.ts` | L0 | 0.3.1 | active | — | — | common | — |
@@ -106,7 +106,7 @@
 | `tests/deploy-readme-patch.test.ts` | L0 | 1.0.0 | active | — | — | common | — |
 | `resolve-variants.ts` | L0 | 1.0.3 | active | —| —| L0+L1 | —|
 | `validate-variant-readiness.ts` | L0 | 1.1.0 | active | —| —| L0+L1 | —|
-| `validate-templates.ts` | L0 | 1.48.0 | active | —| —| L0+L1 | —|
+| `validate-templates.ts` | L0 | 1.50.0 | active | —| —| L0+L1 | —|
 | `helpers/upgrade-versions.ts` | L0+L1 | 1.0.2 | active | —| —| L0+L1 | —|
 | `typecheck.ts` | L0 | 1.1.1 | active | —| —| L0+L1 | —|
 | `lib/local-date.ts` | L0 | 1.0.0 | active | —| —| L0+L1 | —|
