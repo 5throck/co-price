@@ -171,3 +171,4 @@ This document defines the specialized skill sets used by **AIG Agents** and prov
 | `van-westendorp-psm` | 1.0.0 | active | market-intelligence-analyst | 2026-08-25 | — | Added by fleet resync reconcile backfill (2026-09-22) |
 | `zod-contract-gate` | 1.0.2 | active | architect | 2026-08-06 | — | Defines Zod runtime schema validation patterns and contract safety rules |
 | `design-foundation` | 1.1.0 | active | architect | 2026-09-26 | — | — |
+| `service-design` | 1.1.0 | active | pm | 2026-09-27 | — | — |
