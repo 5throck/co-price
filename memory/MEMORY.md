@@ -4,6 +4,7 @@
 
 | Date | Summary |
 |------|---------|
+| [2026-09-29](2026-09-29.md) | chore(upgrade): template sync v0.8.0 (auto-release 2026-09-29) |
 | [2026-09-28](2026-09-28.md) | chore(upgrade): rename Hermes.md to HERMES.md and refresh template |
 | [2026-09-27](2026-09-27.md) | chore(upgrade): template sync v0.7.0 (auto-release 2026-09-27) |
 | [2026-09-26](2026-09-26.md) | docs(agents): add/normalize §6 Skills section and §7 alignment (workspace audit remediation) |
@@ -11,7 +12,7 @@
 | [2026-09-24](2026-09-24.md) | chore: update |
 | [2026-09-23](2026-09-23.md) | chore(deps): bump dependency carets and refresh lockfile |
 | [2026-09-22](2026-09-22.md) | chore: fleet resync completion — upgrade wave + PM tier fix |
-| [2026-09-21](2026-09-21.md) | chore(upgrade): fleet resync — lifecycle modernization wave |
+| 2026-09-21 | chore(upgrade): fleet resync — lifecycle modernization wave |
 | 2026-09-20 | chore: track graft ripgrep ignore file |
 | 2026-09-16 | chore: sync template content — managed-block fix, mirror catch-up, validator refresh (2026-09-16 fleet resync) |
 | 2026-09-15 | chore(upgrade): sync template infrastructure to v0.6.0 |
