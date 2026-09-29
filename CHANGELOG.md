@@ -9,6 +9,7 @@ Versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- **[2026-09-29]**: chore(upgrade): **template upgrade to v0.8.1 — Claude 5.5 models.** Registry High/Medium tiers move to `claude-opus-5-5` / `claude-sonnet-5-5`; AGENTS.md `tier-model-mapping` blocks refreshed (now delivered by the fixed upstream managed-block merge); agent tier lines carry the tier word only (stale `# <model-id>` comments removed — the registry resolves models).
 - **[2026-09-28]**: chore(upgrade): **template upgrade — `Hermes.md` renamed to `HERMES.md` (upstream ADR-0093 Amendment 2).** Hermes Agent discovers its instruction file only as `.hermes.md`/`HERMES.md`, so the mixed-case file was skipped on case-sensitive Linux/Docker hosts. Also delivers the current template scripts, skills, and `.gitignore` (generated `.cursorrules`/`.clauderules` now ignored).
 
 - **[2026-09-25]**: docs(agents): add the missing `## §6: Skills` section (shared variant edition, byte-identical to the 5-variant standard) and align `## §7: Universal Baseline Behaviors` numbering. The template `templates/co-price/AGENTS.md` lacked §6 entirely — the only variant template without it — so this project inherited the absence and the skill-table integrity check (audit #29) silently skipped. Both gaps closed at source (template) and in this project copy.
