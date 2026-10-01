@@ -1,14 +1,25 @@
 # --- Stage 1: Dependencies ---
-FROM node:22-alpine AS deps
-RUN apk add --no-cache libc6-compat
-COPY --from=oven/bun:1 /usr/local/bin/bun /usr/local/bin/bun
+# Debian-based bun image: bun is glibc-linked, so the binary cannot be copied
+# into alpine stages (exit 127: no ELF interpreter). Keep every stage glibc.
+FROM oven/bun:1 AS deps
 WORKDIR /app
+
+# better-sqlite3 compiles from source here (no prebuilt for this stack) —
+# node-gyp needs python3, make and g++.
+RUN apt-get update \
+  && apt-get install -y --no-install-recommends python3 make g++ \
+  && rm -rf /var/lib/apt/lists/*
 
 COPY package.json bun.lock ./
 RUN bun install --frozen-lockfile
 
 # --- Stage 2: Builder ---
-FROM node:22-alpine AS builder
+# node:22-slim (glibc) keeps native modules (better-sqlite3) and Prisma
+# engines ABI-compatible with the deps stage.
+FROM node:22-slim AS builder
+COPY --from=deps /usr/local/bin/bun /usr/local/bin/bun
+# bunx ships as a symlink in the bun image; recreate it (bun x <pkg>).
+RUN ln -sf /usr/local/bin/bun /usr/local/bin/bunx
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
@@ -21,7 +32,7 @@ ENV NEXT_TELEMETRY_DISABLED 1
 RUN bun run build
 
 # --- Stage 3: Runner ---
-FROM node:22-alpine AS runner
+FROM node:22-slim AS runner
 WORKDIR /app
 
 ENV NODE_ENV production
@@ -37,8 +48,8 @@ COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
 COPY --from=builder --chown=nextjs:nodejs /app/prisma ./prisma
 # Entrypoint syncs the schema (prisma migrate deploy) before the server starts.
 COPY --chown=nextjs:nodejs docker-entrypoint.sh ./docker-entrypoint.sh
-# Install prisma globally to ensure all dependencies are present for the CLI
-RUN bun add -g prisma@7.10.0
+# prisma CLI via npm (node:22-slim ships npm) — no bun needed at runtime.
+RUN npm install -g prisma@7.10.0
 
 USER nextjs
 
@@ -48,5 +59,4 @@ ENV PORT 9981
 ENV HOSTNAME "0.0.0.0"
 
 # server.js is created by next build in standalone mode
-COPY --from=oven/bun:1 /usr/local/bin/bun /usr/local/bin/bun
 ENTRYPOINT ["sh", "./docker-entrypoint.sh"]
