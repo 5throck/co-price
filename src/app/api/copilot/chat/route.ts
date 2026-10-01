@@ -10,7 +10,7 @@ import { authOptions } from '@/lib/auth';
 import { isAllowedOrigin } from '@/lib/security/origin';
 import { prisma } from '@/lib/prisma';
 import { migrateStateFromDb } from '@/lib/utils/stateMigration';
-import { parsePriceAiEnv, type AiMessage, type LedgerItem } from '@/lib/ai/types';
+import { parseCoPriceLlmEnv, type AiMessage, type LedgerItem } from '@/lib/ai/types';
 import { createLedger } from '@/lib/ai/ledger';
 import { buildCopilotSystemPrompt, wrapDataBlock } from '@/lib/ai/critic';
 import { chatWithFallback } from '@/lib/ai/providers';
@@ -125,7 +125,7 @@ export async function POST(req: Request) {
     // Env gate — misconfiguration is a 503, never a provider leak.
     let env;
     try {
-      env = parsePriceAiEnv(process.env as Record<string, string | undefined>);
+      env = parseCoPriceLlmEnv(process.env as Record<string, string | undefined>);
     } catch {
       return NextResponse.json({ error: 'Copilot is not configured' }, { status: 503 });
     }
