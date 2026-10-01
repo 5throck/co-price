@@ -24,6 +24,15 @@ WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
+# bun's deps stage compiles better-sqlite3 against bun's newer glibc (trixie);
+# rebuild the native binding here so it matches node:22-slim (bookworm glibc,
+# NODE_MODULE_VERSION 127) at runtime. prebuild-install fetches a matching
+# prebuilt when available, node-gyp compiles otherwise.
+RUN apt-get update \
+  && apt-get install -y --no-install-recommends python3 make g++ \
+  && rm -rf /var/lib/apt/lists/* \
+  && npm rebuild better-sqlite3
+
 # Generate Prisma Client (Modern Rust-free provider)
 RUN bunx prisma generate
 
@@ -46,10 +55,21 @@ COPY --from=builder /app/public ./public
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
 COPY --from=builder --chown=nextjs:nodejs /app/prisma ./prisma
+# Prisma 7 loads its datasource URL from prisma.config.ts — required by the
+# entrypoint's `prisma migrate deploy` (schema.prisma has no url of its own).
+COPY --chown=nextjs:nodejs prisma.config.ts ./prisma.config.ts
 # Entrypoint syncs the schema (prisma migrate deploy) before the server starts.
 COPY --chown=nextjs:nodejs docker-entrypoint.sh ./docker-entrypoint.sh
-# prisma CLI via npm (node:22-slim ships npm) — no bun needed at runtime.
-RUN npm install -g prisma@7.10.0
+# prisma CLI: global for the entrypoint. Symlink the global package into
+# /app/node_modules so prisma.config.ts's `import "prisma/config"` resolves
+# (a local npm install trips over standalone peer-dep conflicts).
+# openssl satisfies the Prisma engine's libssl detection on slim images.
+RUN apt-get update \
+  && apt-get install -y --no-install-recommends openssl \
+  && rm -rf /var/lib/apt/lists/* \
+  && npm install -g prisma@7.10.0 \
+  && mkdir -p node_modules \
+  && ln -sf /usr/local/lib/node_modules/prisma node_modules/prisma
 
 USER nextjs
 
