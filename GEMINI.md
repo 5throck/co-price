@@ -184,7 +184,7 @@ When writing Korean documentation or Korean translation output, prefer native Ko
 <!-- COMMON-GEMINI:START -->
 ## Execution Plan Boilerplate
 
-The execution plan table format, the Design Gate (Row 0) rule, exemption categories, and the `/sync`-as-final-step rule are the Single Source of Truth in **[AGENTS.md §5.1 Standard Execution Plan Template](AGENTS.md#51-standard-execution-plan-template)** and **[§5.1.1 Design Gate Exemptions](AGENTS.md#511-design-gate-exemptions)** — do not restate them here.
+The execution plan table format, the Design Gate (Row 0) rule, exemption categories, and the `/sync`-as-final-step rule are the Single Source of Truth in **[Execution Plan Templates §5.1 Standard Execution Plan Template](docs/governance/agents/execution-plan-templates.md#51-standard-execution-plan-template)** and **[§5.1.1 Design Gate Exemptions](docs/governance/agents/execution-plan-templates.md#511-design-gate-exemptions)** — do not restate them here.
 
 > **Note (Antigravity-specific)**: Use the literal Gemini model ID (e.g. `gemini-3.1-pro`) in the `Model` column, not a Claude-style short alias.
 
@@ -354,7 +354,7 @@ Per-PR verification chain: `cpa-auditor` · `security-auditor` · `security-moni
 | `locales/*.json` | run `i18n-audit` skill |
 | UI components | `qa-tester` mounting checks; update user guides if flows changed |
 
-*Last Updated: 2026-09-25 — resynced Gemini-Specific & Antigravity Workflows (§1-6) with the
+*Last Updated: 2026-10-01 — resynced Gemini-Specific & Antigravity Workflows (§1-6) with the
 current templates/common/GEMINI.md baseline; restored Co Price Context tail section to match
 the established GEMINI.md/CLAUDE.md structure used across co-safety, co-hr, and other co-*
 projects (companion fix to the CLAUDE.md correction — see PR #67).*
