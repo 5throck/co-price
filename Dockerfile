@@ -35,8 +35,10 @@ COPY --from=builder /app/public ./public
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
 COPY --from=builder --chown=nextjs:nodejs /app/prisma ./prisma
+# Entrypoint syncs the schema (prisma migrate deploy) before the server starts.
+COPY --chown=nextjs:nodejs docker-entrypoint.sh ./docker-entrypoint.sh
 # Install prisma globally to ensure all dependencies are present for the CLI
-RUN bun add -g prisma@7.8.0
+RUN bun add -g prisma@7.10.0
 
 USER nextjs
 
@@ -47,4 +49,4 @@ ENV HOSTNAME "0.0.0.0"
 
 # server.js is created by next build in standalone mode
 COPY --from=oven/bun:1 /usr/local/bin/bun /usr/local/bin/bun
-ENTRYPOINT ["bun", "scripts/docker-entrypoint.ts"]
+ENTRYPOINT ["sh", "./docker-entrypoint.sh"]
