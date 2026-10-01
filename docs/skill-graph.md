@@ -25,6 +25,7 @@
 | `financial-statement-prep` | L3 | — | — | harness-verification (composes_with), harness-verification (follows), i18n-audit (composes_with), pricing-playbook (follows), prisma-7 (composes_with), scenario-comparison (composes_with) | — | — |
 | `gabor-granger` | L3 | — | — | price-waterfall-analysis (follows), pricing-playbook (enables), van-westendorp-psm (composes_with) | survey-responses-gg | demand-curve, optimal-price, elasticity-reading |
 | `gateguard` | L3 | — | — | — | — | — |
+| `graft` | L3 | — | — | — | — | — |
 | `handbook` | L3 | — | — | — | — | — |
 | `handbook-sync-audit` | L3 | — | — | — | — | — |
 | `harness-verification` | L3 | — | — | double-entry-reconciliation (follows), i18n-audit (composes_with), i18n-audit (composes_with), pricing-playbook (composes_with), prisma-7 (composes_with), scenario-comparison (composes_with), ui-component-design (composes_with) | — | — |

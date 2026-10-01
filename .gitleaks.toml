@@ -21,10 +21,8 @@ regexes = [
   '''YOUR_SECRET''',
   # gitleaks:allow inline marker (single-line suppression)
   '''gitleaks:allow''',
+  # Preserved from this project's prior .gitleaks.toml (not in the current common template):
   '''stage\d_[a-z_]+''',
-  # i18n message-key fields in src/components (nameKey/descriptionKey values
-  # like scenario_b2b_wholesale_name) trip generic-api-key; the value shape is
-  # a project-specific identifier, not credential material.
   '''scenario_[a-z0-9_]+''',
 ]
 paths = [
