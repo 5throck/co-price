@@ -5,7 +5,10 @@ services:
       dockerfile: Dockerfile
     container_name: pricing-simulation
     ports:
-      - "9981:9981"
+      # Loopback-only binding: session cookies are non-secure under the http
+      # NEXTAUTH_URL, so LAN exposure would leak them in plaintext. For remote
+      # access, front the service with a TLS reverse proxy instead.
+      - "127.0.0.1:9981:9981"
     env_file:
       - .env
     volumes:

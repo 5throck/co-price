@@ -13,6 +13,19 @@ export async function POST(req: Request) {
       );
     }
 
+    // Password policy — bounded length (min 8, max 128). The max cap also
+    // prevents bcrypt DoS via oversized inputs.
+    if (
+      typeof password !== "string" ||
+      password.length < 8 ||
+      password.length > 128
+    ) {
+      return NextResponse.json(
+        { error: "Password must be between 8 and 128 characters" },
+        { status: 400 }
+      );
+    }
+
     const existingUser = await prisma.user.findUnique({
       where: { email },
     });
