@@ -1,0 +1,30 @@
+# Dependency-audit advisory waivers — reviewed exceptions to the CI
+# dependency-audit gate (.github/workflows/ci.yml, job "Dependency Audit").
+#
+# Semantics (enforced by scripts/dependency-audit.ts, T-20261003-011):
+#   * Each [[waiver]] suppresses exactly ONE advisory: the gate matches on
+#     package name + GHSA advisory id, and verifies the installed version
+#     still equals the pinned version. Every other high/critical finding
+#     still fails the job — this file is not an ignore-all.
+#   * Strict schema: only [[waiver]] entries; every field below is required
+#     and validated. Unknown keys, bad types, or a malformed date FAIL the
+#     audit run (fail closed).
+#   * Fail-closed guards: a waiver past its revisit_by date, a waiver whose
+#     advisory no longer appears in the audit output (fix shipped — remove
+#     the entry), a version pin that no longer matches the installed tree,
+#     a duplicate advisory/package pair, or a "dev-only" waiver for a
+#     package declared in production dependencies — all FAIL the run and
+#     force review.
+#   * Precedent: this channel follows the gitleaks-allowlist pattern —
+#     path/scoped entries, mandatory rationale, review note, and a
+#     verification date. Do not add entries without a deciding ticket.
+#   * Local check: bun scripts/dependency-audit.ts
+
+[[waiver]]
+advisory = "GHSA-vfj7-8cjw-p6xm"
+package = "braces"
+version = "3.0.3"
+scope = "dev-only"
+reason = "No patched braces release exists (3.0.3 is the latest). The vulnerable chain eslint-config-next > @next/eslint-plugin-next > fast-glob > micromatch > braces is dev-only lint tooling and is never reachable from production runtime code. Re-audit on any eslint-config-next bump or braces release."
+decided_by = "T-20261003-011"
+revisit_by = "2027-01-03"

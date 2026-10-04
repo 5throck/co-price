@@ -19,6 +19,7 @@
 | `cleanup-completed-md.ts` | L0 | 1.1.0 | active | — | — | common | — |
 | `clear-pm-approval.ts` | L0 | 1.0.0 | active | — | — | common | — |
 | `compile-tokens.ts` | L0 | 1.2.0 | active | — | — | common | — |
+| `dependency-audit.ts` | L0 | 1.0.0 | active | — | — | common | — |
 | `dev-sync.ts` | L0 | 1.23.0 | active | — | — | common | — |
 | `dispatch-parallel.ts` | L0 | 1.1.1 | active | — | — | common | — |
 | `dispatch-serial.ts` | L0 | 1.1.2 | active | — | — | common | — |
