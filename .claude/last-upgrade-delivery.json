@@ -1,18 +1,27 @@
 {
-  "timestamp": "2026-10-01T20:50:14.640Z",
+  "timestamp": "2026-10-03T08:12:28.584Z",
   "files": [
-    ".agents/skills/sync/SKILL.md",
-    ".claude/skills/sync/SKILL.md",
-    ".codex/skills/sync/SKILL.md",
-    ".gemini/skills/sync/SKILL.md",
-    ".hermes/skills/sync/SKILL.md",
-    "docs/context.md",
+    ".claude/settings.json",
+    ".gemini/settings.json",
+    ".github/workflows/ci.yml",
+    ".gitignore",
+    "CLAUDE.md",
+    "agents/pm.md",
+    "docs/governance/agents/pm-gateway-workflow.md",
     "scripts/SCRIPTS.md",
+    "scripts/agent-lifecycle-audit.ts",
     "scripts/audit.ts",
-    "scripts/dev-sync.ts",
-    "skills/SKILLS.md",
-    "skills/sync/SKILL.md",
+    "scripts/dispatch-serial.ts",
+    "scripts/helpers/scaffold-markers.ts",
+    "scripts/hooks/pre-commit.ts",
+    "scripts/lifecycle-sync-audit.ts",
+    "scripts/skill-lifecycle-audit.ts",
+    "scripts/validate-model-registry.ts",
+    "scripts/validate-surface-registry.ts",
+    "scripts/validate-templates.ts",
+    "scripts/verify-platform-lifecycle.ts",
     "template-version.txt",
-    "scripts/validate-surface-registry.ts"
+    "scripts/hooks/pm-role-bootstrap.ts",
+    "scripts/lib/self-managed-tools.ts"
   ]
 }
