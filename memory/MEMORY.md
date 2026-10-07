@@ -4,13 +4,14 @@
 
 | Date | Summary |
 |------|---------|
+| [2026-10-07](2026-10-07.md) | chore: upgrade template to 0.13.1 |
 | [2026-10-05](2026-10-05.md) | chore: upgrade template to 0.12.0 |
 | [2026-10-04](2026-10-04.md) | chore: update |
 | [2026-10-03](2026-10-03.md) | chore(upgrade): template sync v0.10.0 delivery (2026-10-03) |
 | [2026-10-02](2026-10-02.md) | chore(upgrade): template sync v0.9.0 fleet rollout (T-20261001-021) |
 | [2026-10-01](2026-10-01.md) | chore: update |
-| [2026-09-29](2026-09-29.md) | chore(upgrade): template sync v0.8.0 (auto-release 2026-09-29) |
-| [2026-09-28](2026-09-28.md) | chore(upgrade): rename Hermes.md to HERMES.md and refresh template |
+| 2026-09-29 | chore(upgrade): template sync v0.8.0 (auto-release 2026-09-29) |
+| 2026-09-28 | chore(upgrade): rename Hermes.md to HERMES.md and refresh template |
 | 2026-09-27 | chore(upgrade): template sync v0.7.0 (auto-release 2026-09-27) |
 | 2026-09-26 | docs(agents): add/normalize §6 Skills section and §7 alignment (workspace audit remediation) |
 | 2026-09-25 | chore(upgrade): template sync 2026-09-25 — deliver audit helper chain (Design Gate repair) |
