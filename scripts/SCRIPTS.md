@@ -34,7 +34,7 @@
 | `helpers/pm-md-parser.ts` | L0 | 1.1.0 | active | — | — | common | — |
 | `helpers/security-validator.ts` | L0 | 1.1.1 | active | — | — | common | — |
 | `helpers/template-utils.ts` | L0 | 1.3.0 | active | — | — | common | — |
-| `hooks/commit-msg.ts` | L0 | 1.0.0 | active | — | — | common | — |
+| `hooks/commit-msg.ts` | L3 | 1.0.0 | active | — | — | L3 | — |
 | `hooks/gateguard-fact-force.ts` | L0 | 1.3.0 | active | — | — | common | — |
 | `hooks/post-write-lifecycle-check.ts` | L0 | 1.2.0 | active | — | — | common | — |
 | `hooks/pre-commit.ts` | L0 | 1.9.0 | active | — | — | common | — |
@@ -46,7 +46,7 @@
 | `lib/language-guard.ts` | L0 | 1.0.0 | active | — | — | common | — |
 | `lib/pipeline-state.ts` | L0 | 1.2.0 | active | — | — | common | — |
 | `lib/platform-context.ts` | L0 | 1.0.0 | active | — | — | common | — |
-| `lib/repo.ts` | L0 | 1.0.0 | active | — | — | common | — |
+| `lib/repo.ts` | L3 | 1.0.0 | active | — | — | L3 | — |
 | `lib/ssrf.ts` | L0 | 1.1.0 | active | — | — | common | — |
 | `lifecycle-sync-audit.ts` | L0 | 1.17.1 | active | — | — | common | — |
 | `md-to-ooxml.ts` | L0 | 1.2.0 | active | — | — | common | — |
