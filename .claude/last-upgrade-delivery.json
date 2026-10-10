@@ -1,9 +1,7 @@
 {
-  "timestamp": "2026-10-07T17:22:28.138Z",
+  "timestamp": "2026-10-10T17:31:32.267Z",
   "files": [
     "CLAUDE.md",
-    "scripts/SCRIPTS.md",
-    "template-version.txt",
-    "scripts/normalize-registry-provenance.ts"
+    "template-version.txt"
   ]
 }

@@ -117,14 +117,14 @@ This document defines the specialized skill sets used by **AIG Agents** and prov
 | `agent-lifecycle-manager` | 1.3.0 | active | pm | 2026-09-21 | — | PM-led hiring/firing workflows + skill attach/detach rules |
 | `api-documentation` | 1.0.2 | active | pm | 2026-07-19 | — | Promoted from co-work/co-safety duplicate copies — generic REST/GraphQL/SDK documentation generation, not domain-specific |
 | `ci-triage` | 0.2.0 | active | pm | 2026-10-04 | — | CI failure triage and owner routing for scheduled health-check issues |
-| `competitive-intelligence` | 1.0.0 | active | market-intelligence-analyst | 2026-08-25 | — | co-consult only |
+| `competitive-intelligence` | 1.0.1 | active | market-intelligence-analyst | 2026-10-08 | — | co-consult only |
 | `cost-shock-analysis` | 1.0.0 | active | cost-asset-mgmt | 2026-08-25 | — | Added by fleet resync reconcile backfill (2026-09-22) |
 | `decision-record` | 1.1.0 | active | pm | 2026-08-25 | — | Added by fleet resync reconcile backfill (2026-09-22) |
 | `documentation-writing` | 1.0.3 | active | pm | 2026-07-19 | — | Promoted from co-work/co-safety duplicate copies — generic guide/manual/tutorial writing, not domain-specific |
 | `double-entry-reconciliation` | 2.0.0 | active | cpa-auditor | 2026-08-25 | — | Added by fleet resync reconcile backfill (2026-09-22) |
 | `evidence-ledger` | 1.1.0 | active | pm | 2026-08-25 | — | Added by fleet resync reconcile backfill (2026-09-22) |
 | `excel-export` | 2.0.0 | active | core-engine-dev | 2026-08-25 | — | Added by fleet resync reconcile backfill (2026-09-22) |
-| `executive-presentation` | 1.0.0 | active | ux-specialist | 2026-08-25 | — | co-consult only |
+| `executive-presentation` | 1.0.1 | active | ux-specialist | 2026-10-08 | — | co-consult only |
 | `explain-me` | 1.0.0 | experimental | pm | 2026-08-03 | — | Single-file interactive HTML report generation. Inspired by beret21/reportme (MIT). Korean loanword data in references/loanword-refinements.json |
 | `financial-statement-prep` | 2.0.0 | active | finance-strategy-lead | 2026-08-25 | — | Added by fleet resync reconcile backfill (2026-09-22) |
 | `gabor-granger` | 1.0.0 | active | market-intelligence-analyst | 2026-08-25 | — | Added by fleet resync reconcile backfill (2026-09-22) |
@@ -136,7 +136,7 @@ This document defines the specialized skill sets used by **AIG Agents** and prov
 | `i18n-formatting` | 1.0.0 | active | pm | 2026-08-24 | — | Added by fleet resync reconcile backfill (2026-09-22) |
 | `i18n-layout` | 1.0.0 | active | pm | 2026-08-24 | — | Added by fleet resync reconcile backfill (2026-09-22) |
 | `i18n-locale-config` | 1.0.0 | active | pm | 2026-08-24 | — | Added by fleet resync reconcile backfill (2026-09-22) |
-| `insight-synthesis` | 1.0.0 | active | engagement-director | 2026-08-25 | — | co-consult only |
+| `insight-synthesis` | 1.0.1 | active | engagement-director | 2026-10-08 | — | co-consult only |
 | `k-dart` | 2.1.2 | active | strategy-analyst | 2026-08-09 | — | Added by fleet resync reconcile backfill (2026-09-22) |
 | `k-ecos` | 1.0.0 | active | financial-analyst | 2026-09-11 | — | Added by fleet resync reconcile backfill (2026-09-22) |
 | `k-kosis` | 1.0.2 | active | financial-analyst | 2026-08-23 | — | Added by fleet resync reconcile backfill (2026-09-22) |
@@ -151,7 +151,7 @@ This document defines the specialized skill sets used by **AIG Agents** and prov
 | `pricing-governance` | 1.0.0 | active | pricing-strategist | 2026-08-25 | — | Added by fleet resync reconcile backfill (2026-09-22) |
 | `pricing-playbook` | 1.0.0 | active | pricing-strategist | 2026-08-25 | — | Added by fleet resync reconcile backfill (2026-09-22) |
 | `prisma-7` | 2.0.0 | active | lead-architect | 2026-08-25 | — | Added by fleet resync reconcile backfill (2026-09-22) |
-| `project-review` | 1.3.1 | active | pm | 2026-09-26 | — | — |
+| `project-review` | 1.3.2 | active | pm | 2026-10-08 | — | — |
 | `research-analysis` | 1.0.2 | active | pm | 2026-07-19 | — | Promoted from co-work/co-safety duplicate copies — generic research synthesis and evidence gathering, not domain-specific |
 | `scenario-comparison` | 1.0.0 | active | engagement-director | 2026-08-25 | — | Added by fleet resync reconcile backfill (2026-09-22) |
 | `script-lifecycle-manager` | 1.2.2 | active | pm | 2026-05-30 | — | — |
@@ -160,7 +160,7 @@ This document defines the specialized skill sets used by **AIG Agents** and prov
 | `skill-lifecycle-manager` | 1.5.0 | active | pm | 2026-09-21 | — | Skill Request Workflow (agent-initiated, PM-approved) + Deprecation & Removal |
 | `source-command-commit-push-pr` | 1.0.3 | active | pm | — | — | Redirects commit+push+PR requests to /sync (mirrored 2026-09-04 from .claude/skills) |
 | `standup-synthesizer` | 1.0.0 | active | pm | 2026-08-06 | — | Daily standup digest synthesizer aggregating commits, issues, PRs, and blockers |
-| `sync` | 1.7.0 | active | pm | 2026-09-17 | — | Full project sync pipeline — lifecycle, audit, publish, commit, push, PR. Reassigned from lifecycle-manager — same orphan cause as security-scan |
+| `sync` | 1.8.0 | active | pm | 2026-10-08 | — | Full project sync pipeline — lifecycle, audit, publish, commit, push, PR. Reassigned from lifecycle-manager — same orphan cause as security-scan |
 | `team-builder` | 1.1.0 | active | pm | 2026-06-13 | — | — |
 | `token-usage-lint` | 1.1.0 | active | pm | 2026-09-06 | — | Promoted from co-design: token SSOT compliance lint; delegates to scripts/design-lint.ts (L0+L1) |
 | `trade-promotion-roi` | 1.0.0 | active | market-intelligence-analyst | 2026-08-25 | — | Added by fleet resync reconcile backfill (2026-09-22) |
