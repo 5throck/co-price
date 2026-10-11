@@ -475,11 +475,7 @@
         ".agents/skills/ci-triage/SKILL.md",
         ".codex/skills/ci-triage/SKILL.md",
         ".hermes/skills/ci-triage/SKILL.md"
-      ],
-      "usage": {
-        "sessions": 1,
-        "last_used": "2026-10-04"
-      }
+      ]
     },
     {
       "id": "skill:root/competitive-intelligence",
@@ -1355,11 +1351,7 @@
         ".agents/skills/sync/SKILL.md",
         ".codex/skills/sync/SKILL.md",
         ".hermes/skills/sync/SKILL.md"
-      ],
-      "usage": {
-        "sessions": 1,
-        "last_used": "2026-10-04"
-      }
+      ]
     },
     {
       "id": "skill:root/team-builder",
