@@ -1,7 +1,22 @@
 {
-  "timestamp": "2026-10-10T17:31:32.267Z",
+  "timestamp": "2026-10-11T17:28:39.534Z",
   "files": [
+    "AGENTS.md",
     "CLAUDE.md",
-    "template-version.txt"
+    "docs/workspace-schema.json",
+    "scripts/SCRIPTS.md",
+    "scripts/audit.ts",
+    "scripts/dev-sync.ts",
+    "scripts/lib/self-managed-tools.ts",
+    "scripts/lifecycle-sync-audit.ts",
+    "scripts/skill-lifecycle-audit.ts",
+    "scripts/validate-templates.ts",
+    "scripts/verify-platform-lifecycle.ts",
+    "template-version.txt",
+    ".github/workflows/delete-merged-branches.yml",
+    "scripts/helpers/commit-message.ts",
+    "scripts/helpers/ignored-tooling.ts",
+    "scripts/lib/model-literal-patterns.ts",
+    "scripts/upgrade-project.ts"
   ]
 }
