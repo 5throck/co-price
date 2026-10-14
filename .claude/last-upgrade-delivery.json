@@ -1,15 +1,20 @@
 {
-  "timestamp": "2026-10-12T23:50:43.281Z",
+  "timestamp": "2026-10-13T23:45:17.789Z",
   "files": [
     "CLAUDE.md",
+    "docs/workspace-schema.json",
     "scripts/SCRIPTS.md",
+    "scripts/audit.ts",
     "scripts/dev-sync.ts",
-    "scripts/helpers/commit-message.ts",
-    "scripts/upgrade-project.ts",
-    "template-version.txt",
+    "scripts/evidence-backport-scan.ts",
     "scripts/helpers/local-patch-scan.ts",
-    "scripts/helpers/substitute-placeholders.ts",
-    "scripts/lib/env-sample.ts",
-    "scripts/lib/managed-block-merge.ts"
+    "scripts/lifecycle-sync-audit.ts",
+    "scripts/test-runner.ts",
+    "scripts/upgrade-project.ts",
+    "scripts/validate-templates.ts",
+    "template-version.txt",
+    "scripts/helpers/gitleaks-merge.ts",
+    "scripts/helpers/registry-append.ts",
+    "scripts/render-commands.ts"
   ]
 }
