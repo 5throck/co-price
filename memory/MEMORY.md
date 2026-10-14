@@ -4,12 +4,13 @@
 
 | Date | Summary |
 |------|---------|
+| [2026-10-15](2026-10-15.md) | chore(scripts): workspace sync (10 files) |
 | [2026-10-14](2026-10-14.md) | chore(scripts): workspace sync (19 files) |
 | [2026-10-13](2026-10-13.md) | chore(scripts): workspace sync (14 files) |
 | [2026-10-12](2026-10-12.md) | chore: workspace sync |
 | [2026-10-11](2026-10-11.md) | chore: upgrade template to 0.16.0 |
 | [2026-10-08](2026-10-08.md) | chore: upgrade template to 0.14.0 |
-| [2026-10-07](2026-10-07.md) | chore: upgrade template to 0.13.1 |
+| 2026-10-07 | chore: upgrade template to 0.13.1 |
 | 2026-10-05 | chore: upgrade template to 0.12.0 |
 | 2026-10-04 | chore: update |
 | 2026-10-03 | chore(upgrade): template sync v0.10.0 delivery (2026-10-03) |
