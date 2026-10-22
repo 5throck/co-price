@@ -4,12 +4,13 @@
 
 | Date | Summary |
 |------|---------|
+| [2026-10-22](2026-10-22.md) | feat(governance): bind PM role bootstrap in AGENTS.md |
 | [2026-10-19](2026-10-19.md) | chore(scripts): workspace sync (16 files) |
 | [2026-10-17](2026-10-17.md) | docs(docs): workspace sync (12 files) |
 | [2026-10-15](2026-10-15.md) | chore(scripts): workspace sync (10 files) |
-| [2026-10-14](2026-10-14.md) | chore(scripts): workspace sync (19 files) |
-| [2026-10-13](2026-10-13.md) | chore(scripts): workspace sync (14 files) |
-| [2026-10-12](2026-10-12.md) | chore: workspace sync |
+| 2026-10-14 | chore(scripts): workspace sync (19 files) |
+| 2026-10-13 | chore(scripts): workspace sync (14 files) |
+| 2026-10-12 | chore: workspace sync |
 | 2026-10-11 | chore: upgrade template to 0.16.0 |
 | 2026-10-08 | chore: upgrade template to 0.14.0 |
 | 2026-10-07 | chore: upgrade template to 0.13.1 |
