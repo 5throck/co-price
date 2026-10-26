@@ -4,9 +4,10 @@
 
 | Date | Summary |
 |------|---------|
+| [2026-10-27](2026-10-27.md) | chore: upgrade template delivery (0.20.1 tree sync + ADR-0102 agent tier delivery + agent body authoring) |
 | [2026-10-25](2026-10-25.md) | chore(scripts): workspace sync (15 files) |
 | [2026-10-22](2026-10-22.md) | feat(governance): bind PM role bootstrap in AGENTS.md |
-| [2026-10-19](2026-10-19.md) | chore(scripts): workspace sync (16 files) |
+| 2026-10-19 | chore(scripts): workspace sync (16 files) |
 | 2026-10-17 | docs(docs): workspace sync (12 files) |
 | 2026-10-15 | chore(scripts): workspace sync (10 files) |
 | 2026-10-14 | chore(scripts): workspace sync (19 files) |
