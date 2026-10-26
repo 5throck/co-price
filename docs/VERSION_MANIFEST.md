@@ -1,6 +1,6 @@
 # VERSION_MANIFEST.md
 
-**Generated**: 2026-10-26T18:17:24.824Z
+**Generated**: 2026-10-26T20:59:19.526Z
 **Manifest Version**: 1.0
 **Location**: docs/VERSION_MANIFEST.md
 
@@ -19,22 +19,22 @@
 
 | Name | File | Tier | Model | Last Modified |
 |------|------|------|-------|---------------|
-| core-engine-dev | agents/core-engine-dev.md | high | inherit | 2026-09-20 |
-| cost-asset-mgmt | agents/cost-asset-mgmt.md | high | inherit | 2026-09-20 |
-| cpa-auditor | agents/cpa-auditor.md | high | inherit | 2026-09-20 |
-| devops-admin | agents/devops-admin.md | high | inherit | 2026-09-20 |
-| engagement-director | agents/engagement-director.md | high | inherit | 2026-09-20 |
-| finance-strategy-lead | agents/finance-strategy-lead.md | high | inherit | 2026-09-20 |
+| core-engine-dev | agents/core-engine-dev.md | high | inherit | 2026-10-26 |
+| cost-asset-mgmt | agents/cost-asset-mgmt.md | high | inherit | 2026-10-26 |
+| cpa-auditor | agents/cpa-auditor.md | high | inherit | 2026-10-26 |
+| devops-admin | agents/devops-admin.md | high | inherit | 2026-10-26 |
+| engagement-director | agents/engagement-director.md | high | inherit | 2026-10-26 |
+| finance-strategy-lead | agents/finance-strategy-lead.md | high | inherit | 2026-10-26 |
 | i18n-specialist | agents/i18n-specialist.md | medium | inherit | 2026-09-29 |
-| l10n-auditor | agents/l10n-auditor.md | medium | inherit | 2026-09-20 |
-| lead-architect | agents/lead-architect.md | high | inherit | 2026-09-20 |
-| market-intelligence-analyst | agents/market-intelligence-analyst.md | high | inherit | 2026-09-20 |
+| l10n-auditor | agents/l10n-auditor.md | medium | inherit | 2026-10-26 |
+| lead-architect | agents/lead-architect.md | high | inherit | 2026-10-26 |
+| market-intelligence-analyst | agents/market-intelligence-analyst.md | high | inherit | 2026-10-26 |
 | pm | agents/pm.md | N/A | N/A | 2026-10-04 |
-| pricing-strategist | agents/pricing-strategist.md | high | inherit | 2026-09-20 |
-| qa-tester | agents/qa-tester.md | high | inherit | 2026-09-20 |
-| security-auditor | agents/security-auditor.md | high | inherit | 2026-09-20 |
-| security-monitor | agents/security-monitor.md | medium | inherit | 2026-09-20 |
-| ux-specialist | agents/ux-specialist.md | high | inherit | 2026-09-20 |
+| pricing-strategist | agents/pricing-strategist.md | high | inherit | 2026-10-26 |
+| qa-tester | agents/qa-tester.md | high | inherit | 2026-10-26 |
+| security-auditor | agents/security-auditor.md | high | inherit | 2026-10-26 |
+| security-monitor | agents/security-monitor.md | medium | inherit | 2026-10-26 |
+| ux-specialist | agents/ux-specialist.md | high | inherit | 2026-10-26 |
 
 ---
 
