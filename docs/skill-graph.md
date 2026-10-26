@@ -11,7 +11,7 @@
 | Skill (scope/name) | Layer | Version | Required-by Agents | Phases | Relates-to | Inputs | Outputs |
 |--------------------|-------|---------|-------------------|--------|------------|--------|---------|
 | `root/accessibility-audit` | L3 | 1.1.0 | — | — | — | — | — |
-| `root/agent-lifecycle-manager` | L3 | 1.3.0 | — | — | root/skill-lifecycle-manager (composes_with) | — | — |
+| `root/agent-lifecycle-manager` | L3 | 1.3.1 | — | — | root/skill-lifecycle-manager (composes_with) | — | — |
 | `root/api-documentation` | L3 | 1.0.2 | — | — | — | — | — |
 | `root/ci-triage` | L3 | 0.2.0 | — | — | — | — | — |
 | `root/competitive-intelligence` | L3 | 1.0.1 | — | — | root/gabor-granger (composes_with), root/price-waterfall-analysis (composes_with), root/van-westendorp-psm (follows) | — | — |
@@ -61,7 +61,7 @@
 | `root/source-command-commit-push-pr` | L3 | 1.0.3 | — | — | — | — | — |
 | `root/standup-synthesizer` | L3 | 1.0.0 | — | — | — | — | — |
 | `root/sync` | L3 | 1.8.0 | — | — | — | — | — |
-| `root/team-builder` | L3 | 1.1.0 | — | — | — | — | — |
+| `root/team-builder` | L3 | 1.2.0 | — | — | — | — | — |
 | `root/token-usage-lint` | L3 | 1.1.0 | — | — | root/ui-ux-design-intelligence (follows) | — | — |
 | `root/trade-promotion-roi` | L3 | 1.0.0 | — | — | — | — | — |
 | `root/translate` | L3 | 1.0.3 | — | — | root/documentation-writing (composes_with) | — | — |
@@ -112,6 +112,7 @@ Catalog table above — not skill references and not yet resolved as graph edges
 | `adr:0005` | adr | — | — | — |
 | `adr:0006` | adr | — | — | — |
 | `doc:AGENTS.md` | doc | `root/agent-lifecycle-manager`, `root/harness-verification`, `root/i18n-audit`, `root/map-channel-enforcement`, `root/meeting-facilitation`, `root/price-waterfall-analysis`, `root/pricing-governance`, `root/skill-lifecycle-manager` | — | — |
+| `doc:CLAUDE.md` | doc | `root/meeting-facilitation` | — | — |
 | `doc:CODEX.md` | doc | `root/meeting-facilitation` | — | — |
 
 ## Korean Term Vocabulary (terms-ko.json)
@@ -310,7 +311,7 @@ Inferred from procedure steps that cite the skill and are owned via `step_by_age
 
 ## Skill Usage (E3)
 
-Joined from memory `## Skills Used` sections (names resolve via capability); reference date = newest memory log (2026-10-25), window 90 days. Skill nodes with usage: 0.
+Joined from memory `## Skills Used` sections (names resolve via capability); reference date = newest memory log (2026-10-27), window 90 days. Skill nodes with usage: 0.
 
 - **used-but-unlinked** (usage > 0, no `used_by`) (0): —
 - **unused** (0 sessions in 90 days) (60): root/accessibility-audit, root/agent-lifecycle-manager, root/api-documentation, root/ci-triage, root/competitive-intelligence, root/cost-shock-analysis, root/decision-record, root/design-foundation, root/documentation-writing, root/double-entry-reconciliation, root/evidence-ledger, root/excel-export, root/executive-presentation, root/explain-me, root/financial-statement-prep, root/gabor-granger, root/gateguard, root/graft, root/handbook, root/handbook-sync-audit, root/harness-verification, root/i18n-audit, root/i18n-formatting, root/i18n-layout, root/i18n-locale-config, root/insight-synthesis, root/k-dart, root/k-ecos, root/k-kosis, root/k-krx, root/k-law, root/k-opendata, root/map-channel-enforcement, root/math-function-plotter, root/meeting-facilitation, root/pdf-export, root/price-waterfall-analysis, root/pricing-governance, root/pricing-playbook, root/prisma-7 … and 20 more
