@@ -6,6 +6,7 @@ variant: co-price
 version: "2.0.1"
 last_updated: "2026-08-28"
 status: active
+tier: medium
 variant_overrides:
   governance_workflow: |
     ## Governance Workflow

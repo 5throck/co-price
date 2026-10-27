@@ -1,3 +1,8 @@
+---
+lang: ko
+lang_reason: source-material
+---
+
 # co-price
 
 **유통/가격/프로모션 전략 및 실행을 위한 폐쇄 루프 플랫폼**
