@@ -1,7 +1,6 @@
 # VERSION_MANIFEST.md
 
-**Generated**: 2026-10-28T17:56:01.138Z
-**Generated**: 2026-10-28T12:43:17.737Z
+**Generated**: 2026-10-28T22:39:26.880Z
 **Manifest Version**: 1.0
 **Location**: docs/VERSION_MANIFEST.md
 
@@ -26,7 +25,7 @@
 | devops-admin | agents/devops-admin.md | high | inherit | 2026-10-26 |
 | engagement-director | agents/engagement-director.md | high | inherit | 2026-10-26 |
 | finance-strategy-lead | agents/finance-strategy-lead.md | high | inherit | 2026-10-26 |
-| i18n-specialist | agents/i18n-specialist.md | medium | inherit | 2026-10-27 |
+| i18n-specialist | agents/i18n-specialist.md | medium | inherit | 2026-10-28 |
 | l10n-auditor | agents/l10n-auditor.md | medium | inherit | 2026-10-26 |
 | lead-architect | agents/lead-architect.md | high | inherit | 2026-10-26 |
 | market-intelligence-analyst | agents/market-intelligence-analyst.md | high | inherit | 2026-10-26 |
