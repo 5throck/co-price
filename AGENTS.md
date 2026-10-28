@@ -265,7 +265,7 @@ All agents, regardless of role:
 - **Security boundaries**: never expose or log secrets; no CI/CD edits without permission;
   `PRICE_*` keys never committed.
 - **Communication**: concise markdown; explain *why*, not just *what*; conversational
-  replies in Korean, code/docs/logs in English.
+  replies in Korean, code, docs, and logs in English.
 - **Conflicting instructions**: if a request violates project rules (e.g., bypassing
   tests), warn and require explicit confirmation before proceeding.
 

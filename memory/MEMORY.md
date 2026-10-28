@@ -4,6 +4,7 @@
 
 | Date | Summary |
 |------|---------|
+| [2026-10-29](2026-10-29.md) | chore: workspace sync — session residue (Step 1 local-work) |
 | [2026-10-28](2026-10-28.md) | chore: workspace sync (0 files) |
 | [2026-10-27](2026-10-27.md) | chore: upgrade template delivery (0.20.1 tree sync + ADR-0102 agent tier delivery + agent body authoring) |
 | [2026-10-27](2026-10-27.md) | chore: update docker-compose restart policy |
