@@ -41,7 +41,7 @@ export default function PendingPage() {
 
           <button
             onClick={() => signOut({ callbackUrl: "/login" })}
-            className="group flex items-center gap-4 px-10 py-5 bg-white/4 hover:bg-white/8 border border-white/10 hover:border-white/20 rounded-2xl transition-all duration-300 text-[11px] font-black uppercase tracking-[0.25em] text-gray-500 hover:text-white"
+            className="group flex items-center gap-4 px-10 py-5 bg-white/4 hover:bg-white/8 border border-white/10 hover:border-white/20 rounded-2xl transition-all duration-300 text-small font-black uppercase tracking-[0.25em] text-gray-500 hover:text-white"
           >
             <LogOut size={18} className="group-hover:-translate-x-1 transition-transform" />
             Sign Out & Return
@@ -50,7 +50,7 @@ export default function PendingPage() {
       </div>
       
       {/* Background Micro-details */}
-      <div className="fixed bottom-10 left-10 text-[10px] font-black uppercase tracking-widest text-gray-800 pointer-events-none">
+      <div className="fixed bottom-10 left-10 text-label font-black uppercase tracking-widest text-gray-800 pointer-events-none">
         AIG Security Systems v5.0
       </div>
     </div>

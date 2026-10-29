@@ -88,13 +88,13 @@ export default function CompanyList({ companies: initial }: { companies: any[] }
                       <button
                         onClick={e => saveEdit(e, company.id)}
                         disabled={isPending || !editName.trim()}
-                        className="flex items-center gap-1.5 px-3 py-1.5 bg-blue-600 hover:bg-blue-500 disabled:opacity-40 rounded-lg text-[10px] font-black uppercase tracking-wider text-white transition-colors"
+                        className="flex items-center gap-1.5 px-3 py-1.5 bg-blue-600 hover:bg-blue-500 disabled:opacity-40 rounded-lg text-label font-black uppercase tracking-wider text-white transition-colors"
                       >
                         <Check size={12} /> 저장
                       </button>
                       <button
                         onClick={cancelEdit}
-                        className="flex items-center gap-1.5 px-3 py-1.5 bg-white/10 hover:bg-white/20 rounded-lg text-[10px] font-black uppercase tracking-wider text-gray-400 transition-colors"
+                        className="flex items-center gap-1.5 px-3 py-1.5 bg-white/10 hover:bg-white/20 rounded-lg text-label font-black uppercase tracking-wider text-gray-400 transition-colors"
                       >
                         <X size={12} /> 취소
                       </button>
@@ -106,14 +106,14 @@ export default function CompanyList({ companies: initial }: { companies: any[] }
                   </h3>
                 )}
 
-                <div className="flex items-center gap-3 text-[10px] font-black uppercase tracking-[0.2em] text-gray-600 mt-2">
+                <div className="flex items-center gap-3 text-label font-black uppercase tracking-[0.2em] text-gray-600 mt-2">
                   <FolderGit2 size={12} />
                   {company._count.projects} Active Project{company._count.projects !== 1 ? "s" : ""}
                 </div>
               </div>
 
               <div className="relative flex items-center justify-between border-t border-white/5 pt-8">
-                <div className="flex items-center gap-2 text-[9px] font-bold text-gray-400 uppercase tracking-widest">
+                <div className="flex items-center gap-2 text-caption font-bold text-gray-400 uppercase tracking-widest">
                   <Globe size={12} />
                   Global Access
                 </div>
@@ -160,7 +160,7 @@ export default function CompanyList({ companies: initial }: { companies: any[] }
           <div className="w-16 h-16 rounded-full border border-current flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
             <Plus size={32} />
           </div>
-          <p className="text-[10px] font-black uppercase tracking-[0.5em]">Expansion Unit</p>
+          <p className="text-label font-black uppercase tracking-[0.5em]">Expansion Unit</p>
         </Link>
       )}
 

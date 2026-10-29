@@ -88,7 +88,7 @@ export default function ConfirmationModal({
               <button
                 onClick={onConfirm}
                 disabled={isPending}
-                className={`w-full py-5 rounded-2xl text-[11px] font-black tracking-[0.3em] transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-3 ${currentVariant.btnBg}`}
+                className={`w-full py-5 rounded-2xl text-small font-black tracking-[0.3em] transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-3 ${currentVariant.btnBg}`}
               >
                 {isPending ? (
                   <><Loader2 size={16} className="animate-spin" /> {t("sync_saving") || "Processing..."}</>
@@ -100,7 +100,7 @@ export default function ConfirmationModal({
               <button
                 onClick={onClose}
                 disabled={isPending}
-                className="w-full py-5 rounded-2xl text-[11px] font-black tracking-[0.3em] text-gray-500 hover:text-white hover:bg-white/5 transition-all"
+                className="w-full py-5 rounded-2xl text-small font-black tracking-[0.3em] text-gray-500 hover:text-white hover:bg-white/5 transition-all"
               >
                 {cancelText || t("btn_cancel")}
               </button>

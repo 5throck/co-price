@@ -136,7 +136,7 @@ export default function EvaluationTab({
           <div className="flex flex-col gap-4">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <label className="flex flex-col gap-1.5">
-                <span className="text-[10px] font-black uppercase tracking-widest text-gray-500">Baseline snapshot (no promotion)</span>
+                <span className="text-label font-black uppercase tracking-widest text-gray-500">Baseline snapshot (no promotion)</span>
                 <select className={inputCls} value={baselineId} onChange={(e) => setBaselineId(e.target.value)}>
                   <option value="">— select —</option>
                   {snaps.map((s) => (
@@ -145,7 +145,7 @@ export default function EvaluationTab({
                 </select>
               </label>
               <label className="flex flex-col gap-1.5">
-                <span className="text-[10px] font-black uppercase tracking-widest text-gray-500">Promotion snapshot</span>
+                <span className="text-label font-black uppercase tracking-widest text-gray-500">Promotion snapshot</span>
                 <select className={inputCls} value={promoId} onChange={(e) => setPromoId(e.target.value)}>
                   <option value="">— select —</option>
                   {snaps.map((s) => (
@@ -154,16 +154,16 @@ export default function EvaluationTab({
                 </select>
               </label>
               <label className="flex flex-col gap-1.5">
-                <span className="text-[10px] font-black uppercase tracking-widest text-gray-500">Promotion window (global months 1–60, comma separated)</span>
+                <span className="text-label font-black uppercase tracking-widest text-gray-500">Promotion window (global months 1–60, comma separated)</span>
                 <input className={inputCls} value={windowMonths} onChange={(e) => setWindowMonths(e.target.value)} placeholder="4,5" />
               </label>
               <div className="grid grid-cols-2 gap-4">
                 <label className="flex flex-col gap-1.5">
-                  <span className="text-[10px] font-black uppercase tracking-widest text-gray-500">Contribution rate (0–1)</span>
+                  <span className="text-label font-black uppercase tracking-widest text-gray-500">Contribution rate (0–1)</span>
                   <input className={inputCls} value={contributionRate} onChange={(e) => setContributionRate(e.target.value)} />
                 </label>
                 <label className="flex flex-col gap-1.5">
-                  <span className="text-[10px] font-black uppercase tracking-widest text-gray-500">Trade spend (total)</span>
+                  <span className="text-label font-black uppercase tracking-widest text-gray-500">Trade spend (total)</span>
                   <input className={inputCls} value={spendTotal} onChange={(e) => setSpendTotal(e.target.value)} />
                 </label>
               </div>
@@ -188,11 +188,11 @@ export default function EvaluationTab({
             {evalResult && (
               <div className="flex flex-col gap-4">
                 <div className="flex items-center gap-3">
-                  <span className={`px-3 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest border ${OUTCOME_STYLE[evalResult.classification].cls}`}>
+                  <span className={`px-3 py-1.5 rounded-full text-label font-black uppercase tracking-widest border ${OUTCOME_STYLE[evalResult.classification].cls}`}>
                     {OUTCOME_STYLE[evalResult.classification].label}
                   </span>
                   {evalResult.findings.map((f) => (
-                    <span key={f.code} className={`px-2.5 py-1 rounded-full text-[9px] font-black uppercase tracking-widest border ${f.severity === "warn" ? "text-amber-400 bg-amber-500/10 border-amber-500/30" : "text-gray-400 bg-white/5 border-white/15"}`}>
+                    <span key={f.code} className={`px-2.5 py-1 rounded-full text-caption font-black uppercase tracking-widest border ${f.severity === "warn" ? "text-amber-400 bg-amber-500/10 border-amber-500/30" : "text-gray-400 bg-white/5 border-white/15"}`}>
                       {f.code}
                     </span>
                   ))}
@@ -209,7 +209,7 @@ export default function EvaluationTab({
                     { label: "Trade Spend", value: fmt(evalResult.spendTotal), accent: "text-gray-300" },
                   ].map((m) => (
                     <div key={m.label} className="rounded-xl border border-white/8 bg-black/30 px-4 py-3">
-                      <p className="text-[9px] font-black uppercase tracking-widest text-gray-500">{m.label}</p>
+                      <p className="text-caption font-black uppercase tracking-widest text-gray-500">{m.label}</p>
                       <p className={`text-lg font-black mt-1 ${m.accent}`}>{m.value}</p>
                     </div>
                   ))}
@@ -223,7 +223,7 @@ export default function EvaluationTab({
       <Card title="Cost-Shock Sensitivity — Tornado (§12)" icon={<TrendingDown size={16} />}>
         <div className="flex flex-col gap-4">
           <label className="flex flex-col gap-1.5 max-w-xs">
-            <span className="text-[10px] font-black uppercase tracking-widest text-gray-500">Uniform raw-material shock (%)</span>
+            <span className="text-label font-black uppercase tracking-widest text-gray-500">Uniform raw-material shock (%)</span>
             <input className={inputCls} value={shockPct} onChange={(e) => setShockPct(e.target.value)} />
           </label>
           {tornadoRows.length === 0 ? (
@@ -232,7 +232,7 @@ export default function EvaluationTab({
             <div className="overflow-x-auto rounded-xl border border-white/8">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="text-left text-[9px] font-black uppercase tracking-widest text-gray-500 border-b border-white/8">
+                  <tr className="text-left text-caption font-black uppercase tracking-widest text-gray-500 border-b border-white/8">
                     <th className="px-4 py-3">Product</th>
                     <th className="px-4 py-3 text-right">Base Unit Cost</th>
                     <th className="px-4 py-3 text-right">Shocked Unit Cost</th>
@@ -259,7 +259,7 @@ export default function EvaluationTab({
         </div>
       </Card>
 
-      <p className="flex items-center gap-2 text-[10px] text-gray-600 uppercase tracking-widest">
+      <p className="flex items-center gap-2 text-label text-gray-600 uppercase tracking-widest">
         <CheckCircle2 size={12} className="text-emerald-500" />
         Stage-8 output feeds stages 0–2 of the next Commercial Operating Cycle
       </p>

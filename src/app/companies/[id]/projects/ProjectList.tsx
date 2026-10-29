@@ -104,10 +104,10 @@ export default function ProjectList({ companyId, initialProjects, defaultState }
     <div className="space-y-8">
       {/* Action Header */}
       <div className="flex items-center justify-between mb-12">
-         <h2 className="text-[10px] font-black uppercase tracking-[0.4em] text-gray-600">Active Simulation Nodes</h2>
+         <h2 className="text-label font-black uppercase tracking-[0.4em] text-gray-600">Active Simulation Nodes</h2>
          <button 
            onClick={() => setShowModal(true)}
-           className="flex items-center gap-3 px-6 py-3 bg-white/5 border border-white/10 hover:bg-white/10 rounded-2xl text-[10px] font-black uppercase tracking-[0.3em] transition-all"
+           className="flex items-center gap-3 px-6 py-3 bg-white/5 border border-white/10 hover:bg-white/10 rounded-2xl text-label font-black uppercase tracking-[0.3em] transition-all"
          >
             <Plus size={16} />
             Initialize Project
@@ -145,10 +145,10 @@ export default function ProjectList({ companyId, initialProjects, defaultState }
                          }}
                          className="bg-white/10 border border-blue-500/50 rounded-xl px-3 py-2 text-base font-black uppercase tracking-tight text-white outline-none w-64"
                        />
-                       <button onClick={e => saveRename(e, project.id)} disabled={isPending || !renameName.trim()} className="flex items-center gap-1 px-3 py-2 bg-blue-600 hover:bg-blue-500 disabled:opacity-40 rounded-lg text-[10px] font-black uppercase tracking-wider text-white transition-colors">
+                       <button onClick={e => saveRename(e, project.id)} disabled={isPending || !renameName.trim()} className="flex items-center gap-1 px-3 py-2 bg-blue-600 hover:bg-blue-500 disabled:opacity-40 rounded-lg text-label font-black uppercase tracking-wider text-white transition-colors">
                          <Check size={12} /> 저장
                        </button>
-                       <button onClick={cancelRename} className="flex items-center gap-1 px-3 py-2 bg-white/10 hover:bg-white/20 rounded-lg text-[10px] font-black uppercase tracking-wider text-gray-400 transition-colors">
+                       <button onClick={cancelRename} className="flex items-center gap-1 px-3 py-2 bg-white/10 hover:bg-white/20 rounded-lg text-label font-black uppercase tracking-wider text-gray-400 transition-colors">
                          <X size={12} /> 취소
                        </button>
                      </div>
@@ -158,7 +158,7 @@ export default function ProjectList({ companyId, initialProjects, defaultState }
                      </h3>
                    )}
                    {!isRenaming && (
-                     <div className="flex items-center gap-4 text-[9px] font-black uppercase tracking-widest text-gray-600">
+                     <div className="flex items-center gap-4 text-caption font-black uppercase tracking-widest text-gray-600">
                         <span className="flex items-center gap-2">
                            <span className="w-1.5 h-1.5 bg-blue-500 rounded-full" />
                            {project.industry}
@@ -200,8 +200,8 @@ export default function ProjectList({ companyId, initialProjects, defaultState }
 
         {projects.length === 0 && (
           <div className="py-20 text-center border-2 border-dashed border-white/5 rounded-[2rem]">
-             <p className="text-[10px] font-black text-gray-700 uppercase tracking-[0.5em]">No Simulation Nodes Found</p>
-             <button onClick={() => setShowModal(true)} className="mt-4 text-blue-500 text-[10px] font-bold uppercase tracking-widest hover:underline">
+             <p className="text-label font-black text-gray-700 uppercase tracking-[0.5em]">No Simulation Nodes Found</p>
+             <button onClick={() => setShowModal(true)} className="mt-4 text-blue-500 text-label font-bold uppercase tracking-widest hover:underline">
                Start First Project
              </button>
           </div>
@@ -221,12 +221,12 @@ export default function ProjectList({ companyId, initialProjects, defaultState }
               <h2 className="text-3xl font-black text-white uppercase tracking-tighter mb-2 leading-none">
                 Initialize <br /> Simulation Node
               </h2>
-              <p className="text-[10px] font-black text-gray-500 uppercase tracking-[0.4em]">Project Configuration Protocol</p>
+              <p className="text-label font-black text-gray-500 uppercase tracking-[0.4em]">Project Configuration Protocol</p>
             </header>
 
             <form onSubmit={handleCreate} className="space-y-10 relative z-10">
                <div>
-                  <label className="block text-[10px] font-black text-white uppercase tracking-[0.2em] mb-4">Project Name</label>
+                  <label className="block text-label font-black text-white uppercase tracking-[0.2em] mb-4">Project Name</label>
                   <input 
                     autoFocus
                     type="text" 
@@ -238,7 +238,7 @@ export default function ProjectList({ companyId, initialProjects, defaultState }
                </div>
 
                <div>
-                  <label className="block text-[10px] font-black text-white uppercase tracking-[0.2em] mb-4">Industrial Context</label>
+                  <label className="block text-label font-black text-white uppercase tracking-[0.2em] mb-4">Industrial Context</label>
                   <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
                      {INDUSTRIES.map((ind) => (
                        <button
@@ -254,13 +254,13 @@ export default function ProjectList({ companyId, initialProjects, defaultState }
                           <div className={`mb-3 transition-transform duration-500 ${industry === ind.id ? 'scale-110' : 'scale-100'}`}>
                              {ind.icon}
                           </div>
-                          <span className="text-[9px] font-black uppercase tracking-widest">{ind.name}</span>
+                          <span className="text-caption font-black uppercase tracking-widest">{ind.name}</span>
                        </button>
                      ))}
                   </div>
                   <p className="mt-6 flex items-start gap-2 p-4 bg-amber-500/5 border border-amber-500/10 rounded-2xl">
                      <ShieldCheck size={14} className="text-amber-500 shrink-0 mt-0.5" />
-                     <span className="text-[9px] font-bold uppercase tracking-widest text-amber-500/60 leading-relaxed">
+                     <span className="text-caption font-bold uppercase tracking-widest text-amber-500/60 leading-relaxed">
                         Notice: Changing the industrial sector requires initializing a parallel simulation node. Parameters are non-transferable across different contexts.
                      </span>
                   </p>
@@ -270,14 +270,14 @@ export default function ProjectList({ companyId, initialProjects, defaultState }
                   <button 
                     type="button"
                     onClick={() => setShowModal(false)}
-                    className="flex-1 bg-white/5 hover:bg-white/10 border border-white/10 rounded-2xl py-5 text-[11px] font-black uppercase tracking-[0.3em] text-gray-500 transition-all"
+                    className="flex-1 bg-white/5 hover:bg-white/10 border border-white/10 rounded-2xl py-5 text-small font-black uppercase tracking-[0.3em] text-gray-500 transition-all"
                   >
                     Cancel
                   </button>
                   <button 
                     type="submit"
                     disabled={isPending || !name.trim()}
-                    className="flex-[2] bg-white text-black hover:bg-blue-600 hover:text-white disabled:bg-gray-800 disabled:text-gray-600 rounded-2xl py-5 text-[11px] font-black uppercase tracking-[0.3em] transition-all flex items-center justify-center gap-3 group"
+                    className="flex-[2] bg-white text-black hover:bg-blue-600 hover:text-white disabled:bg-gray-800 disabled:text-gray-600 rounded-2xl py-5 text-small font-black uppercase tracking-[0.3em] transition-all flex items-center justify-center gap-3 group"
                   >
                     {isPending ? "Configuring..." : (
                       <>

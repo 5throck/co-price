@@ -69,14 +69,14 @@ export default function OnboardingForm() {
             <h1 className="text-4xl font-black text-white tracking-tight mb-3 text-center uppercase">
                {t("onboarding_welcome", { name: session?.user?.name?.toUpperCase() || "" })}
             </h1>
-            <p className="text-gray-500 text-[10px] font-black uppercase tracking-[0.4em] text-center">
+            <p className="text-gray-500 text-label font-black uppercase tracking-[0.4em] text-center">
                {t("onboarding_subtitle")}
             </p>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-12">
             <div className="space-y-4">
-              <label className="text-[10px] font-black text-gray-500 uppercase tracking-[0.3em] ml-2 flex items-center gap-2">
+              <label className="text-label font-black text-gray-500 uppercase tracking-[0.3em] ml-2 flex items-center gap-2">
                 <Building2 className="w-4 h-4 text-blue-500" /> {t("onboarding_company_label")}
               </label>
               <div className="relative group">
@@ -84,7 +84,7 @@ export default function OnboardingForm() {
                   type="text"
                   placeholder={t("onboarding_company_placeholder")}
                   required
-                  className="input-field text-xl py-6 px-8 tracking-tight font-black placeholder:text-gray-800 placeholder:uppercase placeholder:text-[10px]"
+                  className="input-field text-xl py-6 px-8 tracking-tight font-black placeholder:text-gray-800 placeholder:uppercase placeholder:text-label"
                   value={companyName}
                   onChange={(e) => setCompanyName(e.target.value)}
                 />
@@ -92,7 +92,7 @@ export default function OnboardingForm() {
             </div>
 
             <div className="space-y-6">
-              <label className="text-[10px] font-black text-gray-500 uppercase tracking-[0.3em] ml-2 flex items-center gap-2">
+              <label className="text-label font-black text-gray-500 uppercase tracking-[0.3em] ml-2 flex items-center gap-2">
                 <Factory className="w-4 h-4 text-blue-500" /> {t("onboarding_industry_label")}
               </label>
               <div className="grid grid-cols-2 gap-4">
@@ -112,7 +112,7 @@ export default function OnboardingForm() {
                     </div>
                     <div>
                       <div className="font-black text-lg text-white mb-1 uppercase tracking-tight">{inst.name}</div>
-                      <div className="text-[10px] text-gray-600 font-bold leading-relaxed uppercase tracking-widest">{inst.desc}</div>
+                      <div className="text-label text-gray-600 font-bold leading-relaxed uppercase tracking-widest">{inst.desc}</div>
                     </div>
                     {selectedIndustry === inst.id && (
                       <div className="absolute top-4 right-4">
@@ -141,7 +141,7 @@ export default function OnboardingForm() {
           </form>
         </div>
         
-        <p className="text-center mt-10 text-[10px] text-gray-600 uppercase tracking-[0.6em] font-black">
+        <p className="text-center mt-10 text-label text-gray-600 uppercase tracking-[0.6em] font-black">
           AIG (Agent Intelligence Group) Certified Engine &copy; 2026
         </p>
       </div>

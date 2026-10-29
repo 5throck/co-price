@@ -42,18 +42,18 @@ export default function GlossaryTab() {
       
       return (
         <div className="space-y-4">
-          <p className="text-[11px] text-gray-400 leading-relaxed font-medium">
+          <p className="text-small text-gray-400 leading-relaxed font-medium">
             {mainText}
           </p>
           <div className="bg-white/5 border border-white/10 rounded-2xl p-4 space-y-2 relative overflow-hidden group/formula shadow-inner">
             <div className="absolute top-0 right-0 p-2 opacity-10 text-blue-500 group-hover/formula:opacity-30 transition-opacity">
               <Hash size={40} />
             </div>
-            <span className="text-[9px] font-black text-blue-400 uppercase tracking-[0.2em] relative z-10 flex items-center gap-2">
+            <span className="text-caption font-black text-blue-400 uppercase tracking-[0.2em] relative z-10 flex items-center gap-2">
                <div className="w-1.5 h-1.5 bg-blue-500 rounded-full animate-pulse" />
                {t("glossary_calc_formula")}
             </span>
-            <p className="text-[11px] font-mono text-blue-200/90 leading-normal relative z-10 break-all">
+            <p className="text-small font-mono text-blue-200/90 leading-normal relative z-10 break-all">
               {formulaVal}
             </p>
           </div>
@@ -61,7 +61,7 @@ export default function GlossaryTab() {
       );
     }
     return (
-      <p className="text-[11px] text-gray-400 leading-relaxed font-medium">
+      <p className="text-small text-gray-400 leading-relaxed font-medium">
         {def}
       </p>
     );
@@ -81,7 +81,7 @@ export default function GlossaryTab() {
           <h1 className="text-3xl font-black uppercase tracking-tight text-gradient">
             {t("settings_glossary_title")}
           </h1>
-          <p className="text-[10px] text-gray-500 uppercase tracking-[0.2em] font-bold pl-1">
+          <p className="text-label text-gray-500 uppercase tracking-[0.2em] font-bold pl-1">
              {t("glossary_subtitle")}
           </p>
         </div>
@@ -108,7 +108,7 @@ export default function GlossaryTab() {
           <button
             key={cat.id}
             onClick={() => setActiveCategory(cat.id)}
-            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all border ${
+            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-label font-black uppercase tracking-widest transition-all border ${
               activeCategory === cat.id 
                 ? "bg-blue-500 text-white border-blue-400 shadow-[0_0_20px_rgba(59,130,246,0.3)]" 
                 : "bg-white/5 text-gray-400 border-white/5 hover:bg-white/10 hover:border-white/20"
@@ -130,10 +130,10 @@ export default function GlossaryTab() {
                 </div>
                 <div>
                     <span className="text-sm font-black text-white/90 uppercase tracking-tight block leading-none">{item.term}</span>
-                    <span className="text-[9px] font-bold text-gray-500 uppercase tracking-wider block mt-1">{getTranslation(item.translation)}</span>
+                    <span className="text-caption font-bold text-gray-500 uppercase tracking-wider block mt-1">{getTranslation(item.translation)}</span>
                 </div>
               </div>
-              <div className={`text-[8px] font-black px-2 py-1 rounded-md uppercase tracking-widest border ${
+              <div className={`text-micro font-black px-2 py-1 rounded-md uppercase tracking-widest border ${
                 item.category === 'production' ? 'text-orange-400 border-orange-500/20 bg-orange-500/5' :
                 item.category === 'finance' ? 'text-green-400 border-green-500/20 bg-green-500/5' :
                 item.category === 'sales' ? 'text-purple-400 border-purple-500/20 bg-purple-500/5' :
@@ -154,7 +154,7 @@ export default function GlossaryTab() {
              <p className="font-black uppercase tracking-[0.2em] text-xs text-blue-500">{t("glossary_no_results")}</p>
              <button 
                 onClick={() => {setSearchTerm(""); setActiveCategory("all");}}
-                className="text-[10px] text-gray-500 underline underline-offset-4 hover:text-white transition-colors uppercase font-bold"
+                className="text-label text-gray-500 underline underline-offset-4 hover:text-white transition-colors uppercase font-bold"
              >
                 {t("glossary_reset_filters")}
              </button>

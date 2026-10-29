@@ -33,7 +33,7 @@ export default async function UsersPage() {
               { label: "Restricted Access", count: users.filter(u => u.status === 'REJECTED').length, color: 'text-red-500' },
           ].map((stat, idx) => (
               <div key={idx} className="bg-white/5 border border-white/5 rounded-2xl p-6 flex items-center justify-between backdrop-blur-xl">
-                  <p className="text-[10px] font-black text-gray-600 uppercase tracking-widest">{stat.label}</p>
+                  <p className="text-label font-black text-gray-600 uppercase tracking-widest">{stat.label}</p>
                   <p className={`text-2xl font-black ${stat.color} tabular-nums tracking-tighter`}>{stat.count}</p>
               </div>
           ))}
@@ -44,7 +44,7 @@ export default async function UsersPage() {
       {/* Footer / Info */}
       <div className="flex items-center gap-2 p-6 bg-blue-600/5 border border-blue-500/10 rounded-3xl">
         <ShieldCheck size={16} className="text-blue-400" />
-        <p className="text-[9px] font-black uppercase tracking-widest text-blue-400/60 leading-relaxed max-w-2xl">
+        <p className="text-caption font-black uppercase tracking-widest text-blue-400/60 leading-relaxed max-w-2xl">
           Internal Control Protocol: Access is granted on a per-user basis. Granting access provides structural authority only. System administrators do not possess decryption authority over user-generated financial simulations.
         </p>
       </div>

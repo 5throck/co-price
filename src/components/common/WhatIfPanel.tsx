@@ -171,14 +171,14 @@ export default function WhatIfPanel({ state, results, onStateChange }: WhatIfPan
         <div className="flex gap-2">
           <button
             onClick={resetParams}
-            className="flex items-center gap-1 px-3 py-1.5 bg-white/5 border border-white/10 rounded-lg text-[10px] text-gray-400 hover:text-white transition-colors"
+            className="flex items-center gap-1 px-3 py-1.5 bg-white/5 border border-white/10 rounded-lg text-label text-gray-400 hover:text-white transition-colors"
           >
             <RotateCcw size={12} />
             Reset
           </button>
           <button
             onClick={toggleAnimation}
-            className={`flex items-center gap-1 px-3 py-1.5 rounded-lg text-[10px] font-bold transition-colors
+            className={`flex items-center gap-1 px-3 py-1.5 rounded-lg text-label font-bold transition-colors
               ${isAnimating 
                 ? "bg-red-500/10 border border-red-500/30 text-red-400" 
                 : "bg-blue-500/10 border border-blue-500/30 text-blue-400"
@@ -228,15 +228,15 @@ export default function WhatIfPanel({ state, results, onStateChange }: WhatIfPan
               />
               
               <div className="flex justify-between mt-1">
-                <span className="text-[9px] text-gray-500">{param.min}{param.unit}</span>
-                <span className="text-[9px] text-gray-500">{param.max}{param.unit}</span>
+                <span className="text-caption text-gray-500">{param.min}{param.unit}</span>
+                <span className="text-caption text-gray-500">{param.max}{param.unit}</span>
               </div>
 
               {/* 설명 토글 */}
               {showExplanation === param.id && (
                 <div className="mt-2 p-2 bg-blue-500/5 rounded-lg border border-blue-500/10">
-                  <p className="text-[10px] text-gray-400">{t(param.descriptionKey)}</p>
-                  <p className="text-[10px] text-blue-400 mt-1">
+                  <p className="text-label text-gray-400">{t(param.descriptionKey)}</p>
+                  <p className="text-label text-blue-400 mt-1">
                     Impact: {t(param.impactDescriptionKey)}
                   </p>
                 </div>
@@ -313,7 +313,7 @@ export default function WhatIfPanel({ state, results, onStateChange }: WhatIfPan
               <HelpCircle size={12} />
               Learning Insight
             </h4>
-            <p className="text-[10px] text-gray-400 leading-relaxed">
+            <p className="text-label text-gray-400 leading-relaxed">
               {whatIfResults.revenueChange > 0 && whatIfResults.profitChange < 0 
                 ? "Warning: Revenue increased but profit decreased. This indicates cost or commission impact."
                 : whatIfResults.revenueChange < 0 && whatIfResults.profitChange > 0

@@ -50,12 +50,12 @@ export default function LoginForm() {
               <Building2 className="text-white w-8 h-8" />
             </div>
             <h1 className="text-3xl font-black text-white tracking-tighter uppercase text-center">AIG PLATFORM</h1>
-            <p className="text-[10px] text-gray-500 font-black uppercase tracking-[0.4em] mt-2 text-center">Expert Pricing Simulation</p>
+            <p className="text-label text-gray-500 font-black uppercase tracking-[0.4em] mt-2 text-center">Expert Pricing Simulation</p>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-6">
             <div className="space-y-2">
-              <label className="text-[10px] font-black text-gray-500 uppercase tracking-widest ml-1 text-xs">Official ID (Email)</label>
+              <label className="text-label font-black text-gray-500 uppercase tracking-widest ml-1 text-xs">Official ID (Email)</label>
               <input
                 type="email"
                 placeholder="YOUR_EMAIL@EXAMPLE.COM"
@@ -67,7 +67,7 @@ export default function LoginForm() {
             </div>
 
             <div className="space-y-2">
-              <label className="text-[10px] font-black text-gray-500 uppercase tracking-widest ml-1 text-xs">Security Key (Password)</label>
+              <label className="text-label font-black text-gray-500 uppercase tracking-widest ml-1 text-xs">Security Key (Password)</label>
               <input
                 type="password"
                 placeholder="••••••••••••"
@@ -81,7 +81,7 @@ export default function LoginForm() {
             {error && (
               <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/20 flex items-center gap-3 animate-in fade-in zoom-in duration-300">
                 <AlertCircle className="w-4 h-4 text-red-500 shrink-0" />
-                <p className="text-[10px] text-red-500 font-bold uppercase tracking-widest leading-relaxed">{error}</p>
+                <p className="text-label text-red-500 font-bold uppercase tracking-widest leading-relaxed">{error}</p>
               </div>
             )}
 
@@ -101,7 +101,7 @@ export default function LoginForm() {
             </button>
           </form>
 
-          <p className="mt-8 text-center text-[10px] text-gray-500 font-bold uppercase tracking-widest">
+          <p className="mt-8 text-center text-label text-gray-500 font-bold uppercase tracking-widest">
             New to AIG?{" "}
             <Link href="/register" className="text-blue-500 hover:text-blue-400 transition-colors border-b border-blue-500/30">
               Request Platform Registration
@@ -109,7 +109,7 @@ export default function LoginForm() {
           </p>
         </div>
         
-        <p className="text-center mt-8 text-[10px] text-gray-600 uppercase tracking-[0.6em] font-black">
+        <p className="text-center mt-8 text-label text-gray-600 uppercase tracking-[0.6em] font-black">
           Standard Security Protocol &copy; 2026
         </p>
       </div>

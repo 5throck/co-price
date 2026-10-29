@@ -55,17 +55,17 @@ function KPICard({
 
   return (
     <div className={`rounded-lg border px-3 py-2 ${c.border}`}>
-      <p className="text-[8px] font-black uppercase tracking-widest text-gray-600 mb-1 truncate">{label}</p>
+      <p className="text-micro font-black uppercase tracking-widest text-gray-600 mb-1 truncate">{label}</p>
       {single ? (
         <p className={`text-sm font-black ${c.text}`}>{fmt(v1)}</p>
       ) : (
         <div className="flex items-end justify-between gap-1">
           <div>
-            <p className="text-[8px] text-gray-700">Y1 {fmt(v1)}</p>
+            <p className="text-micro text-gray-700">Y1 {fmt(v1)}</p>
             <p className={`text-sm font-black leading-tight ${c.text}`}>{v2 !== undefined ? fmt(v2) : '—'}</p>
           </div>
           {v2 !== undefined && fmtDelta && (
-            <span className={`text-[8px] font-black px-1 py-0.5 rounded border shrink-0 mb-0.5 ${isGood ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/25' : 'bg-red-500/15 text-red-400 border-red-500/25'}`}>
+            <span className={`text-micro font-black px-1 py-0.5 rounded border shrink-0 mb-0.5 ${isGood ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/25' : 'bg-red-500/15 text-red-400 border-red-500/25'}`}>
               {fmtDelta(delta)}
             </span>
           )}
@@ -124,7 +124,7 @@ export default function ValueDriverTree({ state, results, drivers, onExportClick
       <div className="p-6 flex flex-col items-center justify-center min-h-96 opacity-30 text-center">
         <GitFork size={48} strokeWidth={1} className="text-gray-600 mb-4" />
         <p className="font-black uppercase tracking-widest text-gray-400">No Intelligence Data Available</p>
-        <p className="text-[10px] text-gray-600 mt-2">Run the simulation to generate the Value Drivers Tree</p>
+        <p className="text-label text-gray-600 mt-2">Run the simulation to generate the Value Drivers Tree</p>
       </div>
     );
   }
@@ -141,24 +141,24 @@ export default function ValueDriverTree({ state, results, drivers, onExportClick
           <h1 className="text-lg font-black text-white uppercase tracking-tight text-gradient leading-none">
             Value Drivers Tree
           </h1>
-          <p className="text-[9px] text-gray-600 uppercase tracking-widest mt-0.5">
+          <p className="text-caption text-gray-600 uppercase tracking-widest mt-0.5">
             Y1 Baseline → Y{kpis?.maxYear ?? 5} Target · Sensitivity Analysis
           </p>
         </div>
         <div className="flex items-center gap-2">
           {/* Legend */}
           <div className="flex items-center gap-3 px-3 py-1.5 rounded-lg bg-white/3 border border-white/8">
-            <span className="text-[8px] font-black uppercase text-gray-600">LEGEND</span>
+            <span className="text-micro font-black uppercase text-gray-600">LEGEND</span>
             {[['violet','Profit'],['sky','Revenue'],['amber','Cost']].map(([c,l]) => (
               <div key={c} className="flex items-center gap-1">
                 <div className={`w-2 h-2 rounded-sm bg-${c}-500/30 border border-${c}-500/50`} />
-                <span className="text-[8px] text-gray-500">{l}</span>
+                <span className="text-micro text-gray-500">{l}</span>
               </div>
             ))}
           </div>
           <button
             onClick={() => setExpandAll(v => !v)}
-            className="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-[9px] font-black uppercase text-white hover:bg-white/10 transition-all flex items-center gap-1.5"
+            className="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-caption font-black uppercase text-white hover:bg-white/10 transition-all flex items-center gap-1.5"
           >
             {expandAll ? <Minimize2 size={11} /> : <Maximize2 size={11} />}
             {expandAll ? 'COLLAPSE' : 'EXPAND'}
@@ -166,7 +166,7 @@ export default function ValueDriverTree({ state, results, drivers, onExportClick
           {onExportClick && (
             <button
               onClick={onExportClick}
-              className="px-3 py-1.5 rounded-lg bg-emerald-500/12 border border-emerald-500/25 text-[9px] font-black uppercase text-emerald-400 hover:bg-emerald-500/22 active:scale-95 transition-all flex items-center gap-1.5"
+              className="px-3 py-1.5 rounded-lg bg-emerald-500/12 border border-emerald-500/25 text-caption font-black uppercase text-emerald-400 hover:bg-emerald-500/22 active:scale-95 transition-all flex items-center gap-1.5"
             >
               <FileSpreadsheet size={11} />
               Excel
@@ -281,7 +281,7 @@ function TreeNode({
                 {opInfo.icon}
               </span>
             )}
-            <p className={`text-[9px] font-black uppercase tracking-widest truncate ${style.label}`}>
+            <p className={`text-caption font-black uppercase tracking-widest truncate ${style.label}`}>
               {node.label}
             </p>
           </div>
@@ -303,16 +303,16 @@ function TreeNode({
         <div className="bg-[#0e0e12] flex flex-col">
           {/* Y1 Baseline */}
           <div className="px-3.5 py-1.5 flex items-center justify-between border-b border-white/4">
-            <span className="text-[8px] font-black uppercase tracking-widest text-gray-700">Y1</span>
-            <span className="text-[11px] font-black text-gray-500">
+            <span className="text-micro font-black uppercase tracking-widest text-gray-700">Y1</span>
+            <span className="text-small font-black text-gray-500">
               {fmt(node.currentValue, node.unit)}
             </span>
           </div>
           {/* YN Target */}
           <div className="px-3.5 py-1.5 flex items-center justify-between bg-[#f8f9fa]">
-            <span className="text-[8px] font-black uppercase tracking-widest text-gray-400">TGT</span>
+            <span className="text-micro font-black uppercase tracking-widest text-gray-400">TGT</span>
             <div className="flex items-center gap-1.5">
-              <span className="text-[11px] font-black text-black">
+              <span className="text-small font-black text-black">
                 {fmt(node.targetValue ?? 0, node.unit)}
               </span>
               {delta && (
@@ -328,7 +328,7 @@ function TreeNode({
         {isLeaf && node.sensitivityDeltaOP !== 0 && (
           <div className="px-3.5 py-1.5 bg-[#0a0a0e] border-t border-white/4 flex items-center justify-between">
             <span className="text-[7px] font-black uppercase tracking-wider text-gray-700">Sens 1%</span>
-            <span className="text-[8px] font-black text-gray-500">
+            <span className="text-micro font-black text-gray-500">
               {node.sensitivityDeltaOP >= 0 ? '+' : ''}
               {formatCurrencyShort(Math.abs(node.sensitivityDeltaOP), currency, locale, true)}
               &nbsp;OP

@@ -16,7 +16,7 @@ export default function BEPAnalysisTab({ state }: Props) {
 
   const p = useMemo(() => products.find(prod => prod.id === activeProductId), [products, activeProductId]);
 
-  const field = "text-[10px] font-black uppercase tracking-wider text-gray-500 mb-1";
+  const field = "text-label font-black uppercase tracking-wider text-gray-500 mb-1";
 
   return (
     <div className="dashboard-container h-full overflow-auto no-scrollbar pt-12 pb-24 space-y-8 animate-fade-in">
@@ -24,14 +24,14 @@ export default function BEPAnalysisTab({ state }: Props) {
         <div className="flex items-center justify-between">
           <div>
             <h1 className="text-2xl font-black text-white uppercase tracking-tight text-gradient">BEP Analysis</h1>
-            <p className="text-[10px] text-gray-500 uppercase tracking-widest mt-1">Break-Even Point & Profitability Simulation</p>
+            <p className="text-label text-gray-500 uppercase tracking-widest mt-1">Break-Even Point & Profitability Simulation</p>
           </div>
           <div className="flex bg-white/5 rounded-2xl p-1.5 border border-white/10 w-fit">
             {[1, 2, 3, 4, 5].map(yr => (
               <button 
                 key={yr} 
                 onClick={() => setSelectedYear(yr)} 
-                className={`px-6 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all ${selectedYear === yr ? "bg-primary text-white shadow-[0_0_20px_rgba(59,130,246,0.4)]" : "text-gray-500 hover:text-gray-300"}`}
+                className={`px-6 py-2 rounded-xl text-label font-black uppercase tracking-widest transition-all ${selectedYear === yr ? "bg-primary text-white shadow-[0_0_20px_rgba(59,130,246,0.4)]" : "text-gray-500 hover:text-gray-300"}`}
               >
                 Year {yr}
               </button>
@@ -46,7 +46,7 @@ export default function BEPAnalysisTab({ state }: Props) {
               <button
                 key={prod.id}
                 onClick={() => setActiveProductId(prod.id)}
-                className={`flex-shrink-0 px-5 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all border ${activeProductId === prod.id ? "bg-primary/20 text-primary border-primary/50 shadow-[0_0_15px_rgba(59,130,246,0.2)]" : "bg-white/5 text-gray-500 border-white/10 hover:bg-white/10 hover:text-gray-300"}`}
+                className={`flex-shrink-0 px-5 py-2 rounded-xl text-label font-black uppercase tracking-widest transition-all border ${activeProductId === prod.id ? "bg-primary/20 text-primary border-primary/50 shadow-[0_0_15px_rgba(59,130,246,0.2)]" : "bg-white/5 text-gray-500 border-white/10 hover:bg-white/10 hover:text-gray-300"}`}
               >
                 {prod.name}
               </button>
@@ -58,7 +58,7 @@ export default function BEPAnalysisTab({ state }: Props) {
       {!p ? (
         <div className="card p-20 text-center flex flex-col items-center gap-4">
           <BarChart3 size={48} className="text-gray-700" />
-          <p className="text-gray-500 font-bold uppercase tracking-widest text-[10px]">Please select or create a product to analyze</p>
+          <p className="text-gray-500 font-bold uppercase tracking-widest text-label">Please select or create a product to analyze</p>
         </div>
       ) : (
         <div className="space-y-8 animate-slide-up">
@@ -111,14 +111,14 @@ export default function BEPAnalysisTab({ state }: Props) {
                     <div className="card p-6 bg-primary/5 border-primary/10">
                       <p className={field}><Target size={12} className="inline mr-1" /> Break-Even Qty</p>
                       <p className="text-3xl font-black text-white font-mono">{formatNumber(bepQty, locale)}</p>
-                      <p className="text-[9px] text-gray-500 font-bold uppercase mt-2">Units needed to cover costs</p>
+                      <p className="text-caption text-gray-500 font-bold uppercase mt-2">Units needed to cover costs</p>
                     </div>
                     <div className="card p-6">
                       <p className={field}><TrendingUp size={12} className="inline mr-1" /> Current Sales</p>
                       <p className="text-3xl font-black text-white font-mono">{formatNumber(yearlyQty, locale)}</p>
                       <div className={`mt-2 flex items-center gap-1 ${yearlyQty >= bepQty ? 'text-emerald-400' : 'text-red-400'}`}>
                          {yearlyQty >= bepQty ? <TrendingUp size={12} /> : <AlertTriangle size={12} />}
-                         <span className="text-[9px] font-black uppercase tracking-wider">
+                         <span className="text-caption font-black uppercase tracking-wider">
                            {yearlyQty >= bepQty ? `${formatNumber(yearlyQty - bepQty, locale)} Above BEP` : `${formatNumber(bepQty - yearlyQty, locale)} Below BEP`}
                          </span>
                       </div>
@@ -126,12 +126,12 @@ export default function BEPAnalysisTab({ state }: Props) {
                     <div className="card p-6">
                       <p className={field}><Calculator size={12} className="inline mr-1" /> CM / Unit</p>
                       <p className="text-3xl font-black text-primary font-mono">{formatCurrency(weightedSupply - unitVarCost, currency, locale, true)}</p>
-                      <p className="text-[9px] text-gray-500 font-bold uppercase mt-2">Contribution Margin per unit</p>
+                      <p className="text-caption text-gray-500 font-bold uppercase mt-2">Contribution Margin per unit</p>
                     </div>
                     <div className="card p-6">
                       <p className={field}><DollarSign size={12} className="inline mr-1" /> Fixed Charge</p>
                       <p className="text-3xl font-black text-amber-500 font-mono">{formatCurrency(fixedCostTotal, currency, locale, true)}</p>
-                      <p className="text-[9px] text-gray-500 font-bold uppercase mt-2">Total Fixed Costs for Year {selectedYear}</p>
+                      <p className="text-caption text-gray-500 font-bold uppercase mt-2">Total Fixed Costs for Year {selectedYear}</p>
                     </div>
                   </div>
 
@@ -140,10 +140,10 @@ export default function BEPAnalysisTab({ state }: Props) {
                     {/* Visual Chart */}
                     <div className="col-span-2 card p-8 space-y-8">
                       <div className="flex items-center justify-between">
-                         <h3 className="text-[11px] font-black text-white uppercase tracking-[0.2em] flex items-center gap-3">
+                         <h3 className="text-small font-black text-white uppercase tracking-[0.2em] flex items-center gap-3">
                             <BarChart3 size={16} className="text-primary" /> Visual Break-Even Map
                          </h3>
-                         <div className="flex gap-6 text-[9px] font-black text-gray-500 uppercase tracking-widest">
+                         <div className="flex gap-6 text-caption font-black text-gray-500 uppercase tracking-widest">
                             <div className="flex items-center gap-2"><div className="w-2 h-2 bg-emerald-500 rounded-full"/> Revenue</div>
                             <div className="flex items-center gap-2"><div className="w-2 h-2 bg-red-500 rounded-full"/> Total Cost</div>
                             <div className="flex items-center gap-2"><div className="w-2 h-2 bg-amber-500 rounded-full"/> Fixed Cost</div>
@@ -168,7 +168,7 @@ export default function BEPAnalysisTab({ state }: Props) {
                            <line x1={`${(yearlyQty / xMax) * 100}%`} y1="0" x2={`${(yearlyQty / xMax) * 100}%`} y2="100%" stroke="#fff" strokeWidth="1" strokeDasharray="2 4" opacity="0.3" />
                         </svg>
 
-                        <div className="absolute -bottom-8 w-full flex justify-between text-[10px] text-gray-500 font-black font-mono">
+                        <div className="absolute -bottom-8 w-full flex justify-between text-label text-gray-500 font-black font-mono">
                            <span>0</span>
                            <span className="absolute transform -translate-x-1/2" style={{ left: `${(bepQty / xMax) * 100}%` }}>BEP: {formatNumber(bepQty, locale)}</span>
                            <span className="absolute transform -translate-x-1/2 text-white bg-white/10 px-2 py-0.5 rounded border border-white/20" style={{ left: `${(yearlyQty / xMax) * 100}%` }}>CUR: {formatNumber(yearlyQty, locale)}</span>
@@ -180,10 +180,10 @@ export default function BEPAnalysisTab({ state }: Props) {
                     {/* Sensitivity & Metrics */}
                     <div className="space-y-6">
                       <div className="card p-6 space-y-4">
-                        <h3 className="text-[10px] font-black text-white uppercase tracking-widest border-b border-white/5 pb-3">Profitability Metrics</h3>
+                        <h3 className="text-label font-black text-white uppercase tracking-widest border-b border-white/5 pb-3">Profitability Metrics</h3>
                         <div className="space-y-4">
                            <div className="flex justify-between items-end">
-                              <p className="text-[9px] text-gray-500 font-black uppercase">Margin of Safety</p>
+                              <p className="text-caption text-gray-500 font-black uppercase">Margin of Safety</p>
                               <p className={`text-sm font-black ${yearlyQty >= bepQty ? 'text-emerald-400' : 'text-red-400'}`}>
                                 {yearlyQty >= bepQty ? (((yearlyQty - bepQty) / yearlyQty) * 100).toFixed(1) : '-'}{yearlyQty >= bepQty ? '%' : 'N/A'}
                               </p>
@@ -194,7 +194,7 @@ export default function BEPAnalysisTab({ state }: Props) {
                                 style={{ width: `${Math.min(100, (yearlyQty / bepQty) * 100)}%` }}
                               />
                            </div>
-                           <div className="flex justify-between items-center text-[9px] font-bold text-gray-600 uppercase">
+                           <div className="flex justify-between items-center text-caption font-bold text-gray-600 uppercase">
                               <span>0%</span>
                               <span>Target BEP</span>
                               <span>200%</span>
@@ -203,11 +203,11 @@ export default function BEPAnalysisTab({ state }: Props) {
 
                         <div className="pt-4 grid grid-cols-2 gap-4">
                            <div className="p-3 bg-white/2 rounded-xl border border-white/5">
-                              <p className="text-[8px] text-gray-500 font-black uppercase mb-1">Target Revenue</p>
+                              <p className="text-micro text-gray-500 font-black uppercase mb-1">Target Revenue</p>
                               <p className="text-xs font-black text-white font-mono">{formatCurrency(totalRevenue, currency, locale, true)}</p>
                            </div>
                            <div className="p-3 bg-white/2 rounded-xl border border-white/5">
-                              <p className="text-[8px] text-gray-500 font-black uppercase mb-1">CM after Fixed BOM</p>
+                              <p className="text-micro text-gray-500 font-black uppercase mb-1">CM after Fixed BOM</p>
                               <p className={`text-xs font-black font-mono ${isProfitable ? 'text-emerald-400' : 'text-red-400'}`}>
                                 {formatCurrency(contributionMargin - fixedCostTotal, currency, locale, true)}
                               </p>
@@ -216,10 +216,10 @@ export default function BEPAnalysisTab({ state }: Props) {
                       </div>
 
                       <div className="card p-6 bg-amber-500/5 border-amber-500/10">
-                        <h3 className="text-[10px] font-black text-amber-500 uppercase tracking-widest flex items-center gap-2 mb-4">
+                        <h3 className="text-label font-black text-amber-500 uppercase tracking-widest flex items-center gap-2 mb-4">
                            <AlertTriangle size={12} /> Strategic Insight
                         </h3>
-                        <p className="text-[11px] text-gray-400 leading-relaxed font-bold">
+                        <p className="text-small text-gray-400 leading-relaxed font-bold">
                           {yearlyQty >= bepQty
                             ? t("bep_insight_profitable")
                                 .replace("{name}", p.name)

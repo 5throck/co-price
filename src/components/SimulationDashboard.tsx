@@ -239,21 +239,21 @@ export default function SimulationDashboard({ initialProjectId }: { initialProje
       {/* ── Fixed Full-Width Top Header ─────────────────── */}
       <header className="fixed top-0 left-0 right-0 h-16 z-50 border-b border-white/5 px-6 flex items-center justify-between bg-background/80 backdrop-blur-xl shrink-0">
         <div className="flex items-center gap-4">
-          <h2 className="text-[10px] font-black uppercase tracking-[0.4em] text-gray-500">
+          <h2 className="text-label font-black uppercase tracking-[0.4em] text-gray-500">
             {state.project?.name || "AIG Platform"}{state.project?.industry && <> · <span className="text-blue-500">{state.project?.industry}</span></>}
           </h2>
         </div>
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-3 px-3 py-1.5 bg-white/[0.03] border border-white/8 rounded-xl">
             <div className="relative">
-              <div className="w-7 h-7 bg-gradient-to-br from-blue-600 to-purple-600 rounded-lg flex items-center justify-center text-[10px] font-black text-white">
+              <div className="w-7 h-7 bg-gradient-to-br from-blue-600 to-purple-600 rounded-lg flex items-center justify-center text-label font-black text-white">
                 {(session?.user?.name?.[0] || session?.user?.email?.[0] || "?").toUpperCase()}
               </div>
               <div className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-emerald-500 border-2 border-[#0a0a0b] rounded-full" />
             </div>
             <div className="hidden md:block">
-              <p className="text-[10px] font-black text-white uppercase tracking-tight leading-none">{session?.user?.name || session?.user?.email?.split("@")[0]}</p>
-              <p className="text-[9px] text-gray-600 uppercase tracking-widest leading-none mt-0.5">{session?.user?.email}</p>
+              <p className="text-label font-black text-white uppercase tracking-tight leading-none">{session?.user?.name || session?.user?.email?.split("@")[0]}</p>
+              <p className="text-caption text-gray-600 uppercase tracking-widest leading-none mt-0.5">{session?.user?.email}</p>
             </div>
           </div>
           <button
@@ -289,7 +289,7 @@ export default function SimulationDashboard({ initialProjectId }: { initialProje
               <p className="text-xs font-black text-white uppercase tracking-tight truncate">
                 {state.project?.name ?? "AIG Platform"}
               </p>
-              <p className="text-[10px] text-gray-500 uppercase tracking-widest truncate">
+              <p className="text-label text-gray-500 uppercase tracking-widest truncate">
                 {state.project?.industry ?? "Simulation"}
               </p>
             </div>
@@ -302,7 +302,7 @@ export default function SimulationDashboard({ initialProjectId }: { initialProje
                 saveStatus === 'saved' ? "bg-emerald-400" : 
                 saveStatus === 'error' ? "bg-red-400" : "bg-gray-700"
             }`} />
-            <span className="text-[8px] font-black uppercase tracking-widest text-gray-500">
+            <span className="text-micro font-black uppercase tracking-widest text-gray-500">
                 {saveStatus === 'saving' ? t("sync_saving") : 
                  saveStatus === 'saved' ? t("sync_saved") : 
                  saveStatus === 'error' ? t("sync_error") : t("sync_active")}
@@ -320,18 +320,18 @@ export default function SimulationDashboard({ initialProjectId }: { initialProje
                   <div className="flex items-center gap-2 px-3.5 mt-5 mb-1.5">
                     <span className="w-1 h-1 bg-primary/40 rounded-full shrink-0" />
                     {typeof tab.stage === "number" && (
-                      <span className="px-1.5 py-0.5 rounded-md bg-primary/15 text-primary text-[8px] font-black tracking-[0.15em] shrink-0 border border-primary/20">
+                      <span className="px-1.5 py-0.5 rounded-md bg-primary/15 text-primary text-micro font-black tracking-[0.15em] shrink-0 border border-primary/20">
                         STAGE {tab.stage}
                       </span>
                     )}
-                    <p className="text-[9px] font-black text-white/30 uppercase tracking-[0.3em] truncate">
+                    <p className="text-caption font-black text-white/30 uppercase tracking-[0.3em] truncate">
                       {t(tab.groupKey!)}
                     </p>
                   </div>
                 )}
                 <button
                   onClick={() => setActiveTab(tab.id)}
-                  className={`w-full flex items-center gap-3.5 px-4 py-2.25 rounded-2xl text-left transition-all duration-300 text-[10px] font-black uppercase tracking-widest group relative ${
+                  className={`w-full flex items-center gap-3.5 px-4 py-2.25 rounded-2xl text-left transition-all duration-300 text-label font-black uppercase tracking-widest group relative ${
                     activeTab === tab.id
                       ? "bg-primary/10 text-primary border border-primary/20 shadow-[0_4px_20px_hsla(var(--primary-h),var(--primary-s),var(--primary-l),0.1)]"
                       : "text-white/40 hover:text-white/90 hover:bg-white/[0.04] border border-transparent"
@@ -355,7 +355,7 @@ export default function SimulationDashboard({ initialProjectId }: { initialProje
           {!sampleLoaded ? (
             <button
               onClick={handleLoadKBeauty}
-              className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-[10px] font-black uppercase tracking-wider text-pink-400 bg-pink-500/10 border border-pink-500/20 hover:bg-pink-500/20 transition-all"
+              className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-label font-black uppercase tracking-wider text-pink-400 bg-pink-500/10 border border-pink-500/20 hover:bg-pink-500/20 transition-all"
             >
               <FlaskConical size={14} />
               K-Beauty Sample
@@ -363,7 +363,7 @@ export default function SimulationDashboard({ initialProjectId }: { initialProje
           ) : (
             <button
               onClick={handleDeleteSample}
-              className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-[10px] font-black uppercase tracking-wider text-red-400 bg-red-500/10 border border-red-500/20 hover:bg-red-500/20 transition-all"
+              className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-label font-black uppercase tracking-wider text-red-400 bg-red-500/10 border border-red-500/20 hover:bg-red-500/20 transition-all"
             >
               <FlaskConical size={14} />
               {t("btn_clear_sample")}
@@ -377,7 +377,7 @@ export default function SimulationDashboard({ initialProjectId }: { initialProje
         <div className="p-3 border-t border-white/5 space-y-3">
           <Link 
             href="/companies"
-            className="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest text-blue-400 bg-blue-600/10 border border-blue-500/20 hover:bg-blue-600/20 transition-all"
+            className="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-label font-black uppercase tracking-widest text-blue-400 bg-blue-600/10 border border-blue-500/20 hover:bg-blue-600/20 transition-all"
           >
             <GitFork size={14} />
             Switch Project
@@ -386,7 +386,7 @@ export default function SimulationDashboard({ initialProjectId }: { initialProje
           {(session?.user as any)?.role === "ADMIN" && (
             <Link 
               href="/admin/dashboard"
-              className="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest text-red-400 bg-red-600/10 border border-red-500/20 hover:bg-red-600/20 transition-all"
+              className="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-label font-black uppercase tracking-widest text-red-400 bg-red-600/10 border border-red-500/20 hover:bg-red-600/20 transition-all"
             >
               <ShieldCheck size={14} />
               Admin Center
@@ -394,7 +394,7 @@ export default function SimulationDashboard({ initialProjectId }: { initialProje
           )}
 
           <div className="flex items-center justify-between px-1">
-            <p className="text-[10px] text-gray-500 truncate max-w-[120px]">{session?.user?.email}</p>
+            <p className="text-label text-gray-500 truncate max-w-[120px]">{session?.user?.email}</p>
             <button
               onClick={() => signOut({ callbackUrl: "/login" })}
               className="text-gray-600 hover:text-red-400 transition-colors"

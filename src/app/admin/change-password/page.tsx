@@ -50,7 +50,7 @@ export default function ChangePasswordPage() {
                  <h2 className="text-3xl font-black text-white uppercase tracking-tighter mb-2">
                     Security <br /> Mandatory
                  </h2>
-                 <p className="text-[10px] font-black text-gray-500 uppercase tracking-[0.4em]">Credential Threshold Protocol</p>
+                 <p className="text-label font-black text-gray-500 uppercase tracking-[0.4em]">Credential Threshold Protocol</p>
               </div>
            </div>
         </div>
@@ -58,7 +58,7 @@ export default function ChangePasswordPage() {
         {/* Content Form */}
         <div className="p-12 space-y-10">
            <div className="p-6 bg-amber-500/5 border border-amber-500/10 rounded-2xl">
-              <p className="text-[9px] font-bold text-amber-500 uppercase tracking-widest leading-relaxed">
+              <p className="text-caption font-bold text-amber-500 uppercase tracking-widest leading-relaxed">
                  Administrative Policy: Initial credentials detected. To safeguard system accessibility and simulation data, a secure password update is required before proceeding to the AIG Command Center.
               </p>
            </div>
@@ -67,7 +67,7 @@ export default function ChangePasswordPage() {
               <div className="space-y-6">
                  {/* New Password */}
                  <div>
-                    <label className="block text-[9px] font-black text-gray-400 uppercase tracking-widest mb-3 px-1">New Administrative Password</label>
+                    <label className="block text-caption font-black text-gray-400 uppercase tracking-widest mb-3 px-1">New Administrative Password</label>
                     <div className="relative group">
                        <input 
                           type={showPassword ? "text" : "password"} 
@@ -89,7 +89,7 @@ export default function ChangePasswordPage() {
 
                  {/* Confirm Password */}
                  <div>
-                    <label className="block text-[9px] font-black text-gray-400 uppercase tracking-widest mb-3 px-1">Confirm Identity Key</label>
+                    <label className="block text-caption font-black text-gray-400 uppercase tracking-widest mb-3 px-1">Confirm Identity Key</label>
                     <div className="relative group">
                        <input 
                           type={showPassword ? "text" : "password"} 
@@ -104,12 +104,12 @@ export default function ChangePasswordPage() {
                  </div>
               </div>
 
-              {error && <p className="text-[9px] font-black text-red-500 uppercase tracking-widest text-center">{error}</p>}
+              {error && <p className="text-caption font-black text-red-500 uppercase tracking-widest text-center">{error}</p>}
 
               <button
                  type="submit"
                  disabled={isPending || !password || !confirmPassword}
-                 className="w-full bg-white text-black hover:bg-blue-600 hover:text-white disabled:bg-gray-800 disabled:text-gray-600 rounded-2xl py-6 text-[11px] font-black uppercase tracking-[0.3em] transition-all duration-500 flex items-center justify-center gap-3 group"
+                 className="w-full bg-white text-black hover:bg-blue-600 hover:text-white disabled:bg-gray-800 disabled:text-gray-600 rounded-2xl py-6 text-small font-black uppercase tracking-[0.3em] transition-all duration-500 flex items-center justify-center gap-3 group"
               >
                  {isPending ? "Validating & Syncing..." : (
                     <>
@@ -122,7 +122,7 @@ export default function ChangePasswordPage() {
 
            <div className="flex items-center justify-center gap-2 pt-6">
               <ShieldCheck size={14} className="text-gray-700" />
-              <p className="text-[8px] font-black uppercase text-gray-800 tracking-[0.2em]">Validated by AES-256 Multi-Layer Auth</p>
+              <p className="text-micro font-black uppercase text-gray-800 tracking-[0.2em]">Validated by AES-256 Multi-Layer Auth</p>
            </div>
         </div>
       </div>

@@ -217,7 +217,7 @@ export default function ScenarioLibrary({ onSelectScenario, currentLevel }: Scen
             <button
               key={cat}
               onClick={() => setSelectedCategory(cat)}
-              className={`px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all
+              className={`px-3 py-1.5 rounded-lg text-label font-bold uppercase tracking-wider transition-all
                 ${
                   selectedCategory === cat
                     ? "bg-blue-600 text-white"
@@ -234,7 +234,7 @@ export default function ScenarioLibrary({ onSelectScenario, currentLevel }: Scen
             <button
               key={diff}
               onClick={() => setSelectedDifficulty(diff)}
-              className={`px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all
+              className={`px-3 py-1.5 rounded-lg text-label font-bold uppercase tracking-wider transition-all
                 ${
                   selectedDifficulty === diff
                     ? "bg-blue-600 text-white"
@@ -261,14 +261,14 @@ export default function ScenarioLibrary({ onSelectScenario, currentLevel }: Scen
                 </div>
                 <div>
                   <h3 className="text-sm font-bold text-white">{t(scenario.nameKey)}</h3>
-                  <p className="text-[10px] text-gray-500">{t(scenario.descriptionKey)}</p>
+                  <p className="text-label text-gray-500">{t(scenario.descriptionKey)}</p>
                 </div>
               </div>
               <div className="flex gap-1">
-                <span className={`px-2 py-0.5 text-[8px] font-bold rounded border ${difficultyColors[scenario.difficulty]}`}>
+                <span className={`px-2 py-0.5 text-micro font-bold rounded border ${difficultyColors[scenario.difficulty]}`}>
                   {scenario.difficulty}
                 </span>
-                <span className={`px-2 py-0.5 text-[8px] font-bold rounded border ${categoryColors[scenario.category]}`}>
+                <span className={`px-2 py-0.5 text-micro font-bold rounded border ${categoryColors[scenario.category]}`}>
                   {scenario.category}
                 </span>
               </div>
@@ -276,12 +276,12 @@ export default function ScenarioLibrary({ onSelectScenario, currentLevel }: Scen
 
             {/* 학습 목표 */}
             <div className="mb-3">
-              <span className="text-[9px] text-gray-500 font-bold uppercase tracking-wider">
+              <span className="text-caption text-gray-500 font-bold uppercase tracking-wider">
                 Learning Objectives
               </span>
               <ul className="mt-1 space-y-1">
                 {scenario.learningObjectivesKeys.map((objKey, i) => (
-                  <li key={i} className="text-[10px] text-gray-400 flex items-start gap-1.5">
+                  <li key={i} className="text-label text-gray-400 flex items-start gap-1.5">
                     <Lightbulb size={10} className="text-amber-400 mt-0.5 shrink-0" />
                     {t(objKey)}
                   </li>
@@ -293,16 +293,16 @@ export default function ScenarioLibrary({ onSelectScenario, currentLevel }: Scen
             <div className="flex items-center justify-between pt-3 border-t border-white/5">
               <div className="flex gap-1">
                 {scenario.tags.slice(0, 3).map((tag) => (
-                  <span key={tag} className="px-1.5 py-0.5 bg-white/5 rounded text-[8px] text-gray-500">
+                  <span key={tag} className="px-1.5 py-0.5 bg-white/5 rounded text-micro text-gray-500">
                     #{tag}
                   </span>
                 ))}
               </div>
               <div className="flex items-center gap-3">
-                <span className="text-[10px] text-gray-500">{scenario.estimatedTime}</span>
+                <span className="text-label text-gray-500">{scenario.estimatedTime}</span>
                 <button
                   onClick={() => onSelectScenario(scenario.id)}
-                  className="flex items-center gap-1 px-3 py-1.5 bg-blue-600 text-white text-[10px] font-bold rounded-lg hover:bg-blue-500 transition-colors"
+                  className="flex items-center gap-1 px-3 py-1.5 bg-blue-600 text-white text-label font-bold rounded-lg hover:bg-blue-500 transition-colors"
                 >
                   <Play size={10} />
                   Start

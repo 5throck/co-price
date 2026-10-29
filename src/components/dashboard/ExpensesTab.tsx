@@ -109,7 +109,7 @@ export default function ExpensesTab({ state, onStateChange }: Props) {
     });
   };
 
-  const field = "text-[9px] font-black uppercase tracking-wider text-gray-500 mb-1.5 flex items-center gap-1.5";
+  const field = "text-caption font-black uppercase tracking-wider text-gray-500 mb-1.5 flex items-center gap-1.5";
   const inp = "w-full bg-white/4 border border-white/8 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-purple-500/50 transition-all";
 
   // Year Summaries (Total OpEx for the year)
@@ -130,10 +130,10 @@ export default function ExpensesTab({ state, onStateChange }: Props) {
       <div className="flex items-center justify-between">
         <div>
           <h3 className="text-xl font-black text-white uppercase tracking-[0.2em] text-gradient">{t("nav_cost_expenses")}</h3>
-          <p className="text-[10px] text-gray-500 uppercase font-bold tracking-widest mt-1.5">{t("exp_subtitle")}</p>
+          <p className="text-label text-gray-500 uppercase font-bold tracking-widest mt-1.5">{t("exp_subtitle")}</p>
         </div>
         <div className="flex items-center gap-3">
-          <button onClick={loadPresets} className="px-5 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-wider text-gray-400 border border-white/10 hover:bg-white/5 transition-all flex items-center gap-2">
+          <button onClick={loadPresets} className="px-5 py-2.5 rounded-xl text-label font-black uppercase tracking-wider text-gray-400 border border-white/10 hover:bg-white/5 transition-all flex items-center gap-2">
             <PieChart size={14} /> {t("exp_load_presets")}
           </button>
           <button onClick={() => addExpense()} className="btn-premium !bg-purple-600 !shadow-purple-600/20 hover:!bg-purple-500 !px-6 !py-2.5">
@@ -149,8 +149,8 @@ export default function ExpensesTab({ state, onStateChange }: Props) {
             <Lock size={14} className="text-blue-400" />
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-[11px] font-bold text-blue-400 uppercase tracking-tight">{t("exp_labor_managed_title")}</p>
-            <p className="text-[10px] text-gray-400 mt-0.5 leading-relaxed" dangerouslySetInnerHTML={{ __html: t("exp_labor_managed_desc") }} />
+            <p className="text-small font-bold text-blue-400 uppercase tracking-tight">{t("exp_labor_managed_title")}</p>
+            <p className="text-label text-gray-400 mt-0.5 leading-relaxed" dangerouslySetInnerHTML={{ __html: t("exp_labor_managed_desc") }} />
           </div>
         </div>
       )}
@@ -167,7 +167,7 @@ export default function ExpensesTab({ state, onStateChange }: Props) {
                 : "text-gray-500 hover:bg-white/5"
             }`}
           >
-            <div className={`text-[8px] font-black uppercase tracking-widest mb-1 ${selectedYear === ys.yr ? "text-white/70" : "text-gray-600"}`}>Year {ys.yr}</div>
+            <div className={`text-micro font-black uppercase tracking-widest mb-1 ${selectedYear === ys.yr ? "text-white/70" : "text-gray-600"}`}>Year {ys.yr}</div>
             <div className="text-xs font-black font-mono tracking-tight">{formatCurrency(ys.totalSga, currency, locale, true)}</div>
           </button>
         ))}
@@ -180,7 +180,7 @@ export default function ExpensesTab({ state, onStateChange }: Props) {
                <Layers size={48} strokeWidth={1} />
             </div>
             <p className="font-black uppercase tracking-[0.2em] text-xs text-gray-600">No Operating Expenses Defined</p>
-            <button onClick={() => addExpense()} className="mt-8 text-[10px] font-black text-purple-400 uppercase tracking-widest hover:text-purple-300 flex items-center gap-2">
+            <button onClick={() => addExpense()} className="mt-8 text-label font-black text-purple-400 uppercase tracking-widest hover:text-purple-300 flex items-center gap-2">
               <Plus size={14} /> Get Started
             </button>
           </div>
@@ -197,12 +197,12 @@ export default function ExpensesTab({ state, onStateChange }: Props) {
                   </div>
                   <div className="flex-1 min-w-0">
                     <p className="text-sm font-black text-white/80 tracking-tight">{e.name}</p>
-                    <div className="flex items-center gap-3 mt-1.5 font-black uppercase tracking-widest text-[9px]">
+                    <div className="flex items-center gap-3 mt-1.5 font-black uppercase tracking-widest text-caption">
                        <span className="text-blue-400/80 decoration-blue-400/20 underline underline-offset-4">{t("exp_labor_lock_msg")}</span>
                     </div>
                   </div>
                   <div className="text-right px-4">
-                    <p className="text-[9px] text-gray-600 font-black uppercase tracking-widest mb-1">Projected Y{selectedYear}</p>
+                    <p className="text-caption text-gray-600 font-black uppercase tracking-widest mb-1">Projected Y{selectedYear}</p>
                       {formatCurrency(val, currency, locale, true)}
                   </div>
                 </div>
@@ -268,7 +268,7 @@ export default function ExpensesTab({ state, onStateChange }: Props) {
                         }`}
                       >
                         <m.icon size={12} className="mb-0.5" />
-                        <span className="text-[8px] font-black uppercase tracking-tighter">{m.label}</span>
+                        <span className="text-micro font-black uppercase tracking-tighter">{m.label}</span>
                       </button>
                     ))}
                   </div>
@@ -284,7 +284,7 @@ export default function ExpensesTab({ state, onStateChange }: Props) {
                                  <button 
                                    key={fn}
                                    onClick={() => toggleFilter(e.id, 'functions', fn)}
-                                   className={`flex-1 py-1.5 rounded-lg text-[9px] font-black uppercase tracking-tight border transition-all ${
+                                   className={`flex-1 py-1.5 rounded-lg text-caption font-black uppercase tracking-tight border transition-all ${
                                      (e.headcountFilter?.functions || []).includes(fn)
                                        ? "bg-purple-500/20 border-purple-500/50 text-purple-400"
                                        : "bg-white/2 border-white/5 text-gray-600"
@@ -302,7 +302,7 @@ export default function ExpensesTab({ state, onStateChange }: Props) {
                                  <button 
                                    key={h}
                                    onClick={() => toggleFilter(e.id, 'hierarchies', h)}
-                                   className={`flex-1 py-1.5 rounded-lg text-[9px] font-black uppercase tracking-tight border transition-all ${
+                                   className={`flex-1 py-1.5 rounded-lg text-caption font-black uppercase tracking-tight border transition-all ${
                                      (e.headcountFilter?.hierarchies || []).includes(h)
                                        ? "bg-purple-500/20 border-purple-500/50 text-purple-400"
                                        : "bg-white/2 border-white/5 text-gray-600"
@@ -334,7 +334,7 @@ export default function ExpensesTab({ state, onStateChange }: Props) {
                                        : [...current, ch.id];
                                      updateExpense(e.id, { linkedChannelIds: next });
                                    }}
-                                   className={`flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-[11px] font-black uppercase tracking-tight transition-all border-2 ${
+                                   className={`flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-small font-black uppercase tracking-tight transition-all border-2 ${
                                      isSelected
                                        ? "bg-purple-600/20 border-purple-600/60 text-purple-400 shadow-[0_0_15px_rgba(147,51,234,0.15)]"
                                        : "bg-white/2 border-white/5 text-gray-600 hover:border-white/10 hover:text-gray-500"
@@ -350,7 +350,7 @@ export default function ExpensesTab({ state, onStateChange }: Props) {
                                );
                              })}
                              {state.config.channels.length === 0 && (
-                               <div className="w-full flex items-center justify-center py-4 text-[10px] text-gray-700 font-bold uppercase tracking-widest italic">
+                               <div className="w-full flex items-center justify-center py-4 text-label text-gray-700 font-bold uppercase tracking-widest italic">
                                   No Active Channels Defined
                                </div>
                              )}
@@ -362,7 +362,7 @@ export default function ExpensesTab({ state, onStateChange }: Props) {
                        <div className="flex items-center justify-between p-3 rounded-xl bg-purple-500/5 border border-purple-500/10 animate-in fade-in slide-in-from-top-1 duration-300">
                            <div className="flex items-center gap-2">
                               <TrendingUp size={12} className="text-purple-400" />
-                              <span className="text-[10px] font-bold text-gray-400">{t("exp_use_inflation")}</span>
+                              <span className="text-label font-bold text-gray-400">{t("exp_use_inflation")}</span>
                            </div>
                            <button 
                              onClick={() => updateExpense(e.id, { useInflation: !e.useInflation })}
@@ -377,7 +377,7 @@ export default function ExpensesTab({ state, onStateChange }: Props) {
 
                 {/* 3. Value Setup & Projection */}
                 <div className="flex-1 bg-white/3 rounded-2xl p-5 border border-white/5 relative">
-                  <div className="absolute -top-2.5 left-5 px-3 bg-[#0d0d0f] text-[9px] font-black text-purple-400 uppercase tracking-[0.2em]">{t("exp_calc_method_label")}</div>
+                  <div className="absolute -top-2.5 left-5 px-3 bg-[#0d0d0f] text-caption font-black text-purple-400 uppercase tracking-[0.2em]">{t("exp_calc_method_label")}</div>
                   
                   <div className="h-full flex flex-col justify-center gap-6">
                      {calcMethod === 'revenue_ratio' && (
@@ -394,7 +394,7 @@ export default function ExpensesTab({ state, onStateChange }: Props) {
                              warningThreshold={50}
                              warningMessage={t("warning_high_ratio")}
                            />
-                           <p className="mt-3 text-[9px] text-gray-600 font-bold uppercase italic tracking-[0.2em]">※ {t("exp_calc_revenue_ratio")} ACTIVE</p>
+                           <p className="mt-3 text-caption text-gray-600 font-bold uppercase italic tracking-[0.2em]">※ {t("exp_calc_revenue_ratio")} ACTIVE</p>
                         </div>
                      )}
 
@@ -411,7 +411,7 @@ export default function ExpensesTab({ state, onStateChange }: Props) {
                            />
                            <div className="mt-4 p-3 rounded-xl bg-purple-500/5 border border-purple-500/10 flex items-center gap-3">
                               <Users size={16} className="text-purple-400 shrink-0" />
-                              <p className="text-[10px] text-gray-500 font-medium leading-tight italic">
+                              <p className="text-label text-gray-500 font-medium leading-tight italic">
                                  해당 월의 필터링된 인원수에 단가를 곱하여 산출됩니다.
                               </p>
                            </div>
@@ -444,9 +444,9 @@ export default function ExpensesTab({ state, onStateChange }: Props) {
                            </div>
                            {!isManual && (
                               <div className="mt-3 flex items-center justify-between px-1">
-                                 <p className="text-[9px] text-gray-600 font-black uppercase tracking-tight">{t("exp_y1_base_prefix")} {formatCurrency(e.yearlyAmount || 0, currency, locale, true)}</p>
+                                 <p className="text-caption text-gray-600 font-black uppercase tracking-tight">{t("exp_y1_base_prefix")} {formatCurrency(e.yearlyAmount || 0, currency, locale, true)}</p>
                                  {e.useInflation && (
-                                    <span className="text-[9px] text-purple-400 font-black uppercase tracking-widest flex items-center gap-1 animate-pulse">
+                                    <span className="text-caption text-purple-400 font-black uppercase tracking-widest flex items-center gap-1 animate-pulse">
                                        <Activity size={10} /> Inflation Synced
                                     </span>
                                  )}

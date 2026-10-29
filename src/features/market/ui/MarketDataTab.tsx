@@ -149,7 +149,7 @@ export default function MarketDataTab({ projectId }: MarketDataTabProps) {
         )}
       </div>
       <p className="text-xs text-gray-500">{hint}</p>
-      <pre className="text-[10px] text-gray-600 whitespace-pre-wrap">{rows}</pre>
+      <pre className="text-label text-gray-600 whitespace-pre-wrap">{rows}</pre>
       <textarea
         value={csv[section]}
         onChange={(e) => setCsv((c) => ({ ...c, [section]: e.target.value }))}
@@ -186,14 +186,14 @@ export default function MarketDataTab({ projectId }: MarketDataTabProps) {
         <h3 className="text-sm font-semibold text-white">{t("mk_manual_title")}</h3>
         <div className="flex flex-wrap items-center gap-2">
           <Globe size={13} className="text-blue-400" />
-          <span className="text-[10px] uppercase tracking-widest text-gray-500">Research web prices:</span>
+          <span className="text-label uppercase tracking-widest text-gray-500">Research web prices:</span>
           {(["google", "amazon", "coupang"] as const).map((eng) => (
             <button
               key={eng}
               type="button"
               onClick={() => openResearch(eng)}
               disabled={!manual.productName}
-              className="inline-flex items-center gap-1 px-2.5 py-1 text-[10px] rounded-md bg-blue-700/40 hover:bg-blue-600/50 text-blue-200 disabled:opacity-30"
+              className="inline-flex items-center gap-1 px-2.5 py-1 text-label rounded-md bg-blue-700/40 hover:bg-blue-600/50 text-blue-200 disabled:opacity-30"
               title={`Open ${eng} search for "${manual.productName}"`}
             >
               <Search size={10} /> {eng}
@@ -259,7 +259,7 @@ export default function MarketDataTab({ projectId }: MarketDataTabProps) {
           <div className="overflow-x-auto">
             <table className="w-full text-xs">
               <thead>
-                <tr className="text-left text-[9px] font-black uppercase tracking-widest text-gray-500 border-b border-white/10">
+                <tr className="text-left text-caption font-black uppercase tracking-widest text-gray-500 border-b border-white/10">
                   <th className="py-2 pr-4">Product</th>
                   <th className="py-2 pr-4">Channel</th>
                   <th className="py-2 pr-4">Region</th>

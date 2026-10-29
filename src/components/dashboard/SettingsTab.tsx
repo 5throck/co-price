@@ -43,20 +43,20 @@ export default function SettingsTab({ state, onStateChange }: Props) {
     onStateChange({ ...state, config: { ...config, ...patch } });
   }, [state, onStateChange, config]);
 
-  const field = "text-[10px] font-black uppercase tracking-wider text-gray-500 mb-1";
+  const field = "text-label font-black uppercase tracking-wider text-gray-500 mb-1";
   const inp = "w-full bg-[#1a1a1c] border border-white/10 rounded-lg px-3 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500/50 transition-all cursor-pointer";
 
   return (
     <div className="p-6 space-y-6 overflow-y-auto no-scrollbar max-h-full pb-20">
       <div className="flex items-center justify-between">
         <div>
-          <span className="text-[10px] font-black text-blue-500 uppercase tracking-widest">{t("settings_engine_ver")}</span>
+          <span className="text-label font-black text-blue-500 uppercase tracking-widest">{t("settings_engine_ver")}</span>
           <h1 className="text-3xl font-black text-white uppercase tracking-tighter text-gradient">{t("settings_title")}</h1>
-          <p className="text-[10px] text-gray-500 uppercase tracking-widest mt-2 flex items-center gap-2">
+          <p className="text-label text-gray-500 uppercase tracking-widest mt-2 flex items-center gap-2">
             <Clock size={12} /> {t("settings_audit_active")}
           </p>
         </div>
-        <div className="px-4 py-2 bg-blue-500/10 border border-blue-500/20 rounded-full text-[10px] font-black text-blue-400 uppercase tracking-widest">
+        <div className="px-4 py-2 bg-blue-500/10 border border-blue-500/20 rounded-full text-label font-black text-blue-400 uppercase tracking-widest">
           {t("settings_engine_ver") || "AIG Control Center v2.3"}
         </div>
       </div>
@@ -226,11 +226,11 @@ export default function SettingsTab({ state, onStateChange }: Props) {
                   onChange={(val) => updateConfig({ targetMultiplier: val })}
                   suffix="X"
                 />
-                <p className="text-[9px] text-gray-600 font-bold uppercase leading-relaxed">{t("sales_multiplier_hint")}</p>
+                <p className="text-caption text-gray-600 font-bold uppercase leading-relaxed">{t("sales_multiplier_hint")}</p>
              </div>
              <div className="space-y-3">
                 <p className={field}><Clock size={12} className="inline mr-2 text-amber-400" /> {t("settings_sim_horizon")}</p>
-                <div className="flex items-center gap-2 text-[10px] font-black text-blue-500/80 bg-blue-500/5 px-4 py-2 rounded-full border border-blue-500/10">
+                <div className="flex items-center gap-2 text-label font-black text-blue-500/80 bg-blue-500/5 px-4 py-2 rounded-full border border-blue-500/10">
                   <ShieldCheck size={14} /> {t("settings_pro_audit_status")}
                 </div>
                 <div className="flex items-center gap-4 bg-black/20 p-4 rounded-xl border border-white/5 h-[46px]">
@@ -242,7 +242,7 @@ export default function SettingsTab({ state, onStateChange }: Props) {
                   />
                   <span className="text-sm font-black text-blue-400 min-w-[20px] text-right">{config.simulationPeriodYears || 5}Y</span>
                 </div>
-                <p className="text-[9px] text-gray-600 font-bold uppercase leading-relaxed">{t("settings_sim_period_hint")}</p>
+                <p className="text-caption text-gray-600 font-bold uppercase leading-relaxed">{t("settings_sim_period_hint")}</p>
              </div>
           </div>
         </div>
@@ -264,13 +264,13 @@ export default function SettingsTab({ state, onStateChange }: Props) {
                   onChange={(val) => updateConfig({ capitalStock: val })}
                   prefix={state.currency.symbol}
                 />
-                <p className="text-[9px] text-gray-600 font-bold uppercase leading-relaxed font-mono tracking-tight">{t("settings_capital_stock_hint")}</p>
+                <p className="text-caption text-gray-600 font-bold uppercase leading-relaxed font-mono tracking-tight">{t("settings_capital_stock_hint")}</p>
              </div>
              <div className="space-y-4">
                 <p className={field}><Settings2 size={12} className="inline mr-2 text-purple-400" /> {t("settings_wc_days")}</p>
                 <div className="grid grid-cols-3 gap-3">
                    <div className="space-y-1.5 flex flex-col">
-                      <p className="text-[10px] font-black text-gray-500 uppercase tracking-tight min-h-[1.5rem] flex items-end pb-1 leading-tight">{t("settings_ar_days")}</p>
+                      <p className="text-label font-black text-gray-500 uppercase tracking-tight min-h-[1.5rem] flex items-end pb-1 leading-tight">{t("settings_ar_days")}</p>
                       <NumericalInput 
                         value={config.arDays} 
                         locale={locale} 
@@ -279,7 +279,7 @@ export default function SettingsTab({ state, onStateChange }: Props) {
                       />
                    </div>
                    <div className="space-y-1.5 flex flex-col">
-                      <p className="text-[10px] font-black text-gray-500 uppercase tracking-tight min-h-[1.5rem] flex items-end pb-1 leading-tight">{t("settings_inv_days")}</p>
+                      <p className="text-label font-black text-gray-500 uppercase tracking-tight min-h-[1.5rem] flex items-end pb-1 leading-tight">{t("settings_inv_days")}</p>
                       <NumericalInput 
                         value={config.inventoryDays} 
                         locale={locale} 
@@ -288,7 +288,7 @@ export default function SettingsTab({ state, onStateChange }: Props) {
                       />
                    </div>
                    <div className="space-y-1.5 flex flex-col">
-                      <p className="text-[10px] font-black text-gray-500 uppercase tracking-tight min-h-[1.5rem] flex items-end pb-1 leading-tight">{t("settings_ap_days")}</p>
+                      <p className="text-label font-black text-gray-500 uppercase tracking-tight min-h-[1.5rem] flex items-end pb-1 leading-tight">{t("settings_ap_days")}</p>
                       <NumericalInput 
                         value={config.apDays} 
                         locale={locale} 

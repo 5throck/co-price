@@ -60,7 +60,7 @@ export default function LaborTab({ state, onStateChange, results }: Props) {
     });
   };
 
-  const fieldLabel = "text-[10px] font-black uppercase tracking-wider text-gray-500 mb-2 flex items-center gap-1.5";
+  const fieldLabel = "text-label font-black uppercase tracking-wider text-gray-500 mb-2 flex items-center gap-1.5";
   const cardTitle = "text-xs font-black uppercase tracking-widest text-white/90 mb-6 flex items-center gap-2";
 
   return (
@@ -72,10 +72,10 @@ export default function LaborTab({ state, onStateChange, results }: Props) {
           <ShieldCheck size={16} />
         </div>
         <div>
-          <p className="text-[10px] font-black uppercase tracking-widest text-blue-400 mb-1.5">
+          <p className="text-label font-black uppercase tracking-widest text-blue-400 mb-1.5">
             ✅ {t("labor_pnl_integration_title")}
           </p>
-          <p className="text-[11px] text-gray-400 leading-relaxed">
+          <p className="text-small text-gray-400 leading-relaxed">
             {t("labor_pnl_integration_desc")}
           </p>
         </div>
@@ -88,17 +88,17 @@ export default function LaborTab({ state, onStateChange, results }: Props) {
               <div className="bg-blue-500/10 text-blue-400 p-1.5 rounded-lg border border-blue-500/20 shadow-lg shadow-blue-500/10">
                 <Sparkles size={16} />
               </div>
-              <span className="text-[10px] font-black text-blue-500 uppercase tracking-widest">{t("labor_engine_ver")}</span>
+              <span className="text-label font-black text-blue-500 uppercase tracking-widest">{t("labor_engine_ver")}</span>
             </div>
             <h3 className="text-xl font-black text-white uppercase tracking-[0.2em] text-gradient">{t("labor_title")}</h3>
-            <p className="text-[10px] text-gray-500 uppercase font-black tracking-widest mt-2 flex items-center gap-2">
+            <p className="text-label text-gray-500 uppercase font-black tracking-widest mt-2 flex items-center gap-2">
               <Clock size={12} /> {t("labor_subtitle")}
             </p>
           </div>
 
         <div className="flex gap-4">
           <div className="bg-white/5 border border-white/10 rounded-2xl px-6 py-4 flex flex-col items-center group hover:border-blue-500/30 transition-all">
-            <span className="text-[9px] font-black text-gray-500 uppercase tracking-widest mb-1 group-hover:text-blue-400 transition-colors">{t("labor_global_inflation")}</span>
+            <span className="text-caption font-black text-gray-500 uppercase tracking-widest mb-1 group-hover:text-blue-400 transition-colors">{t("labor_global_inflation")}</span>
             <span className="text-xl font-black text-white font-mono">{(config.globalInflationRate * 100).toFixed(1)}%</span>
           </div>
         </div>
@@ -140,7 +140,7 @@ export default function LaborTab({ state, onStateChange, results }: Props) {
                       <button 
                         key={t_key}
                         onClick={() => updateRule(fn, { triggerType: t_key as any })}
-                        className={`py-2 rounded-xl text-[9px] font-black uppercase tracking-widest border transition-all ${
+                        className={`py-2 rounded-xl text-caption font-black uppercase tracking-widest border transition-all ${
                           rule.triggerType === t_key 
                             ? "bg-blue-600 border-blue-500 text-white shadow-[0_0_15px_rgba(37,99,235,0.3)]" 
                             : "bg-white/5 border-white/10 text-gray-500 hover:bg-white/10"
@@ -163,7 +163,7 @@ export default function LaborTab({ state, onStateChange, results }: Props) {
                       prefix={rule.triggerType === 'revenue' ? currency.symbol : ""}
                       suffix={rule.triggerType === 'revenue' ? "" : "Qty"}
                     />
-                    <p className="text-[9px] text-gray-500 mt-2 italic font-medium">
+                    <p className="text-caption text-gray-500 mt-2 italic font-medium">
                       {t("labor_member_per", { val: rule.triggerType === 'revenue' ? formatCurrency(rule.triggerThreshold, currency, locale, true) : formatNumber(rule.triggerThreshold, locale), unit: rule.triggerType === 'revenue' ? "" : (t("qty_unit")) })}
                     </p>
                   </div>
@@ -172,7 +172,7 @@ export default function LaborTab({ state, onStateChange, results }: Props) {
                 <div>
                   <p className={fieldLabel}><LayoutGrid size={12} /> {t("labor_span_control")}</p>
                   <NumericalInput value={rule.leaderSpan} locale={locale} min={1} isInteger={true} onChange={v => updateRule(fn, { leaderSpan: v })} suffix="HC" />
-                  <p className="text-[9px] text-gray-500 mt-2 italic font-medium">
+                  <p className="text-caption text-gray-500 mt-2 italic font-medium">
                     {t("labor_leader_per", { val: rule.leaderSpan })}
                   </p>
                 </div>
@@ -196,9 +196,9 @@ export default function LaborTab({ state, onStateChange, results }: Props) {
               </div>
               {t("labor_salary_matrix_title")}
             </h2>
-            <p className="text-[10px] text-gray-500 uppercase tracking-widest mt-1">{t("labor_salary_matrix_desc")}</p>
+            <p className="text-label text-gray-500 uppercase tracking-widest mt-1">{t("labor_salary_matrix_desc")}</p>
           </div>
-          <div className="flex items-center gap-2 text-[10px] font-black text-emerald-500/80 bg-emerald-500/5 px-4 py-2 rounded-full border border-emerald-500/10">
+          <div className="flex items-center gap-2 text-label font-black text-emerald-500/80 bg-emerald-500/5 px-4 py-2 rounded-full border border-emerald-500/10">
             <ShieldCheck size={14} /> {t("labor_hr_policy_verified")}
           </div>
         </div>
@@ -207,9 +207,9 @@ export default function LaborTab({ state, onStateChange, results }: Props) {
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="bg-white/5">
-                <th className="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-gray-500 border-b border-white/10">{t("labor_fn_hierarchy")}</th>
+                <th className="px-8 py-5 text-label font-black uppercase tracking-widest text-gray-500 border-b border-white/10">{t("labor_fn_hierarchy")}</th>
                 {HIERARCHIES.map(h => (
-                  <th key={h} className="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-gray-500 border-b border-white/10 text-center">
+                  <th key={h} className="px-8 py-5 text-label font-black uppercase tracking-widest text-gray-500 border-b border-white/10 text-center">
                     <div className="flex flex-col items-center gap-1">
                       <UserCheck size={14} className="text-blue-400" />
                       {h}
@@ -228,7 +228,7 @@ export default function LaborTab({ state, onStateChange, results }: Props) {
                   {HIERARCHIES.map(h => (
                     <td key={h} className="px-8 py-6">
                       {h === 'CEO' && fn !== 'Admin' ? (
-                        <div className="text-[10px] font-black uppercase tracking-widest text-gray-500 text-center opacity-50 py-4 bg-white/5 rounded-xl">
+                        <div className="text-label font-black uppercase tracking-widest text-gray-500 text-center opacity-50 py-4 bg-white/5 rounded-xl">
                           {t("labor_admin_only")}
                         </div>
                       ) : (
@@ -262,7 +262,7 @@ export default function LaborTab({ state, onStateChange, results }: Props) {
               </div>
               {t("labor_projection_title")}
             </h2>
-            <p className="text-[10px] text-gray-500 uppercase tracking-widest mt-1">
+            <p className="text-label text-gray-500 uppercase tracking-widest mt-1">
               {t("labor_projection_desc")}
             </p>
           </div>
@@ -272,7 +272,7 @@ export default function LaborTab({ state, onStateChange, results }: Props) {
               <button
                 key={yr}
                 onClick={() => setSelectedYear(yr)}
-                className={`px-4 py-1.5 rounded-lg text-[9px] font-black uppercase tracking-widest transition-all ${
+                className={`px-4 py-1.5 rounded-lg text-caption font-black uppercase tracking-widest transition-all ${
                   selectedYear === yr ? "bg-blue-600 text-white shadow-[0_0_15px_rgba(37,99,235,0.3)]" : "text-gray-500 hover:text-white"
                 }`}
               >
@@ -291,12 +291,12 @@ export default function LaborTab({ state, onStateChange, results }: Props) {
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="bg-white/3 border-b border-white/10">
-                  <th className="px-4 py-3 text-[9px] font-black uppercase tracking-widest text-gray-500">{t("labor_table_month")}</th>
-                  <th className="px-4 py-3 text-[9px] font-black uppercase tracking-widest text-blue-400 text-center" colSpan={2}>{t("labor_table_sales_hc")}</th>
-                  <th className="px-4 py-3 text-[9px] font-black uppercase tracking-widest text-amber-400 text-center" colSpan={2}>{t("labor_table_mfg_hc")}</th>
-                  <th className="px-4 py-3 text-[9px] font-black uppercase tracking-widest text-purple-400 text-center" colSpan={2}>{t("labor_table_admin_hc")}</th>
-                  <th className="px-4 py-3 text-[9px] font-black uppercase tracking-widest text-gray-400 text-right">{t("labor_table_total_hc")}</th>
-                  <th className="px-4 py-3 text-[9px] font-black uppercase tracking-widest text-gray-400 text-right">{t("labor_table_total_labor")}</th>
+                  <th className="px-4 py-3 text-caption font-black uppercase tracking-widest text-gray-500">{t("labor_table_month")}</th>
+                  <th className="px-4 py-3 text-caption font-black uppercase tracking-widest text-blue-400 text-center" colSpan={2}>{t("labor_table_sales_hc")}</th>
+                  <th className="px-4 py-3 text-caption font-black uppercase tracking-widest text-amber-400 text-center" colSpan={2}>{t("labor_table_mfg_hc")}</th>
+                  <th className="px-4 py-3 text-caption font-black uppercase tracking-widest text-purple-400 text-center" colSpan={2}>{t("labor_table_admin_hc")}</th>
+                  <th className="px-4 py-3 text-caption font-black uppercase tracking-widest text-gray-400 text-right">{t("labor_table_total_hc")}</th>
+                  <th className="px-4 py-3 text-caption font-black uppercase tracking-widest text-gray-400 text-right">{t("labor_table_total_labor")}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-white/5">
@@ -312,15 +312,15 @@ export default function LaborTab({ state, onStateChange, results }: Props) {
                   const adminCost = salesAdminHC > 0 ? salesAdminTotal * (adminHC / salesAdminHC) : 0;
                   return (
                     <tr key={row.month} className="hover:bg-white/2 transition-colors">
-                      <td className="px-4 py-3 text-[11px] font-bold text-gray-400">{row.monthName}</td>
-                      <td className="px-4 py-3 text-[11px] text-blue-300 text-center font-mono font-black">{salesHC}</td>
-                      <td className="px-4 py-3 text-[10px] text-blue-400/70 text-right font-mono">{formatCurrency(salesCost, currency, locale, true)}</td>
-                      <td className="px-4 py-3 text-[11px] text-amber-300 text-center font-mono font-black">{mfgHC}</td>
-                      <td className="px-4 py-3 text-[10px] text-amber-400/70 text-right font-mono">{formatCurrency(row.cogsLabor, currency, locale, true)}</td>
-                      <td className="px-4 py-3 text-[11px] text-purple-300 text-center font-mono font-black">{adminHC}</td>
-                      <td className="px-4 py-3 text-[10px] text-purple-400/70 text-right font-mono">{formatCurrency(adminCost, currency, locale, true)}</td>
-                      <td className="px-4 py-3 text-[11px] font-black text-white text-right font-mono">{row.headcount.total}</td>
-                      <td className="px-4 py-3 text-[11px] font-black text-emerald-400 text-right font-mono">{formatCurrency(totalLaborCost, currency, locale, true)}</td>
+                      <td className="px-4 py-3 text-small font-bold text-gray-400">{row.monthName}</td>
+                      <td className="px-4 py-3 text-small text-blue-300 text-center font-mono font-black">{salesHC}</td>
+                      <td className="px-4 py-3 text-label text-blue-400/70 text-right font-mono">{formatCurrency(salesCost, currency, locale, true)}</td>
+                      <td className="px-4 py-3 text-small text-amber-300 text-center font-mono font-black">{mfgHC}</td>
+                      <td className="px-4 py-3 text-label text-amber-400/70 text-right font-mono">{formatCurrency(row.cogsLabor, currency, locale, true)}</td>
+                      <td className="px-4 py-3 text-small text-purple-300 text-center font-mono font-black">{adminHC}</td>
+                      <td className="px-4 py-3 text-label text-purple-400/70 text-right font-mono">{formatCurrency(adminCost, currency, locale, true)}</td>
+                      <td className="px-4 py-3 text-small font-black text-white text-right font-mono">{row.headcount.total}</td>
+                      <td className="px-4 py-3 text-small font-black text-emerald-400 text-right font-mono">{formatCurrency(totalLaborCost, currency, locale, true)}</td>
                     </tr>
                   );
                 })}
@@ -330,7 +330,7 @@ export default function LaborTab({ state, onStateChange, results }: Props) {
         )}
 
         {/* Tips */}
-        <div className="flex items-start gap-3 bg-white/2 border border-white/5 rounded-xl p-4 text-[10px] text-gray-500 leading-relaxed">
+        <div className="flex items-start gap-3 bg-white/2 border border-white/5 rounded-xl p-4 text-label text-gray-500 leading-relaxed">
           <Sparkles size={12} className="text-blue-400 shrink-0 mt-0.5" />
           <p>
             <span className="text-blue-400 font-black">{t("labor_tip_title")}</span>
@@ -342,7 +342,7 @@ export default function LaborTab({ state, onStateChange, results }: Props) {
       <div className="flex items-center justify-center py-10 opacity-40">
         <div className="flex flex-col items-center gap-4 text-center">
           <div className="w-16 h-1 bg-gradient-to-r from-transparent via-blue-500 to-transparent rounded-full" />
-          <p className="text-[9px] font-black uppercase tracking-[0.2em] text-gray-500">
+          <p className="text-caption font-black uppercase tracking-[0.2em] text-gray-500">
             {t("labor_copyright")}
           </p>
         </div>

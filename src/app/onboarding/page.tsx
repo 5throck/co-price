@@ -36,13 +36,13 @@ export default function OnboardingPage() {
               <h2 className="text-3xl font-black text-white uppercase tracking-tighter mb-4 leading-[0.9]">
                 Genesis <br /> Setup
               </h2>
-              <p className="text-gray-500 text-[11px] font-bold uppercase tracking-widest leading-relaxed">
+              <p className="text-gray-500 text-small font-bold uppercase tracking-widest leading-relaxed">
                 Platform scale-up initialized. Please register your primary business entity to begin simulation protocols.
               </p>
            </div>
            
            <div className="relative z-10 pt-10">
-              <div className="flex items-center gap-3 text-[9px] font-black uppercase text-blue-400 tracking-widest bg-blue-600/10 border border-blue-500/20 px-3 py-2 rounded-lg w-fit">
+              <div className="flex items-center gap-3 text-caption font-black uppercase text-blue-400 tracking-widest bg-blue-600/10 border border-blue-500/20 px-3 py-2 rounded-lg w-fit">
                  <ShieldCheck size={14} />
                  Multi-Tenant Ready
               </div>
@@ -52,11 +52,11 @@ export default function OnboardingPage() {
         {/* Right Side: Form */}
         <div className="p-12 bg-white/[0.02]">
            <form onSubmit={handleSubmit} className="h-full flex flex-col justify-center">
-              <p className="text-[10px] font-black text-gray-500 uppercase tracking-[0.3em] mb-6">Entity Identification</p>
+              <p className="text-label font-black text-gray-500 uppercase tracking-[0.3em] mb-6">Entity Identification</p>
               
               <div className="space-y-6">
                  <div>
-                    <label className="block text-[9px] font-black text-gray-400 uppercase tracking-widest mb-3 px-1">Corporate Name</label>
+                    <label className="block text-caption font-black text-gray-400 uppercase tracking-widest mb-3 px-1">Corporate Name</label>
                     <div className="relative group">
                        <input 
                           type="text" 
@@ -73,7 +73,7 @@ export default function OnboardingPage() {
                  <button
                     type="submit"
                     disabled={isPending || !name.trim()}
-                    className="w-full bg-white text-black hover:bg-blue-600 hover:text-white disabled:bg-gray-800 disabled:text-gray-600 rounded-2xl py-5 text-[11px] font-black uppercase tracking-[0.3em] transition-all duration-500 flex items-center justify-center gap-3 group relative overflow-hidden"
+                    className="w-full bg-white text-black hover:bg-blue-600 hover:text-white disabled:bg-gray-800 disabled:text-gray-600 rounded-2xl py-5 text-small font-black uppercase tracking-[0.3em] transition-all duration-500 flex items-center justify-center gap-3 group relative overflow-hidden"
                  >
                     {isPending ? "Initializing..." : (
                        <>
@@ -86,7 +86,7 @@ export default function OnboardingPage() {
 
               <div className="mt-10 flex items-start gap-3">
                  <Globe size={14} className="text-gray-700 mt-0.5" />
-                 <p className="text-[9px] font-medium text-gray-600 leading-relaxed uppercase tracking-wider">
+                 <p className="text-caption font-medium text-gray-600 leading-relaxed uppercase tracking-wider">
                    All corporate entities are hosted on dedicated localized nodes with ISO-27001 grade encryption.
                  </p>
               </div>

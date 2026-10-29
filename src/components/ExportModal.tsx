@@ -61,7 +61,7 @@ export default function ExportModal({ state, results, onClose }: ExportModalProp
             <h2 className="text-sm font-black text-white uppercase tracking-widest">
               {t("export_title")}
             </h2>
-            <p className="text-[10px] text-gray-500 mt-0.5 font-mono">
+            <p className="text-label text-gray-500 mt-0.5 font-mono">
               {projectName} · AIG Pricing Simulation v3.0
             </p>
           </div>
@@ -76,7 +76,7 @@ export default function ExportModal({ state, results, onClose }: ExportModalProp
         {/* No data warning */}
         {!hasData && (
           <div className="mx-6 mt-5 px-4 py-3 rounded-xl bg-amber-500/10 border border-amber-500/20">
-            <p className="text-[11px] text-amber-400 font-semibold">
+            <p className="text-small text-amber-400 font-semibold">
               {t("export_no_data_warning")}
             </p>
           </div>
@@ -92,11 +92,11 @@ export default function ExportModal({ state, results, onClose }: ExportModalProp
                   <FileSpreadsheet size={20} className="text-emerald-400" />
                 </div>
                 <div>
-                  <p className="text-[11px] font-black text-white uppercase tracking-widest">Excel</p>
-                  <p className="text-[9px] text-gray-500 uppercase tracking-wider">.xlsx</p>
+                  <p className="text-small font-black text-white uppercase tracking-widest">Excel</p>
+                  <p className="text-caption text-gray-500 uppercase tracking-wider">.xlsx</p>
                 </div>
               </div>
-              <p className="text-[10px] text-gray-400 leading-relaxed">
+              <p className="text-label text-gray-400 leading-relaxed">
                 {t("export_excel_desc")}
               </p>
             </div>
@@ -105,7 +105,7 @@ export default function ExportModal({ state, results, onClose }: ExportModalProp
               {EXCEL_SHEETS.map((sheet, i) => (
                 <div key={i} className="flex items-center gap-2">
                   <ChevronRight size={10} className="text-emerald-500/60 shrink-0" />
-                  <span className="text-[10px] text-gray-400">{sheet}</span>
+                  <span className="text-label text-gray-400">{sheet}</span>
                 </div>
               ))}
             </div>
@@ -114,7 +114,7 @@ export default function ExportModal({ state, results, onClose }: ExportModalProp
               <button
                 onClick={handleExcelExport}
                 disabled={!hasData || excelStatus === "processing"}
-                className={`w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all duration-200 ${
+                className={`w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-label font-black uppercase tracking-widest transition-all duration-200 ${
                   excelStatus === "done"
                     ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40"
                     : excelStatus === "error"

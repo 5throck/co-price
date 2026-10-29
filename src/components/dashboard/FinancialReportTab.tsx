@@ -67,7 +67,7 @@ export default function FinancialReportTab({ state, type }: Props) {
     return (
       <div className="p-16 flex flex-col items-center justify-center space-y-4 opacity-50">
         <RefreshCcw className="animate-spin text-blue-500" size={32} />
-        <p className="text-[10px] font-black uppercase tracking-[0.3em]">{t("fin_sync_db")}</p>
+        <p className="text-label font-black uppercase tracking-[0.3em]">{t("fin_sync_db")}</p>
       </div>
     );
   }
@@ -82,19 +82,19 @@ export default function FinancialReportTab({ state, type }: Props) {
             </div>
             <h1 className="text-2xl font-black text-white uppercase tracking-tight">{titleMap[type]}</h1>
           </div>
-          <p className="text-[10px] text-gray-500 font-bold uppercase tracking-[0.2em]">
+          <p className="text-label text-gray-500 font-bold uppercase tracking-[0.2em]">
             {t("fin_subtitle", { type })}
           </p>
         </div>
 
         <div className="flex items-center gap-3">
           {saving && (
-            <div className="flex items-center gap-2 px-4 py-2 bg-blue-500/10 border border-blue-500/20 rounded-full text-blue-400 text-[10px] font-black uppercase animate-pulse">
+            <div className="flex items-center gap-2 px-4 py-2 bg-blue-500/10 border border-blue-500/20 rounded-full text-blue-400 text-label font-black uppercase animate-pulse">
               <RefreshCcw size={14} className="animate-spin" /> {t("fin_recalculate")}...
             </div>
           )}
           {showSuccess && (
-            <div className="flex items-center gap-2 px-4 py-2 bg-emerald-500/10 border border-emerald-500/20 rounded-full text-emerald-400 text-[10px] font-black uppercase animate-fade-in shadow-[0_0_15px_rgba(16,185,129,0.15)]">
+            <div className="flex items-center gap-2 px-4 py-2 bg-emerald-500/10 border border-emerald-500/20 rounded-full text-emerald-400 text-label font-black uppercase animate-fade-in shadow-[0_0_15px_rgba(16,185,129,0.15)]">
               <CheckCircle2 size={14} /> {t("fin_update_success")}
             </div>
           )}
@@ -113,9 +113,9 @@ export default function FinancialReportTab({ state, type }: Props) {
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="bg-white/5 border-b border-white/10">
-                    <th className="p-8 text-[11px] font-black text-gray-500 uppercase tracking-[0.25em]">{t("table_metric_column")}</th>
+                    <th className="p-8 text-small font-black text-gray-500 uppercase tracking-[0.25em]">{t("table_metric_column")}</th>
                     {data.map(d => (
-                      <th key={d.year} className="p-8 text-center text-[11px] font-black text-white uppercase tracking-[0.2em] border-l border-white/5 bg-white/[0.02]">
+                      <th key={d.year} className="p-8 text-center text-small font-black text-white uppercase tracking-[0.2em] border-l border-white/5 bg-white/[0.02]">
                         {t("view_annual")} {d.year.toString().padStart(2, '0')}
                       </th>
                     ))}
@@ -127,7 +127,7 @@ export default function FinancialReportTab({ state, type }: Props) {
                       <MetricRow label={t("table_revenue")} values={data.map(d => d.revenue)} growth={data.map(d => d.revenueGrowth)} currency={currency} locale={locale} isHeader materialityThreshold={0.10} />
                       <MetricRow label={t("fin_sales_volume")} values={data.map(d => d.totalQty)} growth={data.map(d => d.qtyGrowth)} locale={locale} isQty />
 
-                      <tr className="bg-white/[0.01]"><td colSpan={data.length + 1} className="p-3 px-8 text-[9px] font-black text-gray-600 uppercase tracking-widest">{t("fin_cost_of_sales")}</td></tr>
+                      <tr className="bg-white/[0.01]"><td colSpan={data.length + 1} className="p-3 px-8 text-caption font-black text-gray-600 uppercase tracking-widest">{t("fin_cost_of_sales")}</td></tr>
                       <MetricRow label={t("fin_var_mfg_cost")} values={data.map(d => d.variableCogs)} currency={currency} locale={locale} isNegative />
                       <MetricRow label={t("fin_fixed_mfg_cost")} values={data.map(d => d.fixedCogs)} currency={currency} locale={locale} isNegative />
                       <MetricRow label={t("fin_cogs_total")} values={data.map(d => d.cogs)} growth={data.map(d => d.cogsGrowth)} currency={currency} locale={locale} isSubtotal isNegative materialityThreshold={0.15} />
@@ -135,14 +135,14 @@ export default function FinancialReportTab({ state, type }: Props) {
                       <MetricRow label={t("fin_gross_profit")} values={data.map(d => d.grossProfit)} growth={data.map(d => d.grossProfitGrowth)} currency={currency} locale={locale} isHeader materialityThreshold={0.10} />
                       <MetricRow label={t("fin_gross_margin")} values={data.map(d => d.grossMargin * 100)} unit="%" locale={locale} isPercent />
 
-                      <tr className="bg-white/[0.01]"><td colSpan={data.length + 1} className="p-3 px-8 text-[9px] font-black text-gray-600 uppercase tracking-widest">{t("fin_operating_expenses")}</td></tr>
+                      <tr className="bg-white/[0.01]"><td colSpan={data.length + 1} className="p-3 px-8 text-caption font-black text-gray-600 uppercase tracking-widest">{t("fin_operating_expenses")}</td></tr>
                       <MetricRow label={t("fin_sga_total")} values={data.map(d => d.sga)} growth={data.map(d => d.sgaGrowth)} currency={currency} locale={locale} isNegative materialityThreshold={0.20} />
 
                       <MetricRow label={t("table_op")} values={data.map(d => d.operatingProfit)} growth={data.map(d => d.opGrowth)} currency={currency} locale={locale} isHeader materialityThreshold={0.10} />
                       <MetricRow label={t("fin_op_margin")} values={data.map(d => d.margin * 100)} unit="%" locale={locale} isPercent />
                       <MetricRow label={t("fin_ebitda")} values={data.map(d => d.ebitda)} growth={data.map(d => d.ebitdaGrowth)} currency={currency} locale={locale} isSubtotal materialityThreshold={0.10} />
 
-                      <tr className="bg-white/[0.01]"><td colSpan={data.length + 1} className="p-3 px-8 text-[9px] font-black text-gray-600 uppercase tracking-widest">{t("fin_tax_net_position")}</td></tr>
+                      <tr className="bg-white/[0.01]"><td colSpan={data.length + 1} className="p-3 px-8 text-caption font-black text-gray-600 uppercase tracking-widest">{t("fin_tax_net_position")}</td></tr>
                       <MetricRow 
                         label={t("fin_income_tax")} 
                         values={data.map(d => d.taxExpense)} 
@@ -158,17 +158,17 @@ export default function FinancialReportTab({ state, type }: Props) {
 
                   {type === 'BS' && (
                     <>
-                      <tr className="bg-white/2"><td colSpan={data.length + 1} className="p-4 px-8 text-[10px] font-black text-blue-400 uppercase tracking-widest">{t("fin_current_assets")}</td></tr>
+                      <tr className="bg-white/2"><td colSpan={data.length + 1} className="p-4 px-8 text-label font-black text-blue-400 uppercase tracking-widest">{t("fin_current_assets")}</td></tr>
                       <MetricRow label={t("fin_cash_equiv")} values={data.map(d => d.cash)} currency={currency} locale={locale} />
                       <MetricRow label={t("fin_ar")} values={data.map(d => d.ar)} currency={currency} locale={locale} />
                       <MetricRow label={t("fin_inventory")} values={data.map(d => d.inventory)} currency={currency} locale={locale} />
 
-                      <tr className="bg-white/2"><td colSpan={data.length + 1} className="p-4 px-8 text-[10px] font-black text-amber-400 uppercase tracking-widest">{t("fin_non_current_assets")}</td></tr>
+                      <tr className="bg-white/2"><td colSpan={data.length + 1} className="p-4 px-8 text-label font-black text-amber-400 uppercase tracking-widest">{t("fin_non_current_assets")}</td></tr>
                       <MetricRow label={t("fin_ppe")} values={data.map(d => d.netFixedAssets)} currency={currency} locale={locale} />
 
                       <MetricRow label={t("fin_total_assets")} values={data.map(d => d.totalAssets)} growth={data.map(d => d.totalAssetsGrowth)} currency={currency} locale={locale} isHeader />
 
-                      <tr className="bg-white/2"><td colSpan={data.length + 1} className="p-4 px-8 text-[10px] font-black text-purple-400 uppercase tracking-widest">{t("fin_liab_equity")}</td></tr>
+                      <tr className="bg-white/2"><td colSpan={data.length + 1} className="p-4 px-8 text-label font-black text-purple-400 uppercase tracking-widest">{t("fin_liab_equity")}</td></tr>
                       <MetricRow label={t("fin_ap")} values={data.map(d => d.ap)} currency={currency} locale={locale} isNegative />
                       <MetricRow label={t("fin_accrued_expenses")} values={data.map(d => d.accruedExpenses ?? 0)} currency={currency} locale={locale} isNegative />
                       <MetricRow label={t("fin_total_liabilities")} values={data.map(d => d.totalLiabilities ?? (d.ap + (d.accruedExpenses ?? 0)))} currency={currency} locale={locale} isSubtotal />
@@ -181,17 +181,17 @@ export default function FinancialReportTab({ state, type }: Props) {
 
                   {type === 'CFS' && (
                     <>
-                      <tr className="bg-white/2"><td colSpan={data.length + 1} className="p-4 px-8 text-[10px] font-black text-emerald-400 uppercase tracking-widest">{t("fin_operating_activities")}</td></tr>
+                      <tr className="bg-white/2"><td colSpan={data.length + 1} className="p-4 px-8 text-label font-black text-emerald-400 uppercase tracking-widest">{t("fin_operating_activities")}</td></tr>
                       <MetricRow label={t("fin_net_income")} values={data.map(d => d.netIncome)} currency={currency} locale={locale} />
                       <MetricRow label={t("fin_depreciation_addback")} values={data.map(d => d.depreciationAddback)} currency={currency} locale={locale} />
                       <MetricRow label={t("fin_wc_change")} values={data.map(d => d.workingCapitalDelta)} currency={currency} locale={locale} isWCDelta />
                       <MetricRow label={t("fin_cfo")} values={data.map(d => d.cfo)} currency={currency} locale={locale} isSubtotal />
 
-                      <tr className="bg-white/2"><td colSpan={data.length + 1} className="p-4 px-8 text-[10px] font-black text-amber-500 uppercase tracking-widest">{t("fin_investing_activities")}</td></tr>
+                      <tr className="bg-white/2"><td colSpan={data.length + 1} className="p-4 px-8 text-label font-black text-amber-500 uppercase tracking-widest">{t("fin_investing_activities")}</td></tr>
                       <MetricRow label={t("fin_capex")} values={data.map(d => d.capexSpend)} currency={currency} locale={locale} isNegative />
                       <MetricRow label={t("fin_cfi")} values={data.map(d => d.cfi)} currency={currency} locale={locale} isSubtotal isNegative />
 
-                      <tr className="bg-white/2"><td colSpan={data.length + 1} className="p-4 px-8 text-[10px] font-black text-blue-500 uppercase tracking-widest">{t("fin_financing_activities")}</td></tr>
+                      <tr className="bg-white/2"><td colSpan={data.length + 1} className="p-4 px-8 text-label font-black text-blue-500 uppercase tracking-widest">{t("fin_financing_activities")}</td></tr>
                       <MetricRow label={t("fin_cff")} values={data.map(d => d.cff)} currency={currency} locale={locale} isSubtotal />
 
                       <MetricRow label={t("fin_net_cash_change")} values={data.map(d => d.netCashFlow)} currency={currency} locale={locale} isHeader />
@@ -229,7 +229,7 @@ export default function FinancialReportTab({ state, type }: Props) {
             <VarianceSummary data={data} currency={currency} locale={locale} />
           )}
 
-          <div className="flex items-center gap-4 text-[10px] font-bold text-gray-600 uppercase tracking-widest italic">
+          <div className="flex items-center gap-4 text-label font-bold text-gray-600 uppercase tracking-widest italic">
             <Filter size={12} /> {t("fin_disclaimer")}
           </div>
         </div>
@@ -281,8 +281,8 @@ function MetricRow({
             <div className="group/tip relative flex items-center">
               <Info size={14} className="text-gray-600 hover:text-blue-400 cursor-help transition-colors" />
               <div className="absolute left-6 w-64 p-4 bg-gray-900/95 border border-white/10 rounded-2xl backdrop-blur-xl shadow-2xl opacity-0 invisible group-hover/tip:opacity-100 group-hover/tip:visible transition-all duration-300 z-50 pointer-events-none">
-                <p className="text-[10px] font-black uppercase tracking-widest text-blue-400 mb-1">{t("fin_tax_logic_tip") || "Tax Calculation Logic"}</p>
-                <p className="text-[11px] leading-relaxed text-gray-300 font-medium normal-case tracking-normal">
+                <p className="text-label font-black uppercase tracking-widest text-blue-400 mb-1">{t("fin_tax_logic_tip") || "Tax Calculation Logic"}</p>
+                <p className="text-small leading-relaxed text-gray-300 font-medium normal-case tracking-normal">
                   {tip}
                 </p>
               </div>
@@ -308,17 +308,17 @@ function MetricRow({
                 {isNegative && v > 0 ? ')' : ''}
               </span>
               {g !== undefined && (
-                <span className={`text-[10px] font-bold ${g > 0 ? 'text-emerald-400' : g < 0 ? 'text-red-400' : 'text-gray-500'}`}>
+                <span className={`text-label font-bold ${g > 0 ? 'text-emerald-400' : g < 0 ? 'text-red-400' : 'text-gray-500'}`}>
                   {g > 0 ? '▲' : g < 0 ? '▼' : ''} {(g * 100).toFixed(1)}%
                   {isMaterial && (
-                    <span className={`ml-1 px-1 py-0.5 rounded text-[8px] font-black uppercase ${g > 0 ? 'bg-emerald-500/20 text-emerald-300' : 'bg-red-500/20 text-red-300'}`}>
+                    <span className={`ml-1 px-1 py-0.5 rounded text-micro font-black uppercase ${g > 0 ? 'bg-emerald-500/20 text-emerald-300' : 'bg-red-500/20 text-red-300'}`}>
                       !
                     </span>
                   )}
                 </span>
               )}
               {isWCDelta && (
-                <span className={`text-[9px] font-bold ${wcPositive ? 'text-emerald-500' : wcNegative ? 'text-amber-500' : 'text-gray-600'}`}>
+                <span className={`text-caption font-bold ${wcPositive ? 'text-emerald-500' : wcNegative ? 'text-amber-500' : 'text-gray-600'}`}>
                   {wcPositive ? t("fin_wc_released") : wcNegative ? t("fin_wc_consumed") : t("fin_neutral")}
                 </span>
               )}
@@ -363,19 +363,19 @@ function VarianceSummary({ data, currency, locale }: { data: any[]; currency: an
     <div className="bg-white/3 border border-white/8 rounded-[2rem] p-8 space-y-4 backdrop-blur-xl">
       <div className="flex items-center gap-3 mb-2">
         <AlertTriangle size={16} className="text-amber-400" />
-        <span className="text-[11px] font-black text-white uppercase tracking-[0.2em]">{t("fin_variance_summary")}</span>
-        <span className="text-[9px] font-bold text-gray-500 uppercase tracking-widest">{t("fin_materiality_threshold")}</span>
+        <span className="text-small font-black text-white uppercase tracking-[0.2em]">{t("fin_variance_summary")}</span>
+        <span className="text-caption font-bold text-gray-500 uppercase tracking-widest">{t("fin_materiality_threshold")}</span>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
         {flags.map((f, i) => (
           <div key={i} className={`flex items-center justify-between p-4 rounded-xl border ${f.favorable ? 'bg-emerald-500/5 border-emerald-500/20' : 'bg-red-500/5 border-red-500/20'}`}>
             <div>
-              <p className="text-[10px] font-black text-gray-400 uppercase tracking-wider">{f.label} — Y{String(f.year).padStart(2, '0')}</p>
+              <p className="text-label font-black text-gray-400 uppercase tracking-wider">{f.label} — Y{String(f.year).padStart(2, '0')}</p>
               <p className={`text-sm font-black tabular-nums ${f.favorable ? 'text-emerald-400' : 'text-red-400'}`}>
                 {f.growth > 0 ? '▲' : '▼'} {(Math.abs(f.growth) * 100).toFixed(1)}%
               </p>
             </div>
-            <div className={`text-[9px] font-black px-2 py-1 rounded-full uppercase ${f.favorable ? 'bg-emerald-500/20 text-emerald-300' : 'bg-red-500/20 text-red-300'}`}>
+            <div className={`text-caption font-black px-2 py-1 rounded-full uppercase ${f.favorable ? 'bg-emerald-500/20 text-emerald-300' : 'bg-red-500/20 text-red-300'}`}>
               {f.favorable ? t("fin_favorable") : t("fin_unfavorable")}
             </div>
           </div>
