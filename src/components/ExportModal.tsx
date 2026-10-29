@@ -51,7 +51,7 @@ export default function ExportModal({ state, results, onClose }: ExportModalProp
       <div
         className="relative w-full max-w-md rounded-2xl border border-white/8 overflow-hidden"
         style={{
-          background: "linear-gradient(145deg, hsl(240,10%,8%) 0%, hsl(240,10%,6%) 100%)",
+          background: "linear-gradient(145deg, var(--surface) 0%, var(--background) 100%)",
           boxShadow: "0 32px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.06)",
         }}
       >

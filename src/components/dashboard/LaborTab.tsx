@@ -115,7 +115,7 @@ export default function LaborTab({ state, onStateChange, results }: Props) {
           const bgColor = isSales ? "bg-blue-500/5" : isMfg ? "bg-amber-500/5" : "bg-purple-500/5";
 
           return (
-            <div key={fn} className={`card p-8 border-l-4 transition-all hover:bg-white/2 ${bgColor}`} style={{ borderLeftColor: isSales ? '#3b82f6' : isMfg ? '#f59e0b' : '#a855f7' }}>
+            <div key={fn} className={`card p-8 border-l-4 transition-all hover:bg-white/2 ${bgColor} ${isSales ? "border-l-primary" : isMfg ? "border-l-warning" : "border-l-purple-500"}`}>
               <div className={cardTitle}>
                 <span className={color}>{icon}</span>
                 {t("labor_org_rule", { fn })}

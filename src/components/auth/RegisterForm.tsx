@@ -39,7 +39,7 @@ export default function RegisterForm() {
   };
 
   return (
-    <main className="min-h-screen relative flex items-center justify-center p-6 overflow-hidden bg-[#0a0a0b]">
+    <main className="min-h-screen relative flex items-center justify-center p-6 overflow-hidden bg-background">
       {/* Background Glow */}
       <div className="absolute top-[-20%] right-[-10%] w-[60%] h-[60%] bg-blue-600/5 rounded-full blur-[140px] animate-pulse" />
       <div className="absolute bottom-[-20%] left-[-10%] w-[60%] h-[60%] bg-blue-500/5 rounded-full blur-[140px] animate-pulse" />

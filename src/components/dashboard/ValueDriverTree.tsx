@@ -300,7 +300,7 @@ function TreeNode({
         </div>
 
         {/* Values */}
-        <div className="bg-[#0e0e12] flex flex-col">
+        <div className="bg-background flex flex-col">
           {/* Y1 Baseline */}
           <div className="px-3.5 py-1.5 flex items-center justify-between border-b border-white/4">
             <span className="text-micro font-black uppercase tracking-widest text-gray-700">Y1</span>
@@ -326,7 +326,7 @@ function TreeNode({
 
         {/* Sensitivity footer (leaves only) */}
         {isLeaf && node.sensitivityDeltaOP !== 0 && (
-          <div className="px-3.5 py-1.5 bg-[#0a0a0e] border-t border-white/4 flex items-center justify-between">
+          <div className="px-3.5 py-1.5 bg-background border-t border-white/4 flex items-center justify-between">
             <span className="text-[7px] font-black uppercase tracking-wider text-gray-700">Sens 1%</span>
             <span className="text-micro font-black text-gray-500">
               {node.sensitivityDeltaOP >= 0 ? '+' : ''}

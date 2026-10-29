@@ -23,12 +23,12 @@ export default function OnboardingPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0a0a0b] flex items-center justify-center p-6 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-blue-900/10 via-transparent to-transparent font-sans">
+    <div className="min-h-screen bg-background flex items-center justify-center p-6 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-blue-900/10 via-transparent to-transparent font-sans">
       <div className="max-w-xl w-full grid grid-cols-1 md:grid-cols-2 gap-px bg-white/5 border border-white/10 rounded-[3rem] overflow-hidden shadow-2xl backdrop-blur-3xl">
         
         {/* Left Side: Brand/Info */}
         <div className="p-12 bg-blue-600/5 flex flex-col justify-between relative overflow-hidden">
-           <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_30%_30%,_rgba(59,130,246,0.1),_transparent)] pointer-events-none" />
+           <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_30%_30%,_hsla(var(--primary-h), var(--primary-s), var(--primary-l),0.1),_transparent)] pointer-events-none" />
            <div className="relative z-10">
               <div className="w-14 h-14 bg-blue-600 rounded-2xl flex items-center justify-center mb-10 shadow-lg text-white">
                  <Rocket size={28} />

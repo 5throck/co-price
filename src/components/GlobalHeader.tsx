@@ -21,7 +21,7 @@ export default function GlobalHeader() {
     <>
       <div className="fixed top-6 right-8 z-[60]">
         <div
-          className="group relative flex items-center gap-4 px-5 py-3 bg-[#0a0a0c]/80 backdrop-blur-2xl border border-white/10 rounded-2xl shadow-2xl transition-all duration-500 hover:border-blue-500/30 hover:bg-[#0a0a0c]"
+          className="group relative flex items-center gap-4 px-5 py-3 bg-background/80 backdrop-blur-2xl border border-white/10 rounded-2xl shadow-2xl transition-all duration-500 hover:border-blue-500/30 hover:bg-background"
         >
           {/* Learning Mode Toggle */}
           <LearningModeToggle />
@@ -32,7 +32,7 @@ export default function GlobalHeader() {
               <div className="w-8 h-8 bg-gradient-to-br from-blue-600 to-purple-600 rounded-xl flex items-center justify-center text-small font-black uppercase text-white shadow-lg">
                 {session.user?.name?.[0] || session.user?.email?.[0] || "?"}
               </div>
-              <div className="absolute -bottom-1 -right-1 w-3 h-3 bg-emerald-500 border-2 border-[#0a0a0c] rounded-full" />
+              <div className="absolute -bottom-1 -right-1 w-3 h-3 bg-emerald-500 border-2 border-background rounded-full" />
             </div>
             <div className="hidden md:block">
               <p className="text-small font-black text-white uppercase tracking-tighter leading-none mb-1">

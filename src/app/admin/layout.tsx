@@ -17,9 +17,9 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const pathname = usePathname();
 
   return (
-    <div className="min-h-screen bg-[#050506] flex text-sans selection:bg-blue-500/30">
+    <div className="min-h-screen bg-background flex text-sans selection:bg-blue-500/30">
       {/* ── Admin Sidebar ────────────────────────────────── */}
-      <aside className="w-72 shrink-0 border-r border-white/5 flex flex-col bg-[#080809]/50 backdrop-blur-3xl sticky top-0 h-screen">
+      <aside className="w-72 shrink-0 border-r border-white/5 flex flex-col bg-background/50 backdrop-blur-3xl sticky top-0 h-screen">
         {/* Branding */}
         <div className="p-8 border-b border-white/5">
           <div className="flex items-center gap-4 group">
@@ -81,7 +81,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       </aside>
 
       {/* ── Main Canvas ─────────────────────────────────── */}
-      <main className="flex-1 overflow-auto bg-[radial-gradient(circle_at_top_right,_rgba(59,130,246,0.03),_transparent)]">
+      <main className="flex-1 overflow-auto bg-[radial-gradient(circle_at_top_right,_hsla(var(--primary-h), var(--primary-s), var(--primary-l),0.03),_transparent)]">
         {children}
       </main>
     </div>

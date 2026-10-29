@@ -377,7 +377,7 @@ export default function ExpensesTab({ state, onStateChange }: Props) {
 
                 {/* 3. Value Setup & Projection */}
                 <div className="flex-1 bg-white/3 rounded-2xl p-5 border border-white/5 relative">
-                  <div className="absolute -top-2.5 left-5 px-3 bg-[#0d0d0f] text-caption font-black text-purple-400 uppercase tracking-[0.2em]">{t("exp_calc_method_label")}</div>
+                  <div className="absolute -top-2.5 left-5 px-3 bg-background text-caption font-black text-purple-400 uppercase tracking-[0.2em]">{t("exp_calc_method_label")}</div>
                   
                   <div className="h-full flex flex-col justify-center gap-6">
                      {calcMethod === 'revenue_ratio' && (

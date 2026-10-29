@@ -212,7 +212,7 @@ export default function ProjectList({ companyId, initialProjects, defaultState }
       {showModal && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-6 bg-black/80 backdrop-blur-sm animate-in fade-in duration-300">
           <div 
-            className="w-full max-w-2xl bg-[#0a0a0b] border border-white/10 rounded-[3rem] p-12 shadow-[0_0_100px_rgba(59,130,246,0.15)] relative overflow-hidden"
+            className="w-full max-w-2xl bg-background border border-white/10 rounded-[3rem] p-12 shadow-[0_0_100px_rgba(59,130,246,0.15)] relative overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="absolute -top-24 -left-24 w-64 h-64 bg-blue-600/10 rounded-full blur-[100px]" />

@@ -71,7 +71,7 @@ export default function CompanyProfileTab({ state, onStateChange }: Props) {
                       <ShieldCheck size={14} className="text-blue-500/50" />
                    </div>
                    {/* Tooltip for explaining immutability */}
-                   <div className="absolute top-full left-0 mt-2 p-3 bg-[#0a0a0b] border border-blue-500/30 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity z-50 pointer-events-none w-64 shadow-2xl">
+                   <div className="absolute top-full left-0 mt-2 p-3 bg-background border border-blue-500/30 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity z-50 pointer-events-none w-64 shadow-2xl">
                       <p className="text-caption font-black uppercase tracking-widest text-blue-400 mb-1">{t("prof_ctx_protection")}</p>
                       <p className="text-micro text-gray-500 font-medium leading-relaxed uppercase tracking-wider">
                          {t("prof_ctx_desc")}

@@ -11,7 +11,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
   const projects = await getProjectsAction(companyId);
 
   return (
-    <div className="min-h-screen bg-[#050506] p-12 text-white font-sans relative overflow-hidden">
+    <div className="min-h-screen bg-background p-12 text-white font-sans relative overflow-hidden">
       {/* Background Ambience */}
       <div className="absolute top-0 left-0 w-[800px] h-[800px] bg-blue-600/5 rounded-full blur-[160px] pointer-events-none" />
       <div className="absolute bottom-0 right-0 w-[600px] h-[600px] bg-purple-600/5 rounded-full blur-[140px] pointer-events-none" />
