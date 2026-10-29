@@ -70,9 +70,20 @@
   --radius-2xl: 20px;
   --radius-xl: 16px;
   --radius-lg: 12px;
+  /* Stage-3 composite-surface radii (U-... T-011): value-preserving anchors for
+     the rounded-[2rem|2.5rem|3rem] literal classes (rounded-[1.5rem] folds onto
+     the existing --radius-3xl = 24px). */
+  --radius-card: 2rem;      /* 32px — dominant card radius */
+  --radius-panel: 2.5rem;   /* 40px */
+  --radius-panel-lg: 3rem;  /* 48px */
 
-  /* --shadow-glow-*: deliberately deferred to migration Stage 3, where the
-     39 shadow-[...] parameterizations collapse to 2-3 documented presets. */
+  /* --shadow-glow-*: Stage-3 collapse of the shadow-[0_0_Npx_rgba(...)] class
+     into 3 documented presets (design §5 Stage 3 sanctions the collapse).
+     Intended folds: 20px/0.1 + 20px/0.2 -> glow-primary (0.3); 100px/0.1 ->
+     glow-primary-ambient (0.15). */
+  --shadow-glow-primary:        0 0 20px rgba(59, 130, 246, 0.3);
+  --shadow-glow-primary-ambient: 0 0 100px rgba(59, 130, 246, 0.15);
+  --shadow-glow-success:        0 0 10px rgba(16, 185, 129, 0.5);
 }
 
 /* ---------------------------------------------------------------------------

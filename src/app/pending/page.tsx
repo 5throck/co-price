@@ -12,12 +12,12 @@ export default function PendingPage() {
 
   return (
     <div className="min-h-screen bg-background flex items-center justify-center p-6 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-blue-900/10 via-transparent to-transparent font-sans">
-      <div className="max-w-md w-full bg-white/5 border border-white/10 backdrop-blur-2xl rounded-[2.5rem] p-12 text-center shadow-2xl relative overflow-hidden transition-all duration-500">
+      <div className="max-w-md w-full bg-white/5 border border-white/10 backdrop-blur-2xl rounded-panel p-12 text-center shadow-2xl relative overflow-hidden transition-all duration-500">
         {/* Glow Effect */}
         <div className={`absolute -top-24 -left-24 w-48 h-48 ${isRejected ? 'bg-red-600/20' : 'bg-blue-600/20'} rounded-full blur-[80px]`} />
         
         <div className="relative z-10 flex flex-col items-center">
-          <div className={`w-24 h-24 ${isRejected ? 'bg-red-500/10 border-red-500/20' : 'bg-amber-500/10 border-amber-500/20'} rounded-[2rem] flex items-center justify-center mb-10 border transition-all duration-500`}>
+          <div className={`w-24 h-24 ${isRejected ? 'bg-red-500/10 border-red-500/20' : 'bg-amber-500/10 border-amber-500/20'} rounded-card flex items-center justify-center mb-10 border transition-all duration-500`}>
             {isRejected ? (
               <ShieldAlert size={48} className="text-red-500 animate-bounce" />
             ) : (

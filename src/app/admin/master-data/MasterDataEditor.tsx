@@ -122,7 +122,7 @@ export default function MasterDataEditor({
       {error && <p className="text-xs font-bold text-red-400">{error}</p>}
 
       {/* Exchange Rates */}
-      <section className="bg-white/5 border border-white/10 rounded-[2rem] p-8 backdrop-blur-xl">
+      <section className="bg-white/5 border border-white/10 rounded-card p-8 backdrop-blur-xl">
         <div className="flex items-center gap-3 mb-6">
           <Database size={18} className="text-blue-400" />
           <h2 className="text-label font-black uppercase tracking-widest text-white">
@@ -186,7 +186,7 @@ export default function MasterDataEditor({
       </section>
 
       {/* Industry / Master Config */}
-      <section className="bg-white/5 border border-white/10 rounded-[2rem] p-8 backdrop-blur-xl">
+      <section className="bg-white/5 border border-white/10 rounded-card p-8 backdrop-blur-xl">
         <div className="flex items-center gap-3 mb-6">
           <Database size={18} className="text-purple-400" />
           <h2 className="text-label font-black uppercase tracking-widest text-white">

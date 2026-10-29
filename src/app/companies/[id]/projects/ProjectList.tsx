@@ -120,7 +120,7 @@ export default function ProjectList({ companyId, initialProjects, defaultState }
           return (
           <div 
             key={project.id} 
-            className="group relative flex items-center justify-between p-8 bg-white/5 border border-white/10 rounded-[2rem] hover:bg-white/10 hover:border-white/20 transition-all duration-300 backdrop-blur-xl overflow-hidden"
+            className="group relative flex items-center justify-between p-8 bg-white/5 border border-white/10 rounded-card hover:bg-white/10 hover:border-white/20 transition-all duration-300 backdrop-blur-xl overflow-hidden"
           >
              <div className="absolute -bottom-10 -left-10 w-32 h-32 bg-blue-600/10 rounded-full blur-[40px] opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
 
@@ -199,7 +199,7 @@ export default function ProjectList({ companyId, initialProjects, defaultState }
         })}
 
         {projects.length === 0 && (
-          <div className="py-20 text-center border-2 border-dashed border-white/5 rounded-[2rem]">
+          <div className="py-20 text-center border-2 border-dashed border-white/5 rounded-card">
              <p className="text-label font-black text-gray-700 uppercase tracking-[0.5em]">No Simulation Nodes Found</p>
              <button onClick={() => setShowModal(true)} className="mt-4 text-blue-500 text-label font-bold uppercase tracking-widest hover:underline">
                Start First Project
@@ -212,7 +212,7 @@ export default function ProjectList({ companyId, initialProjects, defaultState }
       {showModal && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-6 bg-black/80 backdrop-blur-sm animate-in fade-in duration-300">
           <div 
-            className="w-full max-w-2xl bg-background border border-white/10 rounded-[3rem] p-12 shadow-[0_0_100px_rgba(59,130,246,0.15)] relative overflow-hidden"
+            className="w-full max-w-2xl bg-background border border-white/10 rounded-panel-lg p-12 shadow-glow-primary-ambient relative overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="absolute -top-24 -left-24 w-64 h-64 bg-blue-600/10 rounded-full blur-[100px]" />
@@ -247,7 +247,7 @@ export default function ProjectList({ companyId, initialProjects, defaultState }
                         onClick={() => setIndustry(ind.id)}
                         className={`flex flex-col items-center justify-center p-6 rounded-2xl border transition-all duration-500 group ${
                           industry === ind.id 
-                          ? "bg-blue-600/20 border-blue-500 text-white shadow-[0_0_20px_rgba(59,130,246,0.2)]" 
+                          ? "bg-blue-600/20 border-blue-500 text-white shadow-glow-primary" 
                           : "bg-white/5 border-white/10 text-gray-600 hover:bg-white/10 hover:border-white/20"
                         }`}
                        >

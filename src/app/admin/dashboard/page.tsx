@@ -34,7 +34,7 @@ export default async function AdminDashboard() {
       {/* Stats Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {cards.map((card, idx) => (
-          <div key={idx} className={`bg-white/5 border ${card.border} rounded-[2rem] p-8 backdrop-blur-xl group hover:bg-white/8 transition-all duration-300 relative overflow-hidden`}>
+          <div key={idx} className={`bg-white/5 border ${card.border} rounded-card p-8 backdrop-blur-xl group hover:bg-white/8 transition-all duration-300 relative overflow-hidden`}>
             {/* Background Accent */}
             <div className={`absolute -bottom-10 -right-10 w-32 h-32 ${card.bg} rounded-full blur-[40px] opacity-0 group-hover:opacity-100 transition-opacity`} />
             
@@ -55,7 +55,7 @@ export default async function AdminDashboard() {
 
       {/* System Integrity & Rules Section */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="lg:col-span-2 bg-white/5 border border-white/10 rounded-[2rem] p-10 backdrop-blur-xl">
+        <div className="lg:col-span-2 bg-white/5 border border-white/10 rounded-card p-10 backdrop-blur-xl">
           <div className="flex items-center gap-3 mb-8">
             <BarChart3 size={20} className="text-blue-400" />
             <h2 className="text-label font-black uppercase tracking-widest text-white">
@@ -63,7 +63,7 @@ export default async function AdminDashboard() {
             </h2>
           </div>
           
-          <div className="h-64 flex items-end justify-center gap-10 border border-white/5 rounded-[1.5rem] bg-black/20 px-10 py-6">
+          <div className="h-64 flex items-end justify-center gap-10 border border-white/5 rounded-3xl bg-black/20 px-10 py-6">
             {[
               { label: "Users", value: stats.userCount, cls: "bg-blue-500/60" },
               { label: "Companies", value: stats.companyCount, cls: "bg-purple-500/60" },
@@ -84,7 +84,7 @@ export default async function AdminDashboard() {
           </div>
         </div>
 
-        <div className="bg-red-950/10 border border-red-900/20 rounded-[2rem] p-10 backdrop-blur-xl relative overflow-hidden">
+        <div className="bg-red-950/10 border border-red-900/20 rounded-card p-10 backdrop-blur-xl relative overflow-hidden">
           {/* Warning Icon Background */}
           <ShieldAlert size={120} className="absolute -bottom-10 -right-10 text-red-900/10 pointer-events-none" />
           

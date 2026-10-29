@@ -35,6 +35,16 @@
   --text-caption: var(--text-size-caption);
   --text-label: var(--text-size-label);
   --text-small: var(--text-size-small);
+
+  /* Stage-3 composite-surface radii -> rounded-card / rounded-panel / rounded-panel-lg */
+  --radius-card: var(--radius-card);
+  --radius-panel: var(--radius-panel);
+  --radius-panel-lg: var(--radius-panel-lg);
+
+  /* Shadow glow presets -> shadow-glow-primary / -primary-ambient / -success */
+  --shadow-glow-primary: var(--shadow-glow-primary);
+  --shadow-glow-primary-ambient: var(--shadow-glow-primary-ambient);
+  --shadow-glow-success: var(--shadow-glow-success);
 }
 
 @layer base {
