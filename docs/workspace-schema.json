@@ -652,12 +652,10 @@
       "#7787a8",
       "#8ab4ff",
       "#8b5cf6",
-      "#8e8e93",
       "#8fa8d8",
       "#93a4c7",
       "#999",
       "#9fd0ff",
-      "#a855f7",
       "#bcd0ff",
       "#ccc",
       "#dbe4f5",
@@ -719,22 +717,14 @@
       "600px",
       "60px",
       "6px",
+      "7px",
       "800px",
       "80px",
       "8px",
       "92px",
-      "9999px",
       "999px",
       "9px",
-      "hsl(var(--background-h)",
-      "hsl(var(--danger-h)",
-      "hsl(var(--primary-h)",
-      "hsl(var(--success-h)",
-      "hsl(var(--surface-2-h)",
-      "hsl(var(--surface-h)",
-      "hsl(var(--warning-h)",
       "hsla(0, 0%, 100%, 0.03)",
-      "hsla(0, 0%, 100%, 0.08)",
       "hsla(0, 0%, 100%, 0.1)",
       "hsla(0, 0%, 100%, 0.2)",
       "hsla(var(--primary-h)",
@@ -776,9 +766,9 @@
       "rgba(70,110,220,.35)",
       "rgba(70,110,220,.45)",
       "rgba(8,10,18,.8)",
-      "7px"
+      "1px"
     ],
     "description": "Design-lint gate config (audit.ts checkDesignLint): token SSOT compliance scan roots for UI source; allowlist entries exempt documented literals.",
-    "allowlist_reason": "co-price legacy token-less UI (840 raw px/color literals across app/) — v0.22.0 design-lint 2.3.0 conventional-fallback scan surfaced pre-existing debt; literals allowlisted 2026-10-28 per gate-documented surface; token adoption tracked by deferred ticket (not_before 2026-10-29). Gate stays armed for new values."
+    "allowlist_reason": "Machine-verified residue after the T-011 token adoption (design 2026-10-29-token-adoption-design, stages 0-4): allowlist emptied and the lint re-run collecting the full match field (hex, px, rgba/hsla forms); only literals with live occurrences kept (141 -> 89; 53 dead entries deleted). Residue classes: CopilotPanel inline <style> CSS, recharts inline fontSize (chart-internal), globals.css component rules (hsla/rgba overlays), 7px/12px/13px micro sizes outside the adopted ramp, and 1px borders. Further shrink requires adopting those surfaces (design OQ-4 path); deleted literals re-arm automatically if they reappear. New live classes added: ['1px']."
   }
 }
