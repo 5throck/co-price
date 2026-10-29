@@ -63,7 +63,7 @@ export default function CompanyList({ companies: initial }: { companies: any[] }
             <Link
               href={isEditing ? "#" : `/companies/${company.id}/projects`}
               onClick={isEditing ? (e) => e.preventDefault() : undefined}
-              className="relative bg-white/5 border border-white/10 rounded-[2.5rem] p-10 backdrop-blur-2xl hover:bg-white/10 hover:border-white/20 transition-all duration-500 flex flex-col justify-between h-[340px] shadow-2xl overflow-hidden block"
+              className="relative bg-white/5 border border-white/10 rounded-panel p-10 backdrop-blur-2xl hover:bg-white/10 hover:border-white/20 transition-all duration-500 flex flex-col justify-between h-[340px] shadow-2xl overflow-hidden block"
             >
               <div className="absolute -top-24 -right-24 w-48 h-48 bg-blue-500/10 rounded-full blur-[60px] opacity-0 group-hover:opacity-100 transition-opacity" />
 
@@ -155,7 +155,7 @@ export default function CompanyList({ companies: initial }: { companies: any[] }
       {companies.length < 3 && (
         <Link
           href="/onboarding"
-          className="flex flex-col items-center justify-center border-2 border-dashed border-white/5 rounded-[2.5rem] h-[340px] hover:border-blue-500/30 hover:bg-blue-500/5 transition-all text-gray-700 hover:text-blue-400 group"
+          className="flex flex-col items-center justify-center border-2 border-dashed border-white/5 rounded-panel h-[340px] hover:border-blue-500/30 hover:bg-blue-500/5 transition-all text-gray-700 hover:text-blue-400 group"
         >
           <div className="w-16 h-16 rounded-full border border-current flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
             <Plus size={32} />

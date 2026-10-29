@@ -96,7 +96,7 @@ export default function UserList({ initialUsers, currentUserId }: { initialUsers
         </div>
       </div>
 
-      <div className="bg-white/5 border border-white/10 rounded-[2.5rem] overflow-hidden backdrop-blur-2xl">
+      <div className="bg-white/5 border border-white/10 rounded-panel overflow-hidden backdrop-blur-2xl">
       <table className="w-full text-left border-collapse">
         <thead>
           <tr className="border-b border-white/5">

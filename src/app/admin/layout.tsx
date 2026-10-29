@@ -23,7 +23,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         {/* Branding */}
         <div className="p-8 border-b border-white/5">
           <div className="flex items-center gap-4 group">
-            <div className="w-12 h-12 bg-blue-600 rounded-2xl flex items-center justify-center shadow-[0_0_20px_rgba(59,130,246,0.3)] transition-transform group-hover:scale-105 duration-500">
+            <div className="w-12 h-12 bg-blue-600 rounded-2xl flex items-center justify-center shadow-glow-primary transition-transform group-hover:scale-105 duration-500">
               <ShieldCheck size={24} className="text-white" />
             </div>
             <div>
@@ -44,7 +44,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                 href={item.href}
                 className={`w-full flex items-center justify-between px-4 py-4 rounded-2xl transition-all duration-300 group border ${
                   isActive 
-                    ? "bg-[var(--admin-active-bg)] border-blue-500/30 text-blue-400 shadow-[0_0_20px_rgba(59,130,246,0.1)]" 
+                    ? "bg-[var(--admin-active-bg)] border-blue-500/30 text-blue-400 shadow-glow-primary" 
                     : "text-gray-400 hover:text-white hover:bg-[var(--admin-hover-bg)] border-transparent"
                 }`}
               >
@@ -63,7 +63,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         {/* User Status Footer */}
         <div className="p-6 border-t border-white/5 space-y-6">
           <div className="flex items-center gap-4 px-2">
-             <div className="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.5)]" />
+             <div className="w-2 h-2 rounded-full bg-emerald-500 shadow-glow-success" />
              <div>
                 <p className="text-label font-black text-white uppercase tracking-tight truncate max-w-[160px]">{session?.user?.email}</p>
                 <p className="text-micro font-bold text-gray-600 uppercase tracking-widest">Active Session</p>
