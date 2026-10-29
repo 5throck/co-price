@@ -148,7 +148,7 @@ export function LearningModeToggle() {
           <button
             key={l.value}
             onClick={() => setLevel(l.value)}
-            className={`px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all
+            className={`px-3 py-1.5 rounded-lg text-label font-bold uppercase tracking-wider transition-all
               ${
                 level === l.value
                   ? "bg-blue-600 text-white shadow-lg"
@@ -164,7 +164,7 @@ export function LearningModeToggle() {
       {/* 도움말 토글 */}
       <button
         onClick={toggleHelp}
-        className={`px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider border transition-all
+        className={`px-3 py-1.5 rounded-lg text-label font-bold uppercase tracking-wider border transition-all
           ${
             showHelp
               ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-400"
@@ -182,7 +182,7 @@ export function LearningModeToggle() {
             style={{ width: `${progress}%` }}
           />
         </div>
-        <span className="text-[10px] text-gray-500">{Math.round(progress)}%</span>
+        <span className="text-label text-gray-500">{Math.round(progress)}%</span>
       </div>
     </div>
   );
@@ -232,7 +232,7 @@ export function LearningGuide() {
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm">
       <div className="w-96 p-6 bg-gray-900 border border-white/10 rounded-2xl shadow-2xl">
         <div className="flex items-center justify-between mb-4">
-          <span className="text-[10px] text-gray-500">
+          <span className="text-label text-gray-500">
             Step {currentGuideStep + 1} of {steps.length}
           </span>
           <button

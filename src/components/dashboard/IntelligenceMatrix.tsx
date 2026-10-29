@@ -135,21 +135,21 @@ export default function IntelligenceMatrix({ state, selectedYears, onYearsChange
         <div className="flex items-center gap-2">
           <button 
             onClick={() => setActiveTab("prod_chan")}
-            className={`px-8 py-4 rounded-2xl text-[11px] font-black uppercase flex items-center gap-3 transition-all duration-300 ${activeTab === "prod_chan" ? "bg-blue-600 text-white shadow-[0_0_20px_rgba(37,99,235,0.35)]" : "text-gray-500 hover:text-gray-300 hover:bg-white/5"}`}
+            className={`px-8 py-4 rounded-2xl text-small font-black uppercase flex items-center gap-3 transition-all duration-300 ${activeTab === "prod_chan" ? "bg-blue-600 text-white shadow-[0_0_20px_rgba(37,99,235,0.35)]" : "text-gray-500 hover:text-gray-300 hover:bg-white/5"}`}
           >
             <Package size={16} /> {t("view_product")} × {t("view_channel")}
           </button>
           
           <button 
             onClick={() => setActiveTab("chan_year")}
-            className={`px-8 py-4 rounded-2xl text-[11px] font-black uppercase flex items-center gap-3 transition-all duration-300 ${activeTab === "chan_year" ? "bg-purple-600 text-white shadow-[0_0_20px_rgba(147,51,234,0.35)]" : "text-gray-500 hover:text-gray-300 hover:bg-white/5"}`}
+            className={`px-8 py-4 rounded-2xl text-small font-black uppercase flex items-center gap-3 transition-all duration-300 ${activeTab === "chan_year" ? "bg-purple-600 text-white shadow-[0_0_20px_rgba(147,51,234,0.35)]" : "text-gray-500 hover:text-gray-300 hover:bg-white/5"}`}
           >
             <Globe size={16} /> {t("view_channel")} × {t("view_annual")}
           </button>
  
           <button 
             onClick={() => setActiveTab("prod_year")}
-            className={`px-8 py-4 rounded-2xl text-[11px] font-black uppercase flex items-center gap-3 transition-all duration-300 ${activeTab === "prod_year" ? "bg-emerald-600 text-white shadow-[0_0_20px_rgba(5,150,105,0.35)]" : "text-gray-500 hover:text-gray-300 hover:bg-white/5"}`}
+            className={`px-8 py-4 rounded-2xl text-small font-black uppercase flex items-center gap-3 transition-all duration-300 ${activeTab === "prod_year" ? "bg-emerald-600 text-white shadow-[0_0_20px_rgba(5,150,105,0.35)]" : "text-gray-500 hover:text-gray-300 hover:bg-white/5"}`}
           >
             <Calendar size={16} /> {t("view_product")} × {t("view_annual")}
           </button>
@@ -157,7 +157,7 @@ export default function IntelligenceMatrix({ state, selectedYears, onYearsChange
         
         <div className="pr-8 text-right">
            <h2 className="text-xl font-black text-white uppercase tracking-tight text-gradient">{t("matrix_title")}</h2>
-           <p className="text-[9px] text-gray-500 font-black uppercase tracking-widest mt-1">{t("matrix_engine_desc")}</p>
+           <p className="text-caption text-gray-500 font-black uppercase tracking-widest mt-1">{t("matrix_engine_desc")}</p>
         </div>
       </div>
       <div className="glass rounded-3xl border border-white/10 bg-white/[0.02] p-6 space-y-5 backdrop-blur-3xl shadow-2xl">
@@ -167,14 +167,14 @@ export default function IntelligenceMatrix({ state, selectedYears, onYearsChange
              <h3 className="text-xs font-black text-white uppercase tracking-[0.2em]">{t("matrix_scope")}</h3>
           </div>
           <div className="flex items-center gap-2">
-             <span className="text-[9px] font-black text-gray-500 uppercase tracking-widest mr-2">{t("matrix_sync")}:</span>
-             <div className="px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-[8px] font-black uppercase">
+             <span className="text-caption font-black text-gray-500 uppercase tracking-widest mr-2">{t("matrix_sync")}:</span>
+             <div className="px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-micro font-black uppercase">
                {selectedProductIds.length} {t("view_product")}
              </div>
-             <div className="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[8px] font-black uppercase">
+             <div className="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-micro font-black uppercase">
                {selectedChannelIds.length} {t("view_channel")}
              </div>
-             <div className="px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/20 text-purple-400 text-[8px] font-black uppercase">
+             <div className="px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/20 text-purple-400 text-micro font-black uppercase">
                {selectedYears.length} {t("view_year")}
              </div>
           </div>
@@ -184,12 +184,12 @@ export default function IntelligenceMatrix({ state, selectedYears, onYearsChange
           {/* Year Selector Group */}
           <div className="lg:col-span-5 space-y-3">
             <div className="flex items-center justify-between">
-              <p className="text-[10px] text-gray-400 font-black uppercase tracking-widest flex items-center gap-2">
+              <p className="text-label text-gray-400 font-black uppercase tracking-widest flex items-center gap-2">
                 <Calendar size={12} className="text-purple-500" /> {t("matrix_period")}
               </p>
               <button
                  onClick={() => onYearsChange(selectedYears.length === yearsArray.length ? [1] : [...yearsArray])}
-                 className="text-[8px] font-black text-purple-400 uppercase hover:text-purple-300 transition-colors"
+                 className="text-micro font-black text-purple-400 uppercase hover:text-purple-300 transition-colors"
               >
                  {selectedYears.length === yearsArray.length ? t("matrix_custom_scope") : t("matrix_select_all")}
               </button>
@@ -207,7 +207,7 @@ export default function IntelligenceMatrix({ state, selectedYears, onYearsChange
                          onYearsChange([...selectedYears, yr].sort((a, b) => a - b));
                        }
                      }}
-                     className={`px-4 py-1.5 rounded-xl text-[9px] font-black transition-all ${
+                     className={`px-4 py-1.5 rounded-xl text-caption font-black transition-all ${
                        isSelected ? "bg-purple-600 text-white shadow-lg" : "bg-white/5 text-gray-600 border border-transparent hover:border-white/10"
                      }`}
                    >
@@ -221,12 +221,12 @@ export default function IntelligenceMatrix({ state, selectedYears, onYearsChange
           {/* Product Selector Group */}
           <div className="lg:col-span-4 space-y-3">
             <div className="flex items-center justify-between">
-              <p className="text-[10px] text-gray-400 font-black uppercase tracking-widest flex items-center gap-2">
+              <p className="text-label text-gray-400 font-black uppercase tracking-widest flex items-center gap-2">
                 <Package size={12} className="text-blue-500" /> {t("sales_mfg_series")}
               </p>
               <button 
                 onClick={() => setSelectedProductIds(selectedProductIds.length === products.length ? [products[0].id] : products.map(p => p.id))}
-                className="text-[8px] text-blue-400 font-black uppercase hover:text-blue-300"
+                className="text-micro text-blue-400 font-black uppercase hover:text-blue-300"
               >
                 {selectedProductIds.length === products.length ? t("btn_reset") : t("sales_full_portfolio")}
               </button>
@@ -238,7 +238,7 @@ export default function IntelligenceMatrix({ state, selectedYears, onYearsChange
                    <button
                      key={p.id}
                      onClick={() => setSelectedProductIds(isSelected ? selectedProductIds.filter(id => id !== p.id) : [...selectedProductIds, p.id])}
-                     className={`px-4 py-1.5 rounded-xl text-[9px] font-black transition-all ${isSelected ? "bg-blue-600 text-white shadow-md" : "bg-white/5 text-gray-600 border border-transparent hover:border-white/10"}`}
+                     className={`px-4 py-1.5 rounded-xl text-caption font-black transition-all ${isSelected ? "bg-blue-600 text-white shadow-md" : "bg-white/5 text-gray-600 border border-transparent hover:border-white/10"}`}
                    >
                      {p.name}
                    </button>
@@ -250,12 +250,12 @@ export default function IntelligenceMatrix({ state, selectedYears, onYearsChange
           {/* Channel Selector Group */}
           <div className="lg:col-span-3 space-y-3">
             <div className="flex items-center justify-between">
-              <p className="text-[10px] text-gray-400 font-black uppercase tracking-widest flex items-center gap-2">
+              <p className="text-label text-gray-400 font-black uppercase tracking-widest flex items-center gap-2">
                 <Globe size={12} className="text-emerald-500" /> {t("sales_market_channel")}
               </p>
               <button 
                 onClick={() => setSelectedChannelIds(selectedChannelIds.length === activeChannels.length ? [activeChannels[0].id] : activeChannels.map(c => c.id))}
-                className="text-[8px] text-emerald-400 font-black uppercase hover:text-emerald-300"
+                className="text-micro text-emerald-400 font-black uppercase hover:text-emerald-300"
               >
                 {selectedChannelIds.length === activeChannels.length ? t("btn_reset") : t("sales_global_channels")}
               </button>
@@ -267,7 +267,7 @@ export default function IntelligenceMatrix({ state, selectedYears, onYearsChange
                    <button
                      key={c.id}
                      onClick={() => setSelectedChannelIds(isSelected ? selectedChannelIds.filter(id => id !== c.id) : [...selectedChannelIds, c.id])}
-                     className={`px-4 py-1.5 rounded-xl text-[9px] font-black transition-all ${isSelected ? "bg-emerald-600 text-white shadow-md" : "bg-white/5 text-gray-600 border border-transparent hover:border-white/10"}`}
+                     className={`px-4 py-1.5 rounded-xl text-caption font-black transition-all ${isSelected ? "bg-emerald-600 text-white shadow-md" : "bg-white/5 text-gray-600 border border-transparent hover:border-white/10"}`}
                    >
                      {c.name}
                    </button>
@@ -287,9 +287,9 @@ export default function IntelligenceMatrix({ state, selectedYears, onYearsChange
           <div className="flex items-center justify-between mb-6">
             <div className="flex items-center gap-3">
               <div className="w-1.5 h-6 bg-gradient-to-b from-purple-500 to-transparent rounded-full" />
-              <h3 className="text-[11px] font-black text-white uppercase tracking-[0.25em]">{t("sales_revenue_dist")}</h3>
+              <h3 className="text-small font-black text-white uppercase tracking-[0.25em]">{t("sales_revenue_dist")}</h3>
             </div>
-            <div className="flex items-center gap-1.5 text-[8px] text-gray-500 font-bold uppercase tracking-widest">
+            <div className="flex items-center gap-1.5 text-micro text-gray-500 font-bold uppercase tracking-widest">
               {t("matrix_live_projection")} <div className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse" />
             </div>
           </div>
@@ -338,9 +338,9 @@ export default function IntelligenceMatrix({ state, selectedYears, onYearsChange
           <div className="p-6 border-b border-white/5 bg-white/[0.01] flex items-center justify-between">
              <div className="flex items-center gap-3">
                <div className="w-1.5 h-6 bg-gradient-to-b from-blue-500 to-transparent rounded-full" />
-               <h3 className="text-[11px] font-black text-white uppercase tracking-[0.25em]">{t("sales_data_sheet")}</h3>
+               <h3 className="text-small font-black text-white uppercase tracking-[0.25em]">{t("sales_data_sheet")}</h3>
              </div>
-             <p className="text-[10px] font-black text-blue-400 font-mono">
+             <p className="text-label font-black text-blue-400 font-mono">
                Σ {formatCurrency(Object.values(data).reduce((acc, row) => acc + Object.values(row).reduce((s, v) => s + v, 0), 0), currency, locale, true).split('.')[0]}
              </p>
           </div>
@@ -350,15 +350,15 @@ export default function IntelligenceMatrix({ state, selectedYears, onYearsChange
               <thead>
                 <tr className="bg-white/5">
                   <th className="px-6 py-4 text-left border-b border-white/10 min-w-[120px]">
-                    <p className="text-[9px] font-black text-gray-500 uppercase tracking-widest">{t(`view_${axisY}`)}</p>
+                    <p className="text-caption font-black text-gray-500 uppercase tracking-widest">{t(`view_${axisY}`)}</p>
                   </th>
                   {xItems.map(x => (
                     <th key={x.id} className="px-6 py-4 text-right border-b border-white/10 border-r border-white/5 last:border-r-0">
-                      <p className="text-[9px] font-black text-white uppercase tracking-wider">{x.label}</p>
+                      <p className="text-caption font-black text-white uppercase tracking-wider">{x.label}</p>
                     </th>
                   ))}
                   <th className="px-6 py-4 text-right border-b border-blue-500/20 bg-blue-600/10 min-w-[140px]">
-                    <p className="text-[9px] font-black text-blue-400 uppercase tracking-widest text-shadow-sm">{t("view_total")}</p>
+                    <p className="text-caption font-black text-blue-400 uppercase tracking-widest text-shadow-sm">{t("view_total")}</p>
                   </th>
                 </tr>
               </thead>
@@ -370,7 +370,7 @@ export default function IntelligenceMatrix({ state, selectedYears, onYearsChange
                   return (
                     <tr key={y.id} className="hover:bg-white/[0.05] group transition-all duration-300 border-b border-white/5 last:border-b-0">
                       <td className="px-6 py-5">
-                         <p className="text-[11px] font-black text-white uppercase tracking-tight group-hover:text-blue-400 transition-colors">{y.label}</p>
+                         <p className="text-small font-black text-white uppercase tracking-tight group-hover:text-blue-400 transition-colors">{y.label}</p>
                       </td>
                       {xItems.map((x, xIdx) => {
                          const val = data[y.id][x.id];
@@ -384,7 +384,7 @@ export default function IntelligenceMatrix({ state, selectedYears, onYearsChange
                              className="px-6 py-5 text-right border-r border-white/5 last:border-r-0 font-mono transition-all duration-500 relative"
                              style={{ backgroundColor: intensity > 0.05 ? bgColor : undefined }}
                            >
-                             <p className="text-[10px] font-black text-gray-300 relative z-10">{formatCurrency(val, currency, locale, true).replace(/(\.00|)$/, '')}</p>
+                             <p className="text-label font-black text-gray-300 relative z-10">{formatCurrency(val, currency, locale, true).replace(/(\.00|)$/, '')}</p>
                              {intensity > 0.7 && <div className="absolute inset-0 bg-white/[0.02] border-l-2 border-white/10" />}
                            </td>
                          );
@@ -399,12 +399,12 @@ export default function IntelligenceMatrix({ state, selectedYears, onYearsChange
               {yItems.length > 1 && (
                 <tfoot>
                   <tr className="bg-white/5 font-black border-t-2 border-white/10">
-                     <td className="px-6 py-5"><p className="text-[9px] font-black text-gray-500 uppercase tracking-widest">{t("matrix_grand_total")}</p></td>
+                     <td className="px-6 py-5"><p className="text-caption font-black text-gray-500 uppercase tracking-widest">{t("matrix_grand_total")}</p></td>
                      {xItems.map(x => {
                        const colSum = yItems.reduce((s, y) => s + data[y.id][x.id], 0);
                        return (
                          <td key={x.id} className="px-6 py-5 text-right border-r border-white/5 last:border-r-0 font-mono">
-                            <p className="text-[11px] text-white">{formatCurrency(colSum, currency, locale, true).replace(/(\.00|)$/, '')}</p>
+                            <p className="text-small text-white">{formatCurrency(colSum, currency, locale, true).replace(/(\.00|)$/, '')}</p>
                          </td>
                        );
                      })}
@@ -420,7 +420,7 @@ export default function IntelligenceMatrix({ state, selectedYears, onYearsChange
             {yItems.length === 0 && (
               <div className="flex flex-col items-center justify-center p-20 opacity-20">
                 <LayoutGrid size={48} className="mb-4" />
-                <p className="text-[10px] font-black uppercase tracking-widest">{t("matrix_no_data")}</p>
+                <p className="text-label font-black uppercase tracking-widest">{t("matrix_no_data")}</p>
               </div>
             )}
           </div>

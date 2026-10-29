@@ -24,7 +24,7 @@ export default async function CompaniesPage() {
             <h1 className="text-5xl font-black uppercase tracking-tighter mb-4 leading-none">
               Client <br /> Universe
             </h1>
-            <p className="text-gray-500 text-[11px] font-black uppercase tracking-[0.3em] flex items-center gap-2">
+            <p className="text-gray-500 text-small font-black uppercase tracking-[0.3em] flex items-center gap-2">
               <ShieldCheck size={14} className="text-blue-500" />
               Secure Multi-Tenant Gateway
             </p>
@@ -32,7 +32,7 @@ export default async function CompaniesPage() {
           
           <Link 
             href="/onboarding" 
-            className="flex items-center gap-3 px-8 py-4 bg-white text-black rounded-2xl text-[10px] font-black uppercase tracking-[0.3em] hover:bg-blue-600 hover:text-white transition-all transform hover:-translate-y-1 shadow-xl"
+            className="flex items-center gap-3 px-8 py-4 bg-white text-black rounded-2xl text-label font-black uppercase tracking-[0.3em] hover:bg-blue-600 hover:text-white transition-all transform hover:-translate-y-1 shadow-xl"
           >
             <Plus size={16} />
             Register New Entity
@@ -42,7 +42,7 @@ export default async function CompaniesPage() {
         <CompanyList companies={companies} />
       </div>
 
-      <div className="fixed bottom-10 left-1/2 -translate-x-1/2 text-[10px] font-black uppercase tracking-[0.6em] text-gray-800 opacity-50 mix-blend-difference pointer-events-none">
+      <div className="fixed bottom-10 left-1/2 -translate-x-1/2 text-label font-black uppercase tracking-[0.6em] text-gray-800 opacity-50 mix-blend-difference pointer-events-none">
         AIG Multi-Tenant Grid System
       </div>
     </div>

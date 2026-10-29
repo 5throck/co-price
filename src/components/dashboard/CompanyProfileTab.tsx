@@ -31,7 +31,7 @@ export default function CompanyProfileTab({ state, onStateChange }: Props) {
 
   const selectedBenchmark = INDUSTRY_BENCHMARKS[project?.industry || 'fashion'] || INDUSTRY_BENCHMARKS.fashion;
 
-  const field = "text-[10px] font-black uppercase tracking-wider text-gray-500 mb-2";
+  const field = "text-label font-black uppercase tracking-wider text-gray-500 mb-2";
   const sel = "w-full bg-white/4 border border-white/8 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-blue-500/50 appearance-none transition-all";
 
   return (
@@ -40,7 +40,7 @@ export default function CompanyProfileTab({ state, onStateChange }: Props) {
         <h1 className="text-2xl font-black text-white uppercase tracking-tight text-gradient">
           {t("prof_title")}
         </h1>
-        <p className="text-[10px] text-gray-500 uppercase tracking-widest mt-1">
+        <p className="text-label text-gray-500 uppercase tracking-widest mt-1">
           {t("prof_desc")}
         </p>
       </div>
@@ -65,15 +65,15 @@ export default function CompanyProfileTab({ state, onStateChange }: Props) {
                 <p className={field}><AlignLeft size={12} className="inline mr-2 opacity-50" /> {t("prof_industry_sector")}</p>
                 <div className="relative group">
                    <div className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-gray-400 flex items-center justify-between cursor-not-allowed">
-                      <span className="font-black uppercase tracking-widest text-[11px]">
+                      <span className="font-black uppercase tracking-widest text-small">
                         {t(selectedBenchmark.nameKey)}
                       </span>
                       <ShieldCheck size={14} className="text-blue-500/50" />
                    </div>
                    {/* Tooltip for explaining immutability */}
                    <div className="absolute top-full left-0 mt-2 p-3 bg-[#0a0a0b] border border-blue-500/30 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity z-50 pointer-events-none w-64 shadow-2xl">
-                      <p className="text-[9px] font-black uppercase tracking-widest text-blue-400 mb-1">{t("prof_ctx_protection")}</p>
-                      <p className="text-[8px] text-gray-500 font-medium leading-relaxed uppercase tracking-wider">
+                      <p className="text-caption font-black uppercase tracking-widest text-blue-400 mb-1">{t("prof_ctx_protection")}</p>
+                      <p className="text-micro text-gray-500 font-medium leading-relaxed uppercase tracking-wider">
                          {t("prof_ctx_desc")}
                       </p>
                    </div>
@@ -81,10 +81,10 @@ export default function CompanyProfileTab({ state, onStateChange }: Props) {
               </div>
               
               <div className="col-span-2 pt-6 border-t border-white/5 opacity-40">
-                <p className="text-[9px] text-gray-500 font-bold uppercase tracking-widest leading-relaxed">
+                <p className="text-caption text-gray-500 font-bold uppercase tracking-widest leading-relaxed">
                   {t("prof_sys_init")}: {project?.createdAt ? new Date(project.createdAt).toLocaleDateString(locale === 'ko' ? 'ko-KR' : 'en-US') : '-'}
                 </p>
-                <p className="text-[8px] text-gray-600 font-medium uppercase tracking-[0.1em] mt-1">
+                <p className="text-micro text-gray-600 font-medium uppercase tracking-[0.1em] mt-1">
                   {t("prof_foundation")}
                 </p>
               </div>
@@ -97,7 +97,7 @@ export default function CompanyProfileTab({ state, onStateChange }: Props) {
                 <h2 className="text-xs font-black text-white/90 uppercase tracking-[0.2em] flex items-center gap-3">
                   <Info className="text-blue-400" size={16} /> {t("prof_strategy_gl")}
                 </h2>
-                <div className="px-3 py-1 bg-blue-500/20 rounded-full border border-blue-500/30 text-[9px] font-black text-blue-300 uppercase tracking-widest">
+                <div className="px-3 py-1 bg-blue-500/20 rounded-full border border-blue-500/30 text-caption font-black text-blue-300 uppercase tracking-widest">
                   {t("prof_expert_insight")}
                 </div>
              </div>
@@ -111,14 +111,14 @@ export default function CompanyProfileTab({ state, onStateChange }: Props) {
              </div>
              <div className="grid grid-cols-2 gap-4 py-3">
                 <div className="p-3 bg-white/4 border border-white/6 rounded-xl">
-                   <p className="text-[9px] text-gray-500 font-bold uppercase tracking-widest mb-1 flex items-center gap-1">
+                   <p className="text-caption text-gray-500 font-bold uppercase tracking-widest mb-1 flex items-center gap-1">
                      {t("prof_target_multiplier")}
                      <EducationalTooltip termKey="target_multiplier" icon="info" />
                    </p>
                    <p className="text-lg font-black text-blue-400">{selectedBenchmark.defaultMultiplier}x</p>
                 </div>
                 <div className="p-3 bg-white/4 border border-white/6 rounded-xl">
-                   <p className="text-[9px] text-gray-500 font-bold uppercase tracking-widest mb-1 flex items-center gap-1">
+                   <p className="text-caption text-gray-500 font-bold uppercase tracking-widest mb-1 flex items-center gap-1">
                      {t("prof_std_range")}
                      <EducationalTooltip termKey="multiplier_range" icon="info" />
                    </p>
@@ -144,7 +144,7 @@ export default function CompanyProfileTab({ state, onStateChange }: Props) {
                  ))}
               </div>
               <div className="mt-8 pt-6 border-t border-white/5 opacity-40">
-                <p className="text-[9px] font-black uppercase text-gray-500 tracking-[0.2em]">
+                <p className="text-caption font-black uppercase text-gray-500 tracking-[0.2em]">
                   {t("prof_validated")}
                 </p>
               </div>

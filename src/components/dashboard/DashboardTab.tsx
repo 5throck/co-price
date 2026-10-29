@@ -79,14 +79,14 @@ export default function DashboardTab({ state, results, viewMode, onViewModeChang
       <div className="flex items-center justify-between animate-fade-in">
         <div>
           <h1 className="text-2xl font-black text-white uppercase tracking-tight text-gradient">{t("nav_dashboard")}</h1>
-          <p className="text-[10px] text-gray-500 uppercase tracking-widest mt-1">{t("dash_insight_engine")}</p>
+          <p className="text-label text-gray-500 uppercase tracking-widest mt-1">{t("dash_insight_engine")}</p>
         </div>
         <div className="flex bg-white/5 rounded-2xl p-1.5 border border-white/10 w-fit">
           {(["yearly", "monthly"] as const).map(m => (
             <button 
               key={m} 
               onClick={() => onViewModeChange(m)} 
-              className={`px-8 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all duration-300 ${
+              className={`px-8 py-2 rounded-xl text-label font-black uppercase tracking-widest transition-all duration-300 ${
                 viewMode === m 
                   ? "bg-blue-600 text-white shadow-[0_0_20px_rgba(37,99,235,0.4)]" 
                   : "text-gray-500 hover:text-gray-300"
@@ -105,12 +105,12 @@ export default function DashboardTab({ state, results, viewMode, onViewModeChang
             <div className="flex items-center justify-between mb-2">
               <div className="flex items-center gap-2">
                 {kpi.icon}
-                <span className="text-[10px] font-black uppercase tracking-widest">{kpi.label}</span>
+                <span className="text-label font-black uppercase tracking-widest">{kpi.label}</span>
               </div>
               <EducationalTooltip termKey={kpi.termKey} icon="info" />
             </div>
             <p className="text-2xl font-black text-white">{kpi.value}</p>
-            <p className="text-[10px] text-gray-500 mt-1">{kpi.sub}</p>
+            <p className="text-label text-gray-500 mt-1">{kpi.sub}</p>
           </div>
         ))}
       </div>
@@ -123,11 +123,11 @@ export default function DashboardTab({ state, results, viewMode, onViewModeChang
               <TrendingUp size={120} />
             </div>
             <div className="flex items-center justify-between mb-8">
-              <span className="text-[10px] font-black text-gray-500 uppercase tracking-[0.2em]">{t("view_annual")} {ys.year} {t("revenue_target")}</span>
-              <span className="px-2 py-0.5 bg-primary/10 border border-primary/20 rounded text-[8px] font-black text-primary uppercase tracking-widest">{t("dash_projected")}</span>
+              <span className="text-label font-black text-gray-500 uppercase tracking-[0.2em]">{t("view_annual")} {ys.year} {t("revenue_target")}</span>
+              <span className="px-2 py-0.5 bg-primary/10 border border-primary/20 rounded text-micro font-black text-primary uppercase tracking-widest">{t("dash_projected")}</span>
             </div>
             <p className="text-3xl font-black text-white mb-1.5 text-mono-val tracking-tighter">{fmt(ys.revenue)}</p>
-            <p className="text-[10px] text-gray-500 font-black tracking-[0.1em] uppercase mb-6">{t("dash_est_units", { qty: formatNumber(ys.qty, locale) })}</p>
+            <p className="text-label text-gray-500 font-black tracking-[0.1em] uppercase mb-6">{t("dash_est_units", { qty: formatNumber(ys.qty, locale) })}</p>
             <div className="space-y-3 pt-5 border-t border-white/5">
               {[
                 { label: t("view_gross_margin"), value: ys.revenue > 0 ? (ys.grossProfit / ys.revenue) * 100 : 0, positive: true },
@@ -135,7 +135,7 @@ export default function DashboardTab({ state, results, viewMode, onViewModeChang
                 { label: t("view_cm_ratio"), value: ys.revenue > 0 ? (ys.cm / ys.revenue) * 100 : 0, positive: true },
               ].map(row => (
                 <div key={row.label} className="flex justify-between items-center">
-                  <span className="text-[10px] text-gray-400 font-black uppercase tracking-widest">{row.label}</span>
+                  <span className="text-label text-gray-400 font-black uppercase tracking-widest">{row.label}</span>
                   <span className={`text-[13px] font-black text-mono-val ${row.positive ? "text-emerald-400" : "text-red-400"}`}>{fmtPct(row.value)}</span>
                 </div>
               ))}
@@ -151,11 +151,11 @@ export default function DashboardTab({ state, results, viewMode, onViewModeChang
           <div className="flex gap-4">
             <div className="flex items-center gap-2">
               <div className="w-2 h-2 rounded-full bg-primary" />
-              <span className="text-[9px] text-gray-500 font-black uppercase tracking-widest">{t("dash_legend_revenue")}</span>
+              <span className="text-caption text-gray-500 font-black uppercase tracking-widest">{t("dash_legend_revenue")}</span>
             </div>
             <div className="flex items-center gap-2">
               <div className="w-2 h-2 rounded-full bg-emerald" />
-              <span className="text-[9px] text-gray-500 font-black uppercase tracking-widest">{t("dash_legend_op")}</span>
+              <span className="text-caption text-gray-500 font-black uppercase tracking-widest">{t("dash_legend_op")}</span>
             </div>
           </div>
         </div>

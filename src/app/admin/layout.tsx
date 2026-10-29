@@ -28,14 +28,14 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             </div>
             <div>
               <p className="text-xs font-black text-white uppercase tracking-tighter">AIG Command</p>
-              <p className="text-[10px] font-black text-blue-500/60 uppercase tracking-[0.3em]">Root Authority</p>
+              <p className="text-label font-black text-blue-500/60 uppercase tracking-[0.3em]">Root Authority</p>
             </div>
           </div>
         </div>
 
         {/* Navigation */}
         <nav className="flex-1 p-6 space-y-2">
-          <p className="text-[9px] font-black text-gray-500 uppercase tracking-[0.4em] mb-6 px-2">Management Protocol</p>
+          <p className="text-caption font-black text-gray-500 uppercase tracking-[0.4em] mb-6 px-2">Management Protocol</p>
           {ADMIN_NAV.map((item) => {
             const isActive = pathname === item.href;
             return (
@@ -52,7 +52,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                   <div className={`${isActive ? "text-blue-400" : "text-gray-600 group-hover:text-gray-400"} transition-colors`}>
                     {item.icon}
                   </div>
-                  <span className="text-[11px] font-black uppercase tracking-widest">{item.label}</span>
+                  <span className="text-small font-black uppercase tracking-widest">{item.label}</span>
                 </div>
                 {isActive && <ChevronRight size={14} className="text-blue-500/40" />}
               </Link>
@@ -65,14 +65,14 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           <div className="flex items-center gap-4 px-2">
              <div className="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.5)]" />
              <div>
-                <p className="text-[10px] font-black text-white uppercase tracking-tight truncate max-w-[160px]">{session?.user?.email}</p>
-                <p className="text-[8px] font-bold text-gray-600 uppercase tracking-widest">Active Session</p>
+                <p className="text-label font-black text-white uppercase tracking-tight truncate max-w-[160px]">{session?.user?.email}</p>
+                <p className="text-micro font-bold text-gray-600 uppercase tracking-widest">Active Session</p>
              </div>
           </div>
           
           <button
             onClick={() => signOut({ callbackUrl: "/login" })}
-            className="w-full flex items-center gap-4 px-4 py-4 rounded-2xl text-[10px] font-black uppercase tracking-widest text-red-500 bg-red-500/5 border border-red-500/10 hover:bg-red-500/10 transition-all duration-300"
+            className="w-full flex items-center gap-4 px-4 py-4 rounded-2xl text-label font-black uppercase tracking-widest text-red-500 bg-red-500/5 border border-red-500/10 hover:bg-red-500/10 transition-all duration-300"
           >
             <LogOut size={16} />
             Termination Signal

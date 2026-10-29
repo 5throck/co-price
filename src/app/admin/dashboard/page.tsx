@@ -25,7 +25,7 @@ export default async function AdminDashboard() {
         </div>
         <div className="px-4 py-2 bg-white/5 border border-white/10 rounded-xl flex items-center gap-2">
           <Activity size={14} className="text-emerald-400 animate-pulse" />
-          <span className="text-[10px] font-black uppercase tracking-widest text-gray-400">
+          <span className="text-label font-black uppercase tracking-widest text-gray-400">
             System Operational
           </span>
         </div>
@@ -42,7 +42,7 @@ export default async function AdminDashboard() {
               <div className={`w-14 h-14 ${card.bg} ${card.color} border ${card.border} rounded-2xl flex items-center justify-center mb-6`}>
                 {card.icon}
               </div>
-              <p className="text-[10px] font-black text-gray-500 uppercase tracking-widest mb-1">
+              <p className="text-label font-black text-gray-500 uppercase tracking-widest mb-1">
                 {card.label}
               </p>
               <p className="text-4xl font-black text-white tabular-nums tracking-tighter">
@@ -58,7 +58,7 @@ export default async function AdminDashboard() {
         <div className="lg:col-span-2 bg-white/5 border border-white/10 rounded-[2rem] p-10 backdrop-blur-xl">
           <div className="flex items-center gap-3 mb-8">
             <BarChart3 size={20} className="text-blue-400" />
-            <h2 className="text-[10px] font-black uppercase tracking-widest text-white">
+            <h2 className="text-label font-black uppercase tracking-widest text-white">
               Resource Allocation Trend
             </h2>
           </div>
@@ -77,7 +77,7 @@ export default async function AdminDashboard() {
                     className={`w-24 rounded-t-xl ${bar.cls}`}
                     style={{ height: `${Math.max((bar.value / max) * 100, 4)}%` }}
                   />
-                  <p className="text-[9px] font-black uppercase tracking-widest text-gray-500">{bar.label}</p>
+                  <p className="text-caption font-black uppercase tracking-widest text-gray-500">{bar.label}</p>
                 </div>
               );
             })}
@@ -88,7 +88,7 @@ export default async function AdminDashboard() {
           {/* Warning Icon Background */}
           <ShieldAlert size={120} className="absolute -bottom-10 -right-10 text-red-900/10 pointer-events-none" />
           
-          <h2 className="text-[10px] font-black text-red-500 uppercase tracking-widest mb-6">
+          <h2 className="text-label font-black text-red-500 uppercase tracking-widest mb-6">
             Internal Control Compliance
           </h2>
           <p className="text-xs text-gray-400 leading-relaxed font-medium mb-6">
@@ -96,7 +96,7 @@ export default async function AdminDashboard() {
           </p>
           <ul className="space-y-3">
             {['No access to user simulation data', 'Manual approval required for new IDs', 'Immutable project logs enforced'].map((rule, idx) => (
-              <li key={idx} className="flex items-center gap-2 text-[10px] font-bold text-gray-500 uppercase">
+              <li key={idx} className="flex items-center gap-2 text-label font-bold text-gray-500 uppercase">
                 <div className="w-1 h-1 bg-red-500 rounded-full" />
                 {rule}
               </li>

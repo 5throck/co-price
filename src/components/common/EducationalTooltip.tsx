@@ -136,17 +136,17 @@ export default function EducationalTooltip({
           </div>
 
           {/* 정의 */}
-          <p className="text-[11px] text-gray-300 leading-relaxed mb-2">
+          <p className="text-small text-gray-300 leading-relaxed mb-2">
             {tooltipContent}
           </p>
 
           {/* 공식 */}
           {formula && formula !== `glossary_${termKey}_formula` && (
             <div className="mt-2 p-2 bg-blue-500/10 rounded-lg border border-blue-500/20">
-              <span className="text-[9px] text-blue-400 font-bold uppercase tracking-wider">
+              <span className="text-caption text-blue-400 font-bold uppercase tracking-wider">
                 Formula
               </span>
-              <p className="text-[11px] text-blue-300 font-mono mt-1">
+              <p className="text-small text-blue-300 font-mono mt-1">
                 {formula}
               </p>
             </div>
@@ -155,14 +155,14 @@ export default function EducationalTooltip({
           {/* 관련 용어 */}
           {relatedTerms.length > 0 && (
             <div className="mt-2 pt-2 border-t border-white/10">
-              <span className="text-[9px] text-gray-500 font-bold uppercase tracking-wider">
+              <span className="text-caption text-gray-500 font-bold uppercase tracking-wider">
                 Related
               </span>
               <div className="flex flex-wrap gap-1 mt-1">
                 {relatedTerms.map((term) => (
                   <span
                     key={term}
-                    className="text-[9px] px-1.5 py-0.5 bg-white/5 rounded text-gray-400"
+                    className="text-caption px-1.5 py-0.5 bg-white/5 rounded text-gray-400"
                   >
                     {t(`glossary_${term}_title`)}
                   </span>
@@ -173,7 +173,7 @@ export default function EducationalTooltip({
 
           {/* 하단 안내 */}
           <div className="mt-2 pt-2 border-t border-white/10">
-            <p className="text-[9px] text-gray-500">
+            <p className="text-caption text-gray-500">
               Click to learn more in Glossary
             </p>
           </div>

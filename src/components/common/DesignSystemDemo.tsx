@@ -33,7 +33,7 @@ export default function DesignSystemDemo() {
               </div>
               <div>
                 <p className="text-xs font-black uppercase tracking-widest">{c.name}</p>
-                <p className="text-[10px] font-mono text-gray-500 mt-1">H:{c.h} S:{c.s} L:{c.l}</p>
+                <p className="text-label font-mono text-gray-500 mt-1">H:{c.h} S:{c.s} L:{c.l}</p>
               </div>
             </div>
           ))}
@@ -73,7 +73,7 @@ export default function DesignSystemDemo() {
               <div className="p-2 bg-primary/10 rounded-xl text-primary">
                 <TrendingUp size={20} />
               </div>
-              <span className="text-[10px] font-black uppercase tracking-widest text-emerald-500 bg-emerald-500/10 px-2 py-1 rounded-full">+12.4%</span>
+              <span className="text-label font-black uppercase tracking-widest text-emerald-500 bg-emerald-500/10 px-2 py-1 rounded-full">+12.4%</span>
             </div>
             <p className="text-xs font-black uppercase tracking-widest text-gray-500 mb-1">Estimated Net Revenue</p>
             <h4 className="text-3xl font-mono font-bold">$42.8M</h4>
@@ -97,7 +97,7 @@ export default function DesignSystemDemo() {
           {/* Interactive Stat */}
           <div className="p-8 border border-primary/20 bg-primary/5 rounded-[32px] relative overflow-hidden flex flex-col justify-between">
             <div>
-              <p className="text-[10px] font-black uppercase tracking-[0.2em] text-blue-400 mb-4">Market Share Trend</p>
+              <p className="text-label font-black uppercase tracking-[0.2em] text-blue-400 mb-4">Market Share Trend</p>
               <div className="flex items-end gap-2">
                 <div className="h-12 w-2 bg-primary/40 rounded-full" />
                 <div className="h-20 w-2 bg-primary/60 rounded-full" />

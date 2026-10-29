@@ -1,0 +1,124 @@
+/* ============================================================================
+   co-price Design Tokens — src/app/tokens.css
+   ============================================================================
+   Token SSOT. Instantiated from docs/design-tokens.template.css (3-layer
+   architecture) per docs/designs/2026-10-29-token-adoption-design.md §4.2.
+   Design decisions live in docs/design.md ("AIG Onyx 2.0" v6.0).
+
+   ARCHITECTURE (normative):
+
+     Primitive tokens   --color-onyx-*, *-h/-s/-l triplets, --text-size-*, --radius-*
+        ↓ references only primitives
+     Semantic tokens    --background, --surface, --primary, status bg/fg/border triplets
+        ↓ references only semantics
+     Component tokens   only when a repeated composite emerges (do not pre-create)
+
+   Theme contract: single dark theme on :root (color-scheme: dark; OQ-1 default —
+   no [data-theme] variants). Status is NEVER color-only: pair each bg/fg/border
+   triplet with icon + text label in the UI.
+   Tailwind v4 consumes this file through the `@theme inline` bridge in
+   globals.css; `designLint.tokenSources` (docs/workspace-schema.json) points here.
+   ========================================================================== */
+
+/* ---------------------------------------------------------------------------
+   1. PRIMITIVE TOKENS — theme-neutral. One value each. Never themed here.
+   --------------------------------------------------------------------------- */
+:root {
+  /* --- Onyx neutral ramp (hue 240 / sat 10%; hex computed from HSL via script).
+         Anchors forced to the two canonical shells (design §5 Stage 2 default):
+         the pre-adoption near-duplicate hexes (#050506, #080809, #0a0a0c, #0d0d0f,
+         #0e0e12, #0f0f12, #1a1a1a, #1c1c1d) fold onto these steps in Stage 2. */
+  --color-onyx-50:  #f9f9fa;
+  --color-onyx-100: #f4f4f6;
+  --color-onyx-200: #e3e3e8;
+  --color-onyx-300: #cfcfd8;
+  --color-onyx-400: #9a9aac;
+  --color-onyx-500: #67677e;
+  --color-onyx-600: #49495a;
+  --color-onyx-700: #393946;
+  --color-onyx-800: #22222a;
+  --color-onyx-900: #1a1a1c; /* canonical "raised" anchor (OQ-2 fold target) */
+  --color-onyx-950: #0a0a0b; /* canonical "background" anchor (OQ-2 fold target) */
+
+  /* --- Accent primitives — HSL triplet encoding, moved verbatim from
+         globals.css :root (legitimate primitive encoding, design §4.2(2)).
+         Palette: docs/design.md §2.2. */
+  --background-h: 240; --background-s: 10%; --background-l: 4%;
+  --surface-h: 240;    --surface-s: 10%;    --surface-l: 8%;
+  --surface-2-h: 240;  --surface-2-s: 10%;  --surface-2-l: 12%;
+  --primary-h: 217; --primary-s: 91%; --primary-l: 60%;
+  --success-h: 158; --success-s: 64%; --success-l: 52%;
+  --warning-h: 45;  --warning-s: 93%;  --warning-l: 47%;
+  --danger-h: 346;  --danger-s: 84%;  --danger-l: 61%;
+  --info-h: 188;    --info-s: 86%;    --info-l: 53%; /* Information (Cyan Insight), design.md §2.2 — declared, no consumer yet */
+
+  /* --- Type-size ramp (OQ-3 role names; px-per-role, 1:1 by px value —
+         no optical resizing). Font-size-only: weight/case/tracking composites
+         are component-layer concerns, not ramp properties. */
+  --text-size-micro: 8px;     /* was text-[8px] */
+  --text-size-caption: 9px;   /* was text-[9px] */
+  --text-size-label: 10px;    /* docs/design.md §3.1 "Sub-Labels" (Data Label) size role */
+  --text-size-small: 11px;    /* was text-[11px] */
+  --text-size-base: 14px;     /* body default (html font-size) */
+
+  /* --- Radius tokens v6.0 (moved verbatim from globals.css :root).
+         NOTE for later stages: do NOT bridge these names into `@theme` —
+         Tailwind's built-in rounded-xl/-2xl/-3xl map to different values
+         (12/16/24px) and overriding them would not be value-preserving. */
+  --radius-full: 9999px;
+  --radius-3xl: 24px;
+  --radius-2xl: 20px;
+  --radius-xl: 16px;
+  --radius-lg: 12px;
+
+  /* --shadow-glow-*: deliberately deferred to migration Stage 3, where the
+     39 shadow-[...] parameterizations collapse to 2-3 documented presets. */
+}
+
+/* ---------------------------------------------------------------------------
+   2. SEMANTIC TOKENS — single dark theme (OQ-1). All values moved verbatim
+   from globals.css :root (delete-and-reference; values unchanged).
+   --------------------------------------------------------------------------- */
+:root {
+  color-scheme: dark;
+
+  /* Surfaces & text */
+  --background: hsl(var(--background-h), var(--background-s), var(--background-l));
+  --surface: hsl(var(--surface-h), var(--surface-s), var(--surface-l));
+  --surface-2: hsl(var(--surface-2-h), var(--surface-2-s), var(--surface-2-l));
+  --border: hsla(0, 0%, 100%, 0.08);
+  --text: #ffffff;
+  --text-muted: #8e8e93;
+
+  /* Brand & status roles */
+  --primary: hsl(var(--primary-h), var(--primary-s), var(--primary-l));
+  --success: hsl(var(--success-h), var(--success-s), var(--success-l));
+  --warning: hsl(var(--warning-h), var(--warning-s), var(--warning-l));
+  --danger: hsl(var(--danger-h), var(--danger-s), var(--danger-l));
+  --info: hsl(var(--info-h), var(--info-s), var(--info-l));
+
+  /* Legacy compat */
+  --primary-dark: hsl(var(--primary-h), var(--primary-s), calc(var(--primary-l) - 10%));
+
+  /* Status triplets — bg/fg/border convention (scaffold §2). Alphas follow the
+     dominant observed badge pattern in the existing UI: fill 0.10-0.12, border
+     0.25. Consumers must use all three roles; design-lint's token-role-misuse
+     check (fill/border as text) is armed against misuse. */
+  --success-bg: hsla(var(--success-h), var(--success-s), var(--success-l), 0.1);
+  --success-fg: var(--success);
+  --success-border: hsla(var(--success-h), var(--success-s), var(--success-l), 0.25);
+  --warning-bg: hsla(var(--warning-h), var(--warning-s), var(--warning-l), 0.1);
+  --warning-fg: var(--warning);
+  --warning-border: hsla(var(--warning-h), var(--warning-s), var(--warning-l), 0.25);
+  --danger-bg: hsla(var(--danger-h), var(--danger-s), var(--danger-l), 0.12);
+  --danger-fg: var(--danger);
+  --danger-border: hsla(var(--danger-h), var(--danger-s), var(--danger-l), 0.25);
+  --info-bg: hsla(var(--info-h), var(--info-s), var(--info-l), 0.1);
+  --info-fg: var(--info);
+  --info-border: hsla(var(--info-h), var(--info-s), var(--info-l), 0.25);
+}
+
+/* ---------------------------------------------------------------------------
+   3. COMPONENT TOKENS — none yet. Instantiate only when a repeated composite
+   emerges (e.g. --panel-width); do not pre-create (design §4.2(1)).
+   --------------------------------------------------------------------------- */

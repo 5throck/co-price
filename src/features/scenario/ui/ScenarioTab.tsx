@@ -143,7 +143,7 @@ export default function ScenarioTab({ projectId }: ScenarioTabProps) {
               <button
                 type="button"
                 onClick={() => toggleSelect(s.id)}
-                className={`w-5 h-5 rounded border text-[10px] flex items-center justify-center ${
+                className={`w-5 h-5 rounded border text-label flex items-center justify-center ${
                   idx >= 0 ? "bg-blue-600 border-blue-500 text-white" : "border-white/25 text-transparent"
                 }`}
                 aria-label={`${t("snap_select")} ${idx >= 0 ? idx + 1 : ""}`}

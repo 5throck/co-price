@@ -371,7 +371,7 @@ export default function WholesaleRetailTab({ projectId, state, onStateChange }: 
                                 {WHOLESALE_POLICY_TYPES.find((pt) => pt.value === policy.policyType)?.label || policy.policyType}
                               </span>
                               {!policy.active && (
-                                <span className="text-[10px] text-red-400 bg-red-500/10 px-1.5 py-0.5 rounded">
+                                <span className="text-label text-red-400 bg-red-500/10 px-1.5 py-0.5 rounded">
                                   비활성
                                 </span>
                               )}
@@ -535,7 +535,7 @@ export default function WholesaleRetailTab({ projectId, state, onStateChange }: 
                                 {RETAIL_POLICY_TYPES.find((pt) => pt.value === policy.policyType)?.label || policy.policyType}
                               </span>
                               {!policy.active && (
-                                <span className="text-[10px] text-red-400 bg-red-500/10 px-1.5 py-0.5 rounded">
+                                <span className="text-label text-red-400 bg-red-500/10 px-1.5 py-0.5 rounded">
                                   비활성
                                 </span>
                               )}

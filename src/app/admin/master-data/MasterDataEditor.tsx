@@ -27,7 +27,7 @@ interface ConfigRow {
 const inputCls =
   "bg-transparent border border-white/10 rounded-xl px-3 py-2 text-xs text-white font-bold placeholder:text-gray-700 focus:outline-none focus:border-blue-500/50 transition-all";
 const btnCls =
-  "inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-[9px] font-black uppercase tracking-widest transition-all disabled:opacity-50";
+  "inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-caption font-black uppercase tracking-widest transition-all disabled:opacity-50";
 
 export default function MasterDataEditor({
   initialRates,
@@ -125,22 +125,22 @@ export default function MasterDataEditor({
       <section className="bg-white/5 border border-white/10 rounded-[2rem] p-8 backdrop-blur-xl">
         <div className="flex items-center gap-3 mb-6">
           <Database size={18} className="text-blue-400" />
-          <h2 className="text-[10px] font-black uppercase tracking-widest text-white">
+          <h2 className="text-label font-black uppercase tracking-widest text-white">
             Exchange Rates (base: KRW)
           </h2>
         </div>
 
         <div className="flex flex-wrap items-end gap-3 mb-6">
           <label className="flex flex-col gap-1.5">
-            <span className="text-[9px] font-black uppercase tracking-widest text-gray-600">Code</span>
+            <span className="text-caption font-black uppercase tracking-widest text-gray-600">Code</span>
             <input className={`${inputCls} w-24 uppercase`} value={rateCode} onChange={(e) => setRateCode(e.target.value)} maxLength={3} />
           </label>
           <label className="flex flex-col gap-1.5">
-            <span className="text-[9px] font-black uppercase tracking-widest text-gray-600">Rate</span>
+            <span className="text-caption font-black uppercase tracking-widest text-gray-600">Rate</span>
             <input className={`${inputCls} w-28`} value={rateValue} onChange={(e) => setRateValue(e.target.value)} />
           </label>
           <label className="flex flex-col gap-1.5">
-            <span className="text-[9px] font-black uppercase tracking-widest text-gray-600">Benchmark date</span>
+            <span className="text-caption font-black uppercase tracking-widest text-gray-600">Benchmark date</span>
             <input type="date" className={`${inputCls} w-40`} value={rateDate} onChange={(e) => setRateDate(e.target.value)} />
           </label>
           <button onClick={saveRate} disabled={isPending} className={`${btnCls} bg-blue-600/20 border border-blue-500/40 text-blue-300 hover:bg-blue-600/30`}>
@@ -151,7 +151,7 @@ export default function MasterDataEditor({
         <div className="overflow-x-auto">
           <table className="w-full text-left">
             <thead>
-              <tr className="border-b border-white/5 text-[9px] font-black uppercase tracking-widest text-gray-600">
+              <tr className="border-b border-white/5 text-caption font-black uppercase tracking-widest text-gray-600">
                 <th className="py-3 pr-6">Code</th>
                 <th className="py-3 pr-6">Rate</th>
                 <th className="py-3 pr-6">Benchmark</th>
@@ -178,7 +178,7 @@ export default function MasterDataEditor({
                 </tr>
               ))}
               {rates.length === 0 && (
-                <tr><td colSpan={5} className="py-6 text-center text-[10px] font-black uppercase tracking-widest text-gray-700">No exchange rates configured</td></tr>
+                <tr><td colSpan={5} className="py-6 text-center text-label font-black uppercase tracking-widest text-gray-700">No exchange rates configured</td></tr>
               )}
             </tbody>
           </table>
@@ -189,11 +189,11 @@ export default function MasterDataEditor({
       <section className="bg-white/5 border border-white/10 rounded-[2rem] p-8 backdrop-blur-xl">
         <div className="flex items-center gap-3 mb-6">
           <Database size={18} className="text-purple-400" />
-          <h2 className="text-[10px] font-black uppercase tracking-widest text-white">
+          <h2 className="text-label font-black uppercase tracking-widest text-white">
             Industry Defaults & Master Config (JSON)
           </h2>
         </div>
-        <p className="text-[10px] text-gray-500 mb-6 leading-relaxed">
+        <p className="text-label text-gray-500 mb-6 leading-relaxed">
           Key convention: <code className="text-blue-300">industry.&lt;sector&gt;.&lt;field&gt;</code> (e.g.
           <code className="text-blue-300"> industry.fashion.targetMultiplier = 7.0</code>). Users&rsquo; projects
           consume these as defaults; changing them does not alter already-saved simulations.
@@ -201,11 +201,11 @@ export default function MasterDataEditor({
 
         <div className="flex flex-wrap items-end gap-3 mb-6">
           <label className="flex flex-col gap-1.5">
-            <span className="text-[9px] font-black uppercase tracking-widest text-gray-600">Key</span>
+            <span className="text-caption font-black uppercase tracking-widest text-gray-600">Key</span>
             <input className={`${inputCls} w-72`} value={cfgKey} onChange={(e) => setCfgKey(e.target.value)} placeholder="industry.fashion.targetMultiplier" />
           </label>
           <label className="flex flex-col gap-1.5">
-            <span className="text-[9px] font-black uppercase tracking-widest text-gray-600">Value (JSON)</span>
+            <span className="text-caption font-black uppercase tracking-widest text-gray-600">Value (JSON)</span>
             <input className={`${inputCls} w-48`} value={cfgValue} onChange={(e) => setCfgValue(e.target.value)} />
           </label>
           <button onClick={saveConfig} disabled={isPending || !cfgKey.trim()} className={`${btnCls} bg-purple-600/20 border border-purple-500/40 text-purple-300 hover:bg-purple-600/30`}>
@@ -216,7 +216,7 @@ export default function MasterDataEditor({
         <div className="overflow-x-auto">
           <table className="w-full text-left">
             <thead>
-              <tr className="border-b border-white/5 text-[9px] font-black uppercase tracking-widest text-gray-600">
+              <tr className="border-b border-white/5 text-caption font-black uppercase tracking-widest text-gray-600">
                 <th className="py-3 pr-6">Key</th>
                 <th className="py-3 pr-6">Value</th>
                 <th className="py-3 pr-6">Updated</th>
@@ -241,7 +241,7 @@ export default function MasterDataEditor({
                 </tr>
               ))}
               {configs.length === 0 && (
-                <tr><td colSpan={4} className="py-6 text-center text-[10px] font-black uppercase tracking-widest text-gray-700">No master config entries</td></tr>
+                <tr><td colSpan={4} className="py-6 text-center text-label font-black uppercase tracking-widest text-gray-700">No master config entries</td></tr>
               )}
             </tbody>
           </table>

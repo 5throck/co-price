@@ -29,16 +29,16 @@ export default function GlobalHeader() {
           {/* User Info Section */}
           <div className="flex items-center gap-3 border-r border-white/5 pr-4 mr-1">
             <div className="relative">
-              <div className="w-8 h-8 bg-gradient-to-br from-blue-600 to-purple-600 rounded-xl flex items-center justify-center text-[11px] font-black uppercase text-white shadow-lg">
+              <div className="w-8 h-8 bg-gradient-to-br from-blue-600 to-purple-600 rounded-xl flex items-center justify-center text-small font-black uppercase text-white shadow-lg">
                 {session.user?.name?.[0] || session.user?.email?.[0] || "?"}
               </div>
               <div className="absolute -bottom-1 -right-1 w-3 h-3 bg-emerald-500 border-2 border-[#0a0a0c] rounded-full" />
             </div>
             <div className="hidden md:block">
-              <p className="text-[11px] font-black text-white uppercase tracking-tighter leading-none mb-1">
+              <p className="text-small font-black text-white uppercase tracking-tighter leading-none mb-1">
                 {session.user?.name || "Authenticated User"}
               </p>
-              <p className="text-[10px] font-bold text-gray-500 uppercase tracking-widest leading-none">
+              <p className="text-label font-bold text-gray-500 uppercase tracking-widest leading-none">
                 {session.user?.email}
               </p>
             </div>
@@ -50,7 +50,7 @@ export default function GlobalHeader() {
             className="flex items-center gap-2 text-gray-500 hover:text-red-400 transition-all duration-300 group/btn min-w-[44px] min-h-[44px] justify-center"
             aria-label={t("nav_logout")}
           >
-            <span className="hidden md:block text-[9px] font-black uppercase tracking-widest transition-colors duration-300">
+            <span className="hidden md:block text-caption font-black uppercase tracking-widest transition-colors duration-300">
               {t("nav_logout")}
             </span>
             <div className="p-2 bg-white/5 border border-white/10 rounded-xl group-hover/btn:bg-red-500/10 group-hover/btn:border-red-500/20 transition-all">

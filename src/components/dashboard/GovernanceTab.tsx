@@ -179,17 +179,17 @@ export default function GovernanceTab() {
           <h1 className="text-3xl font-black uppercase tracking-tight text-gradient">
             Governance
           </h1>
-          <p className="text-[10px] text-gray-500 uppercase tracking-[0.2em] font-bold pl-1">
+          <p className="text-label text-gray-500 uppercase tracking-[0.2em] font-bold pl-1">
             {c.subtitle}
           </p>
         </div>
-        <div className="flex items-center gap-2 text-[10px] text-gray-500 uppercase tracking-widest">
+        <div className="flex items-center gap-2 text-label text-gray-500 uppercase tracking-widest">
           <Scale size={14} className="text-blue-400" />
           Policy → Rules → SOP
         </div>
       </div>
 
-      <p className="text-[11px] text-gray-400 leading-relaxed max-w-3xl">{c.intro}</p>
+      <p className="text-small text-gray-400 leading-relaxed max-w-3xl">{c.intro}</p>
 
       {/* Policy section */}
       <section className="space-y-4">
@@ -203,7 +203,7 @@ export default function GovernanceTab() {
               <h3 className="text-sm font-black text-white/90 uppercase tracking-tight">{block.heading}</h3>
               <ul className="space-y-2">
                 {block.points.map((p) => (
-                  <li key={p} className="flex gap-2 text-[11px] text-gray-400 leading-relaxed">
+                  <li key={p} className="flex gap-2 text-small text-gray-400 leading-relaxed">
                     <span className="text-blue-400 mt-1">▹</span>
                     {p}
                   </li>
@@ -212,7 +212,7 @@ export default function GovernanceTab() {
             </div>
           ))}
         </div>
-        <p className="text-[9px] text-gray-600 uppercase tracking-wider">{c.policySrc}</p>
+        <p className="text-caption text-gray-600 uppercase tracking-wider">{c.policySrc}</p>
       </section>
 
       {/* Rules section */}
@@ -226,7 +226,7 @@ export default function GovernanceTab() {
         <div className="card p-5 border border-white/5 glass-effect overflow-hidden">
           <h3 className="text-xs font-black uppercase tracking-widest text-gray-300 mb-3">Discount Authority Matrix</h3>
           <div className="overflow-x-auto">
-            <table className="w-full text-[11px]">
+            <table className="w-full text-small">
               <thead>
                 <tr className="text-gray-500 uppercase tracking-wider border-b border-white/10">
                   <th className="text-left py-2 pr-4">Role</th>
@@ -253,7 +253,7 @@ export default function GovernanceTab() {
         <div className="card p-5 border border-white/5 glass-effect overflow-hidden">
           <h3 className="text-xs font-black uppercase tracking-widest text-gray-300 mb-3">{c.roiTitle}</h3>
           <div className="overflow-x-auto">
-            <table className="w-full text-[11px]">
+            <table className="w-full text-small">
               <thead>
                 <tr className="text-gray-500 uppercase tracking-wider border-b border-white/10">
                   <th className="text-left py-2 pr-4">Promotion type</th>
@@ -277,14 +277,14 @@ export default function GovernanceTab() {
         {/* MAP 3-strikes */}
         <div className="card p-5 border border-white/5 glass-effect space-y-3">
           <h3 className="text-xs font-black uppercase tracking-widest text-gray-300">{c.mapTitle}</h3>
-          <p className="text-[11px] text-gray-400 leading-relaxed">{c.mapIntro}</p>
+          <p className="text-small text-gray-400 leading-relaxed">{c.mapIntro}</p>
           <div className="flex flex-col gap-3">
             {c.mapSteps.map((step, i) => (
               <div key={step} className="flex items-start gap-3">
-                <div className="w-7 h-7 rounded-full bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-blue-400 text-[10px] font-black shrink-0">
+                <div className="w-7 h-7 rounded-full bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-blue-400 text-label font-black shrink-0">
                   {i + 1}
                 </div>
-                <p className="text-[11px] text-gray-400 leading-relaxed">{step}</p>
+                <p className="text-small text-gray-400 leading-relaxed">{step}</p>
               </div>
             ))}
           </div>
@@ -297,18 +297,18 @@ export default function GovernanceTab() {
           <GitBranch size={16} className="text-blue-400" />
           <h2 className="text-lg font-black uppercase tracking-tight">{c.cycleTitle}</h2>
         </div>
-        <p className="text-[11px] text-gray-400 leading-relaxed max-w-3xl">{c.cycleIntro}</p>
+        <p className="text-small text-gray-400 leading-relaxed max-w-3xl">{c.cycleIntro}</p>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {c.stages.map((s, i) => (
             <React.Fragment key={s.n}>
               <div className="card p-4 space-y-2 border border-white/5 hover:border-blue-500/20 glass-effect relative">
                 <div className="flex items-center gap-2">
-                  <span className="w-7 h-7 rounded-lg bg-blue-500/10 flex items-center justify-center text-blue-400 text-[11px] font-black">
+                  <span className="w-7 h-7 rounded-lg bg-blue-500/10 flex items-center justify-center text-blue-400 text-small font-black">
                     {s.n}
                   </span>
                   <span className="text-sm font-black text-white/90">{s.name}</span>
                 </div>
-                <span className="text-[9px] font-bold text-gray-500 uppercase tracking-wider block">
+                <span className="text-caption font-bold text-gray-500 uppercase tracking-wider block">
                   owner: {s.owner}
                 </span>
                 {i < c.stages.length - 1 && (
@@ -320,7 +320,7 @@ export default function GovernanceTab() {
         </div>
       </section>
 
-      <p className="text-[9px] text-gray-600 uppercase tracking-wider flex items-center gap-2">
+      <p className="text-caption text-gray-600 uppercase tracking-wider flex items-center gap-2">
         <BookOpen size={12} />
         {c.srcNote}
       </p>

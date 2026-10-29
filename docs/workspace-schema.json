@@ -25,11 +25,11 @@
       ],
       "definitions": {
         "0": "Project Initiation",
-        "1-2": "Planning & Architecture",
         "3": "Design Handoff",
         "4": "Execution",
         "5": "Lifecycle Finalization",
-        "6": "Quality Assurance & Finalization"
+        "6": "Quality Assurance & Finalization",
+        "1-2": "Planning & Architecture"
       }
     }
   },
@@ -630,7 +630,10 @@
   "designLint": {
     "enabled": true,
     "scanRoots": [
-      "templates/co-design/playground/src"
+      "src"
+    ],
+    "tokenSources": [
+      "src/app/tokens.css"
     ],
     "allowlist": [
       "#000",
@@ -726,7 +729,6 @@
       "600px",
       "60px",
       "6px",
-      "7px",
       "800px",
       "80px",
       "8px",
@@ -790,7 +792,8 @@
       "rgba(60,90,180,.18)",
       "rgba(70,110,220,.35)",
       "rgba(70,110,220,.45)",
-      "rgba(8,10,18,.8)"
+      "rgba(8,10,18,.8)",
+      "7px"
     ],
     "description": "Design-lint gate config (audit.ts checkDesignLint): token SSOT compliance scan roots for UI source; allowlist entries exempt documented literals.",
     "allowlist_reason": "co-price legacy token-less UI (840 raw px/color literals across app/) — v0.22.0 design-lint 2.3.0 conventional-fallback scan surfaced pre-existing debt; literals allowlisted 2026-10-28 per gate-documented surface; token adoption tracked by deferred ticket (not_before 2026-10-29). Gate stays armed for new values."

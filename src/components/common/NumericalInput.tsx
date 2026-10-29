@@ -107,7 +107,7 @@ export default function NumericalInput({
           </div>
         )}
         {prefix && !icon && (
-          <div className={`absolute left-4 text-[10px] font-black uppercase tracking-widest pointer-events-none transition-colors ${hasError ? 'text-red-500/50' : 'text-gray-600 group-focus-within:text-blue-500/50'}`}>
+          <div className={`absolute left-4 text-label font-black uppercase tracking-widest pointer-events-none transition-colors ${hasError ? 'text-red-500/50' : 'text-gray-600 group-focus-within:text-blue-500/50'}`}>
             {prefix}
           </div>
         )}
@@ -133,14 +133,14 @@ export default function NumericalInput({
           `}
         />
         {suffix && (
-          <span className={`absolute right-4 text-[10px] font-black uppercase tracking-widest pointer-events-none ${hasError ? 'text-red-500/50' : 'text-gray-600'}`}>
+          <span className={`absolute right-4 text-label font-black uppercase tracking-widest pointer-events-none ${hasError ? 'text-red-500/50' : 'text-gray-600'}`}>
             {suffix}
           </span>
         )}
         {(hasWarning || hasError) && (
           <div className="absolute -top-1 -right-1 group cursor-help z-20">
             <AlertTriangle size={14} className={hasError ? "text-red-500" : "text-amber-500 animate-pulse"} />
-            <div className={`absolute bottom-full right-0 mb-2 w-56 p-3 border rounded-xl text-[10px] font-black leading-tight hidden group-hover:block transition-all shadow-2xl backdrop-blur-xl ${hasError ? 'bg-red-950/95 border-red-500/40 text-red-100' : 'bg-amber-950/95 border-amber-500/40 text-amber-100'}`}>
+            <div className={`absolute bottom-full right-0 mb-2 w-56 p-3 border rounded-xl text-label font-black leading-tight hidden group-hover:block transition-all shadow-2xl backdrop-blur-xl ${hasError ? 'bg-red-950/95 border-red-500/40 text-red-100' : 'bg-amber-950/95 border-amber-500/40 text-amber-100'}`}>
               <div className="flex items-center gap-2 mb-1.5 opacity-50">
                 <AlertTriangle size={12} />
                 <span className="uppercase tracking-widest">{hasError ? 'Validation Error' : 'Intelligence Alert'}</span>
@@ -151,7 +151,7 @@ export default function NumericalInput({
         )}
       </div>
       {hasError && (
-        <span className="text-[9px] font-black text-red-500 uppercase tracking-tighter mt-1.5 ml-1 animate-fade-in">
+        <span className="text-caption font-black text-red-500 uppercase tracking-tighter mt-1.5 ml-1 animate-fade-in">
           {error}
         </span>
       )}

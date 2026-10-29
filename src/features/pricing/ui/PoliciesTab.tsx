@@ -130,7 +130,7 @@ export default function PricingPoliciesTab({ projectId }: PricingPoliciesTabProp
         <span className="text-xs text-gray-500">
           {new Date(r.createdAt).toLocaleString()}
         </span>
-        {!r.active && <span className="text-[10px] text-red-400">{t("snap_select")}: OFF</span>}
+        {!r.active && <span className="text-label text-red-400">{t("snap_select")}: OFF</span>}
         <button
           type="button"
           onClick={() => void toggle(track, r.id, !r.active)}

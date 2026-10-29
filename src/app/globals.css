@@ -1,50 +1,43 @@
 @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css');
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
+@import "./tokens.css";
 
 /* =====================================================
    AIG Platform — Premium Design System v5.0
    Vendor: Global Strategy & Localization Agent (11th)
    ===================================================== */
 
+/* =====================================================
+   Tailwind v4 theme bridge (token-adoption design §4.2(3)).
+   `inline` is REQUIRED: entries reference runtime variables, so the var()
+   is embedded directly into generated utilities and resolves against
+   src/app/tokens.css (the token SSOT) in the browser.
+   ===================================================== */
+@theme inline {
+  /* Semantic tokens -> color utilities (bg-primary, text-primary, border-primary/50, bg-surface, ...) */
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-dark: var(--primary-dark);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+
+  /* Type scale — OQ-3 role names (docs/design.md §3.1). Utilities are
+     font-size-only by design: weight/case/tracking composites remain
+     component-layer decisions, not ramp properties. */
+  --text-micro: var(--text-size-micro);
+  --text-caption: var(--text-size-caption);
+  --text-label: var(--text-size-label);
+  --text-small: var(--text-size-small);
+}
+
 @layer base {
-  :root {
-    color-scheme: dark;
-    /* --- HSL System Tokens (Onyx 2.0) --- */
-    --background-h: 240; --background-s: 10%; --background-l: 4%;
-    --surface-h: 240;    --surface-s: 10%;    --surface-l: 8%;
-    --surface-2-h: 240;  --surface-2-s: 10%;  --surface-2-l: 12%;
-    
-    --background: hsl(var(--background-h), var(--background-s), var(--background-l));
-    --surface: hsl(var(--surface-h), var(--surface-s), var(--surface-l));
-    --surface-2: hsl(var(--surface-2-h), var(--surface-2-s), var(--surface-2-l));
-    
-    --border: hsla(0, 0%, 100%, 0.08);
-    --text: #ffffff;
-    --text-muted: #8e8e93;
-
-    /* Semantic Accents (HSL for dynamic opacity) */
-    --primary-h: 217; --primary-s: 91%; --primary-l: 60%;
-    --success-h: 158; --success-s: 64%; --success-l: 52%;
-    --warning-h: 45;  --warning-s: 93%;  --warning-l: 47%;
-    --danger-h: 346;  --danger-s: 84%;  --danger-l: 61%;
-    
-    --primary: hsl(var(--primary-h), var(--primary-s), var(--primary-l));
-    --success: hsl(var(--success-h), var(--success-s), var(--success-l));
-    --warning: hsl(var(--warning-h), var(--warning-s), var(--warning-l));
-    --danger: hsl(var(--danger-h), var(--danger-s), var(--danger-l));
-    
-    /* Legacy compat */
-    --primary-dark: hsl(var(--primary-h), var(--primary-s), calc(var(--primary-l) - 10%));
-    
-    /* Radius Tokens v6.0 */
-    --radius-full: 9999px;
-    --radius-3xl: 24px;
-    --radius-2xl: 20px;
-    --radius-xl: 16px;
-    --radius-lg: 12px;
-  }
-
   *, *::before, *::after {
     box-sizing: border-box;
     padding: 0;
@@ -227,22 +220,15 @@
     box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.7);
   }
 
-  /* --- Typography Utilities (Design System v5.0) --- */
-  /* Data Label: 10px / Black / Uppercase / 0.2em tracking */
-  .text-label {
-    font-size: 10px;
-    font-weight: 900;
-    text-transform: uppercase;
-    letter-spacing: 0.2em;
-  }
-
-  /* Caption: 9px / Bold / Uppercase / 0.15em tracking */
-  .text-caption {
-    font-size: 9px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.15em;
-  }
+  /* --- Typography Utilities (Design System v5.0) ---
+     The 10px "Data Label" and 9px "Caption" role classes were retired in the
+     token adoption (spec docs/designs/2026-10-29-token-adoption-design.md,
+     Stage 1): they had no live usages, and Tailwind utilities `text-label` /
+     `text-caption` (font-size only, driven by src/app/tokens.css via the
+     @theme inline bridge) now carry the sizes — keeping them here would leak
+     font-weight/case/tracking onto codemodded elements. A composite role
+     (size + weight + case + tracking) can be re-instantiated as a component
+     class when a live consumer emerges. */
 
   /* Section Title: 13px / Black / Uppercase / tight tracking */
   .text-data-title {

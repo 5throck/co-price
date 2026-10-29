@@ -51,12 +51,12 @@ export default function RegisterForm() {
               <Building2 className="text-white w-8 h-8" />
             </div>
             <h1 className="text-3xl font-black text-white tracking-tighter uppercase text-center">JOIN THE AIG NETWORK</h1>
-            <p className="text-[10px] text-gray-500 font-black uppercase tracking-[0.4em] mt-2 text-center">Expert Simulation Access Request</p>
+            <p className="text-label text-gray-500 font-black uppercase tracking-[0.4em] mt-2 text-center">Expert Simulation Access Request</p>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-6">
             <div className="space-y-2">
-              <label className="text-[10px] font-black text-gray-500 uppercase tracking-widest ml-1 text-xs">Full Legal Name</label>
+              <label className="text-label font-black text-gray-500 uppercase tracking-widest ml-1 text-xs">Full Legal Name</label>
               <div className="relative">
                 <input
                   type="text"
@@ -70,7 +70,7 @@ export default function RegisterForm() {
             </div>
 
             <div className="space-y-2">
-              <label className="text-[10px] font-black text-gray-500 uppercase tracking-widest ml-1 text-xs">Official Email Address</label>
+              <label className="text-label font-black text-gray-500 uppercase tracking-widest ml-1 text-xs">Official Email Address</label>
               <div className="relative">
                 <input
                   type="email"
@@ -84,7 +84,7 @@ export default function RegisterForm() {
             </div>
 
             <div className="space-y-2">
-              <label className="text-[10px] font-black text-gray-500 uppercase tracking-widest ml-1 text-xs">Security Credentials (Password)</label>
+              <label className="text-label font-black text-gray-500 uppercase tracking-widest ml-1 text-xs">Security Credentials (Password)</label>
               <div className="relative">
                 <input
                   type="password"
@@ -100,7 +100,7 @@ export default function RegisterForm() {
             {error && (
               <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/20 flex items-center gap-3 animate-in fade-in zoom-in duration-300">
                 <AlertCircle className="w-4 h-4 text-red-500 shrink-0" />
-                <p className="text-[10px] text-red-500 font-bold uppercase tracking-widest leading-relaxed">{error}</p>
+                <p className="text-label text-red-500 font-bold uppercase tracking-widest leading-relaxed">{error}</p>
               </div>
             )}
 
@@ -120,7 +120,7 @@ export default function RegisterForm() {
             </button>
           </form>
 
-          <p className="mt-8 text-center text-[10px] text-gray-500 font-bold uppercase tracking-widest">
+          <p className="mt-8 text-center text-label text-gray-500 font-bold uppercase tracking-widest">
             Already registered?{" "}
             <Link href="/login" className="text-blue-500 hover:text-blue-400 transition-colors border-b border-blue-500/30">
               Access Your Terminal
@@ -128,7 +128,7 @@ export default function RegisterForm() {
           </p>
         </div>
         
-        <p className="text-center mt-8 text-[10px] text-gray-600 uppercase tracking-[0.6em] font-black">
+        <p className="text-center mt-8 text-label text-gray-600 uppercase tracking-[0.6em] font-black">
           AIG Security Compliance &copy; 2026
         </p>
       </div>
