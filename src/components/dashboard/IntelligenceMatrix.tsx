@@ -315,7 +315,7 @@ export default function IntelligenceMatrix({ state, selectedYears, onYearsChange
                 />
                 <RechartsTooltip 
                   cursor={{fill: 'rgba(255,255,255,0.02)'}}
-                  contentStyle={{backgroundColor: '#0f0f12', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '1rem', color: '#fff', fontSize: '11px', fontWeight: 900, boxShadow: '0 20px 40px rgba(0,0,0,0.5)'}}
+                  contentStyle={{backgroundColor: 'var(--background)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '1rem', color: '#fff', fontSize: '11px', fontWeight: 900, boxShadow: '0 20px 40px rgba(0,0,0,0.5)'}}
                   itemStyle={{paddingTop: '2px', paddingBottom: '2px'}}
                   formatter={(value: any) => formatCurrency(Number(value) || 0, currency, locale, true)}
                 />

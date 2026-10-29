@@ -171,7 +171,7 @@ export default function DashboardTab({ state, results, viewMode, onViewModeChang
                 width={72}
               />
               <Tooltip
-                contentStyle={{ background: "#1c1c1d", border: "1px solid #3b82f6", borderRadius: 8 }}
+                contentStyle={{ background: "var(--surface-2)", border: "1px solid var(--primary)", borderRadius: 8 }}
                 labelStyle={{ color: "#e5e7eb" }}
               />
               <Legend wrapperStyle={{ color: "#6b7280", fontSize: 11 }} />

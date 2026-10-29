@@ -62,7 +62,7 @@ export default function ConfirmationModal({
       <div
         className={`relative w-full max-w-md rounded-[2.5rem] border ${currentVariant.border} overflow-hidden shadow-2xl animate-in zoom-in-95 duration-300`}
         style={{
-          background: "linear-gradient(145deg, hsl(240,10%,8%) 0%, hsl(240,10%,6%) 100%)",
+          background: "linear-gradient(145deg, var(--surface) 0%, var(--background) 100%)",
         }}
         onClick={(e) => e.stopPropagation()}
       >

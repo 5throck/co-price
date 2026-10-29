@@ -11,7 +11,7 @@ export default function PendingPage() {
   const isRejected = status === "REJECTED";
 
   return (
-    <div className="min-h-screen bg-[#0a0a0b] flex items-center justify-center p-6 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-blue-900/10 via-transparent to-transparent font-sans">
+    <div className="min-h-screen bg-background flex items-center justify-center p-6 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-blue-900/10 via-transparent to-transparent font-sans">
       <div className="max-w-md w-full bg-white/5 border border-white/10 backdrop-blur-2xl rounded-[2.5rem] p-12 text-center shadow-2xl relative overflow-hidden transition-all duration-500">
         {/* Glow Effect */}
         <div className={`absolute -top-24 -left-24 w-48 h-48 ${isRejected ? 'bg-red-600/20' : 'bg-blue-600/20'} rounded-full blur-[80px]`} />

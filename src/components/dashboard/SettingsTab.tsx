@@ -44,7 +44,7 @@ export default function SettingsTab({ state, onStateChange }: Props) {
   }, [state, onStateChange, config]);
 
   const field = "text-label font-black uppercase tracking-wider text-gray-500 mb-1";
-  const inp = "w-full bg-[#1a1a1c] border border-white/10 rounded-lg px-3 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500/50 transition-all cursor-pointer";
+  const inp = "w-full bg-surface-2 border border-white/10 rounded-lg px-3 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500/50 transition-all cursor-pointer";
 
   return (
     <div className="p-6 space-y-6 overflow-y-auto no-scrollbar max-h-full pb-20">

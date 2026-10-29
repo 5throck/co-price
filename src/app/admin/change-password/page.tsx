@@ -36,7 +36,7 @@ export default function ChangePasswordPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#050506] flex items-center justify-center p-6 bg-[radial-gradient(circle_at_center,_rgba(59,130,246,0.05),_transparent)] font-sans">
+    <div className="min-h-screen bg-background flex items-center justify-center p-6 bg-[radial-gradient(circle_at_center,_hsla(var(--primary-h), var(--primary-s), var(--primary-l),0.05),_transparent)] font-sans">
       <div className="max-w-xl w-full bg-white/5 border border-white/10 rounded-[3rem] overflow-hidden shadow-[0_0_100px_rgba(59,130,246,0.1)] backdrop-blur-3xl">
         
         {/* Header Branding */}

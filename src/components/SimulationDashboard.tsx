@@ -214,7 +214,7 @@ export default function SimulationDashboard({ initialProjectId }: { initialProje
 
   if (status === "loading") {
     return (
-      <div className="min-h-screen bg-[#0a0a0b] flex items-center justify-center">
+      <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="w-8 h-8 border-2 border-blue-500/30 border-t-blue-500 rounded-full animate-spin" />
       </div>
     );
@@ -249,7 +249,7 @@ export default function SimulationDashboard({ initialProjectId }: { initialProje
               <div className="w-7 h-7 bg-gradient-to-br from-blue-600 to-purple-600 rounded-lg flex items-center justify-center text-label font-black text-white">
                 {(session?.user?.name?.[0] || session?.user?.email?.[0] || "?").toUpperCase()}
               </div>
-              <div className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-emerald-500 border-2 border-[#0a0a0b] rounded-full" />
+              <div className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-emerald-500 border-2 border-background rounded-full" />
             </div>
             <div className="hidden md:block">
               <p className="text-label font-black text-white uppercase tracking-tight leading-none">{session?.user?.name || session?.user?.email?.split("@")[0]}</p>

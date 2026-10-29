@@ -21,7 +21,7 @@ export default function OnboardingForm() {
     { id: "manufacturing", name: t("industry_mfg"), icon: Factory, color: "bg-purple-500", desc: t("industry_mfg_desc") },
   ];
 
-  if (status === "loading") return <div className="min-h-screen bg-[#0a0a0b] flex items-center justify-center text-white font-black animate-pulse uppercase tracking-[0.4em]">Initializing AIG Engine...</div>;
+  if (status === "loading") return <div className="min-h-screen bg-background flex items-center justify-center text-white font-black animate-pulse uppercase tracking-[0.4em]">Initializing AIG Engine...</div>;
   if (status === "unauthenticated") {
     router.push("/login");
     return null;
@@ -50,7 +50,7 @@ export default function OnboardingForm() {
   };
 
   return (
-    <main className="min-h-screen relative flex items-center justify-center p-6 overflow-hidden bg-[#0a0a0b]">
+    <main className="min-h-screen relative flex items-center justify-center p-6 overflow-hidden bg-background">
       {/* Dynamic Background Orbs */}
       <div className="absolute top-[-10%] right-[-10%] w-[45%] h-[45%] bg-blue-600/5 rounded-full blur-[120px] animate-pulse" />
       <div className="absolute bottom-[-10%] left-[-10%] w-[45%] h-[45%] bg-purple-600/5 rounded-full blur-[120px] animate-pulse" />
