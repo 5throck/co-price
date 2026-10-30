@@ -1,0 +1,9 @@
+# LOCAL OPS OVERRIDE (untracked) — restores LAN reachability for the Cloudflare
+# tunnel replica running inside Docker. The tracked compose intentionally binds
+# 127.0.0.1 only, but one of the two tunnel replicas is a container that cannot
+# reach the host loopback. Remove this file only after the tunnel origin moves
+# to an address reachable by BOTH replicas. See memory/2026-10-30.md.
+services:
+  pricing-app:
+    ports: !override
+      - "0.0.0.0:9981:9981"
