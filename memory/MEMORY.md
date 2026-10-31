@@ -4,6 +4,7 @@
 
 | Date | Summary |
 |------|---------|
+| [2026-11-01](2026-11-01.md) | chore(templates): upgrade template delivery 0.25.0 -> 0.26.0 |
 | [2026-10-31](2026-10-31.md) | docs(memory): 2026-10-30 ops session log (tunnel diagnosis, credential reset — no accounts existed) |
 | [2026-10-29](2026-10-29.md) | chore: workspace sync — session residue (Step 1 local-work) |
 | [2026-10-28](2026-10-28.md) | chore: workspace sync (0 files) |

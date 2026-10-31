@@ -1,6 +1,6 @@
 # VERSION_MANIFEST.md
 
-**Generated**: 2026-10-31T05:15:47.317Z
+**Generated**: 2026-10-31T16:06:59.710Z
 **Manifest Version**: 1.0
 **Location**: docs/VERSION_MANIFEST.md
 
@@ -19,22 +19,22 @@
 
 | Name | File | Tier | Model | Last Modified |
 |------|------|------|-------|---------------|
-| core-engine-dev | agents/core-engine-dev.md | high | claude-opus-5-5 | 2026-10-26 |
-| cost-asset-mgmt | agents/cost-asset-mgmt.md | high | claude-opus-5-5 | 2026-10-26 |
-| cpa-auditor | agents/cpa-auditor.md | high | claude-opus-5-5 | 2026-10-26 |
-| devops-admin | agents/devops-admin.md | high | claude-opus-5-5 | 2026-10-26 |
-| engagement-director | agents/engagement-director.md | high | claude-opus-5-5 | 2026-10-26 |
-| finance-strategy-lead | agents/finance-strategy-lead.md | high | claude-opus-5-5 | 2026-10-26 |
-| i18n-specialist | agents/i18n-specialist.md | medium | claude-sonnet-5-5 | 2026-10-28 |
-| l10n-auditor | agents/l10n-auditor.md | medium | claude-sonnet-5-5 | 2026-10-26 |
-| lead-architect | agents/lead-architect.md | high | claude-opus-5-5 | 2026-10-26 |
-| market-intelligence-analyst | agents/market-intelligence-analyst.md | high | claude-opus-5-5 | 2026-10-26 |
-| pm | agents/pm.md | medium | claude-sonnet-5-5 | 2026-10-27 |
-| pricing-strategist | agents/pricing-strategist.md | high | claude-opus-5-5 | 2026-10-26 |
-| qa-tester | agents/qa-tester.md | high | claude-opus-5-5 | 2026-10-26 |
-| security-auditor | agents/security-auditor.md | high | claude-opus-5-5 | 2026-10-26 |
-| security-monitor | agents/security-monitor.md | medium | claude-sonnet-5-5 | 2026-10-26 |
-| ux-specialist | agents/ux-specialist.md | high | claude-opus-5-5 | 2026-10-26 |
+| core-engine-dev | agents/core-engine-dev.md | high | claude-opus-5-5 | 2026-10-31 |
+| cost-asset-mgmt | agents/cost-asset-mgmt.md | high | claude-opus-5-5 | 2026-10-31 |
+| cpa-auditor | agents/cpa-auditor.md | high | claude-opus-5-5 | 2026-10-31 |
+| devops-admin | agents/devops-admin.md | high | claude-opus-5-5 | 2026-10-31 |
+| engagement-director | agents/engagement-director.md | high | claude-opus-5-5 | 2026-10-31 |
+| finance-strategy-lead | agents/finance-strategy-lead.md | high | claude-opus-5-5 | 2026-10-31 |
+| i18n-specialist | agents/i18n-specialist.md | medium | claude-sonnet-5-5 | 2026-10-31 |
+| l10n-auditor | agents/l10n-auditor.md | medium | claude-sonnet-5-5 | 2026-10-31 |
+| lead-architect | agents/lead-architect.md | high | claude-opus-5-5 | 2026-10-31 |
+| market-intelligence-analyst | agents/market-intelligence-analyst.md | high | claude-opus-5-5 | 2026-10-31 |
+| pm | agents/pm.md | medium | claude-sonnet-5-5 | 2026-10-31 |
+| pricing-strategist | agents/pricing-strategist.md | high | claude-opus-5-5 | 2026-10-31 |
+| qa-tester | agents/qa-tester.md | high | claude-opus-5-5 | 2026-10-31 |
+| security-auditor | agents/security-auditor.md | high | claude-opus-5-5 | 2026-10-31 |
+| security-monitor | agents/security-monitor.md | medium | claude-sonnet-5-5 | 2026-10-31 |
+| ux-specialist | agents/ux-specialist.md | high | claude-opus-5-5 | 2026-10-31 |
 
 ---
 
@@ -159,7 +159,7 @@
 | graph-delta-log.ts | 1.1.0 | scripts/graph-delta-log.ts | N/A |
 | handbook-doctor.ts | 1.0.0 | scripts/handbook/handbook-doctor.ts | N/A |
 | handbook-sync-audit.ts | 1.0.0 | scripts/handbook/handbook-sync-audit.ts | N/A |
-| lifecycle-sync-audit.ts | 1.19.0 | scripts/lifecycle-sync-audit.ts | js-yaml |
+| lifecycle-sync-audit.ts | 1.20.1 | scripts/lifecycle-sync-audit.ts | js-yaml |
 | lint-instructions.ts | 1.0.0 | scripts/lint-instructions.ts | N/A |
 | md-to-ooxml.ts | 1.2.0 | scripts/md-to-ooxml.ts | fs, path |
 | migrate-quality-gates.ts | 1.1.0 | scripts/migrate-quality-gates.ts | fs, js-yaml, path |
@@ -176,7 +176,7 @@
 | scaffold-handbook.ts | 1.2.0 | scripts/handbook/scaffold-handbook.ts | N/A |
 | setup-github-branch-protection.ts | 1.0.1 | scripts/setup-github-branch-protection.ts | bun |
 | skill-lifecycle-audit.ts | 1.10.0 | scripts/skill-lifecycle-audit.ts | N/A |
-| skill-session-review.ts | 1.2.0 | scripts/skill-session-review.ts | bun |
+| skill-session-review.ts | 1.3.0 | scripts/skill-session-review.ts | bun |
 | spec-register.ts | 1.6.0 | scripts/spec-register.ts | N/A |
 | sync-agent-mirrors.ts | 1.3.0 | scripts/sync-agent-mirrors.ts | js-yaml |
 | sync-md.ts | 1.4.0 | scripts/sync-md.ts | N/A |
@@ -193,7 +193,7 @@
 | validate-docs-links.ts | 1.6.0 | scripts/validate-docs-links.ts | fs, path |
 | validate-handbook.ts | 1.1.0 | scripts/handbook/validate-handbook.ts | N/A |
 | validate-md-language.ts | 1.16.1 | scripts/validate-md-language.ts | fs |
-| validate-model-registry.ts | 2.2.0 | scripts/validate-model-registry.ts | N/A |
+| validate-model-registry.ts | 2.3.0 | scripts/validate-model-registry.ts | N/A |
 | validate-nav.ts | 1.0.0 | scripts/handbook/validate-nav.ts | N/A |
 | validate-pm-extends.ts | 0.3.1 | scripts/validate-pm-extends.ts | N/A |
 | validate-procedures.ts | 1.1.0 | scripts/validate-procedures.ts | js-yaml |
@@ -201,7 +201,7 @@
 | validate-raci.ts | 1.2.0 | scripts/validate-raci.ts | js-yaml |
 | validate-skills.ts | 1.5.2 | scripts/validate-skills.ts | N/A |
 | validate-surface-registry.ts | 1.1.1 | scripts/validate-surface-registry.ts | N/A |
-| validate-templates.ts | 1.66.0 | scripts/validate-templates.ts | js-yaml |
+| validate-templates.ts | 1.67.0 | scripts/validate-templates.ts | js-yaml |
 | validate-variant-readiness.ts | 1.1.0 | scripts/validate-variant-readiness.ts | N/A |
 | verify-agent-deliverables.ts | 1.0.1 | scripts/verify-agent-deliverables.ts | fs |
 | verify-memory.ts | 1.2.0 | scripts/verify-memory.ts | fs, path |
