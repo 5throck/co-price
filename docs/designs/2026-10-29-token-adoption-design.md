@@ -1,6 +1,6 @@
 # Design: co-price Design-Token Adoption (T-20261028-011)
 
-- **Status**: Proposed — ends at the project-owner approval gate. No implementation is authorized by this document.
+- **Status**: implemented
 - **Ticket**: `tickets/governance/T-20261028-011` (backlog, not_before 2026-10-29)
 - **Author**: Architect (dispatched via PM Gateway)
 - **Date**: 2026-10-29

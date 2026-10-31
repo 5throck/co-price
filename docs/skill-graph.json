@@ -39,8 +39,8 @@
       "name": "core-engine-dev",
       "scope": "root",
       "capability": "core-engine-dev",
-      "content_hash": "34fb41edb3595d59",
-      "version": "2.1.0",
+      "content_hash": "a8fa1e35af311f3a",
+      "version": "2.1.1",
       "mirrors": [
         "agents/core-engine-dev.md"
       ]
@@ -52,8 +52,8 @@
       "name": "cost-asset-mgmt",
       "scope": "root",
       "capability": "cost-asset-mgmt",
-      "content_hash": "f2e57712bbf5cf32",
-      "version": "2.2.0",
+      "content_hash": "24b4025f86c8c4c9",
+      "version": "2.2.1",
       "mirrors": [
         "agents/cost-asset-mgmt.md"
       ]
@@ -65,8 +65,8 @@
       "name": "cpa-auditor",
       "scope": "root",
       "capability": "cpa-auditor",
-      "content_hash": "2b2bfd791c96fd9a",
-      "version": "2.1.0",
+      "content_hash": "c89ac7083b56e306",
+      "version": "2.1.1",
       "mirrors": [
         "agents/cpa-auditor.md"
       ]
@@ -78,8 +78,8 @@
       "name": "devops-admin",
       "scope": "root",
       "capability": "devops-admin",
-      "content_hash": "646a66716340e3be",
-      "version": "2.2.0",
+      "content_hash": "2d5050e403cbaeb8",
+      "version": "2.2.1",
       "mirrors": [
         "agents/devops-admin.md"
       ]
@@ -91,8 +91,8 @@
       "name": "engagement-director",
       "scope": "root",
       "capability": "engagement-director",
-      "content_hash": "b4ccfa8538f63792",
-      "version": "1.1.0",
+      "content_hash": "7d40975c96d29c64",
+      "version": "1.1.1",
       "mirrors": [
         "agents/engagement-director.md"
       ]
@@ -104,8 +104,8 @@
       "name": "finance-strategy-lead",
       "scope": "root",
       "capability": "finance-strategy-lead",
-      "content_hash": "67fb27419403af95",
-      "version": "2.2.0",
+      "content_hash": "bf589b9a61d3715e",
+      "version": "2.2.1",
       "mirrors": [
         "agents/finance-strategy-lead.md"
       ]
@@ -117,8 +117,8 @@
       "name": "i18n-specialist",
       "scope": "root",
       "capability": "i18n-specialist",
-      "content_hash": "beee33cb58ee3d59",
-      "version": "1.1.0",
+      "content_hash": "9b9bc0731e85b704",
+      "version": "1.1.1",
       "mirrors": [
         "agents/i18n-specialist.md"
       ]
@@ -130,8 +130,8 @@
       "name": "l10n-auditor",
       "scope": "root",
       "capability": "l10n-auditor",
-      "content_hash": "23a5f7cc7d507482",
-      "version": "2.2.0",
+      "content_hash": "97d16f6a5a25c22c",
+      "version": "2.2.1",
       "mirrors": [
         "agents/l10n-auditor.md"
       ]
@@ -143,8 +143,8 @@
       "name": "lead-architect",
       "scope": "root",
       "capability": "lead-architect",
-      "content_hash": "cbbae99925233cbc",
-      "version": "2.1.0",
+      "content_hash": "4e507f1bdf70d5b5",
+      "version": "2.1.1",
       "mirrors": [
         "agents/lead-architect.md"
       ]
@@ -156,8 +156,8 @@
       "name": "market-intelligence-analyst",
       "scope": "root",
       "capability": "market-intelligence-analyst",
-      "content_hash": "2759f55b6ff1f6a1",
-      "version": "1.1.0",
+      "content_hash": "e60c330f85ecffaa",
+      "version": "1.1.1",
       "mirrors": [
         "agents/market-intelligence-analyst.md"
       ]
@@ -169,7 +169,7 @@
       "name": "pm",
       "scope": "root",
       "capability": "pm",
-      "content_hash": "20baa753c9484948",
+      "content_hash": "48523ea3281089e5",
       "version": "2.0.1",
       "mirrors": [
         "agents/pm.md"
@@ -182,8 +182,8 @@
       "name": "pricing-strategist",
       "scope": "root",
       "capability": "pricing-strategist",
-      "content_hash": "2980de677385b69e",
-      "version": "1.1.0",
+      "content_hash": "ae4536e39d807876",
+      "version": "1.1.1",
       "mirrors": [
         "agents/pricing-strategist.md"
       ]
@@ -195,8 +195,8 @@
       "name": "qa-tester",
       "scope": "root",
       "capability": "qa-tester",
-      "content_hash": "86780b7e7a5fa283",
-      "version": "2.2.0",
+      "content_hash": "b71ab82155516416",
+      "version": "2.2.1",
       "mirrors": [
         "agents/qa-tester.md"
       ]
@@ -208,8 +208,8 @@
       "name": "security-auditor",
       "scope": "root",
       "capability": "security-auditor",
-      "content_hash": "e0ce3005c2e9f2c9",
-      "version": "2.2.0",
+      "content_hash": "941422421b027360",
+      "version": "2.2.1",
       "mirrors": [
         "agents/security-auditor.md"
       ]
@@ -221,8 +221,8 @@
       "name": "security-monitor",
       "scope": "root",
       "capability": "security-monitor",
-      "content_hash": "5e9cbba25c7c65c7",
-      "version": "2.2.0",
+      "content_hash": "598b79eba4b9ad66",
+      "version": "2.2.1",
       "mirrors": [
         "agents/security-monitor.md"
       ]
@@ -234,8 +234,8 @@
       "name": "ux-specialist",
       "scope": "root",
       "capability": "ux-specialist",
-      "content_hash": "8b5a11bc62504951",
-      "version": "2.2.0",
+      "content_hash": "c85dfc31e5da3803",
+      "version": "2.2.1",
       "mirrors": [
         "agents/ux-specialist.md"
       ]

@@ -5,9 +5,10 @@ on:
     branches: [main, master]
   push:
     branches: [main, master]
-  # Manual runs: the migration-drift gate below always runs on dispatch, giving
-  # a one-click full drift check on any ref (design: docs/designs/
-  # 2026-10-30-ci-migration-drift-gate-design.md §3.1).
+  # Manual runs: a one-click full CI pass on any ref. Added 2026-10-31 for fleet
+  # parity with co-price's deliberate 2026-10-30 addition (design:
+  # Projects/co-price/docs/designs/2026-10-30-ci-migration-drift-gate-design.md §3.1;
+  # workspace design: docs/designs/2026-10-31-ci-workflow-dispatch-design.md).
   workflow_dispatch:
 
 permissions:
@@ -33,7 +34,11 @@ jobs:
           # parse lockfileVersion 2 written by the current toolchain. Bumped deliberately.
           bun-version: "1.4.x"
 
-      # package.json lives at the repository root, not under scripts/.
+      # Dependency posture (U-20261028-020): this step installs only a ROOT
+      # package.json. Projects with a scripts/-scoped package.json (no root
+      # manifest) intentionally skip it — scripts/audit.ts is deliberately
+      # dependency-free, so no job in this workflow relies on Bun's implicit
+      # auto-install; the subpackage's own flow installs its dependencies.
       - name: Install dependencies
         if: ${{ hashFiles('package.json') != '' }}
         run: bun install --frozen-lockfile

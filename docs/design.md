@@ -74,10 +74,4 @@ We've pivoted to an HSL-based system for precise control over saturation and alp
     - **Constraint**: Must use the HSL accent colors for highlights.
 
 ---
-
-## 6. Token SSOT
-
-The machine-consumable token source of truth is **`src/app/tokens.css`** (3-layer scaffold: primitive → semantic → component; design doc: `docs/designs/2026-10-29-token-adoption-design.md`). Tailwind v4 consumes it through the `@theme inline` bridge in `src/app/globals.css` — utilities (`bg-primary`, `text-label`, …) resolve the runtime variables declared there. The role vocabulary of this document (§2 palettes, §3.1 typography) names those tokens: e.g. the "Sub-Labels" role is the 10px `--text-size-label` ramp step, surfaced as the `text-label` utility. Raw hex/px literals in components are gate violations (`designLint`, `docs/workspace-schema.json`); the ramp anchors and migration stages are recorded in the design doc.
-
----
 *Document Version: 6.0 | Owner: UXVG Design Lead*

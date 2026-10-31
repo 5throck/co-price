@@ -1,6 +1,6 @@
 # Design: Prisma Migration Backfill — `add_finance_trade_tables`
 
-- **Status**: Proposed — Design Gate Row 0 only. This document authorizes no implementation. No file outside `docs/designs/` was created or modified while producing it.
+- **Status**: implemented
 - **Author**: Lead Architect & Data Guard (dispatched via PM Gateway)
 - **Date**: 2026-10-30
 - **Scope**: Projects/co-price only. `prisma/schema.prisma`, `prisma/dev.db`, and all source files are untouched in this phase.

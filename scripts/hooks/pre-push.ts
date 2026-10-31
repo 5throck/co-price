@@ -1,14 +1,13 @@
 #!/usr/bin/env bun
 /**
  * pre-push.ts — TS-based pre-push hook.
- * @version 1.6.1
- * v1.6.1 (2026-10-31, LOCAL-PATCH upstream U-20261028-018): backport of the v1.7.0
- *           explicit-config guard to this 0.22.1 tree (template-managed file; fleet
- *           fix ships in template v1.7.0, which supersedes this file and retires the
- *           LOCAL-PATCH marker at the next template upgrade). Gitleaks args are built
- *           as an array and `--config .gitleaks.toml` is appended only when the file
- *           exists at the repo root, so push-time scans run under the same reviewed
- *           policy as commit-time scanning instead of implicit config discovery.
+ * @version 1.7.0
+ * v1.7.0 (2026-10-29, U-20261028-018 + U-20261028-004 rider): the gitleaks
+ *           invocation passes --config .gitleaks.toml (existsSync-guarded,
+ *           pre-commit.ts guard shape) so push-time scans run under the same
+ *           reviewed policy as commit-time scans. Custom secret patterns and
+ *           allowlists belong in .gitleaks.toml (merge-aware and
+ *           upgrade-preserving) — never as local patches inside hook files.
  * v1.6.0 (2026-10-26, U-20261026-011): lands the pr/* remote-branch deletion guard
  *           that 1.5.0 described but never shipped. Pure ref-deletion pushes that
  *           delete refs/heads/pr/* now require ALLOW_REMOTE_BRANCH_DELETE=1; other
@@ -203,7 +202,10 @@ async function main() {
           // rev-list arguments (ranges + `^sha` exclusions) as ONE flag value.
           // The previous form (`--log-opts -- ${uniqueShas}`) made the literal `--`
           // the flag value, so the computed SHAs never reached gitleaks.
-          // LOCAL-PATCH(upstream-request: U-20261028-018): backport of v1.7.0 explicit-config guard to the 0.22.1 tree; remove at next template upgrade
+          // U-20261028-018: pass the repo config explicitly (pre-commit.ts guard
+          // shape) so push-time scans run under the same reviewed policy as
+          // commit-time — implicit discovery can miss the dot-named file and
+          // silently deviate from the .gitleaks.toml allowlist.
           const gitleaksArgs = ['detect', '--redact'];
           if (existsSync('.gitleaks.toml')) gitleaksArgs.push('--config', '.gitleaks.toml');
           gitleaksArgs.push('--log-opts', shellEscapeRevListArgs(revListArgs));
