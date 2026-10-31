@@ -1,7 +1,7 @@
 # Bespoke Thin-Dispatcher Conversion — co-price
 
 - **Date**: 2026-09-26
-- **Status**: Approved (one-design-doc convention, ADR-0074; ADR-0090 fleet rollout, W4 bespoke tranche)
+- **Status**: implemented
 
 ## Background & Change
 

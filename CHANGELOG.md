@@ -8,6 +8,7 @@ Versions follow [Semantic Versioning](https://semver.org/).
 ---
 
 ## [Unreleased]
+
 - **[2026-10-31]**: fix(security): **backport the pre-push gitleaks explicit-config guard (RT-05) + in-range fast-uri bump (SC-03).** Template-managed `scripts/hooks/pre-push.ts` (v1.6.0, template 0.22.1 — the fleet's oldest) invoked `gitleaks detect --redact` without `--config`, so push-time scans ran under implicit config discovery and could silently deviate from the reviewed `.gitleaks.toml` allowlist, while commit-time scanning (`pre-commit.ts`) already passes `--config` explicitly. Backports the minimal v1.7.0 hunk from upstream ticket U-20261028-018: the gitleaks args array is built as `['detect', '--redact']`, `['--config', '.gitleaks.toml']` is appended only when the file exists at the repo root (existsSync guard), and the allowlist-validated `--log-opts` token is preserved; the hunk carries `LOCAL-PATCH(upstream-request: U-20261028-018)` so template reconciliation retires it at the next template upgrade (file header bumps to local-patch v1.6.1 — strictly below upstream v1.7.0 — with the `scripts/SCRIPTS.md` registry row kept in lockstep per lifecycle Check A / pre-commit check 6). Opportunistic in-range bump (SC-03): `bun update fast-uri` 3.1.8 → 3.1.9 (transitive via ajv/prisma) clears 2 moderate + 2 low advisories; `@vitest/*` moderates deliberately untouched (dev-only, major-version risk not warranted). Design: docs/designs/2026-10-31-prepush-gitleaks-backport-design.md. Spec: `2026-10-31-prepush-gitleaks-backport-design`.
 - **[2026-10-30]**: build(ci): **migration drift gate — execute the DEC-20261030-01 Q3 deferral.** New fail-closed `migration-drift` job in `ci.yml` (inside the ADR-0094 PROJECT-JOB markers): on `prisma/**` or workflow-path changes it installs pinned deps and runs `bunx prisma migrate diff --from-migrations prisma/migrations --to-schema prisma/schema.prisma --script --exit-code`, so schema-without-migration drift (today's outage class) can no longer merge. Path detection fail-safes to running the check; negative tests confirmed non-zero exit on both missing-file (P3015, exit 1) and true-drift (exit 2) paths; local green run verified with repo-local prisma@7.10.0. Decision: docs/decisions/DEC-20261030-02.md. Design: docs/designs/2026-10-30-ci-migration-drift-gate-design.md. Spec: `2026-10-30-ci-migration-drift-gate-design`.
 - **[2026-10-30]**: fix(db): **backfill the missing finance/trade migrations (production outage follow-up).** `prisma/schema.prisma` had drifted 10 models past the migration history (last entry `20260830120000_add_master_config`), so a fresh `prisma migrate deploy` shipped an incomplete schema — the production instance failed at runtime with Prisma `P2021 "table ExchangeRate does not exist"` until an emergency `db push` restored service. New migration `20261030121707_add_finance_trade_tables` is the mechanical `migrate diff --from-migrations --to-schema` output (11 CREATE TABLE including the `FinancialStatement` drop/rename redefine + 16 CREATE INDEX); on the live DB it is recorded via `migrate resolve --applied` WITHOUT execution (data preserved — replay had been proven on a throwaway DB first, diff exit 0, live `migrate status` clean, 151 tests green). Recurrence guard (CI drift gate on `prisma/` changes) deferred to a follow-up devops task; `db push` on `prisma/dev.db` is banned henceforth. Decision: docs/decisions/DEC-20261030-01.md. Design: docs/designs/2026-10-30-migration-backfill-design.md. Spec: `2026-10-30-migration-backfill-design`.
@@ -31,223 +32,53 @@ Versions follow [Semantic Versioning](https://semver.org/).
 - **[2026-09-21]**: chore(upgrade): fleet resync via upgrade-project 1.37.1 (workspace lifecycle-modernization wave, upstream #1003/#1004) — delivers the 19-skill patch-bump batch withheld by equal-version drift, whole-directory sub-file deliveries healing missing-reference gaps, the upstream stale-reference fixes, and the upgraded lifecycle gates (skill-lifecycle-audit 1.5.0; agent-lifecycle-audit 1.3.1).
 - **[2026-09-16]**: chore(upgrade): synced template infrastructure via `upgrade-project.ts` (workspace common v0.6.0 content sync, 2026-09-16 fleet resync) — delivered the managed-block merge fix (AGENTS.md graft block and .gitignore secret patterns verified intact), platform skill mirror catch-up (`upgrade-project` 1.5.0 + 4 uniform skills), validator fleet refresh (`audit.ts` 2.39.0 with the VERSION_MANIFEST gate, `validate-templates.ts` 1.33.0, `lifecycle-sync-audit.ts` 1.14.0), full manifest regeneration, and retirement of the inert `sync-agent-status.ts` copy + its ghost SCRIPTS.md rows.
 
-
 - **[2026-09-15]**: chore(upgrade): synced template infrastructure via `upgrade-project.ts` (workspace common v0.6.0) — refreshed scripts, agent/skill mirrors (`.claude/`, `.gemini/`, `.codex/`, `.agents/`), `docs/context.md`, `AGENTS.md`, `.githooks/`, and `docs/workspace-schema.json` to pick up governance and lifecycle fixes landed upstream since the last upgrade at the same recorded template version.
 
 ### Changed
+
 - **[2026-09-12]**: refactor(ai): **Simplify the copilot env contract to a flat single-provider quadruple.** `PRICE_PROVIDER`/`PRICE_FALLBACK_PROVIDERS` + per-provider `PRICE_{P}_API_KEY|MODEL|BASE_URL` (13 vars) collapse to `PRICE_AI_PROVIDER|API_KEY|BASE_URL|MODEL` (4 vars; base URL/model default from `PROVIDER_REGISTRY`). Failover + circuit-breaker runtime unchanged (env exposes chain length 1); `parsePriceAiEnv` gains its first Vitest coverage (`copilot_env.test.ts`); ADR-0003 amendment, operations checklist, and security-auditor charter updated in lockstep.
-
-### Fixed
-- **[2026-09-12]**: fix(docs): **Restore the v10.1 execution plan (`memory/co-price-plan.md`) — accidentally deleted in PR #80 ("untrack build artifacts", 2026-09-06).** Recovered verbatim (66 lines, Approved 2026-08-25) from git history at `00b4119`. This also re-validates the `../memory/co-price-plan.md` link in `docs/prd.md` and the `designDoc` pointer in `variant.json`, which had been ghost references since the deletion.
-
-### Added
-- **[2026-09-12]**: feat(country): **Adopt the KR country profile — flip from region-neutral (`country=none`) to KR.** `variant.json` registers the `k-*` country-scoped skill family in `skill_manifest.allowlist` (the documented adoption path for brand-new common assets); `docs/countries/KR.md` (draft — pricing-domain adaptation of the fleet country-profile skeleton: KFTC / Monopoly Regulation and Fair Trade Act pricing-conduct cautions incl. RPM and reference-price substantiation, VAT display conventions, KOSIS/ECOS data mapping) + `ACTIVE.md` jurisdiction pointer added; `.env.sample` gains the KR country block (6 registry keys) via the upgrader's country-aware MERGE delivery with all 16 project-only keys preserved verbatim.
-
-### Fixed
-- **[2026-08-28]**: fix: resync GEMINI.md and restore COMMON-CLAUDE markers in CLAUDE.md (companion fix for upgrade-project.ts drift)
-
-### Fixed
-- **[2026-08-28]**: fix: restore Co Price Context tail in CLAUDE.md and resync common sections (correction to PR #66)
-
-### Changed
 - **[2026-08-28]**: docs: move co-price CLAUDE.md customization into co-price.context.md; sync harness-verification SKILL.md
+- **[2026-08-28]**: chore: governance P2 — variant.json roster normalization (15-agent `agents` array, 22-skill `skills` registry incl. cost-shock-analysis, lifecycle timestamps); Variant Readiness Gate passes with zero warnings.
+- **[2026-08-27]**: align promotion analytics (§11) to TPM best practice — post-promo observation window 8 months → 8 weeks (≈2 months); ROI hurdle 1.2–1.5 → 2.0; PROMO-TOO-GOOD re-audit threshold 1.5 → 2.5 (code now matches spec).
+- **[2026-08-25]**: chore: eliminate residual npm usage - bun everywhere
+- **[2026-08-25]**: chore: typescript script migration + context pair restructure
+- **[2026-05-23]**: Fix CLAUDE.md Session Start: add missing `https://raw.githubusercontent.com/5throck/ai-workspace-standards/main/CONSTITUTION.md` step, renumber steps 1-5, add "(skip if absent)" to memory step
+- **[2026-05-23]**: Expand GEMINI.md with full Antigravity 2.0 configuration: tool operational guidance, multi-replace offset safeguard, grep 50-match cap safeguard, Planning Mode artifact specifications, Subagent orchestration with Reactive Wakeup, and harness-verification skill in Context Loading
+- **[2026-05-23]**: Update `GEMINI.md` with Antigravity 2.0 native tool mappings and slash command / artifact features.
+- **[2026-05-23]**: Consolidate documentation into `docs/` (removed duplicated `src/docs/`) and resolve path links. Update metrics (16 locales, 5 AIG groups). Fix legacy git sync script paths.
+- **[2026-05-23]**: Add ## Environment Setup, rewrite CLAUDE.md and GEMINI.md, fix Git workflow order in docs/context.md
+- **[2026-05-23]**: Fix AGENTS.md absolute paths and broken agent file links
+- **[2026-05-23]**: Add standard slash commands (changelog/sync/memlog/new-task), smart pre-commit hook (memory/ exclusion), and Coding Guidelines section to docs/context.md
+- **[2026-05-23]**: Fix AGENTS.md absolute paths and broken agent file links
+- **[2026-05-23]**: `AGENTS.md` —Slimmed down to a directory map with Harness Engineering Workflow.
+- **[2026-05-23]**: `CLAUDE.md` / `GEMINI.md` —Updated to point to `docs/context.md` as Single Source of Truth.
+- **[2026-05-23]**: `docs/context.md` —Added Knowledge Distillation rules.
+- **[2026-05-23]**: Test imports updated to support root locales path.
+
+---
 
 ### Fixed
+
+- **[2026-09-12]**: fix(docs): **Restore the v10.1 execution plan (`memory/co-price-plan.md`) — accidentally deleted in PR #80 ("untrack build artifacts", 2026-09-06).** Recovered verbatim (66 lines, Approved 2026-08-25) from git history at `00b4119`. This also re-validates the `../memory/co-price-plan.md` link in `docs/prd.md` and the `designDoc` pointer in `variant.json`, which had been ghost references since the deletion.
+- **[2026-08-28]**: fix: resync GEMINI.md and restore COMMON-CLAUDE markers in CLAUDE.md (companion fix for upgrade-project.ts drift)
+- **[2026-08-28]**: fix: restore Co Price Context tail in CLAUDE.md and resync common sections (correction to PR #66)
 - **[2026-08-28]**: fix: use mathjs fDiv for hiring-lag headcount precision
 
 ### Added
+
+- **[2026-09-12]**: feat(country): **Adopt the KR country profile — flip from region-neutral (`country=none`) to KR.** `variant.json` registers the `k-*` country-scoped skill family in `skill_manifest.allowlist` (the documented adoption path for brand-new common assets); `docs/countries/KR.md` (draft — pricing-domain adaptation of the fleet country-profile skeleton: KFTC / Monopoly Regulation and Fair Trade Act pricing-conduct cautions incl. RPM and reference-price substantiation, VAT display conventions, KOSIS/ECOS data mapping) + `ACTIVE.md` jurisdiction pointer added; `.env.sample` gains the KR country block (6 registry keys) via the upgrader's country-aware MERGE delivery with all 16 project-only keys preserved verbatim.
 - **[2026-08-28]**: feat: hiring lag engine — labor scaling now derives headcount from the 2-month-lagged trigger metric (`hiringLag`, PRD v4.1); warm-up keeps base staff during the first L months. Baseline Seed spot-check values regenerated accordingly.
-
-### Changed
-- **[2026-08-28]**: chore: governance P2 — variant.json roster normalization (15-agent `agents` array, 22-skill `skills` registry incl. cost-shock-analysis, lifecycle timestamps); Variant Readiness Gate passes with zero warnings.
-
-### Added
 - **[2026-08-25]**: feat: pricing policies UI + simulate path injection
-
-### Added
 - **[2026-08-25]**: feat: phase 3-E cost shock sensitivity engine
-
-### Added
 - **[2026-08-25]**: feat: phase 3-G promotion analytics engine + trade-promotion-roi skill
-
-### Added
 - **[2026-08-25]**: feat: H-3 feature structure, chart consolidation, print-pipeline PDF
-
-### Added
 - **[2026-08-25]**: feat: H-2 test deepening + operating cycle formalization + pricing domain split
-
-### Changed
-- **[2026-08-27]**: align promotion analytics (§11) to TPM best practice — post-promo observation window 8 months → 8 weeks (≈2 months); ROI hurdle 1.2–1.5 → 2.0; PROMO-TOO-GOOD re-audit threshold 1.5 → 2.5 (code now matches spec).
-
-### Added
 - **[2026-08-25]**: feat: H-1 reliability and security hardening (CI, xlsx pin, origin guard)
-
-### Added
 - **[2026-08-25]**: feat: phase 3-F part 2 - partner pnl, scorecard, dual pricing
-
-### Added
 - **[2026-08-25]**: feat: phase 3-F two-layer pricing policy engine
-
-### Changed
-- **[2026-08-25]**: chore: eliminate residual npm usage - bun everywhere
-
-### Changed
-- **[2026-08-25]**: chore: typescript script migration + context pair restructure
-
-### Added (2026-08-25 Governance Variant)
-- **[2026-08-25]**: `CONSTITUTION.md`: Project-local standalone governance document (AIG workspace-independent variant). Replaces all external `ai-workspace-standards` references in `CLAUDE.md`, `GEMINI.md`, and `docs/context.md`; also satisfies the audit script CONSTITUTION gate without external dependency
-
-### Changed (2026-08-25 TS Script Migration + Context Pair)
-- **[2026-08-25]**: `scripts/`: all automation ported to TypeScript (`audit.ts`, `dev-sync.ts`, `sync-md.ts`, `gen-pr-body.ts`, `setup.ts`, `hooks/{pre-commit,pre-push,commit-msg}.ts` + `lib/repo.ts`) — ps1/sh pairs retired; git hooks are 2-line bash shims executing the TS hooks via bun
-- **[2026-08-25]**: Docker entrypoint ported to `scripts/docker-entrypoint.ts` (runner stage gains the oven/bun binary); `package.json` `setup`/`git-sync` now call the TS scripts
-- **[2026-08-25]**: Residual npm/npx eliminated everywhere — Dockerfile builder/runner fully bun (\unx prisma\, \un run build\, \un add -g prisma\), seed runner \un prisma/seed.ts\, CONSTITUTION/skills/docs command references
-- **[2026-08-25]**: Docs restructure to the workspace convention — immutable `docs/context.md` + customization layer `docs/co-price.context.md` (variant tech stack/agents/skills/scripts/workflow); read-order wired into CLAUDE/GEMINI and `_ORIGIN.md`
-### Added (2026-08-25 Phase 3-F Two-Layer Pricing Policy Engine)
-- **[2026-08-25]**: `src/lib/engine/pricing-policy.ts`: Two-layer policy engine (`biz_logic.md` §9) — Layer 1 Wholesale stack (quantity tiers/revenue rebates/promo allowances, 40% cap GUA-PW2, unit-cost floor GUA-PW1) and Layer 2 Consumer shelf paths (EDLP/High-Low deepest-window/lifecycle Markdown/rule-based Dynamic with clamp band); channel & trade-line scope selectors (+12 tests, suite now 92/92)
-- **[2026-08-25]**: `prisma/schema.prisma`: `DiscountPolicy` generalized to `PricingPolicy(layer)` with scope JSON and recognition-lag timing
-- **[2026-08-25]**: New skill `pricing-playbook` (owner: pricing-strategist) — registry now 13 active; plan amendment recorded (per-channel strategy scopes, two-layer split)
-### Added (2026-08-25 H-2 Test Deepening + Commercial Operating Cycle + Domain Split)
-- **[2026-08-25]**: Test deepening per external best practice — independent hand-calc ORACLE on a zero-labor minimal state; structural ledger INVARIANTS (determinism/non-negativity/EBITDA floor/GP articulation); fast-check PROPERTY tests with pinned CI seed (precision arithmetic, GUA-03 normalization, wholesale cap, formatNumber idempotence); ADVERSARIAL CSV suite (BOM/NUL/5k-column/newline-injection/formula cells). Suite now **121/121 across 22 files**
-- **[2026-08-25]**: **Commercial Operating Cycle** formalized into all workflow surfaces — `docs/co-price.context.md` SSOT section (9-node loop + entity mapping), `AGENTS.md` second workflow + cycle gate table inside VARIANT-PHASE-GATE, `agents/pm.md` dispatch sequence, `/cycle` slash commands for Claude & Gemini
-- **[2026-08-25]**: PRICE vs PRICING domain separation completed — engines split (`price-path.ts`, `trade-terms.ts`, shared `policy-scope.ts`); Prisma models `ConsumerPricePlan` + `TradeTerm` replace `PricingPolicy`; `actions/policies.ts` two-track CRUD
-- **[2026-08-25]**: New skills `competitive-intelligence` (cycle stage 1) and `scenario-comparison` (stage 6) — registry now **15 active**; market-intelligence-analyst responsibilities extended (segment structure & competitive intensity)
-- **[2026-08-25]**: Contract fix — `MonthlyData.margin` stores a decimal RATIO (types comment previously said '%')
-### Added (2026-08-25 Phase 3-E Cost Shock Sensitivity)
-- **[2026-08-25]**: `src/lib/engine/sensitivity.ts`: raw-material shock engine (`biz_logic.md` §12) — COGS-share-weighted shocked unit cost, Year-1 profit-erosion tornado ranking, margin-neutral repricing under two policies (absolute_profit / ratio_preserving), FX-band overlay on export quotes via Incoterm re-quoting (+10 tests, suite now **139/139**)
-- **[2026-08-25]**: New skill `cost-shock-analysis` (owner cost-asset-mgmt) — registry now **19 active**
-### Added (2026-08-25 Pricing Policies UI + Path Injection)
-- **[2026-08-25]**: `features/pricing` + new **Pricing Policies** dashboard tab — two-track authoring (ConsumerPricePlan / TradeTerm) with toggle & delete over ownership-guarded actions
-- **[2026-08-25]**: PRICE track injection into the engine — active plans fold into per-product yearly shelf factors (`config.shelfPathByProduct`) applied after reference-price override; unbound products byte-identical (+2 injection tests, suite now **141/141**)
-- **[2026-08-25]**: i18n `nav_pricing`/`pol_*` keys across all 16 locales
-### Added (2026-08-25 Phase 3-G Promotion Analytics)
-- **[2026-08-25]**: `src/lib/engine/promotion-analytics.ts`: TPM/TPO stage-8 measurement loop (`biz_logic.md` §11) — counterfactual-baseline increment & lift, mandatory 8-month post-promo dip correction, brand-level cannibalization adjustment, gross/net ROI + ROMI on contribution-rate basis, outcome classifier (true_incremental/post_dip/forward_buying_suspected) and PROMO-TOO-GOOD re-audit guard (+8 tests, suite now **129/129**)
-- **[2026-08-25]**: New skill `trade-promotion-roi` (owner market-intelligence-analyst) — stage-8 evaluation procedure incl. deduction reconciliation rules and repeat-or-kill boundaries
-### Added (2026-08-25 H-3 Structure Refactor + Executive PDF)
-- **[2026-08-25]**: `src/features/{copilot,scenario,market}/`: feature-folder structure (ui + index.ts public API) for the three new surfaces; `SimulationDashboard` imports via `@/features/*`
-- **[2026-08-25]**: Executive PDF report via dependency-free browser print pipeline — header/sidebar `print:hidden`, `@media print` white-background block, dashboard Print action; `pdf-export` SKILL v1.1 supersedes jspdf/pdfmake guidance with rationale
-- **[2026-08-25]**: New skills `insight-synthesis` (cycle 8→next 0–2 memo) and `executive-presentation` (A4 skeleton, ledger-cited KPI strip, dark-screenshot ban) — registry now **17 active**
-
-### Changed (2026-08-25 H-3 Chart Consolidation & Dead Code)
-- **[2026-08-25]**: Single chart library — DashboardTab Line migrated to recharts (RTL parity kept); `chart.js`/`react-chartjs-2` removed from dependencies
-- **[2026-08-25]**: Dead code removed — `SalesTab.tsx.bak`, orphan `ProductionCostTabV2.tsx`
-### Added (2026-08-25 H-1 Reliability & Security Hardening)
-- **[2026-08-25]**: `.github/workflows/ci.yml`: CI pipeline — frozen bun install, prisma generate, tsc, Vitest harness, workspace audit, production build on every PR/main push
-- **[2026-08-25]**: `xlsx` pinned to `xlsx-0.20.3` tarball (floating `latest` was a reproducibility/supply-chain risk)
-- **[2026-08-25]**: `src/lib/security/origin.ts` + `/api/copilot/chat`: Origin allowlist validation as CSRF defense-in-depth; rate-limit responses now carry `Retry-After`/`X-RateLimit-*`; periodic sweep prevents unbounded map growth
-- **[2026-08-25]**: Root `error.tsx`/`loading.tsx` route boundaries
-### Added (2026-08-25 Phase 3-F Part 2 — Trade-Line Economics & Dual Pricing)
-- **[2026-08-25]**: `src/lib/engine/partner-pnl.ts`: Partner (distributor/retailer) P&L with portfolio assortment effect + weighted A/B/C trade-line scorecard (max-normalized revenue/OP/volume, absolute tenure & promo components; weights sum guard) (`biz_logic.md` §10.1–10.2; 6 tests)
-- **[2026-08-25]**: `src/lib/engine/export-pricing.ts`: Domestic–export dual pricing — Incoterm stacks EXW⊂FOB⊂CIF, export VAT refund on cost base, USD quote at FX, domestic-margin comparison (+4 tests, suite now 102/102)
-- **[2026-08-25]**: `actions/policies.ts`: ownership-guarded `PricingPolicy` CRUD with layer/kind cross-validation via engine Zod schemas
-### Added (2026-08-25 Phase 3-D Pricing Research Engines)
-- **[2026-08-25]**: `src/lib/engine/vw-gg.ts`: Van Westendorp PSM (PMC/OPP/IDP/PME via interpolated cumulative-curve crossings with flat-zero plateau guard) and Gabor-Granger demand/revenue curves with midpoint arc elasticity at the revenue-maximizing price (`biz_logic.md` §7–§8; 7 new tests, suite now 80/80)
-- **[2026-08-25]**: New skills `van-westendorp-psm` and `gabor-granger` (owner: market-intelligence-analyst) registered in index and variant manifest
-- **[2026-08-25]**: Plan amendment — Pricing Strategy Playbook (High-Low / Markdown / Dynamic with per-channel scope) integrated into Phase 3-F-4 scope per product decision
-### Added (2026-08-25 Phase 3-C Snapshots + Market Tabs)
-- **[2026-08-25]**: Scenario snapshots — freeze current state, list/delete, and A→B comparison re-simulating both frozen states into a yearly revenue/margin/units tri-view (`biz_logic.md` §6.5; 4 new tests)
-- **[2026-08-25]**: New dashboard tabs `Scenario Compare` and `Market Data` (snapshot management, VW/GG CSV imports, competitor manual entry) with full 16-locale strings
-
-### Added (2026-08-25 Phase 3-C Market Data + Copilot UI)
-- **[2026-08-25]**: `src/lib/market-data.ts` + `actions/market.ts`: Van Westendorp / Gabor-Granger survey ingestion and competitor-price registry — RFC-4180 CSV parsers, Zod row guards, ownership-checked server actions with line-level import error reporting
-- **[2026-08-25]**: `CopilotPanel` dashboard widget: streaming chat with servedBy fallback badge, ledger-citation hints, advisory disclaimer; mounted globally on the simulation dashboard
-- **[2026-08-25]**: `/api/copilot/chat` now loads the project's persisted state (`Project.stateData`, ownership-checked) so the copilot ledger reflects real portfolio figures
-- **[2026-08-25]**: i18n: 13 `copilot_*` keys added across all 16 locales; `ru.json` rebuilt from its pre-existing empty stub
-
-### Added (2026-08-25 Phase 3-B Copilot Transport)
-- **[2026-08-25]**: `src/lib/ai/*`: On-rails multi-provider copilot backend per ADR-0003 — provider registry (claude/gemini/codex/zai/deepseek, zero LLM SDKs), ordered failover with per-provider circuit breaker, computation ledger (`calc_id` menu), critic gate (untraceable-number + certainty-language blocking), SSE parsing, and `PRICE_*` Zod env contract
-- **[2026-08-25]**: `/api/copilot/chat`: auth-gated, rate-limited SSE endpoint; figures sourced exclusively from engine diagnostics ledger; generic error surfaces (no provider internals leaked)
-- **[2026-08-25]**: `.env.sample`: PRICE_* placeholder block with per-provider key/model/base-url layout
-
-### Added (2026-08-25 Phase 3-A Diagnostics + Consulting Schema)
-- **[2026-08-25]**: `src/lib/engine/diagnostics.ts`: Benchmark diagnostics engine — multiplier gap scoring, mix-weighted price-waterfall realization, Good/Better/Best inversion detection, Floor/Target/Stretch corridor (spec: `biz_logic.md` §6; 10 new `[Ref:]` tests, suite now 50/50)
-- **[2026-08-25]**: `prisma/schema.prisma`: Consulting persistence batch — `ScenarioSnapshot`, `SurveyResponse(vw|gg)`, `CompetitorPrice`, `TradeLine(market)`, `DiscountPolicy(recognitionLagMonths)` + `Project` back-relations (additive push, zero data loss)
-
-### Added (2026-08-25 Variant Conversion — Phase 2)
-- **[2026-08-25]**: `agents/`: all 12 agents normalized to `agent.schema.json` frontmatter + golden seven-section structure; `pm.md` adopts the `extends:` override pattern; new agents `pricing-strategist`, `market-intelligence-analyst`, `engagement-director`
-- **[2026-08-25]**: `skills/`: 10 SKILL.md files registered with schema-compliant frontmatter (owner/type/triggers); catalog moved to `skills/SKILLS.md` with bilingual README index
-- **[2026-08-25]**: `AGENTS.md` rebuilt as a variant registry (six VARIANT marker sections); `CLAUDE.md`/`GEMINI.md` gained heading-parity `## Co Price Context` sections; engagement lifecycle phase gates added
-- **[2026-08-25]**: `docs/lifecycle/{agents,skills}/`: 25 governance records
-- **[2026-08-25]**: `docs/adr/`: ADR-0001..0005 (bun migration, scenario-B conversion, on-rails multi-provider copilot, deterministic consulting engine, docs consolidation)
-
-### Changed (2026-08-25 Docs Consolidation)
-- **[2026-08-25]**: All uppercase doc filenames lowercased (`BIZ_LOGIC.md`→`biz_logic.md`, `PRD.md`→`prd.md`, …); 29 referencing files updated including `[Ref:]` test tags
-- **[2026-08-25]**: `deployment.md` merged into `architecture.md` §5–§6 (stale npm commands fixed to bun); `harness_protocol.md` absorbed into `skills/harness-verification/SKILL.md` v2.1.0; both source files removed — `docs/` reduced 13→11 files
-- **[2026-08-25]**: `prd.md` roadmap synced with the v10.1 consulting evolution plan
-
-### Added (2026-08-25 Variant Conversion — Phase 1)
-- **[2026-08-25]**: `variant.json`, `_ORIGIN.md`, `_COMMON_VERSION.md`, `.claude/template-version.txt`: Workspace variant marker files (Scenario B governance conversion, `variant_type: consulting`)
-- **[2026-08-25]**: `memory/co-price-plan.md`: v10.1 variant execution plan (simulation → pricing consulting platform roadmap)
-- **[2026-08-25]**: `docs/user-guide.md` + `docs/user-guide_ko.md`: End-user guides (WS-11 requirement)
-
-### Changed (2026-08-25 Variant Conversion — Phase 1)
-- **[2026-08-25]**: Project identity unified as `co-price` — package.json name (`temp-app`), doc titles in CLAUDE/GEMINI/CONSTITUTION/CONTRIBUTING/CHANGELOG/context, stale `.gemini/settings.local.json` paths
-- **[2026-08-25]**: Package manager migrated npm → bun — `package-lock.json` removed, `bun.lock` is the single lock source; `setup` script now runs `bun install`; Dockerfile deps stage installs via `bun install --frozen-lockfile` (builder/runner remain Node 22 for standalone runtime)
-- **[2026-08-25]**: `next.config.ts`: Pin `outputFileTracingRoot` to project dir (parent workspace bun.lock caused wrong root inference)
-
-### Fixed (2026-08-25 Variant Conversion — Phase 1)
-- **[2026-08-25]**: `locales/ru.json`: Strip stray UTF-8 BOM from empty stub that blocked Turbopack JSON parsing (`next build` failed). Russian translations remain a backlog item; runtime falls back to `en`
-
-### Fixed (2026-08-25 Docs-vs-Code Audit Remediation)
-- **[2026-08-25]**: `src/lib/engine/tax.ts`: Enforce GUA-01 in `calculateTaxSG` — zero tax on non-positive profit (previously returned negative tax on losses)
-- **[2026-08-25]**: `src/lib/schemas.ts`: Add GUA-03 Zod refinement (`ZChannelConfigList`) — channel `mixRatio` sums must equal 1.0 within ±0.001 for global and per-product channel lists
-- **[2026-08-25]**: `src/lib/simulation.ts`: `calculateBEP` now uses full Annual_Fixed_Cost (depreciation + Y1 labor + fixed SG&A allocated by revenue share) per BIZ_LOGIC Section_5; orchestrator runs on `structuredClone(state)` to enforce immutability
-- **[2026-08-25]**: `src/app/actions/financials.ts`: Rewrite persistence against normalized Prisma schema (FinancialStatement month=0 + IncomeStatement/BalanceSheet/CashFlowStatement upserts); old code targeted removed JSON-aggregation columns
-- **[2026-08-25]**: `src/lib/i18n/currency.ts`: Restore corrupted UTF-8 currency symbols (₩/€/฿) and Korean unit suffixes (eok/man) that broke TypeScript compilation
-
-### Added (2026-08-25 Engine Precision & Tests)
-- **[2026-08-25]**: `src/lib/engine/precision.ts`: mathjs BigNumber helpers (fAdd/fSub/fMul/fDiv/fPow) enforcing MAT-01; adopted by formulas, tax accumulations, and orchestrator
-- **[2026-08-25]**: 4 new harness tests — GUA-01 SG loss guard, GUA-03 mix-ratio reject/tolerance, BEP allocation monotonicity (40 tests total)
-
-### Changed (2026-08-25 Documentation Sync)
-- **[2026-08-25]**: `docs/erd.md`: FinancialStatement normalized IS/BS/CFS models with `month` field; User extras (`image`, `mustChangePassword`); calcMethod enum `fixed` → `direct_input`
-- **[2026-08-25]**: `docs/architecture.md` / `architecture.md` / `context.md`: Correct stale references — dev port 9981, `CashFlowWaterfall.tsx`, NextAuth v4 host trust via `NEXTAUTH_URL` (no v5-style `trustHost`)
-- **[2026-08-25]**: `src/app/globals.css`: Load JetBrains Mono per design.md spec (was Roboto Mono)
-
-### Added
 - **[2026-05-23]**: `.githooks/pre-commit`: Add Markdown date auto-bumper and CHANGELOG auto-dating logic. Automatically updates `Last Updated:` date in staged `.md` files upon commit, and injects date into undated `CHANGELOG.md` entries.
 - **[2026-05-23]**: `docs/context.md`: Add `security-monitor` (Security group) to Agents table.
 - **[2026-05-23]**: `AGENTS.md`: Register `security-monitor` agent formally in the global Agent Roster.
-
-### Removed
-- **[2026-05-23]**: `README.md` / `README_ko.md`: Remove obsolete manual kickoff instruction text.
-
-
-### Changed
-- **[2026-05-23]**: Fix CLAUDE.md Session Start: add missing `https://raw.githubusercontent.com/5throck/ai-workspace-standards/main/CONSTITUTION.md` step, renumber steps 1-5, add "(skip if absent)" to memory step
-- **[2026-05-23]**: Expand GEMINI.md with full Antigravity 2.0 configuration: tool operational guidance, multi-replace offset safeguard, grep 50-match cap safeguard, Planning Mode artifact specifications, Subagent orchestration with Reactive Wakeup, and harness-verification skill in Context Loading
-
-### Changed
-- **[2026-05-23]**: Update `GEMINI.md` with Antigravity 2.0 native tool mappings and slash command / artifact features.
-### Changed
-- **[2026-05-23]**: Consolidate documentation into `docs/` (removed duplicated `src/docs/`) and resolve path links. Update metrics (16 locales, 5 AIG groups). Fix legacy git sync script paths.
-### Fixed (2026-05-23 Audit Script —Relative Link Filter)
-- **[2026-05-23]**: `scripts/audit.sh` / `audit.ps1`: Add `../../` relative-path exclusion to markdown link checker —GitHub Security Advisory links (`../../security/advisories/new`) are cross-repo relative URLs, not local file paths, and must be excluded from broken-link validation
-
-
-### Added (2026-05-23 Project Structure Compliance)
-- **[2026-05-23]**: `SECURITY.md`: Security vulnerability reporting policy (CONSTITUTION §1 required file)
-- **[2026-05-23]**: `.github/pull_request_template.md`: Standard PR body template (CONSTITUTION §1 required file)
-- **[2026-05-23]**: `.env.sample`: Environment variable template (CONSTITUTION §1 required file)
-
-### Changed
-- **[2026-05-23]**: Add ## Environment Setup, rewrite CLAUDE.md and GEMINI.md, fix Git workflow order in docs/context.md
-
-### Changed
-- **[2026-05-23]**: Fix AGENTS.md absolute paths and broken agent file links
-- **[2026-05-23]**: Add standard slash commands (changelog/sync/memlog/new-task), smart pre-commit hook (memory/ exclusion), and Coding Guidelines section to docs/context.md
-
-### Fixed (2026-05-22 Skill Command Wrappers)
-- **[2026-05-23]**: `.claude/commands/`: New directory with 10 wrappers registering all project skills for Skill tool invocation
-  —`double-entry-reconciliation`, `excel-export`, `financial-statement-prep`, `harness-verification`,
-  `i18n-audit`, `math-function-plotter`, `pdf-export`, `prisma-7`, `sheet-model`, `ui-component-design`
-
-### Added (2026-05-22)
-- **[2026-05-23]**: `.claude/settings.json`: PostToolUse hook (Write|Edit —sync-md) for automated audit on file writes
-
-### Fixed (2026-05-22)
-- **[2026-05-23]**: `scripts/sync-md.sh` / `sync-md.ps1`: Skip audit hook for temporary/generated MD files (`scratch/`, `memory/`, `docs/superpowers/`) via `CLAUDE_FILE_PATHS` env var check
-
-### Added
 - **[2026-05-23]**: **Phase 10**: Added `qa-tester.md` and `devops-admin.md` to AIG.
 - **[2026-05-23]**: **Phase 10**: Overhauled 9 core `agents/*.md` files with unified templates.
 - **[2026-05-23]**: **Phase 10**: Built `BalanceSheetChart.tsx` (Stacked Bar) and `CashFlowWaterfall.tsx` (Waterfall Chart) UI dashboards.
@@ -259,15 +90,179 @@ Versions follow [Semantic Versioning](https://semver.org/).
 - **[2026-05-23]**: `memory/decision_log.md` —Long-term AIG decision tracking.
 - **[2026-05-23]**: `CONTRIBUTING.md` —Guide for Human-AI Vibe Coding collaboration.
 - **[2026-05-23]**: `@locales/*` alias in `tsconfig.json` and moved locales to project root.
+- **[2026-08-29]**: feat(skills): **Skill relationship graph adoption (reledgev wave, upstream ADR-0060 Amendments 3–6).** Graph pipeline scripts refreshed (generate-skill-graph 1.7.0, verify-skill-graph 1.5.0, validate-skills 1.3.0, validate-decisions 1.0.0); typed `relates_to` relations adopted for skills whose upstream definitions gained them (procedure-derived follows/composes_with); `docs/skill-graph.overrides.json` seeded with the fail-closed reason/since/90-day policy; `docs/context.md` gains the Skill Relationship Graph section; adoption recorded in docs/adr/ (per-project ADR). Project graph regenerated and determinism-verified.
+- **[2026-08-29]**: feat(procedures): **Procedure corpus adoption (ADR-0063).** Variant workflow procedures copied into `procedures/` (add-if-missing); project skill graph regenerated — procedure/output_type nodes and step_uses_skill/produces edges now present; determinism-verified. Adoption ADR addendum records the wave.
 
-### Changed
-- **[2026-05-23]**: Fix AGENTS.md absolute paths and broken agent file links
-- **[2026-05-23]**: `AGENTS.md` —Slimmed down to a directory map with Harness Engineering Workflow.
-- **[2026-05-23]**: `CLAUDE.md` / `GEMINI.md` —Updated to point to `docs/context.md` as Single Source of Truth.
-- **[2026-05-23]**: `docs/context.md` —Added Knowledge Distillation rules.
-- **[2026-05-23]**: Test imports updated to support root locales path.
+### Added (2026-08-25 Governance Variant)
 
----
+- **[2026-08-25]**: `CONSTITUTION.md`: Project-local standalone governance document (AIG workspace-independent variant). Replaces all external `ai-workspace-standards` references in `CLAUDE.md`, `GEMINI.md`, and `docs/context.md`; also satisfies the audit script CONSTITUTION gate without external dependency
+
+### Changed (2026-08-25 TS Script Migration + Context Pair)
+
+- **[2026-08-25]**: `scripts/`: all automation ported to TypeScript (`audit.ts`, `dev-sync.ts`, `sync-md.ts`, `gen-pr-body.ts`, `setup.ts`, `hooks/{pre-commit,pre-push,commit-msg}.ts` + `lib/repo.ts`) — ps1/sh pairs retired; git hooks are 2-line bash shims executing the TS hooks via bun
+- **[2026-08-25]**: Docker entrypoint ported to `scripts/docker-entrypoint.ts` (runner stage gains the oven/bun binary); `package.json` `setup`/`git-sync` now call the TS scripts
+- **[2026-08-25]**: Residual npm/npx eliminated everywhere — Dockerfile builder/runner fully bun (\unx prisma\, \un run build\, \un add -g prisma\), seed runner \un prisma/seed.ts\, CONSTITUTION/skills/docs command references
+- **[2026-08-25]**: Docs restructure to the workspace convention — immutable `docs/context.md` + customization layer `docs/co-price.context.md` (variant tech stack/agents/skills/scripts/workflow); read-order wired into CLAUDE/GEMINI and `_ORIGIN.md`
+
+### Added (2026-08-25 Phase 3-F Two-Layer Pricing Policy Engine)
+
+- **[2026-08-25]**: `src/lib/engine/pricing-policy.ts`: Two-layer policy engine (`biz_logic.md` §9) — Layer 1 Wholesale stack (quantity tiers/revenue rebates/promo allowances, 40% cap GUA-PW2, unit-cost floor GUA-PW1) and Layer 2 Consumer shelf paths (EDLP/High-Low deepest-window/lifecycle Markdown/rule-based Dynamic with clamp band); channel & trade-line scope selectors (+12 tests, suite now 92/92)
+- **[2026-08-25]**: `prisma/schema.prisma`: `DiscountPolicy` generalized to `PricingPolicy(layer)` with scope JSON and recognition-lag timing
+- **[2026-08-25]**: New skill `pricing-playbook` (owner: pricing-strategist) — registry now 13 active; plan amendment recorded (per-channel strategy scopes, two-layer split)
+
+### Added (2026-08-25 H-2 Test Deepening + Commercial Operating Cycle + Domain Split)
+
+- **[2026-08-25]**: Test deepening per external best practice — independent hand-calc ORACLE on a zero-labor minimal state; structural ledger INVARIANTS (determinism/non-negativity/EBITDA floor/GP articulation); fast-check PROPERTY tests with pinned CI seed (precision arithmetic, GUA-03 normalization, wholesale cap, formatNumber idempotence); ADVERSARIAL CSV suite (BOM/NUL/5k-column/newline-injection/formula cells). Suite now **121/121 across 22 files**
+- **[2026-08-25]**: **Commercial Operating Cycle** formalized into all workflow surfaces — `docs/co-price.context.md` SSOT section (9-node loop + entity mapping), `AGENTS.md` second workflow + cycle gate table inside VARIANT-PHASE-GATE, `agents/pm.md` dispatch sequence, `/cycle` slash commands for Claude & Gemini
+- **[2026-08-25]**: PRICE vs PRICING domain separation completed — engines split (`price-path.ts`, `trade-terms.ts`, shared `policy-scope.ts`); Prisma models `ConsumerPricePlan` + `TradeTerm` replace `PricingPolicy`; `actions/policies.ts` two-track CRUD
+- **[2026-08-25]**: New skills `competitive-intelligence` (cycle stage 1) and `scenario-comparison` (stage 6) — registry now **15 active**; market-intelligence-analyst responsibilities extended (segment structure & competitive intensity)
+- **[2026-08-25]**: Contract fix — `MonthlyData.margin` stores a decimal RATIO (types comment previously said '%')
+
+### Added (2026-08-25 Phase 3-E Cost Shock Sensitivity)
+
+- **[2026-08-25]**: `src/lib/engine/sensitivity.ts`: raw-material shock engine (`biz_logic.md` §12) — COGS-share-weighted shocked unit cost, Year-1 profit-erosion tornado ranking, margin-neutral repricing under two policies (absolute_profit / ratio_preserving), FX-band overlay on export quotes via Incoterm re-quoting (+10 tests, suite now **139/139**)
+- **[2026-08-25]**: New skill `cost-shock-analysis` (owner cost-asset-mgmt) — registry now **19 active**
+
+### Added (2026-08-25 Pricing Policies UI + Path Injection)
+
+- **[2026-08-25]**: `features/pricing` + new **Pricing Policies** dashboard tab — two-track authoring (ConsumerPricePlan / TradeTerm) with toggle & delete over ownership-guarded actions
+- **[2026-08-25]**: PRICE track injection into the engine — active plans fold into per-product yearly shelf factors (`config.shelfPathByProduct`) applied after reference-price override; unbound products byte-identical (+2 injection tests, suite now **141/141**)
+- **[2026-08-25]**: i18n `nav_pricing`/`pol_*` keys across all 16 locales
+
+### Added (2026-08-25 Phase 3-G Promotion Analytics)
+
+- **[2026-08-25]**: `src/lib/engine/promotion-analytics.ts`: TPM/TPO stage-8 measurement loop (`biz_logic.md` §11) — counterfactual-baseline increment & lift, mandatory 8-month post-promo dip correction, brand-level cannibalization adjustment, gross/net ROI + ROMI on contribution-rate basis, outcome classifier (true_incremental/post_dip/forward_buying_suspected) and PROMO-TOO-GOOD re-audit guard (+8 tests, suite now **129/129**)
+- **[2026-08-25]**: New skill `trade-promotion-roi` (owner market-intelligence-analyst) — stage-8 evaluation procedure incl. deduction reconciliation rules and repeat-or-kill boundaries
+
+### Added (2026-08-25 H-3 Structure Refactor + Executive PDF)
+
+- **[2026-08-25]**: `src/features/{copilot,scenario,market}/`: feature-folder structure (ui + index.ts public API) for the three new surfaces; `SimulationDashboard` imports via `@/features/*`
+- **[2026-08-25]**: Executive PDF report via dependency-free browser print pipeline — header/sidebar `print:hidden`, `@media print` white-background block, dashboard Print action; `pdf-export` SKILL v1.1 supersedes jspdf/pdfmake guidance with rationale
+- **[2026-08-25]**: New skills `insight-synthesis` (cycle 8→next 0–2 memo) and `executive-presentation` (A4 skeleton, ledger-cited KPI strip, dark-screenshot ban) — registry now **17 active**
+
+### Changed (2026-08-25 H-3 Chart Consolidation & Dead Code)
+
+- **[2026-08-25]**: Single chart library — DashboardTab Line migrated to recharts (RTL parity kept); `chart.js`/`react-chartjs-2` removed from dependencies
+- **[2026-08-25]**: Dead code removed — `SalesTab.tsx.bak`, orphan `ProductionCostTabV2.tsx`
+
+### Added (2026-08-25 H-1 Reliability & Security Hardening)
+
+- **[2026-08-25]**: `.github/workflows/ci.yml`: CI pipeline — frozen bun install, prisma generate, tsc, Vitest harness, workspace audit, production build on every PR/main push
+- **[2026-08-25]**: `xlsx` pinned to `xlsx-0.20.3` tarball (floating `latest` was a reproducibility/supply-chain risk)
+- **[2026-08-25]**: `src/lib/security/origin.ts` + `/api/copilot/chat`: Origin allowlist validation as CSRF defense-in-depth; rate-limit responses now carry `Retry-After`/`X-RateLimit-*`; periodic sweep prevents unbounded map growth
+- **[2026-08-25]**: Root `error.tsx`/`loading.tsx` route boundaries
+
+### Added (2026-08-25 Phase 3-F Part 2 — Trade-Line Economics & Dual Pricing)
+
+- **[2026-08-25]**: `src/lib/engine/partner-pnl.ts`: Partner (distributor/retailer) P&L with portfolio assortment effect + weighted A/B/C trade-line scorecard (max-normalized revenue/OP/volume, absolute tenure & promo components; weights sum guard) (`biz_logic.md` §10.1–10.2; 6 tests)
+- **[2026-08-25]**: `src/lib/engine/export-pricing.ts`: Domestic–export dual pricing — Incoterm stacks EXW⊂FOB⊂CIF, export VAT refund on cost base, USD quote at FX, domestic-margin comparison (+4 tests, suite now 102/102)
+- **[2026-08-25]**: `actions/policies.ts`: ownership-guarded `PricingPolicy` CRUD with layer/kind cross-validation via engine Zod schemas
+
+### Added (2026-08-25 Phase 3-D Pricing Research Engines)
+
+- **[2026-08-25]**: `src/lib/engine/vw-gg.ts`: Van Westendorp PSM (PMC/OPP/IDP/PME via interpolated cumulative-curve crossings with flat-zero plateau guard) and Gabor-Granger demand/revenue curves with midpoint arc elasticity at the revenue-maximizing price (`biz_logic.md` §7–§8; 7 new tests, suite now 80/80)
+- **[2026-08-25]**: New skills `van-westendorp-psm` and `gabor-granger` (owner: market-intelligence-analyst) registered in index and variant manifest
+- **[2026-08-25]**: Plan amendment — Pricing Strategy Playbook (High-Low / Markdown / Dynamic with per-channel scope) integrated into Phase 3-F-4 scope per product decision
+
+### Added (2026-08-25 Phase 3-C Snapshots + Market Tabs)
+
+- **[2026-08-25]**: Scenario snapshots — freeze current state, list/delete, and A→B comparison re-simulating both frozen states into a yearly revenue/margin/units tri-view (`biz_logic.md` §6.5; 4 new tests)
+- **[2026-08-25]**: New dashboard tabs `Scenario Compare` and `Market Data` (snapshot management, VW/GG CSV imports, competitor manual entry) with full 16-locale strings
+
+### Added (2026-08-25 Phase 3-C Market Data + Copilot UI)
+
+- **[2026-08-25]**: `src/lib/market-data.ts` + `actions/market.ts`: Van Westendorp / Gabor-Granger survey ingestion and competitor-price registry — RFC-4180 CSV parsers, Zod row guards, ownership-checked server actions with line-level import error reporting
+- **[2026-08-25]**: `CopilotPanel` dashboard widget: streaming chat with servedBy fallback badge, ledger-citation hints, advisory disclaimer; mounted globally on the simulation dashboard
+- **[2026-08-25]**: `/api/copilot/chat` now loads the project's persisted state (`Project.stateData`, ownership-checked) so the copilot ledger reflects real portfolio figures
+- **[2026-08-25]**: i18n: 13 `copilot_*` keys added across all 16 locales; `ru.json` rebuilt from its pre-existing empty stub
+
+### Added (2026-08-25 Phase 3-B Copilot Transport)
+
+- **[2026-08-25]**: `src/lib/ai/*`: On-rails multi-provider copilot backend per ADR-0003 — provider registry (claude/gemini/codex/zai/deepseek, zero LLM SDKs), ordered failover with per-provider circuit breaker, computation ledger (`calc_id` menu), critic gate (untraceable-number + certainty-language blocking), SSE parsing, and `PRICE_*` Zod env contract
+- **[2026-08-25]**: `/api/copilot/chat`: auth-gated, rate-limited SSE endpoint; figures sourced exclusively from engine diagnostics ledger; generic error surfaces (no provider internals leaked)
+- **[2026-08-25]**: `.env.sample`: PRICE_* placeholder block with per-provider key/model/base-url layout
+
+### Added (2026-08-25 Phase 3-A Diagnostics + Consulting Schema)
+
+- **[2026-08-25]**: `src/lib/engine/diagnostics.ts`: Benchmark diagnostics engine — multiplier gap scoring, mix-weighted price-waterfall realization, Good/Better/Best inversion detection, Floor/Target/Stretch corridor (spec: `biz_logic.md` §6; 10 new `[Ref:]` tests, suite now 50/50)
+- **[2026-08-25]**: `prisma/schema.prisma`: Consulting persistence batch — `ScenarioSnapshot`, `SurveyResponse(vw|gg)`, `CompetitorPrice`, `TradeLine(market)`, `DiscountPolicy(recognitionLagMonths)` + `Project` back-relations (additive push, zero data loss)
+
+### Added (2026-08-25 Variant Conversion — Phase 2)
+
+- **[2026-08-25]**: `agents/`: all 12 agents normalized to `agent.schema.json` frontmatter + golden seven-section structure; `pm.md` adopts the `extends:` override pattern; new agents `pricing-strategist`, `market-intelligence-analyst`, `engagement-director`
+- **[2026-08-25]**: `skills/`: 10 SKILL.md files registered with schema-compliant frontmatter (owner/type/triggers); catalog moved to `skills/SKILLS.md` with bilingual README index
+- **[2026-08-25]**: `AGENTS.md` rebuilt as a variant registry (six VARIANT marker sections); `CLAUDE.md`/`GEMINI.md` gained heading-parity `## Co Price Context` sections; engagement lifecycle phase gates added
+- **[2026-08-25]**: `docs/lifecycle/{agents,skills}/`: 25 governance records
+- **[2026-08-25]**: `docs/adr/`: ADR-0001..0005 (bun migration, scenario-B conversion, on-rails multi-provider copilot, deterministic consulting engine, docs consolidation)
+
+### Changed (2026-08-25 Docs Consolidation)
+
+- **[2026-08-25]**: All uppercase doc filenames lowercased (`BIZ_LOGIC.md`→`biz_logic.md`, `PRD.md`→`prd.md`, …); 29 referencing files updated including `[Ref:]` test tags
+- **[2026-08-25]**: `deployment.md` merged into `architecture.md` §5–§6 (stale npm commands fixed to bun); `harness_protocol.md` absorbed into `skills/harness-verification/SKILL.md` v2.1.0; both source files removed — `docs/` reduced 13→11 files
+- **[2026-08-25]**: `prd.md` roadmap synced with the v10.1 consulting evolution plan
+
+### Added (2026-08-25 Variant Conversion — Phase 1)
+
+- **[2026-08-25]**: `variant.json`, `_ORIGIN.md`, `_COMMON_VERSION.md`, `.claude/template-version.txt`: Workspace variant marker files (Scenario B governance conversion, `variant_type: consulting`)
+- **[2026-08-25]**: `memory/co-price-plan.md`: v10.1 variant execution plan (simulation → pricing consulting platform roadmap)
+- **[2026-08-25]**: `docs/user-guide.md` + `docs/user-guide_ko.md`: End-user guides (WS-11 requirement)
+
+### Changed (2026-08-25 Variant Conversion — Phase 1)
+
+- **[2026-08-25]**: Project identity unified as `co-price` — package.json name (`temp-app`), doc titles in CLAUDE/GEMINI/CONSTITUTION/CONTRIBUTING/CHANGELOG/context, stale `.gemini/settings.local.json` paths
+- **[2026-08-25]**: Package manager migrated npm → bun — `package-lock.json` removed, `bun.lock` is the single lock source; `setup` script now runs `bun install`; Dockerfile deps stage installs via `bun install --frozen-lockfile` (builder/runner remain Node 22 for standalone runtime)
+- **[2026-08-25]**: `next.config.ts`: Pin `outputFileTracingRoot` to project dir (parent workspace bun.lock caused wrong root inference)
+
+### Fixed (2026-08-25 Variant Conversion — Phase 1)
+
+- **[2026-08-25]**: `locales/ru.json`: Strip stray UTF-8 BOM from empty stub that blocked Turbopack JSON parsing (`next build` failed). Russian translations remain a backlog item; runtime falls back to `en`
+
+### Fixed (2026-08-25 Docs-vs-Code Audit Remediation)
+
+- **[2026-08-25]**: `src/lib/engine/tax.ts`: Enforce GUA-01 in `calculateTaxSG` — zero tax on non-positive profit (previously returned negative tax on losses)
+- **[2026-08-25]**: `src/lib/schemas.ts`: Add GUA-03 Zod refinement (`ZChannelConfigList`) — channel `mixRatio` sums must equal 1.0 within ±0.001 for global and per-product channel lists
+- **[2026-08-25]**: `src/lib/simulation.ts`: `calculateBEP` now uses full Annual_Fixed_Cost (depreciation + Y1 labor + fixed SG&A allocated by revenue share) per BIZ_LOGIC Section_5; orchestrator runs on `structuredClone(state)` to enforce immutability
+- **[2026-08-25]**: `src/app/actions/financials.ts`: Rewrite persistence against normalized Prisma schema (FinancialStatement month=0 + IncomeStatement/BalanceSheet/CashFlowStatement upserts); old code targeted removed JSON-aggregation columns
+- **[2026-08-25]**: `src/lib/i18n/currency.ts`: Restore corrupted UTF-8 currency symbols (₩/€/฿) and Korean unit suffixes (eok/man) that broke TypeScript compilation
+
+### Added (2026-08-25 Engine Precision & Tests)
+
+- **[2026-08-25]**: `src/lib/engine/precision.ts`: mathjs BigNumber helpers (fAdd/fSub/fMul/fDiv/fPow) enforcing MAT-01; adopted by formulas, tax accumulations, and orchestrator
+- **[2026-08-25]**: 4 new harness tests — GUA-01 SG loss guard, GUA-03 mix-ratio reject/tolerance, BEP allocation monotonicity (40 tests total)
+
+### Changed (2026-08-25 Documentation Sync)
+
+- **[2026-08-25]**: `docs/erd.md`: FinancialStatement normalized IS/BS/CFS models with `month` field; User extras (`image`, `mustChangePassword`); calcMethod enum `fixed` → `direct_input`
+- **[2026-08-25]**: `docs/architecture.md` / `architecture.md` / `context.md`: Correct stale references — dev port 9981, `CashFlowWaterfall.tsx`, NextAuth v4 host trust via `NEXTAUTH_URL` (no v5-style `trustHost`)
+- **[2026-08-25]**: `src/app/globals.css`: Load JetBrains Mono per design.md spec (was Roboto Mono)
+
+### Removed
+
+- **[2026-05-23]**: `README.md` / `README_ko.md`: Remove obsolete manual kickoff instruction text.
+
+### Fixed (2026-05-23 Audit Script —Relative Link Filter)
+
+- **[2026-05-23]**: `scripts/audit.sh` / `audit.ps1`: Add `../../` relative-path exclusion to markdown link checker —GitHub Security Advisory links (`../../security/advisories/new`) are cross-repo relative URLs, not local file paths, and must be excluded from broken-link validation
+
+### Added (2026-05-23 Project Structure Compliance)
+
+- **[2026-05-23]**: `SECURITY.md`: Security vulnerability reporting policy (CONSTITUTION §1 required file)
+- **[2026-05-23]**: `.github/pull_request_template.md`: Standard PR body template (CONSTITUTION §1 required file)
+- **[2026-05-23]**: `.env.sample`: Environment variable template (CONSTITUTION §1 required file)
+
+### Fixed (2026-05-22 Skill Command Wrappers)
+
+- **[2026-05-23]**: `.claude/commands/`: New directory with 10 wrappers registering all project skills for Skill tool invocation
+  —`double-entry-reconciliation`, `excel-export`, `financial-statement-prep`, `harness-verification`,
+  `i18n-audit`, `math-function-plotter`, `pdf-export`, `prisma-7`, `sheet-model`, `ui-component-design`
+
+### Added (2026-05-22)
+
+- **[2026-05-23]**: `.claude/settings.json`: PostToolUse hook (Write|Edit —sync-md) for automated audit on file writes
+
+### Fixed (2026-05-22)
+
+- **[2026-05-23]**: `scripts/sync-md.sh` / `sync-md.ps1`: Skip audit hook for temporary/generated MD files (`scratch/`, `memory/`, `docs/superpowers/`) via `CLAUDE_FILE_PATHS` env var check
 
 ## [0.3.0] —2026-05-21
 
@@ -308,10 +303,3 @@ Versions follow [Semantic Versioning](https://semver.org/).
 - `scripts/git-auto-sync.mjs` —legacy git sync script
 
 
-## [Unreleased]
-
-### Added
-- **[2026-08-29]**: feat(skills): **Skill relationship graph adoption (reledgev wave, upstream ADR-0060 Amendments 3–6).** Graph pipeline scripts refreshed (generate-skill-graph 1.7.0, verify-skill-graph 1.5.0, validate-skills 1.3.0, validate-decisions 1.0.0); typed `relates_to` relations adopted for skills whose upstream definitions gained them (procedure-derived follows/composes_with); `docs/skill-graph.overrides.json` seeded with the fail-closed reason/since/90-day policy; `docs/context.md` gains the Skill Relationship Graph section; adoption recorded in docs/adr/ (per-project ADR). Project graph regenerated and determinism-verified.
-
-### Added
-- **[2026-08-29]**: feat(procedures): **Procedure corpus adoption (ADR-0063).** Variant workflow procedures copied into `procedures/` (add-if-missing); project skill graph regenerated — procedure/output_type nodes and step_uses_skill/produces edges now present; determinism-verified. Adoption ADR addendum records the wave.

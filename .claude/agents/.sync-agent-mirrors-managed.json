@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "generated": [
+    "core-engine-dev",
+    "cost-asset-mgmt",
+    "cpa-auditor",
+    "devops-admin",
+    "engagement-director",
+    "finance-strategy-lead",
+    "i18n-specialist",
+    "l10n-auditor",
+    "lead-architect",
+    "market-intelligence-analyst",
+    "pm",
+    "pricing-strategist",
+    "qa-tester",
+    "security-auditor",
+    "security-monitor",
+    "ux-specialist"
+  ]
+}

@@ -35,7 +35,7 @@
       "status": "implemented",
       "source": "manual",
       "created": "2026-09-25",
-      "last_updated": "2026-09-25"
+      "last_updated": "2026-10-31"
     },
     {
       "id": "2026-09-26-agents-md-bespoke-thin-dispatcher-design",
@@ -44,7 +44,7 @@
       "status": "implemented",
       "source": "manual",
       "created": "2026-09-25",
-      "last_updated": "2026-09-25"
+      "last_updated": "2026-10-31"
     },
     {
       "id": "2026-09-26-kr-llm-config-standardization-design",
@@ -53,7 +53,7 @@
       "status": "implemented",
       "source": "manual",
       "created": "2026-09-26",
-      "last_updated": "2026-09-26"
+      "last_updated": "2026-10-31"
     },
     {
       "id": "2026-10-02-dep-audit-override-fw1-design",
@@ -89,7 +89,7 @@
       "status": "implemented",
       "source": "manual",
       "created": "2026-10-29",
-      "last_updated": "2026-10-29"
+      "last_updated": "2026-10-31"
     },
     {
       "id": "2026-10-30-ci-migration-drift-gate-design",
@@ -107,7 +107,7 @@
       "status": "implemented",
       "source": "manual",
       "created": "2026-10-30",
-      "last_updated": "2026-10-30"
+      "last_updated": "2026-10-31"
     },
     {
       "id": "2026-10-31-prepush-gitleaks-backport-design",

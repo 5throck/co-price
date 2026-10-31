@@ -1,7 +1,7 @@
 # Restore the missing §6 Skills section (shared variant edition + §7 alignment)
 
 - **Date**: 2026-09-25
-- **Status**: Approved (one-design-doc convention, ADR-0074; workspace-mandated remediation)
+- **Status**: implemented
 - **Spec**: 2026-09-25-agents-md-section6-alignment
 
 Background: templates/co-price/AGENTS.md was the only variant template without `## §6: Skills`; this project inherited the absence, so audit #29 (skill-table integrity) silently skipped. Evidence: workspace duplication audit docs/analysis/2026-09-25-agents-md-duplication-audit.md F7 (fleet scan) and size analysis.

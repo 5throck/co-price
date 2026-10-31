@@ -5,18 +5,17 @@ description: >-
   guidance. Use when: "localization review", "locale config",
   "internationalization"
 variant: co-price
-version: 1.1.0
-last_updated: 2026-10-28
+version: 1.1.1
+last_updated: 2026-10-31
 status: active
 tier: medium
-model: inherit
 formal_name: I18N Specialist Agent
 role: specialist
 domain: _shared
 lifecycle:
   phase: production
   created: "2026-08-24"
-  last_updated: "2026-09-15"
+  last_updated: 2026-10-31
   governance: docs/lifecycle/agents/i18n-specialist.md
 last_reviewed: '2026-08-24'
 color: cyan

@@ -1,7 +1,7 @@
 # KR Profile & LLM Config Standardization — co-newbiz Model (co-price)
 
 - **Date**: 2026-09-26
-- **Status**: Approved (one-design-doc convention, ADR-0074; fleet standard per ADR-0091)
+- **Status**: implemented
 
 ## Background & Change
 
