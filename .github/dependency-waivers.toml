@@ -19,12 +19,9 @@
 #     path/scoped entries, mandatory rationale, review note, and a
 #     verification date. Do not add entries without a deciding ticket.
 #   * Local check: bun scripts/dependency-audit.ts
-
-[[waiver]]
-advisory = "GHSA-vfj7-8cjw-p6xm"
-package = "braces"
-version = "3.0.3"
-scope = "dev-only"
-reason = "No patched braces release exists (3.0.3 is the latest). The vulnerable chain eslint-config-next > @next/eslint-plugin-next > fast-glob > micromatch > braces is dev-only lint tooling and is never reachable from production runtime code. Re-audit on any eslint-config-next bump or braces release."
-decided_by = "T-20261003-011"
-revisit_by = "2027-01-03"
+#
+# 2026-11-01 (DEC-20261101-02): the braces/GHSA-vfj7-8cjw-p6xm waiver was
+# removed after review — the advisory no longer appears in `bun audit` output
+# (withdrawn from the advisory DB) and the stale-waiver guard fail-closed.
+# braces remains at 3.0.3 in the lockfile; if the advisory is reinstated the
+# gate will re-flag it without a waiver.
