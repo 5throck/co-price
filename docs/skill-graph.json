@@ -256,6 +256,11 @@
       "layer": "L3"
     },
     {
+      "id": "dec:DEC-20261101-02",
+      "type": "decision",
+      "layer": "L3"
+    },
+    {
       "id": "doc:AGENTS.md",
       "type": "doc",
       "layer": "L3"
@@ -549,7 +554,11 @@
         ".agents/skills/decision-record/SKILL.md",
         ".codex/skills/decision-record/SKILL.md",
         ".hermes/skills/decision-record/SKILL.md"
-      ]
+      ],
+      "usage": {
+        "sessions": 1,
+        "last_used": "2026-11-01"
+      }
     },
     {
       "id": "skill:root/design-foundation",
@@ -2430,6 +2439,18 @@
     {
       "type": "cites_skill",
       "from": "dec:DEC-20261101-01",
+      "to": "skill:root/sync",
+      "source": "skills_used"
+    },
+    {
+      "type": "cites_skill",
+      "from": "dec:DEC-20261101-02",
+      "to": "skill:root/decision-record",
+      "source": "skills_used"
+    },
+    {
+      "type": "cites_skill",
+      "from": "dec:DEC-20261101-02",
       "to": "skill:root/sync",
       "source": "skills_used"
     },
