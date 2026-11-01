@@ -1,5 +1,5 @@
 variant=co-price
-version=0.26.0
+version=0.27.0
 platform=all
 country=KR
-upgraded=2026-10-31T16:06:34.545Z
+upgraded=2026-11-01T18:31:39.333Z
