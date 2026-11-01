@@ -7,3 +7,6 @@ services:
   pricing-app:
     ports: !override
       - "0.0.0.0:9981:9981"
+    # LOCAL OPS (2026-11-01): do not auto-start with the Docker daemon —
+    # start the service manually with `docker compose up -d` when needed.
+    restart: "no"

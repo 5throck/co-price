@@ -251,6 +251,11 @@
       "layer": "L3"
     },
     {
+      "id": "dec:DEC-20261101-01",
+      "type": "decision",
+      "layer": "L3"
+    },
+    {
       "id": "doc:AGENTS.md",
       "type": "doc",
       "layer": "L3"
@@ -732,7 +737,11 @@
         ".agents/skills/gateguard/SKILL.md",
         ".codex/skills/gateguard/SKILL.md",
         ".hermes/skills/gateguard/SKILL.md"
-      ]
+      ],
+      "usage": {
+        "sessions": 1,
+        "last_used": "2026-11-01"
+      }
     },
     {
       "id": "skill:root/graft",
@@ -1366,7 +1375,11 @@
         ".agents/skills/sync/SKILL.md",
         ".codex/skills/sync/SKILL.md",
         ".hermes/skills/sync/SKILL.md"
-      ]
+      ],
+      "usage": {
+        "sessions": 1,
+        "last_used": "2026-11-01"
+      }
     },
     {
       "id": "skill:root/team-builder",
@@ -2406,6 +2419,18 @@
       "type": "cites_skill",
       "from": "dec:DEC-20261030-02",
       "to": "skill:root/decision-record",
+      "source": "skills_used"
+    },
+    {
+      "type": "cites_skill",
+      "from": "dec:DEC-20261101-01",
+      "to": "skill:root/decision-record",
+      "source": "skills_used"
+    },
+    {
+      "type": "cites_skill",
+      "from": "dec:DEC-20261101-01",
+      "to": "skill:root/sync",
       "source": "skills_used"
     },
     {
