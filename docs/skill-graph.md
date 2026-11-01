@@ -113,6 +113,7 @@ Catalog table above — not skill references and not yet resolved as graph edges
 | `adr:0006` | adr | — | — | — |
 | `dec:DEC-20261030-01` | decision | `root/decision-record` | — | — |
 | `dec:DEC-20261030-02` | decision | `root/decision-record` | — | — |
+| `dec:DEC-20261101-01` | decision | `root/decision-record`, `root/sync` | — | — |
 | `doc:AGENTS.md` | doc | `root/agent-lifecycle-manager`, `root/harness-verification`, `root/i18n-audit`, `root/map-channel-enforcement`, `root/meeting-facilitation`, `root/price-waterfall-analysis`, `root/pricing-governance`, `root/skill-lifecycle-manager` | — | — |
 | `doc:CLAUDE.md` | doc | `root/meeting-facilitation` | — | — |
 | `doc:CODEX.md` | doc | `root/meeting-facilitation` | — | — |
@@ -284,7 +285,7 @@ None — every capability has a single content hash.
 | Type | Count | Nodes |
 |------|-------|-------|
 | adr | 6 | (expected until docs `references` edges are mined) |
-| skill | 11 | root/api-documentation, root/excel-export, root/explain-me, root/gateguard, root/graft, root/math-function-plotter, root/sheet-model, root/source-command-commit-push-pr, root/standup-synthesizer, root/sync, root/zod-contract-gate |
+| skill | 10 | root/api-documentation, root/excel-export, root/explain-me, root/gateguard, root/graft, root/math-function-plotter, root/sheet-model, root/source-command-commit-push-pr, root/standup-synthesizer, root/zod-contract-gate |
 
 ## Skills Without `used_by` (G6)
 
@@ -313,7 +314,7 @@ Inferred from procedure steps that cite the skill and are owned via `step_by_age
 
 ## Skill Usage (E3)
 
-Joined from memory `## Skills Used` sections (names resolve via capability); reference date = newest memory log (2026-11-01), window 90 days. Skill nodes with usage: 0.
+Joined from memory `## Skills Used` sections (names resolve via capability); reference date = newest memory log (2026-11-01), window 90 days. Skill nodes with usage: 2.
 
-- **used-but-unlinked** (usage > 0, no `used_by`) (0): —
-- **unused** (0 sessions in 90 days) (60): root/accessibility-audit, root/agent-lifecycle-manager, root/api-documentation, root/ci-triage, root/competitive-intelligence, root/cost-shock-analysis, root/decision-record, root/design-foundation, root/documentation-writing, root/double-entry-reconciliation, root/evidence-ledger, root/excel-export, root/executive-presentation, root/explain-me, root/financial-statement-prep, root/gabor-granger, root/gateguard, root/graft, root/handbook, root/handbook-sync-audit, root/harness-verification, root/i18n-audit, root/i18n-formatting, root/i18n-layout, root/i18n-locale-config, root/insight-synthesis, root/k-dart, root/k-ecos, root/k-kosis, root/k-krx, root/k-law, root/k-opendata, root/map-channel-enforcement, root/math-function-plotter, root/meeting-facilitation, root/pdf-export, root/price-waterfall-analysis, root/pricing-governance, root/pricing-playbook, root/prisma-7 … and 20 more
+- **used-but-unlinked** (usage > 0, no `used_by`) (2): root/gateguard, root/sync
+- **unused** (0 sessions in 90 days) (58): root/accessibility-audit, root/agent-lifecycle-manager, root/api-documentation, root/ci-triage, root/competitive-intelligence, root/cost-shock-analysis, root/decision-record, root/design-foundation, root/documentation-writing, root/double-entry-reconciliation, root/evidence-ledger, root/excel-export, root/executive-presentation, root/explain-me, root/financial-statement-prep, root/gabor-granger, root/graft, root/handbook, root/handbook-sync-audit, root/harness-verification, root/i18n-audit, root/i18n-formatting, root/i18n-layout, root/i18n-locale-config, root/insight-synthesis, root/k-dart, root/k-ecos, root/k-kosis, root/k-krx, root/k-law, root/k-opendata, root/map-channel-enforcement, root/math-function-plotter, root/meeting-facilitation, root/pdf-export, root/price-waterfall-analysis, root/pricing-governance, root/pricing-playbook, root/prisma-7, root/project-review … and 18 more
