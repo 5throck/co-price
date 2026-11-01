@@ -315,7 +315,7 @@ Inferred from procedure steps that cite the skill and are owned via `step_by_age
 
 ## Skill Usage (E3)
 
-Joined from memory `## Skills Used` sections (names resolve via capability); reference date = newest memory log (2026-11-01), window 90 days. Skill nodes with usage: 3.
+Joined from memory `## Skills Used` sections (names resolve via capability); reference date = newest memory log (2026-11-02), window 90 days. Skill nodes with usage: 3.
 
 - **used-but-unlinked** (usage > 0, no `used_by`) (3): root/decision-record, root/gateguard, root/sync
 - **unused** (0 sessions in 90 days) (57): root/accessibility-audit, root/agent-lifecycle-manager, root/api-documentation, root/ci-triage, root/competitive-intelligence, root/cost-shock-analysis, root/design-foundation, root/documentation-writing, root/double-entry-reconciliation, root/evidence-ledger, root/excel-export, root/executive-presentation, root/explain-me, root/financial-statement-prep, root/gabor-granger, root/graft, root/handbook, root/handbook-sync-audit, root/harness-verification, root/i18n-audit, root/i18n-formatting, root/i18n-layout, root/i18n-locale-config, root/insight-synthesis, root/k-dart, root/k-ecos, root/k-kosis, root/k-krx, root/k-law, root/k-opendata, root/map-channel-enforcement, root/math-function-plotter, root/meeting-facilitation, root/pdf-export, root/price-waterfall-analysis, root/pricing-governance, root/pricing-playbook, root/prisma-7, root/project-review, root/research-analysis … and 17 more
