@@ -1,6 +1,6 @@
 # VERSION_MANIFEST.md
 
-**Generated**: 2026-11-01T18:31:52.848Z
+**Generated**: 2026-11-02T22:53:38.157Z
 **Manifest Version**: 1.0
 **Location**: docs/VERSION_MANIFEST.md
 
@@ -9,7 +9,7 @@
 ## Summary
 
 - **Agents**: 16
-- **Skills**: 60
+- **Skills**: 61
 - **Scripts**: 98 *(top-level CLI scripts; library/helper modules under `scripts/lib/`, `scripts/helpers/`, `scripts/hooks/`, and `scripts/validators/` plus experiment files under `scripts/experiments/` are excluded here — `scripts/SCRIPTS.md` is the full registry)*
 - **Commands**: 18
 
@@ -50,6 +50,7 @@
 | competitive-intelligence | 1.0.1 | active | skills/competitive-intelligence/SKILL.md | workspace | N/A | market-intelligence-analyst |
 | cost-shock-analysis | 1.0.0 | active | skills/cost-shock-analysis/SKILL.md | workspace | N/A | cost-asset-mgmt |
 | decision-record | 1.1.0 | active | skills/decision-record/SKILL.md | workspace | decision record, gate ruling, go/no-go decision, escalation decision, record a decision | pm |
+| delegate-to-hub | 1.0.1 | active | skills/delegate-to-hub/SKILL.md | workspace | delegate to hub, delegation ticket, hub delegation, escalate to hub, file delegation | pm |
 | design-foundation | 1.1.0 | active | skills/design-foundation/SKILL.md | workspace | design foundation, design principles, design guide, design tokens setup, design decision record | architect |
 | documentation-writing | 1.0.3 | active | skills/documentation-writing/SKILL.md | workspace | write documentation, create guide, draft communication, write manual, create tutorial, documentation, technical writing | pm |
 | double-entry-reconciliation | 2.0.0 | active | skills/double-entry-reconciliation/SKILL.md | workspace | N/A | cpa-auditor |
@@ -244,8 +245,8 @@
 
 - **Commands with parity (gemini mirror)**: 18 / 18
 - **Commands with codex prompts mapping**: 18 / 18
-- **Skills in all four mirrors**: 0 / 60
-- **Skills in claude+gemini only (both)**: 0 / 60 (common-template skills are parity-exempt)
+- **Skills in all four mirrors**: 0 / 61
+- **Skills in claude+gemini only (both)**: 0 / 61 (common-template skills are parity-exempt)
 
 ---
 
