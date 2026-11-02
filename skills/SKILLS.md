@@ -173,3 +173,4 @@ This document defines the specialized skill sets used by **AIG Agents** and prov
 | `design-foundation` | 1.1.0 | active | architect | 2026-09-26 | — | — |
 | `service-design` | 1.1.0 | active | pm | 2026-09-27 | — | — |
 | `graft` | 1.0.0 | active | pm | 2026-10-01 | — | — |
+| `delegate-to-hub` | 1.0.1 | active | pm | 2026-11-02 | — | — |
