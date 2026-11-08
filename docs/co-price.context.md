@@ -28,7 +28,7 @@
 
 ## Agents
 
-15 agents across five groups. Full roster/dispatch: [`AGENTS.md`](../AGENTS.md);
+16 agents across five groups. Full roster/dispatch: [`AGENTS.md`](../AGENTS.md);
 authoritative definitions in `agents/*.md`.
 
 | Agent | File | Role | Status |
