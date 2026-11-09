@@ -1,6 +1,6 @@
 # VERSION_MANIFEST.md
 
-**Generated**: 2026-11-08T12:45:15.048Z
+**Generated**: 2026-11-09T23:07:42.641Z
 **Manifest Version**: 1.0
 **Location**: docs/VERSION_MANIFEST.md
 
@@ -11,7 +11,7 @@
 - **Agents**: 16
 - **Skills**: 61
 - **Scripts**: 99 *(top-level CLI scripts; library/helper modules under `scripts/lib/`, `scripts/helpers/`, `scripts/hooks/`, and `scripts/validators/` plus experiment files under `scripts/experiments/` are excluded here — `scripts/SCRIPTS.md` is the full registry)*
-- **Commands**: 18
+- **Commands**: 17
 
 ---
 
@@ -228,7 +228,6 @@
 | harness-verification | .claude/commands/harness-verification.md | all | N/A |
 | i18n-audit | .claude/commands/i18n-audit.md | all | N/A |
 | math-function-plotter | .claude/commands/math-function-plotter.md | all | N/A |
-| meeting | .claude/commands/meeting.md | all | N/A |
 | memlog | .claude/commands/memlog.md | all | N/A |
 | new-task | .claude/commands/new-task.md | all | N/A |
 | pdf-export | .claude/commands/pdf-export.md | all | N/A |
@@ -244,8 +243,8 @@
 
 **Checked**: Claude (.claude/), Gemini (.gemini/), Antigravity (.agents/), Codex (.codex/ prompts mapping)
 
-- **Commands with parity (gemini mirror)**: 18 / 18
-- **Commands with codex prompts mapping**: 18 / 18
+- **Commands with parity (gemini mirror)**: 17 / 17
+- **Commands with codex prompts mapping**: 17 / 17
 - **Skills in all four mirrors**: 0 / 61
 - **Skills in claude+gemini only (both)**: 0 / 61 (common-template skills are parity-exempt)
 
