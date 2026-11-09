@@ -554,11 +554,7 @@
         ".agents/skills/decision-record/SKILL.md",
         ".codex/skills/decision-record/SKILL.md",
         ".hermes/skills/decision-record/SKILL.md"
-      ],
-      "usage": {
-        "sessions": 1,
-        "last_used": "2026-11-01"
-      }
+      ]
     },
     {
       "id": "skill:root/delegate-to-hub",
@@ -764,11 +760,7 @@
         ".agents/skills/gateguard/SKILL.md",
         ".codex/skills/gateguard/SKILL.md",
         ".hermes/skills/gateguard/SKILL.md"
-      ],
-      "usage": {
-        "sessions": 1,
-        "last_used": "2026-11-01"
-      }
+      ]
     },
     {
       "id": "skill:root/graft",
@@ -1402,11 +1394,7 @@
         ".agents/skills/sync/SKILL.md",
         ".codex/skills/sync/SKILL.md",
         ".hermes/skills/sync/SKILL.md"
-      ],
-      "usage": {
-        "sessions": 1,
-        "last_used": "2026-11-01"
-      }
+      ]
     },
     {
       "id": "skill:root/team-builder",
