@@ -1,6 +1,6 @@
 # VERSION_MANIFEST.md
 
-**Generated**: 2026-11-10T02:29:48.136Z
+**Generated**: 2026-11-10T02:30:24.130Z
 **Manifest Version**: 1.0
 **Location**: docs/VERSION_MANIFEST.md
 
@@ -25,7 +25,7 @@
 | devops-admin | agents/devops-admin.md | high | claude-opus-5-5 | 2026-10-31 |
 | engagement-director | agents/engagement-director.md | high | claude-opus-5-5 | 2026-10-31 |
 | finance-strategy-lead | agents/finance-strategy-lead.md | high | claude-opus-5-5 | 2026-10-31 |
-| i18n-specialist | agents/i18n-specialist.md | medium | claude-sonnet-5-5 | 2026-11-08 |
+| i18n-specialist | agents/i18n-specialist.md | medium | claude-sonnet-5-5 | 2026-11-10 |
 | l10n-auditor | agents/l10n-auditor.md | medium | claude-sonnet-5-5 | 2026-10-31 |
 | lead-architect | agents/lead-architect.md | high | claude-opus-5-5 | 2026-10-31 |
 | market-intelligence-analyst | agents/market-intelligence-analyst.md | high | claude-opus-5-5 | 2026-10-31 |
