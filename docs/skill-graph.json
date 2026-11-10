@@ -117,7 +117,7 @@
       "name": "i18n-specialist",
       "scope": "root",
       "capability": "i18n-specialist",
-      "content_hash": "5bef0a04c7203296",
+      "content_hash": "9a6814c75ef2093b",
       "version": "1.1.1",
       "mirrors": [
         "agents/i18n-specialist.md"
@@ -2380,6 +2380,12 @@
       "type": "references",
       "from": "agent:root/i18n-specialist",
       "to": "skill:root/k-law",
+      "source": "prose"
+    },
+    {
+      "type": "references",
+      "from": "agent:root/i18n-specialist",
+      "to": "skill:root/meeting-facilitation",
       "source": "prose"
     },
     {
