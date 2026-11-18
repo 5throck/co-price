@@ -1,9 +1,12 @@
 {
   "version": 1,
   "generated": [
+    "automation-engineer",
+    "contract-gate-engineer",
     "core-engine-dev",
     "cost-asset-mgmt",
     "cpa-auditor",
+    "design-system-lead",
     "devops-admin",
     "engagement-director",
     "finance-strategy-lead",
@@ -13,6 +16,7 @@
     "market-intelligence-analyst",
     "pm",
     "pricing-strategist",
+    "public-data-analyst",
     "qa-tester",
     "security-auditor",
     "security-monitor",

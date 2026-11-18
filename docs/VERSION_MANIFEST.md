@@ -1,6 +1,6 @@
 # VERSION_MANIFEST.md
 
-**Generated**: 2026-11-17T17:12:24.301Z
+**Generated**: 2026-11-18T05:28:07.705Z
 **Manifest Version**: 1.0
 **Location**: docs/VERSION_MANIFEST.md
 
@@ -8,7 +8,7 @@
 
 ## Summary
 
-- **Agents**: 16
+- **Agents**: 20
 - **Skills**: 61
 - **Scripts**: 99 *(top-level CLI scripts; library/helper modules under `scripts/lib/`, `scripts/helpers/`, `scripts/hooks/`, and `scripts/validators/` plus experiment files under `scripts/experiments/` are excluded here — `scripts/SCRIPTS.md` is the full registry)*
 - **Commands**: 17
@@ -19,9 +19,12 @@
 
 | Name | File | Tier | Model | Last Modified |
 |------|------|------|-------|---------------|
+| automation-engineer | agents/automation-engineer.md | medium | claude-sonnet-5-5 | N/A |
+| contract-gate-engineer | agents/contract-gate-engineer.md | medium | claude-sonnet-5-5 | N/A |
 | core-engine-dev | agents/core-engine-dev.md | high | claude-opus-5-5 | 2026-10-31 |
 | cost-asset-mgmt | agents/cost-asset-mgmt.md | high | claude-opus-5-5 | 2026-10-31 |
 | cpa-auditor | agents/cpa-auditor.md | high | claude-opus-5-5 | 2026-10-31 |
+| design-system-lead | agents/design-system-lead.md | medium | claude-sonnet-5-5 | N/A |
 | devops-admin | agents/devops-admin.md | high | claude-opus-5-5 | 2026-10-31 |
 | engagement-director | agents/engagement-director.md | high | claude-opus-5-5 | 2026-10-31 |
 | finance-strategy-lead | agents/finance-strategy-lead.md | high | claude-opus-5-5 | 2026-10-31 |
@@ -31,6 +34,7 @@
 | market-intelligence-analyst | agents/market-intelligence-analyst.md | high | claude-opus-5-5 | 2026-10-31 |
 | pm | agents/pm.md | medium | claude-sonnet-5-5 | 2026-10-31 |
 | pricing-strategist | agents/pricing-strategist.md | high | claude-opus-5-5 | 2026-10-31 |
+| public-data-analyst | agents/public-data-analyst.md | medium | claude-sonnet-5-5 | N/A |
 | qa-tester | agents/qa-tester.md | high | claude-opus-5-5 | 2026-10-31 |
 | security-auditor | agents/security-auditor.md | high | claude-opus-5-5 | 2026-10-31 |
 | security-monitor | agents/security-monitor.md | medium | claude-sonnet-5-5 | 2026-10-31 |

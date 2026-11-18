@@ -69,6 +69,22 @@
     {
       "name": "engagement-director",
       "file": "agents/engagement-director.md"
+    },
+    {
+      "name": "automation-engineer",
+      "file": "agents/automation-engineer.md"
+    },
+    {
+      "name": "contract-gate-engineer",
+      "file": "agents/contract-gate-engineer.md"
+    },
+    {
+      "name": "design-system-lead",
+      "file": "agents/design-system-lead.md"
+    },
+    {
+      "name": "public-data-analyst",
+      "file": "agents/public-data-analyst.md"
     }
   ],
   "skills": [
