@@ -8,6 +8,8 @@ Versions follow [Semantic Versioning](https://semver.org/).
 ---
 
 ## [Unreleased]
+- **[2026-11-18]**: chore(upgrade): template sync v0.30.0 (281 file(s) delivered; engine-scaffolded — edit or merge before commit; see templates/CHANGELOG.md v0.30.0)
+
 - **[2026-11-01]**: chore(upgrade): template sync v0.27.0 (30 file(s) delivered; engine-scaffolded — edit or merge before commit; see templates/CHANGELOG.md v0.27.0)
 
 - **[2026-11-01]**: fix(deps): **dependency-audit waiver cleanup + advisory refresh — 9 unwaived critical/high findings cleared, all via in-range updates.** The stale-waiver guard fail-closed on the braces waiver (GHSA-vfj7-8cjw-p6xm): the lockfile still carries braces 3.0.3 but the advisory no longer appears in `bun audit` output (withdrawn in the advisory DB), so the waiver was removed after review with a dated note in `.github/dependency-waivers.toml`. With the early exit gone the severity gate then exposed 9 unwaived critical/high advisories, cleared without overrides or new waivers: next 16.3.8 → 16.4.3 (2 critical RCE — GHSA-2464-fhr4-w9xw, GHSA-673q-mjm6-r5xr — + 1 high DoS, GHSA-p3m5-59mp-jv5r), undici 8.11.0 → 8.12.3 via jsdom's `^8.10.2` range (5 high: DoS, cache poisoning, TLS bypass), vite 8.3.0 → 8.3.5 via vitest (GHSA-587h-7wmj-h5pm launch-editor escape), zod 4.6.5 → 4.6.7 (GHSA-mrhx-c7xc-m3w5 memory exhaustion). `bun scripts/dependency-audit.ts` exits 0 (3 remaining moderate/dev-only informational findings); full suite 151/151 green after the next minor bump. Decision: docs/decisions/DEC-20261101-02.md. Design: docs/designs/2026-11-01-dependency-audit-waiver-cleanup-design.md. Spec: `2026-11-01-dependency-audit-waiver-cleanup-design`.
