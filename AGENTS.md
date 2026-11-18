@@ -67,6 +67,10 @@ Detailed personas live in [`agents/*.md`](agents/); reusable workflows in [`skil
 | **Security Monitor** | [`agents/security-monitor.md`](agents/security-monitor.md) | Medium | monitoring | Vuln/advisory scans, gitleaks, findings register, dependency policy |
 | **End-to-End QA Engineer** | [`agents/qa-tester.md`](agents/qa-tester.md) | High | testing | Component mounting, browser assertions, streaming-state checks |
 | **DevOps & CI/CD Admin** | [`agents/devops-admin.md`](agents/devops-admin.md) | High | infrastructure | bun toolchain, Docker stages, git hooks, deploy standards |
+| **Automation Engineer** | [`agents/automation-engineer.md`](agents/automation-engineer.md) | Medium | _shared | Executes the /sync pipeline row, implements repository automation (project scripts, hooks, CI workflow files), and implements approved plans for the project software and tooling layer with their unit tests |
+| **Contract Gate Engineer** | [`agents/contract-gate-engineer.md`](agents/contract-gate-engineer.md) | Medium | _shared | Owns runtime schema (Zod) contract patterns for interface boundaries, IPC channels, and API endpoints, and the contract-safety rules around them. Owns the zod-contract-gate skill |
+| **Design System Lead** | [`agents/design-system-lead.md`](agents/design-system-lead.md) | Medium | _shared | Guides a project from domain evidence to design principles, recorded design decisions, and a 3-layer token architecture, staying style-neutral. Owns the design-foundation skill |
+| **Public Data Analyst** | [`agents/public-data-analyst.md`](agents/public-data-analyst.md) | Medium | _shared | Operates and maintains the Korean public-data gateway skills (BOK ECOS, KOSIS, KRX, DART, Open Law, data.go.kr): key setup, endpoint behaviour, response normalisation, and citation of source and receipt IDs. Does not make domain judgements; routes those to the project domain lead |
 <!-- VARIANT-AGENTS-END -->
 
 ## §2: Individual Agent Definitions
@@ -84,6 +88,7 @@ Role / Responsibilities / Output Format / Non-Negotiable Boundaries / Three-Stag
 | Technical Architecture & Dev Group | `lead-architect`, `core-engine-dev`, `security-auditor` |
 | UX & Visualization Group | `ux-specialist`, `l10n-auditor` |
 | Quality & Infrastructure Group | `security-monitor`, `qa-tester`, `devops-admin` |
+| Common Skill-Owner Group | `automation-engineer`, `contract-gate-engineer`, `design-system-lead`, `public-data-analyst` |
 
 Validation: run workspace validators against this roster after any change
 (`bun scripts/validate-agents.ts Projects/co-price` from the ai_workspace root).

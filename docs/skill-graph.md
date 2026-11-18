@@ -13,12 +13,12 @@
 | `root/accessibility-audit` | L3 | 1.1.0 | — | — | — | — | — |
 | `root/agent-lifecycle-manager` | L3 | 1.4.0 | — | — | root/skill-lifecycle-manager (composes_with) | — | — |
 | `root/api-documentation` | L3 | 1.0.2 | — | — | — | — | — |
-| `root/ci-triage` | L3 | 0.2.0 | — | — | — | — | — |
+| `root/ci-triage` | L3 | 0.2.0 | root/automation-engineer | — | — | — | — |
 | `root/competitive-intelligence` | L3 | 1.0.1 | — | — | root/gabor-granger (composes_with), root/price-waterfall-analysis (composes_with), root/van-westendorp-psm (follows) | — | — |
 | `root/cost-shock-analysis` | L3 | 1.0.0 | — | — | root/double-entry-reconciliation (composes_with), root/financial-statement-prep (composes_with), root/harness-verification (composes_with), root/harness-verification (follows), root/price-waterfall-analysis (composes_with), root/pricing-governance (composes_with), root/pricing-playbook (composes_with), root/prisma-7 (composes_with) | — | — |
 | `root/decision-record` | L3 | 1.1.0 | — | — | — | — | — |
 | `root/delegate-to-hub` | L3 | 1.0.1 | — | — | — | — | — |
-| `root/design-foundation` | L3 | 1.1.0 | — | — | root/accessibility-audit (composes_with), root/token-usage-lint (composes_with), root/ui-ux-design-intelligence (enables) | — | — |
+| `root/design-foundation` | L3 | 1.1.0 | root/design-system-lead | — | root/accessibility-audit (composes_with), root/token-usage-lint (composes_with), root/ui-ux-design-intelligence (enables) | — | — |
 | `root/documentation-writing` | L3 | 1.0.3 | — | — | root/team-builder (composes_with) | — | — |
 | `root/double-entry-reconciliation` | L3 | 2.0.0 | — | — | root/financial-statement-prep (composes_with), root/harness-verification (composes_with), root/i18n-audit (follows), root/pricing-playbook (composes_with) | — | — |
 | `root/evidence-ledger` | L3 | 1.1.0 | — | — | — | — | — |
@@ -27,7 +27,7 @@
 | `root/explain-me` | L3 | 1.0.0 | — | — | — | — | — |
 | `root/financial-statement-prep` | L3 | 2.0.0 | — | — | root/harness-verification (composes_with), root/harness-verification (follows), root/i18n-audit (composes_with), root/pricing-playbook (follows), root/prisma-7 (composes_with), root/scenario-comparison (composes_with) | — | — |
 | `root/gabor-granger` | L3 | 1.0.0 | — | — | root/price-waterfall-analysis (follows), root/pricing-playbook (enables), root/van-westendorp-psm (composes_with) | survey-responses-gg | demand-curve, optimal-price, elasticity-reading |
-| `root/gateguard` | L3 | 1.0.2 | — | — | — | — | — |
+| `root/gateguard` | L3 | 1.0.2 | root/automation-engineer | — | — | — | — |
 | `root/graft` | L3 | 1.0.0 | — | — | — | — | — |
 | `root/handbook` | L3 | 0.6.0 | — | — | — | — | — |
 | `root/handbook-sync-audit` | L3 | 1.0.5 | — | — | — | — | — |
@@ -37,12 +37,12 @@
 | `root/i18n-layout` | L3 | 1.1.0 | root/i18n-specialist | — | — | — | — |
 | `root/i18n-locale-config` | L3 | 1.0.0 | root/i18n-specialist | — | — | — | — |
 | `root/insight-synthesis` | L3 | 1.0.1 | — | — | — | — | — |
-| `root/k-dart` | L3 | 2.1.2 | — | — | root/k-ecos (composes_with), root/k-kosis (composes_with), root/k-law | — | — |
-| `root/k-ecos` | L3 | 1.0.0 | — | — | root/k-dart (composes_with), root/k-kosis (composes_with), root/k-opendata (composes_with) | — | — |
-| `root/k-kosis` | L3 | 1.0.2 | — | — | root/k-dart (composes_with), root/k-ecos (composes_with), root/k-law | — | — |
-| `root/k-krx` | L3 | 1.0.2 | — | — | root/k-dart (composes_with), root/k-ecos (composes_with), root/k-kosis (composes_with), root/k-opendata (composes_with) | — | — |
-| `root/k-law` | L3 | 1.0.2 | — | — | root/k-dart, root/k-kosis | — | — |
-| `root/k-opendata` | L3 | 1.2.2 | — | — | root/k-ecos (composes_with), root/k-kosis | — | — |
+| `root/k-dart` | L3 | 2.1.2 | root/public-data-analyst | — | root/k-ecos (composes_with), root/k-kosis (composes_with), root/k-law | — | — |
+| `root/k-ecos` | L3 | 1.0.0 | root/public-data-analyst | — | root/k-dart (composes_with), root/k-kosis (composes_with), root/k-opendata (composes_with) | — | — |
+| `root/k-kosis` | L3 | 1.0.2 | root/public-data-analyst | — | root/k-dart (composes_with), root/k-ecos (composes_with), root/k-law | — | — |
+| `root/k-krx` | L3 | 1.0.2 | root/public-data-analyst | — | root/k-dart (composes_with), root/k-ecos (composes_with), root/k-kosis (composes_with), root/k-opendata (composes_with) | — | — |
+| `root/k-law` | L3 | 1.0.2 | root/public-data-analyst | — | root/k-dart, root/k-kosis | — | — |
+| `root/k-opendata` | L3 | 1.2.2 | root/public-data-analyst | — | root/k-ecos (composes_with), root/k-kosis | — | — |
 | `root/map-channel-enforcement` | L3 | 1.0.0 | — | — | — | — | — |
 | `root/math-function-plotter` | L3 | 2.0.0 | — | — | — | — | — |
 | `root/meeting-facilitation` | L3 | 1.4.4 | — | — | — | — | — |
@@ -54,14 +54,14 @@
 | `root/project-review` | L3 | 1.3.2 | — | — | — | — | — |
 | `root/research-analysis` | L3 | 1.0.2 | — | — | root/documentation-writing (enables) | — | — |
 | `root/scenario-comparison` | L3 | 1.0.0 | — | — | root/pricing-governance (enables), root/prisma-7 (follows), root/ui-component-design (composes_with) | scenario-snapshots | tri-view-comparison, approval-record |
-| `root/script-lifecycle-manager` | L3 | 1.2.2 | — | — | — | — | — |
+| `root/script-lifecycle-manager` | L3 | 1.2.2 | root/automation-engineer | — | — | — | — |
 | `root/security-scan` | L3 | 1.3.0 | — | — | — | — | — |
 | `root/service-design` | L3 | 1.1.0 | — | — | root/accessibility-audit (follows), root/token-usage-lint (follows), root/ui-ux-design-intelligence (follows) | — | — |
 | `root/sheet-model` | L3 | 2.0.0 | — | — | — | — | — |
 | `root/skill-lifecycle-manager` | L3 | 1.5.0 | — | — | root/script-lifecycle-manager (composes_with) | — | — |
 | `root/source-command-commit-push-pr` | L3 | 1.0.3 | — | — | — | — | — |
 | `root/standup-synthesizer` | L3 | 1.1.0 | — | — | — | — | — |
-| `root/sync` | L3 | 1.9.0 | — | — | — | — | — |
+| `root/sync` | L3 | 1.9.0 | root/automation-engineer | — | — | — | — |
 | `root/team-builder` | L3 | 1.2.0 | — | — | — | — | — |
 | `root/token-usage-lint` | L3 | 1.1.0 | — | — | root/ui-ux-design-intelligence (follows) | — | — |
 | `root/trade-promotion-roi` | L3 | 1.0.0 | — | — | — | — | — |
@@ -70,7 +70,7 @@
 | `root/ui-ux-design-intelligence` | L3 | 1.0.1 | — | — | root/documentation-writing (follows) | — | — |
 | `root/update-bun-packages` | L3 | 1.3.1 | — | — | — | — | — |
 | `root/van-westendorp-psm` | L3 | 1.0.0 | — | — | root/gabor-granger (follows), root/pricing-playbook (enables) | survey-responses-vw | price-corridor, opp-price-point |
-| `root/zod-contract-gate` | L3 | 1.0.2 | — | — | — | — | — |
+| `root/zod-contract-gate` | L3 | 1.0.2 | root/contract-gate-engineer | — | — | — | — |
 
 ## Lifecycle Phase Grouping
 
@@ -287,11 +287,11 @@ None — every capability has a single content hash.
 | Type | Count | Nodes |
 |------|-------|-------|
 | adr | 6 | (expected until docs `references` edges are mined) |
-| skill | 10 | root/api-documentation, root/excel-export, root/explain-me, root/gateguard, root/graft, root/math-function-plotter, root/sheet-model, root/source-command-commit-push-pr, root/standup-synthesizer, root/zod-contract-gate |
+| skill | 8 | root/api-documentation, root/excel-export, root/explain-me, root/graft, root/math-function-plotter, root/sheet-model, root/source-command-commit-push-pr, root/standup-synthesizer |
 
 ## Skills Without `used_by` (G6)
 
-57 skill nodes have no `used_by` edge (no agent `required_skills` / manifest `used_by_agents` entry).
+45 skill nodes have no `used_by` edge (no agent `required_skills` / manifest `used_by_agents` entry).
 
 ### Suggested `required_by` agents (E4, report-only)
 
