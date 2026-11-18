@@ -4,6 +4,7 @@
 
 | Date | Summary |
 |------|---------|
+| [2026-11-19](2026-11-19.md) | chore(upgrade): template 0.30.0 wave delivery (STEP I, dry-run clean) |
 | [2026-11-18](2026-11-18.md) | chore(sync): land 2026-11-10 sweep residue — settings/configs and helpers deletion per provenance audit |
 | [2026-11-17](2026-11-17.md) | chore(sync): land 2026-11-10 sweep residue - settings/configs and helpers deletion per provenance audit |
 | 2026-11-10 | chore(skills): remove stale /meeting command stubs (retired 2026-09-26; workspace-root T-20261109-003) |

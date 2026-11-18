@@ -28,11 +28,11 @@
       "Bash(bun scripts/audit.ts *)",
       "Bash(bun scripts/lifecycle-sync-audit.ts *)",
       "Bash(bun run agent:verify *)",
-      "Bash(curl -sI *)",
       "Bash(bun scripts/validate-templates.ts *)",
       "WebSearch(*)",
-      "WebFetch(*)",
       "Bash(trail:*)",
+      "Bash(curl -sI *)",
+      "WebFetch(*)",
       "Bash(node dist/cli.js:*)"
     ],
     "deny": [
@@ -59,6 +59,39 @@
             "command": "bun scripts/hooks/gateguard-fact-force.ts --mode ask",
             "timeout": 30,
             "statusMessage": "GateGuard: checking first-edit importers..."
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bun scripts/hooks/pm-dispatch-gate.ts",
+            "timeout": 10,
+            "statusMessage": "Checking PM dispatch policy..."
+          }
+        ],
+        "matcher": "Agent"
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bun scripts/hooks/delete-guard.ts",
+            "timeout": 10,
+            "statusMessage": "Checking recursive-delete guard..."
+          }
+        ],
+        "matcher": "Bash"
+      },
+      {
+        "matcher": "Agent",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bun scripts/hooks/agent-model-gate.ts",
+            "timeout": 10,
+            "statusMessage": "Checking Agent dispatch model tier..."
           }
         ]
       },
@@ -174,5 +207,7 @@
       }
     ]
   },
-  "footerLinksRegexes": []
+  "footerLinksRegexes": [
+    ".trail/[\\w./-]+\\.md"
+  ]
 }
