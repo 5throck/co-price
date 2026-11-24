@@ -4,10 +4,11 @@
 
 | Date | Summary |
 |------|---------|
+| [2026-11-25](2026-11-25.md) | fix(deps): upgrade next within range, clearing seven moderate advisories (T-20261124-015) |
 | [2026-11-24](2026-11-24.md) | fix(agents): regenerate .claude/agents/pm.md mirror to registry-resolved projection v1.3.0 (T-20261124-002) |
 | [2026-11-19](2026-11-19.md) | chore(upgrade): template 0.30.0 wave delivery (STEP I, dry-run clean) |
 | [2026-11-18](2026-11-18.md) | chore(sync): land 2026-11-10 sweep residue — settings/configs and helpers deletion per provenance audit |
-| [2026-11-17](2026-11-17.md) | chore(sync): land 2026-11-10 sweep residue - settings/configs and helpers deletion per provenance audit |
+| 2026-11-17 | chore(sync): land 2026-11-10 sweep residue - settings/configs and helpers deletion per provenance audit |
 | 2026-11-10 | chore(skills): remove stale /meeting command stubs (retired 2026-09-26; workspace-root T-20261109-003) |
 | 2026-11-08 | chore: workspace sync (0 files) |
 | 2026-11-07 | fix(docker): healthcheck wget→node fetch — wget absent from image, permanent unhealthy (probe verified /api/health 200 in-container) |
