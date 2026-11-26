@@ -1,92 +1,13 @@
 {
   "schemaVersion": 2,
-  "timestamp": "2026-11-26T15:06:52.651Z",
+  "timestamp": "2026-11-26T18:13:19.576Z",
   "project": "co-price",
   "templateVersion": "0.30.0",
-  "templateSha": "8c7c500926705fedfb16fcce2d3285555eddba9a",
-  "baseSha": "75bbdd6470e789fd22c3be482f1f03e46ede0890",
+  "templateSha": "c24a8402042d73a0ac82d768f53c26b091f9533f",
+  "baseSha": "34c283d0475246c1f34179765581009e0d64b28c",
   "files": [
-    ".agents/skills/accessibility-audit/SKILL.md",
-    ".agents/skills/ci-triage/SKILL.md",
-    ".agents/skills/decision-record/SKILL.md",
-    ".agents/skills/evidence-ledger/SKILL.md",
-    ".agents/skills/k-dart/references/terms-ko.json",
-    ".agents/skills/k-ecos/references/terms-ko.json",
-    ".agents/skills/k-kosis/references/terms-ko.json",
-    ".agents/skills/k-krx/references/terms-ko.json",
-    ".agents/skills/k-law/references/terms-ko.json",
-    ".agents/skills/k-opendata/references/terms-ko.json",
-    ".agents/skills/script-lifecycle-manager/SKILL.md",
-    ".agents/skills/skill-lifecycle-manager/SKILL.md",
-    ".claude/skills/accessibility-audit/SKILL.md",
-    ".claude/skills/ci-triage/SKILL.md",
-    ".claude/skills/decision-record/SKILL.md",
-    ".claude/skills/evidence-ledger/SKILL.md",
-    ".claude/skills/k-dart/references/terms-ko.json",
-    ".claude/skills/k-ecos/references/terms-ko.json",
-    ".claude/skills/k-kosis/references/terms-ko.json",
-    ".claude/skills/k-krx/references/terms-ko.json",
-    ".claude/skills/k-law/references/terms-ko.json",
-    ".claude/skills/k-opendata/references/terms-ko.json",
-    ".claude/skills/script-lifecycle-manager/SKILL.md",
-    ".claude/skills/skill-lifecycle-manager/SKILL.md",
-    ".codex/skills/accessibility-audit/SKILL.md",
-    ".codex/skills/ci-triage/SKILL.md",
-    ".codex/skills/decision-record/SKILL.md",
-    ".codex/skills/evidence-ledger/SKILL.md",
-    ".codex/skills/k-dart/references/terms-ko.json",
-    ".codex/skills/k-ecos/references/terms-ko.json",
-    ".codex/skills/k-kosis/references/terms-ko.json",
-    ".codex/skills/k-krx/references/terms-ko.json",
-    ".codex/skills/k-law/references/terms-ko.json",
-    ".codex/skills/k-opendata/references/terms-ko.json",
-    ".codex/skills/script-lifecycle-manager/SKILL.md",
-    ".codex/skills/skill-lifecycle-manager/SKILL.md",
-    ".gemini/skills/accessibility-audit/SKILL.md",
-    ".gemini/skills/ci-triage/SKILL.md",
-    ".gemini/skills/decision-record/SKILL.md",
-    ".gemini/skills/evidence-ledger/SKILL.md",
-    ".gemini/skills/k-dart/references/terms-ko.json",
-    ".gemini/skills/k-ecos/references/terms-ko.json",
-    ".gemini/skills/k-kosis/references/terms-ko.json",
-    ".gemini/skills/k-krx/references/terms-ko.json",
-    ".gemini/skills/k-law/references/terms-ko.json",
-    ".gemini/skills/k-opendata/references/terms-ko.json",
-    ".gemini/skills/script-lifecycle-manager/SKILL.md",
-    ".gemini/skills/skill-lifecycle-manager/SKILL.md",
-    ".hermes/skills/accessibility-audit/SKILL.md",
-    ".hermes/skills/ci-triage/SKILL.md",
-    ".hermes/skills/decision-record/SKILL.md",
-    ".hermes/skills/evidence-ledger/SKILL.md",
-    ".hermes/skills/k-dart/references/terms-ko.json",
-    ".hermes/skills/k-ecos/references/terms-ko.json",
-    ".hermes/skills/k-kosis/references/terms-ko.json",
-    ".hermes/skills/k-krx/references/terms-ko.json",
-    ".hermes/skills/k-law/references/terms-ko.json",
-    ".hermes/skills/k-opendata/references/terms-ko.json",
-    ".hermes/skills/script-lifecycle-manager/SKILL.md",
-    ".hermes/skills/skill-lifecycle-manager/SKILL.md",
-    "docs/lifecycle/skills/decision-record.md",
-    "docs/lifecycle/skills/evidence-ledger.md",
-    "scripts/SCRIPTS.md",
+    ".gitignore",
     "scripts/generate-skill-graph.ts",
-    "scripts/lib/git-aware-scan.ts",
-    "scripts/lib/skill-graph-compat.ts",
-    "scripts/lib/upgrade-policy.ts",
-    "scripts/validate-doc-folder.ts",
-    "skills/SKILLS.md",
-    "skills/accessibility-audit/SKILL.md",
-    "skills/ci-triage/SKILL.md",
-    "skills/decision-record/SKILL.md",
-    "skills/evidence-ledger/SKILL.md",
-    "skills/k-dart/references/terms-ko.json",
-    "skills/k-ecos/references/terms-ko.json",
-    "skills/k-kosis/references/terms-ko.json",
-    "skills/k-krx/references/terms-ko.json",
-    "skills/k-law/references/terms-ko.json",
-    "skills/k-opendata/references/terms-ko.json",
-    "skills/script-lifecycle-manager/SKILL.md",
-    "skills/skill-lifecycle-manager/SKILL.md",
     "template-version.txt"
   ],
   "baselines": {
@@ -121,9 +42,9 @@
       "blob": "2867262aca9a54f9468f8efc25430931960e32b6"
     },
     ".gitignore": {
-      "hash": "2b74875b9a5b6a51157e08c62bd74f3d108cc90934bb3d59b97450e8d412126c",
+      "hash": "d6e403681bbf7ae6d7060aafbf93eeb4832a80b1461183f8a7ff774ffff8bace",
       "templateVersion": "0.30.0",
-      "blob": "1a9c78494a6124e670db469397e1df28e57bf25c"
+      "blob": "c7df5a17085c26ed0608a4b352fb937012348ec4"
     },
     "AGENTS.md": {
       "hash": "2ec0a218c41c768667323eae29490846ed1ed7ad3b877e9909cf74d717925ec7",
@@ -171,9 +92,9 @@
       "blob": "dc6dd2e84dd1ad63b77bbdde06e6ff63eeb2151e"
     },
     "scripts/generate-skill-graph.ts": {
-      "hash": "cf69ccb2f785497d44b4366e95bb09bed8a8bc85ce6e322189f36ae8be07787c",
+      "hash": "d8411495159ad6d07607a514573bf9fa3ac807c36c480c050a9f06f85f3773b9",
       "templateVersion": "0.30.0",
-      "blob": "76c9d51dbf5cb0c794a4f0dcfe977841a8392b52"
+      "blob": "933178753f69ac049f7eb3007045d9185f5ef68c"
     },
     "scripts/lib/git-aware-scan.ts": {
       "hash": "7672397211679bf7dd05a6dca754791d3633a50072de479998ff4f4239961000",
@@ -2892,6 +2813,14 @@
       "path": ".gitignore",
       "policy": "MERGE_MANAGED",
       "pass": "MERGE",
+      "verdict": "TEMPLATE_DELTA",
+      "detail": "template-authoritative managed block restamped (template wins): WORKSPACE-MANAGED:Git ignore patterns. Content outside this block is preserved during project upgrades. — project block diverged from the template and was restamped (94 line(s) → 98 line(s))",
+      "severity": "INFO"
+    },
+    {
+      "path": ".gitignore",
+      "policy": "MERGE_MANAGED",
+      "pass": "MERGE",
       "verdict": "MERGE",
       "detail": "managed-zone merge delivered (non-destructive union/insert)",
       "severity": "INFO"
@@ -3065,65 +2994,12 @@
       "path": "scripts/generate-skill-graph.ts",
       "policy": "SYNC",
       "pass": "SYNC_IF_NEWER: scripts/",
-      "verdict": "ADOPT",
-      "detail": "2.0.1 → 2.2.0 — version-gated delivery over the delivered baseline",
+      "verdict": "DRIFT_RESTORED",
+      "detail": "2.2.0 equal-version content drift on a baseline-untouched file — restored to the template copy (no project-authored content)",
       "baseline": {
-        "hash": "d8f7ee30cf43b4bad40f400243a1cf78bc3c3c56c3ea7f48b346b287bdb4096a",
+        "hash": "cf69ccb2f785497d44b4366e95bb09bed8a8bc85ce6e322189f36ae8be07787c",
         "templateVersion": "0.30.0",
-        "blob": "02ab79b343dbe25646768f1d2a0b53c19517a13f"
-      },
-      "severity": "INFO"
-    },
-    {
-      "path": "scripts/lib/git-aware-scan.ts",
-      "policy": "SYNC",
-      "pass": "SYNC_IF_NEWER: scripts/",
-      "verdict": "ADOPT",
-      "detail": "1.0.1 → 1.1.0 — version-gated delivery over the delivered baseline",
-      "baseline": {
-        "hash": "3e8d922c30b0498853409efc0b5d8defb43667701120230bc2c35d72d6ba9083",
-        "templateVersion": "0.30.0",
-        "blob": "5e058f3af9982febad35411e07899d25f6726e43"
-      },
-      "severity": "INFO"
-    },
-    {
-      "path": "scripts/lib/skill-graph-compat.ts",
-      "policy": "SYNC",
-      "pass": "SYNC_IF_NEWER: scripts/",
-      "verdict": "ADOPT",
-      "detail": "1.1.0 → 1.2.0 — version-gated delivery over the delivered baseline",
-      "baseline": {
-        "hash": "fae88b6d4cf8b3a3b84776818f1af351611e4873610754e85db718db69b15eb6",
-        "templateVersion": "0.30.0",
-        "provenance": "vintage",
-        "blob": "43e4418132e048a01ef8c344f03f4ed286b3ad0f"
-      },
-      "severity": "INFO"
-    },
-    {
-      "path": "scripts/lib/upgrade-policy.ts",
-      "policy": "SYNC",
-      "pass": "SYNC_IF_NEWER: scripts/",
-      "verdict": "ADOPT",
-      "detail": "1.54.0 → 1.56.0 — version-gated delivery over the delivered baseline",
-      "baseline": {
-        "hash": "35a0447563f3c964c94da57aaee7e79d9a8de748c8d114072f91f8f1bc6cfb89",
-        "templateVersion": "0.30.0",
-        "blob": "a72b1cc0f4673fc2ece630e4089aec5f61999230"
-      },
-      "severity": "INFO"
-    },
-    {
-      "path": "scripts/validate-doc-folder.ts",
-      "policy": "SYNC",
-      "pass": "SYNC_IF_NEWER: scripts/",
-      "verdict": "ADOPT",
-      "detail": "1.7.0 → 1.8.0 — version-gated delivery over the delivered baseline",
-      "baseline": {
-        "hash": "c20f90f865cfa267795172349a65070cb94c57bf948dea40c796345f748a95c2",
-        "templateVersion": "0.30.0",
-        "blob": "ee9a08fe4061c8042f6db947e2f525e12cbaa057"
+        "blob": "76c9d51dbf5cb0c794a4f0dcfe977841a8392b52"
       },
       "severity": "INFO"
     },
@@ -3144,35 +3020,6 @@
       "severity": "INFO"
     },
     {
-      "path": "skills/script-lifecycle-manager/SKILL.md",
-      "policy": "SYNC",
-      "pass": "SYNC_IF_NEWER: skills/",
-      "verdict": "ADOPT",
-      "detail": "no delivery baseline; project bytes equal a historical revision of the template (vintage-proven — no project-authored content) — delivered",
-      "severity": "INFO"
-    },
-    {
-      "path": "skills/script-lifecycle-manager/SKILL.md",
-      "policy": "SYNC",
-      "pass": "SYNC_IF_NEWER: skills/",
-      "verdict": "ADOPT",
-      "detail": "1.2.2 → 1.2.3 — version-gated whole-directory delivery over the delivered baseline",
-      "severity": "INFO"
-    },
-    {
-      "path": "skills/k-opendata/references/terms-ko.json",
-      "policy": "SYNC",
-      "pass": "SYNC_IF_NEWER: skills/",
-      "verdict": "SYNC_TEMPLATE_ADVANCE",
-      "detail": "same-version content drift attributed TEMPLATE-side — the project file still equals its delivered baseline (hash match), so the un-bumped template edit delivers verbatim; noteDelivered refreshes the manifest baseline row (the equal-version re-stamp)",
-      "baseline": {
-        "hash": "b3dbf7d05c7e52b417a6f13972be83f91d52fff7355b5141319f81943820593d",
-        "templateVersion": "0.30.0",
-        "blob": "3bdde12d3ff05bbc6820ff781068d923aac35d41"
-      },
-      "severity": "INFO"
-    },
-    {
       "path": "skills/team-builder/SKILL.md",
       "policy": "SYNC",
       "pass": "SYNC_IF_NEWER: skills/",
@@ -3181,70 +3028,12 @@
       "severity": "WARN"
     },
     {
-      "path": "skills/skill-lifecycle-manager/SKILL.md",
-      "policy": "SYNC",
-      "pass": "SYNC_IF_NEWER: skills/",
-      "verdict": "ADOPT",
-      "detail": "no delivery baseline; project bytes equal a historical revision of the template (vintage-proven — no project-authored content) — delivered",
-      "severity": "INFO"
-    },
-    {
-      "path": "skills/skill-lifecycle-manager/SKILL.md",
-      "policy": "SYNC",
-      "pass": "SYNC_IF_NEWER: skills/",
-      "verdict": "ADOPT",
-      "detail": "1.5.0 → 1.5.1 — version-gated whole-directory delivery over the delivered baseline",
-      "severity": "INFO"
-    },
-    {
-      "path": "skills/ci-triage/SKILL.md",
-      "policy": "SYNC",
-      "pass": "SYNC_IF_NEWER: skills/",
-      "verdict": "ADOPT",
-      "detail": "no delivery baseline; project bytes equal a historical revision of the template (vintage-proven — no project-authored content) — delivered",
-      "severity": "INFO"
-    },
-    {
-      "path": "skills/ci-triage/SKILL.md",
-      "policy": "SYNC",
-      "pass": "SYNC_IF_NEWER: skills/",
-      "verdict": "ADOPT",
-      "detail": "0.2.0 → 0.2.1 — version-gated whole-directory delivery over the delivered baseline",
-      "severity": "INFO"
-    },
-    {
-      "path": "skills/k-kosis/references/terms-ko.json",
-      "policy": "SYNC",
-      "pass": "SYNC_IF_NEWER: skills/",
-      "verdict": "SYNC_TEMPLATE_ADVANCE",
-      "detail": "same-version content drift attributed TEMPLATE-side — the project file still equals its delivered baseline (hash match), so the un-bumped template edit delivers verbatim; noteDelivered refreshes the manifest baseline row (the equal-version re-stamp)",
-      "baseline": {
-        "hash": "9d133fd9620cc6c1fe840d4f8bef9da1fa51040594290fd344f6a50e7643f662",
-        "templateVersion": "0.30.0",
-        "blob": "904636459baee151275174df43fb64c4589f2a2b"
-      },
-      "severity": "INFO"
-    },
-    {
       "path": "skills/translate/SKILL.md",
       "policy": "SYNC",
       "pass": "SYNC_IF_NEWER: skills/",
       "verdict": "DRIFT_PRESERVE",
       "detail": "same-version content drift — project copy PRESERVED (ADR-0085 D3)",
       "severity": "WARN"
-    },
-    {
-      "path": "skills/k-krx/references/terms-ko.json",
-      "policy": "SYNC",
-      "pass": "SYNC_IF_NEWER: skills/",
-      "verdict": "SYNC_TEMPLATE_ADVANCE",
-      "detail": "same-version content drift attributed TEMPLATE-side — the project file still equals its delivered baseline (hash match), so the un-bumped template edit delivers verbatim; noteDelivered refreshes the manifest baseline row (the equal-version re-stamp)",
-      "baseline": {
-        "hash": "fe6b2d41377a1f7385babd57277334cd45c9fbc0c40bba7b73788aadaa3a1c99",
-        "templateVersion": "0.30.0",
-        "blob": "bc8be9aae4627fb4a7b39370c2f3d7715f73dabe"
-      },
-      "severity": "INFO"
     },
     {
       "path": "skills/platform-command-lifecycle-manager/SKILL.md",
@@ -3295,56 +3084,6 @@
       "severity": "WARN"
     },
     {
-      "path": "skills/k-ecos/references/terms-ko.json",
-      "policy": "SYNC",
-      "pass": "SYNC_IF_NEWER: skills/",
-      "verdict": "SYNC_TEMPLATE_ADVANCE",
-      "detail": "same-version content drift attributed TEMPLATE-side — the project file still equals its delivered baseline (hash match), so the un-bumped template edit delivers verbatim; noteDelivered refreshes the manifest baseline row (the equal-version re-stamp)",
-      "baseline": {
-        "hash": "fff80c74923e7fd303594e1313c355150761c3ce0a0e0ad38053b55060dc2baa",
-        "templateVersion": "0.30.0",
-        "blob": "4ec22537536d1ea567c070b03cdfae1c3658f924"
-      },
-      "severity": "INFO"
-    },
-    {
-      "path": "skills/k-dart/references/terms-ko.json",
-      "policy": "SYNC",
-      "pass": "SYNC_IF_NEWER: skills/",
-      "verdict": "SYNC_TEMPLATE_ADVANCE",
-      "detail": "same-version content drift attributed TEMPLATE-side — the project file still equals its delivered baseline (hash match), so the un-bumped template edit delivers verbatim; noteDelivered refreshes the manifest baseline row (the equal-version re-stamp)",
-      "baseline": {
-        "hash": "b0f68fbcfa4f13e8ae9c24146f94705d7e39b0fd6c763bb9be16166e84daa09f",
-        "templateVersion": "0.30.0",
-        "blob": "23aedad0ccc45d2c14afe059215ac7b96250a53f"
-      },
-      "severity": "INFO"
-    },
-    {
-      "path": "skills/decision-record/SKILL.md",
-      "policy": "SYNC",
-      "pass": "SYNC_IF_NEWER: skills/",
-      "verdict": "ADOPT",
-      "detail": "no delivery baseline; project bytes equal a historical revision of the template (vintage-proven — no project-authored content) — delivered",
-      "severity": "INFO"
-    },
-    {
-      "path": "skills/decision-record/SKILL.md",
-      "policy": "SYNC",
-      "pass": "SYNC_IF_NEWER: skills/",
-      "verdict": "ADOPT",
-      "detail": "1.1.0 → 1.1.1 — version-gated whole-directory delivery over the delivered baseline",
-      "severity": "INFO"
-    },
-    {
-      "path": "docs/lifecycle/skills/decision-record.md",
-      "policy": "SYNC",
-      "pass": "SYNC_IF_NEWER: skills/",
-      "verdict": "RECORD_BUMP",
-      "detail": "hand-authored record metadata aligned to the delivered SKILL.md: Version line inserted (1.1.1 — record carried none)",
-      "severity": "INFO"
-    },
-    {
       "path": "skills/platform-skill-lifecycle-manager/SKILL.md",
       "policy": "SYNC",
       "pass": "SYNC_IF_NEWER: skills/",
@@ -3361,65 +3100,12 @@
       "severity": "WARN"
     },
     {
-      "path": "skills/accessibility-audit/SKILL.md",
-      "policy": "SYNC",
-      "pass": "SYNC_IF_NEWER: skills/",
-      "verdict": "ADOPT",
-      "detail": "no delivery baseline; project bytes equal a historical revision of the template (vintage-proven — no project-authored content) — delivered",
-      "severity": "INFO"
-    },
-    {
-      "path": "skills/accessibility-audit/SKILL.md",
-      "policy": "SYNC",
-      "pass": "SYNC_IF_NEWER: skills/",
-      "verdict": "ADOPT",
-      "detail": "1.1.0 → 1.1.1 — version-gated whole-directory delivery over the delivered baseline",
-      "severity": "INFO"
-    },
-    {
-      "path": "skills/k-law/references/terms-ko.json",
-      "policy": "SYNC",
-      "pass": "SYNC_IF_NEWER: skills/",
-      "verdict": "SYNC_TEMPLATE_ADVANCE",
-      "detail": "same-version content drift attributed TEMPLATE-side — the project file still equals its delivered baseline (hash match), so the un-bumped template edit delivers verbatim; noteDelivered refreshes the manifest baseline row (the equal-version re-stamp)",
-      "baseline": {
-        "hash": "2e9f8c7afd74b87661615ede676e2c151b65d9bdcf886274c56fe818d034c031",
-        "templateVersion": "0.30.0",
-        "blob": "4e0480c15c57a8fda03e5448c1ea083e52552132"
-      },
-      "severity": "INFO"
-    },
-    {
       "path": "skills/documentation-writing/SKILL.md",
       "policy": "SYNC",
       "pass": "SYNC_IF_NEWER: skills/",
       "verdict": "DRIFT_PRESERVE",
       "detail": "same-version content drift — project copy PRESERVED (ADR-0085 D3)",
       "severity": "WARN"
-    },
-    {
-      "path": "skills/evidence-ledger/SKILL.md",
-      "policy": "SYNC",
-      "pass": "SYNC_IF_NEWER: skills/",
-      "verdict": "ADOPT",
-      "detail": "no delivery baseline; project bytes equal a historical revision of the template (vintage-proven — no project-authored content) — delivered",
-      "severity": "INFO"
-    },
-    {
-      "path": "skills/evidence-ledger/SKILL.md",
-      "policy": "SYNC",
-      "pass": "SYNC_IF_NEWER: skills/",
-      "verdict": "ADOPT",
-      "detail": "1.1.0 → 1.1.1 — version-gated whole-directory delivery over the delivered baseline",
-      "severity": "INFO"
-    },
-    {
-      "path": "docs/lifecycle/skills/evidence-ledger.md",
-      "policy": "SYNC",
-      "pass": "SYNC_IF_NEWER: skills/",
-      "verdict": "RECORD_BUMP",
-      "detail": "hand-authored record metadata aligned to the delivered SKILL.md: Version line inserted (1.1.1 — record carried none)",
-      "severity": "INFO"
     },
     {
       "path": "skills/cost-shock-analysis/",
@@ -4640,6 +4326,6 @@
       "firstSeenTemplateVersion": "0.30.0"
     }
   ],
-  "templateDirty": true,
+  "templateDirty": false,
   "engineVersion": "1.124.0"
 }
