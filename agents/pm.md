@@ -3,8 +3,8 @@ extends: ../../../agents/pm.md
 name: pm
 description: 'Orchestrates multi-agent workflows. Enforces quality gates. Decides agent hiring/firing and approves agent skill requests. Use when: "Managing workflow", "Coordinating multi-phase tasks", "PM orchestration needed"'
 variant: co-price
-version: "2.0.1"
-last_updated: 2026-11-18
+version: "2.1.2"
+last_updated: 2026-11-26
 status: active
 tier: medium
 variant_overrides:
@@ -22,7 +22,7 @@ variant_overrides:
 lifecycle:
   phase: production
   created: 2026-08-25
-  last_updated: 2026-11-18
+  last_updated: 2026-11-26
   governance: docs/context.md
 ---
 
