@@ -129,7 +129,7 @@ This document defines the specialized skill sets used by **AIG Agents** and prov
 | `financial-statement-prep` | 2.0.0 | active | finance-strategy-lead | 2026-08-25 | — | Added by fleet resync reconcile backfill (2026-09-22) |
 | `gabor-granger` | 1.0.0 | active | market-intelligence-analyst | 2026-08-25 | — | Added by fleet resync reconcile backfill (2026-09-22) |
 | `gateguard` | 1.0.2 | active | pm | 2026-08-01 | — | Pre-edit fact-forcing quality gate — investigate importers, schemas, scope constraints before editing (Hook-Prompt-Skill 3-layer enforcement) |
-| `handbook` | 0.6.0 | active | pm | 2026-09-20 | — | Added by fleet resync reconcile backfill (2026-09-22) |
+| `handbook` | 0.6.2 | active | pm | 2026-09-20 | — | Added by fleet resync reconcile backfill (2026-09-22) |
 | `handbook-sync-audit` | 1.0.5 | active | pm | 2026-08-29 | — | Added by fleet resync reconcile backfill (2026-09-22) |
 | `harness-verification` | 2.1.0 | active | cpa-auditor | 2026-08-25 | — | Added by fleet resync reconcile backfill (2026-09-22) |
 | `i18n-audit` | 2.1.0 | active | l10n-auditor | 2026-08-29 | — | Added by fleet resync reconcile backfill (2026-09-22) |
@@ -145,7 +145,7 @@ This document defines the specialized skill sets used by **AIG Agents** and prov
 | `k-opendata` | 1.2.3 | active | public-data-analyst | 2026-09-03 | — | Added by fleet resync reconcile backfill (2026-09-22) |
 | `map-channel-enforcement` | 1.0.0 | active | pricing-strategist | 2026-08-27 | — | Added by fleet resync reconcile backfill (2026-09-22) |
 | `math-function-plotter` | 2.0.0 | active | core-engine-dev | 2026-08-25 | — | Added by fleet resync reconcile backfill (2026-09-22) |
-| `meeting-facilitation` | 1.5.0 | active | pm | 2026-11-10 | — | Canonical meeting skill; `meeting` is a trigger alias, not a separate skill directory |
+| `meeting-facilitation` | 1.6.0 | active | pm | 2026-11-21 | — | Canonical meeting skill; `meeting` is a trigger alias, not a separate skill directory |
 | `pdf-export` | 1.1.0 | active | core-engine-dev | 2026-08-25 | — | co-deck only |
 | `price-waterfall-analysis` | 1.0.0 | active | finance-strategy-lead | 2026-08-25 | — | Added by fleet resync reconcile backfill (2026-09-22) |
 | `pricing-governance` | 1.0.0 | active | pricing-strategist | 2026-08-25 | — | Added by fleet resync reconcile backfill (2026-09-22) |

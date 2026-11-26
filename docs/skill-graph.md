@@ -29,7 +29,7 @@
 | `root/gabor-granger` | L3 | 1.0.0 | — | — | root/price-waterfall-analysis (follows), root/pricing-playbook (enables), root/van-westendorp-psm (composes_with) | survey-responses-gg | demand-curve, optimal-price, elasticity-reading |
 | `root/gateguard` | L3 | 1.0.2 | root/automation-engineer | — | — | — | — |
 | `root/graft` | L3 | 1.0.0 | — | — | — | — | — |
-| `root/handbook` | L3 | 0.6.0 | — | — | — | — | — |
+| `root/handbook` | L3 | 0.6.2 | — | — | — | — | — |
 | `root/handbook-sync-audit` | L3 | 1.0.5 | — | — | — | — | — |
 | `root/harness-verification` | L3 | 2.1.0 | — | — | root/double-entry-reconciliation (follows), root/i18n-audit (composes_with), root/pricing-playbook (composes_with), root/prisma-7 (composes_with), root/scenario-comparison (composes_with), root/ui-component-design (composes_with) | — | — |
 | `root/i18n-audit` | L3 | 2.1.0 | root/i18n-specialist | — | root/cost-shock-analysis (follows), root/pricing-playbook (composes_with) | — | — |
@@ -45,7 +45,7 @@
 | `root/k-opendata` | L3 | 1.2.3 | root/public-data-analyst | — | root/k-ecos (composes_with), root/k-kosis | — | — |
 | `root/map-channel-enforcement` | L3 | 1.0.0 | — | — | — | — | — |
 | `root/math-function-plotter` | L3 | 2.0.0 | — | — | — | — | — |
-| `root/meeting-facilitation` | L3 | 1.5.0 | — | — | — | — | — |
+| `root/meeting-facilitation` | L3 | 1.6.0 | — | — | — | — | — |
 | `root/pdf-export` | L3 | 1.1.0 | — | — | — | — | — |
 | `root/price-waterfall-analysis` | L3 | 1.0.0 | — | — | root/prisma-7 (composes_with), root/ui-component-design (follows), root/van-westendorp-psm (composes_with) | — | — |
 | `root/pricing-governance` | L3 | 1.0.0 | — | — | root/price-waterfall-analysis (follows), root/ui-component-design (composes_with) | approval-record | exception-log, guardrail-status |
@@ -116,6 +116,7 @@ Catalog table above — not skill references and not yet resolved as graph edges
 | `dec:DEC-20261030-02` | decision | `root/decision-record` | — | — |
 | `dec:DEC-20261101-01` | decision | `root/decision-record`, `root/sync` | — | — |
 | `dec:DEC-20261101-02` | decision | `root/decision-record`, `root/sync` | — | — |
+| `dec:DEC-20261126-01` | decision | `root/decision-record`, `root/sync` | — | — |
 | `doc:AGENTS.md` | doc | `root/agent-lifecycle-manager`, `root/harness-verification`, `root/i18n-audit`, `root/map-channel-enforcement`, `root/meeting-facilitation`, `root/price-waterfall-analysis`, `root/pricing-governance`, `root/skill-lifecycle-manager` | — | — |
 | `doc:CLAUDE.md` | doc | `root/meeting-facilitation` | — | — |
 | `doc:CODEX.md` | doc | `root/meeting-facilitation` | — | — |
