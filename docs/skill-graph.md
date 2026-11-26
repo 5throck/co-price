@@ -29,7 +29,7 @@
 | `root/gabor-granger` | L3 | 1.0.0 | — | — | root/price-waterfall-analysis (follows), root/pricing-playbook (enables), root/van-westendorp-psm (composes_with) | survey-responses-gg | demand-curve, optimal-price, elasticity-reading |
 | `root/gateguard` | L3 | 1.0.2 | root/automation-engineer | — | — | — | — |
 | `root/graft` | L3 | 1.0.0 | — | — | — | — | — |
-| `root/handbook` | L3 | 0.6.0 | — | — | — | — | — |
+| `root/handbook` | L3 | 0.6.2 | — | — | — | — | — |
 | `root/handbook-sync-audit` | L3 | 1.0.5 | — | — | — | — | — |
 | `root/harness-verification` | L3 | 2.1.0 | — | — | root/double-entry-reconciliation (follows), root/i18n-audit (composes_with), root/pricing-playbook (composes_with), root/prisma-7 (composes_with), root/scenario-comparison (composes_with), root/ui-component-design (composes_with) | — | — |
 | `root/i18n-audit` | L3 | 2.1.0 | root/i18n-specialist | — | root/cost-shock-analysis (follows), root/pricing-playbook (composes_with) | — | — |
@@ -45,7 +45,7 @@
 | `root/k-opendata` | L3 | 1.2.3 | root/public-data-analyst | — | root/k-ecos (composes_with), root/k-kosis | — | — |
 | `root/map-channel-enforcement` | L3 | 1.0.0 | — | — | — | — | — |
 | `root/math-function-plotter` | L3 | 2.0.0 | — | — | — | — | — |
-| `root/meeting-facilitation` | L3 | 1.5.0 | — | — | — | — | — |
+| `root/meeting-facilitation` | L3 | 1.6.0 | — | — | — | — | — |
 | `root/pdf-export` | L3 | 1.1.0 | — | — | — | — | — |
 | `root/price-waterfall-analysis` | L3 | 1.0.0 | — | — | root/prisma-7 (composes_with), root/ui-component-design (follows), root/van-westendorp-psm (composes_with) | — | — |
 | `root/pricing-governance` | L3 | 1.0.0 | — | — | root/price-waterfall-analysis (follows), root/ui-component-design (composes_with) | approval-record | exception-log, guardrail-status |
@@ -116,6 +116,7 @@ Catalog table above — not skill references and not yet resolved as graph edges
 | `dec:DEC-20261030-02` | decision | `root/decision-record` | — | — |
 | `dec:DEC-20261101-01` | decision | `root/decision-record`, `root/sync` | — | — |
 | `dec:DEC-20261101-02` | decision | `root/decision-record`, `root/sync` | — | — |
+| `dec:DEC-20261126-01` | decision | `root/decision-record`, `root/sync` | — | — |
 | `doc:AGENTS.md` | doc | `root/agent-lifecycle-manager`, `root/harness-verification`, `root/i18n-audit`, `root/map-channel-enforcement`, `root/meeting-facilitation`, `root/price-waterfall-analysis`, `root/pricing-governance`, `root/skill-lifecycle-manager` | — | — |
 | `doc:CLAUDE.md` | doc | `root/meeting-facilitation` | — | — |
 | `doc:CODEX.md` | doc | `root/meeting-facilitation` | — | — |
@@ -316,7 +317,7 @@ Inferred from procedure steps that cite the skill and are owned via `step_by_age
 
 ## Skill Usage (E3)
 
-Joined from memory `## Skills Used` sections (names resolve via capability); reference date = newest memory log (2026-11-19), window 90 days. Skill nodes with usage: 0.
+Joined from memory `## Skills Used` sections (names resolve via capability); reference date = newest memory log (2026-11-26), window 90 days. Skill nodes with usage: 0.
 
 - **used-but-unlinked** (usage > 0, no `used_by`) (0): —
 - **unused** (0 sessions in 90 days) (61): root/accessibility-audit, root/agent-lifecycle-manager, root/api-documentation, root/ci-triage, root/competitive-intelligence, root/cost-shock-analysis, root/decision-record, root/delegate-to-hub, root/design-foundation, root/documentation-writing, root/double-entry-reconciliation, root/evidence-ledger, root/excel-export, root/executive-presentation, root/explain-me, root/financial-statement-prep, root/gabor-granger, root/gateguard, root/graft, root/handbook, root/handbook-sync-audit, root/harness-verification, root/i18n-audit, root/i18n-formatting, root/i18n-layout, root/i18n-locale-config, root/insight-synthesis, root/k-dart, root/k-ecos, root/k-kosis, root/k-krx, root/k-law, root/k-opendata, root/map-channel-enforcement, root/math-function-plotter, root/meeting-facilitation, root/pdf-export, root/price-waterfall-analysis, root/pricing-governance, root/pricing-playbook … and 21 more
