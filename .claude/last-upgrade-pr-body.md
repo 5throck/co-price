@@ -29,7 +29,7 @@ _Full inventory: `.claude/last-upgrade-delivery.json` (dev-sync Step 3.9 auto-E5
 
 ### Owner-approved effect waiver (DEC-20261126-01)
 
-- Decision record: `docs/decisions/DEC-20261126-01.md` (owner instruction 2026-11-26: "effect 면제할께요").
+- Decision record: `docs/decisions/DEC-20261126-01.md` (owner instruction 2026-11-26 (verbatim message in Korean, translated: "I will waive the effect advisory")).
 - Waiver entry added to `.github/dependency-waivers.toml`: advisory GHSA-7589-6fvf-x4pw (Effect ReDoS, high), package `effect` 3.20.0, scope production, revisit_by 2027-02-26.
 - Rationale: no fix path — `@prisma/config` 7.10.0–7.10.1 pins effect exactly 3.20.0; fixed in effect 3.22.1; migration path is prisma 8.
 - `bun scripts/dependency-audit.ts` exits 0 with the waiver applied (fail-closed guards intact).
