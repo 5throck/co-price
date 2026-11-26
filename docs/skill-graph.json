@@ -130,7 +130,7 @@
       "name": "engagement-director",
       "scope": "root",
       "capability": "engagement-director",
-      "content_hash": "7d40975c96d29c64",
+      "content_hash": "9d9179a69c7aec67",
       "version": "1.1.1",
       "mirrors": [
         "agents/engagement-director.md"
@@ -494,8 +494,8 @@
       "name": "accessibility-audit",
       "scope": "root",
       "capability": "accessibility-audit",
-      "content_hash": "aa244933ce706aa7",
-      "version": "1.1.0",
+      "content_hash": "9e6da04e275eb51c",
+      "version": "1.1.1",
       "mirrors": [
         "skills/accessibility-audit/SKILL.md",
         ".claude/skills/accessibility-audit/SKILL.md",
@@ -548,8 +548,8 @@
       "name": "ci-triage",
       "scope": "root",
       "capability": "ci-triage",
-      "content_hash": "c10cba25e7560168",
-      "version": "0.2.0",
+      "content_hash": "cbe9a9ebb62132b3",
+      "version": "0.2.1",
       "mirrors": [
         "skills/ci-triage/SKILL.md",
         ".claude/skills/ci-triage/SKILL.md",
@@ -602,8 +602,8 @@
       "name": "decision-record",
       "scope": "root",
       "capability": "decision-record",
-      "content_hash": "af9dd89ccdeec7b2",
-      "version": "1.1.0",
+      "content_hash": "9ab86a0df2bafd06",
+      "version": "1.1.1",
       "mirrors": [
         "skills/decision-record/SKILL.md",
         ".claude/skills/decision-record/SKILL.md",
@@ -692,8 +692,8 @@
       "name": "evidence-ledger",
       "scope": "root",
       "capability": "evidence-ledger",
-      "content_hash": "7c15e880b454b203",
-      "version": "1.1.0",
+      "content_hash": "36811a0d5b7d9757",
+      "version": "1.1.1",
       "mirrors": [
         "skills/evidence-ledger/SKILL.md",
         ".claude/skills/evidence-ledger/SKILL.md",
@@ -1316,8 +1316,8 @@
       "name": "script-lifecycle-manager",
       "scope": "root",
       "capability": "script-lifecycle-manager",
-      "content_hash": "ff4bf06dcbc99aac",
-      "version": "1.2.2",
+      "content_hash": "219618bff7c66983",
+      "version": "1.2.3",
       "mirrors": [
         "skills/script-lifecycle-manager/SKILL.md",
         ".claude/skills/script-lifecycle-manager/SKILL.md",
@@ -1388,8 +1388,8 @@
       "name": "skill-lifecycle-manager",
       "scope": "root",
       "capability": "skill-lifecycle-manager",
-      "content_hash": "883308f6fa2d77b7",
-      "version": "1.5.0",
+      "content_hash": "0cadfa104f83e706",
+      "version": "1.5.1",
       "mirrors": [
         "skills/skill-lifecycle-manager/SKILL.md",
         ".claude/skills/skill-lifecycle-manager/SKILL.md",
@@ -3342,6 +3342,30 @@
       }
     },
     {
+      "type": "composes_with",
+      "from": "skill:root/decision-record",
+      "to": "skill:root/documentation-writing",
+      "source": "relates_to",
+      "symmetric": true,
+      "provenance": {
+        "file": "skills/decision-record/SKILL.md",
+        "field": "relates_to",
+        "index": 1
+      }
+    },
+    {
+      "type": "composes_with",
+      "from": "skill:root/decision-record",
+      "to": "skill:root/evidence-ledger",
+      "source": "relates_to",
+      "symmetric": true,
+      "provenance": {
+        "file": "skills/decision-record/SKILL.md",
+        "field": "relates_to",
+        "index": 0
+      }
+    },
+    {
       "type": "references",
       "from": "skill:root/decision-record",
       "to": "skill:root/evidence-ledger",
@@ -3487,6 +3511,28 @@
       "from": "skill:root/evidence-ledger",
       "to": "skill:root/decision-record",
       "source": "prose"
+    },
+    {
+      "type": "follows",
+      "from": "skill:root/evidence-ledger",
+      "to": "skill:root/documentation-writing",
+      "source": "relates_to",
+      "provenance": {
+        "file": "skills/evidence-ledger/SKILL.md",
+        "field": "relates_to",
+        "index": 0
+      }
+    },
+    {
+      "type": "follows",
+      "from": "skill:root/evidence-ledger",
+      "to": "skill:root/research-analysis",
+      "source": "relates_to",
+      "provenance": {
+        "file": "skills/evidence-ledger/SKILL.md",
+        "field": "relates_to",
+        "index": 1
+      }
     },
     {
       "type": "follows",
