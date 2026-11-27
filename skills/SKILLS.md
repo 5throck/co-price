@@ -113,16 +113,16 @@ This document defines the specialized skill sets used by **AIG Agents** and prov
 
 ---
 *Last updated: 2026-04-09*
-| `accessibility-audit` | 1.1.1 | active | pm | 2026-11-08 | — | Promoted from co-design (L2-as-basis per ADR-0068 plan): automated WCAG 2.1 AA audits via axe-core |
+| `accessibility-audit` | 1.1.2 | active | pm | 2026-11-27 | — | Promoted from co-design (L2-as-basis per ADR-0068 plan): automated WCAG 2.1 AA audits via axe-core |
 | `agent-lifecycle-manager` | 1.4.0 | active | pm | 2026-11-06 | — | PM-led hiring/firing workflows + skill attach/detach rules |
 | `api-documentation` | 1.0.2 | active | pm | 2026-07-19 | — | Promoted from co-work/co-safety duplicate copies — generic REST/GraphQL/SDK documentation generation, not domain-specific |
 | `ci-triage` | 0.2.1 | active | pm | 2026-11-26 | — | CI failure triage and owner routing for scheduled health-check issues |
 | `competitive-intelligence` | 1.0.1 | active | market-intelligence-analyst | 2026-10-08 | — | co-consult only |
 | `cost-shock-analysis` | 1.0.0 | active | cost-asset-mgmt | 2026-08-25 | — | Added by fleet resync reconcile backfill (2026-09-22) |
-| `decision-record` | 1.1.1 | active | pm | 2026-11-26 | — | Added by fleet resync reconcile backfill (2026-09-22) |
+| `decision-record` | 1.2.0 | active | pm | 2026-11-27 | — | Added by fleet resync reconcile backfill (2026-09-22) |
 | `documentation-writing` | 1.0.3 | active | pm | 2026-07-19 | — | Promoted from co-work/co-safety duplicate copies — generic guide/manual/tutorial writing, not domain-specific |
 | `double-entry-reconciliation` | 2.0.0 | active | cpa-auditor | 2026-08-25 | — | Added by fleet resync reconcile backfill (2026-09-22) |
-| `evidence-ledger` | 1.1.1 | active | pm | 2026-11-26 | — | Added by fleet resync reconcile backfill (2026-09-22) |
+| `evidence-ledger` | 1.2.0 | active | pm | 2026-11-27 | — | Added by fleet resync reconcile backfill (2026-09-22) |
 | `excel-export` | 2.0.0 | active | core-engine-dev | 2026-08-25 | — | Added by fleet resync reconcile backfill (2026-09-22) |
 | `executive-presentation` | 1.0.1 | active | ux-specialist | 2026-10-08 | — | co-consult only |
 | `explain-me` | 1.0.1 | experimental | pm | 2026-08-03 | — | Single-file interactive HTML report generation. Inspired by beret21/reportme (MIT). Korean loanword data in references/loanword-refinements.json |
@@ -157,7 +157,7 @@ This document defines the specialized skill sets used by **AIG Agents** and prov
 | `script-lifecycle-manager` | 1.2.3 | active | pm | 2026-11-26 | — | — |
 | `security-scan` | 1.3.0 | active | pm | 2026-11-04 | — | Reassigned from security-expert — not defined in templates/common/agents/ or any variant, caused orphan on every propagated variant |
 | `sheet-model` | 2.0.0 | active | cpa-auditor | 2026-08-25 | — | Added by fleet resync reconcile backfill (2026-09-22) |
-| `skill-lifecycle-manager` | 1.5.1 | active | pm | 2026-09-21 | — | Skill Request Workflow (agent-initiated, PM-approved) + Deprecation & Removal |
+| `skill-lifecycle-manager` | 1.5.2 | active | pm | 2026-11-27 | — | Skill Request Workflow (agent-initiated, PM-approved) + Deprecation & Removal |
 | `source-command-commit-push-pr` | 1.0.3 | active | pm | — | — | Redirects commit+push+PR requests to /sync (mirrored 2026-09-04 from .claude/skills) |
 | `standup-synthesizer` | 1.1.0 | active | pm | 2026-11-06 | — | Daily standup digest synthesizer aggregating commits, issues, PRs, and blockers |
 | `sync` | 1.10.0 | active | automation-engineer | 2026-11-18 | — | Full project sync pipeline — lifecycle, audit, publish, commit, push, PR. Reassigned from lifecycle-manager — same orphan cause as security-scan |
