@@ -1,155 +1,222 @@
 {
   "schemaVersion": 2,
-  "timestamp": "2026-11-27T18:47:08.251Z",
+  "timestamp": "2026-11-28T22:23:50.616Z",
   "project": "co-price",
-  "templateVersion": "0.31.0",
-  "templateSha": "c004a34160faa1336405623c3072f629d4c103d2",
-  "baseSha": "053f67841aa3041ce8cc2fcb01957ea7bb74afa7",
+  "templateVersion": "0.32.2",
+  "templateSha": "681ceb858d69718d5fedbbbe18ffaef2d616d887",
+  "baseSha": "f5c104bf9746aeaef0e18a75f93d919c97cc5d51",
   "files": [
-    ".agents/skills/accessibility-audit/SKILL.md",
-    ".agents/skills/decision-record/SKILL.md",
-    ".agents/skills/evidence-ledger/SKILL.md",
-    ".agents/skills/skill-lifecycle-manager/SKILL.md",
-    ".claude/skills/accessibility-audit/SKILL.md",
-    ".claude/skills/decision-record/SKILL.md",
-    ".claude/skills/evidence-ledger/SKILL.md",
-    ".claude/skills/skill-lifecycle-manager/SKILL.md",
-    ".codex/skills/accessibility-audit/SKILL.md",
-    ".codex/skills/decision-record/SKILL.md",
-    ".codex/skills/evidence-ledger/SKILL.md",
-    ".codex/skills/skill-lifecycle-manager/SKILL.md",
-    ".gemini/skills/accessibility-audit/SKILL.md",
-    ".gemini/skills/decision-record/SKILL.md",
-    ".gemini/skills/evidence-ledger/SKILL.md",
-    ".gemini/skills/skill-lifecycle-manager/SKILL.md",
-    ".hermes/skills/accessibility-audit/SKILL.md",
-    ".hermes/skills/decision-record/SKILL.md",
-    ".hermes/skills/evidence-ledger/SKILL.md",
-    ".hermes/skills/skill-lifecycle-manager/SKILL.md",
-    "CHANGELOG.md",
-    "docs/lifecycle/skills/decision-record.md",
-    "docs/lifecycle/skills/evidence-ledger.md",
+    ".agents/skills/explain-me/references/PLATFORM_HARNESS.md",
+    ".agents/skills/sync/SKILL.md",
+    ".claude/skills/explain-me/references/PLATFORM_HARNESS.md",
+    ".claude/skills/sync/SKILL.md",
+    ".codex/skills/explain-me/references/PLATFORM_HARNESS.md",
+    ".codex/skills/sync/SKILL.md",
+    ".gemini/skills/explain-me/references/PLATFORM_HARNESS.md",
+    ".gemini/skills/sync/SKILL.md",
+    ".hermes/skills/explain-me/references/PLATFORM_HARNESS.md",
+    ".hermes/skills/sync/SKILL.md",
+    "AGENTS.md",
+    "CODEX.md",
+    "GEMINI.md",
+    "docs/context.md",
+    "docs/lifecycle/skills/sync.md",
+    "docs/workspace-schema.json",
     "scripts/SCRIPTS.md",
-    "scripts/agent-lifecycle-audit.ts",
     "scripts/audit.ts",
     "scripts/dev-sync.ts",
-    "scripts/generate-version-manifest.ts",
-    "scripts/helpers/local-patch-scan.ts",
-    "scripts/helpers/ticket-drift.ts",
-    "scripts/hooks/pre-push.ts",
-    "scripts/lib/ssrf.ts",
-    "scripts/lifecycle-sync-audit.ts",
+    "scripts/lib/country-scoped-agents.ts",
+    "scripts/lib/managed-block-merge.ts",
+    "scripts/lib/model-literal-patterns.ts",
+    "scripts/lib/upgrade-policy.ts",
+    "scripts/regenerate-agents-md.ts",
+    "scripts/sync-agent-mirrors.ts",
     "scripts/test-runner.ts",
-    "scripts/validate-md-language.ts",
+    "scripts/validate-decisions.ts",
     "scripts/validate-templates.ts",
-    "scripts/verify-scripts.ts",
     "skills/SKILLS.md",
-    "skills/accessibility-audit/SKILL.md",
-    "skills/decision-record/SKILL.md",
-    "skills/evidence-ledger/SKILL.md",
-    "skills/skill-lifecycle-manager/SKILL.md",
-    "template-version.txt"
+    "skills/explain-me/references/PLATFORM_HARNESS.md",
+    "skills/sync/SKILL.md",
+    "template-version.txt",
+    "scripts/lib/extends-resolution.ts",
+    "scripts/lib/skill-frontmatter-merge.ts",
+    "scripts/lib/worktree-prep.ts"
   ],
   "baselines": {
     ".githooks/commit-msg": {
       "hash": "6375ca75a1fa6cf1547835b64f2b36c549b4faf4aa4aab0fccc4e88e06451f54",
-      "templateVersion": "0.31.0",
+      "templateVersion": "0.32.2",
       "blob": "50cb2456de764a433cc931410e07cbd3266f5515"
     },
     ".githooks/post-checkout": {
       "hash": "53c0cb9125f5d772e128f49cd4d8f21a4ea196d1ec5af6557ff49a3a5484db96",
-      "templateVersion": "0.31.0",
+      "templateVersion": "0.32.2",
       "blob": "ebb3da65a2b5ab1a0b24934dafde7be54a953aed"
     },
     ".githooks/pre-commit": {
       "hash": "737e7f7e55f1c3498308aa7f8c88313e21d6a4b7c54f64e6d82b54a96c7490a0",
-      "templateVersion": "0.31.0",
+      "templateVersion": "0.32.2",
       "blob": "c7a35399ef1e0d2ab43e42d703e17feef5279923"
     },
     ".githooks/pre-push": {
       "hash": "1d30c52e9bc760e38fbb699c60f8aa1daed7f456a540356c7112a4932098cb95",
-      "templateVersion": "0.31.0",
+      "templateVersion": "0.32.2",
       "blob": "f140bd06c005fe4db9cfb9b8f9b9c666875e525f"
     },
     ".githooks/pre-rebase": {
       "hash": "654ed0472185851cdc45d0d6e5062425a8ecd51b8ee13d00165004939ac34973",
-      "templateVersion": "0.31.0",
+      "templateVersion": "0.32.2",
       "blob": "33e6efac6aef611705b461350bf07d2713d0609e"
     },
     ".github/gitleaks-full.toml": {
       "hash": "ed3a172c5348de67c5420c7b480b6eb037aea86a9ed0bacabc3f88ae73891ac3",
-      "templateVersion": "0.31.0",
+      "templateVersion": "0.32.2",
       "blob": "2867262aca9a54f9468f8efc25430931960e32b6"
     },
     ".gitignore": {
       "hash": "d6e403681bbf7ae6d7060aafbf93eeb4832a80b1461183f8a7ff774ffff8bace",
-      "templateVersion": "0.31.0",
+      "templateVersion": "0.32.2",
       "blob": "c7df5a17085c26ed0608a4b352fb937012348ec4"
     },
     "AGENTS.md": {
-      "hash": "2ec0a218c41c768667323eae29490846ed1ed7ad3b877e9909cf74d717925ec7",
-      "templateVersion": "0.31.0",
-      "blob": "9bed0c5f3e0d47832da48681dc9962a57562a579"
+      "hash": "24ccd47debca164ef16513143e295cd3d4c61370da6936833994bf5a32d999cf",
+      "templateVersion": "0.32.2",
+      "blob": "ff5cc9b402769c9b0ec30668ee121f81fe8c5ee9"
     },
     "CLAUDE.md": {
       "hash": "9ab7d5921428c895fd495eb720e86b8c234eead6b81a6330a4a640537abbcfeb",
-      "templateVersion": "0.31.0",
+      "templateVersion": "0.32.2",
       "blob": "7edf7ff29c9bec1b1d86f9e7cdcd835388de0454"
     },
     "CODEX.md": {
-      "hash": "71d44dadfb44ec9ceee3fac890a132d101ae5f8aacb11afd2977e9ba5a2ee0cc",
-      "templateVersion": "0.31.0",
-      "blob": "3f221a32629f8f6ac7b47a4d90bc6e54862c37aa"
+      "hash": "178e24254abb822e380f95f16aa3e028c408e72c224c02f746fa67bfee293e0a",
+      "templateVersion": "0.32.2",
+      "blob": "f15facc6d1b5dd7b063cb4f681f5369e57d10015"
     },
     "GEMINI.md": {
-      "hash": "c2c3dc724ea751ec7cd274efc0cc0276f5317efeadd363010db4d86956ffbebc",
-      "templateVersion": "0.31.0",
-      "blob": "631f52047d724c9650db0aefb3079ff7b49ace2a"
+      "hash": "edd4226d6420d19b52cae16c5114687d70b62bb0d418da4116bbdca5cd0fdfd1",
+      "templateVersion": "0.32.2",
+      "blob": "ea57301a127efa1655786872b05c65ab2480fd65"
     },
     "HERMES.md": {
       "hash": "110a870b7583a7574195b19661357e2f980d205c95a01b5542bc465ace1e9279",
-      "templateVersion": "0.31.0",
+      "templateVersion": "0.32.2",
       "blob": "186132941cc4c42a8b929fb2c954c3c72ab36ecc"
     },
     "agents/pm.md": {
       "hash": "ca50b868a28fd041147e7d6f11da5956a4fee61b64fcc1ae3a3a2e8fed996c3d",
-      "templateVersion": "0.31.0",
+      "templateVersion": "0.32.2",
       "blob": "5af6be68115adf9ab6d05dec5b3973420c24f6c3"
     },
     "docs/co-price.context.md": {
       "hash": "de9d55e29424b17952ab8c8b3b9f5109b8e6b3882c64a784757b1d9e681d2e80",
-      "templateVersion": "0.31.0",
+      "templateVersion": "0.32.2",
       "blob": "8469d984f02838da4a124cce4a56c01e1b87df89"
     },
     "docs/context.md": {
-      "hash": "bd68430ca4ab03ce9c4cbcdba50817fbcb39bef29f454850c7f6c2e07eb2a062",
-      "templateVersion": "0.31.0",
-      "blob": "ec6350539cf063af84feaabd59fc60c6aff3644a"
+      "hash": "ad29999156552492c8f45927ae82215b36682c2b3e4e9e810e9ca0607442e311",
+      "templateVersion": "0.32.2",
+      "blob": "1b7acf12c7de31edfbc81628b345ebf0369be572"
     },
     "docs/phase-definitions.md": {
       "hash": "ecd583ddec96404898329ac4a94c95a5a31c125359a10bad22eff9d5920c4b51",
-      "templateVersion": "0.31.0",
+      "templateVersion": "0.32.2",
       "blob": "0f791d5381284d0a1f339496a68caf94cf54d8a5"
     },
     "docs/security.md": {
       "hash": "6424d80604638ae56523d66a6a3447b3bb14ec249afb20d2fe70f75bca30f87d",
-      "templateVersion": "0.31.0",
+      "templateVersion": "0.32.2",
       "blob": "dc6dd2e84dd1ad63b77bbdde06e6ff63eeb2151e"
+    },
+    "docs/workspace-schema.json": {
+      "hash": "457c7bf0b52702dbaa4628506c488a692192e09f906d732fa72da909cb7295eb",
+      "templateVersion": "0.32.2",
+      "blob": "536c354b1379d1519fa0edc2ad81e5802068852c"
+    },
+    "scripts/audit.ts": {
+      "hash": "3b983031a9892927514bf8aac8a51d4da97e900a79a150e8a89d03e89743299a",
+      "templateVersion": "0.32.2",
+      "blob": "1d186b285e272514dc74ad38e7db6ed302046705"
+    },
+    "scripts/dev-sync.ts": {
+      "hash": "81e54364e6f6d06c637c9d7152f1af319b891f81797106896cffec609f763b9a",
+      "templateVersion": "0.32.2",
+      "blob": "5ab0a2168e863d31d87d1c055793ffacb6c4bd8c"
+    },
+    "scripts/lib/country-scoped-agents.ts": {
+      "hash": "151782c734d1ec1fd3823ba2182b20cdc2869acf3e6629b4316863ba28237c89",
+      "templateVersion": "0.32.2",
+      "blob": "5a17c0dab65102f8f5ebd0d525fc18ce559be570"
+    },
+    "scripts/lib/extends-resolution.ts": {
+      "hash": "94df3b727c1a8df1ab25405296422202da498a9e1fad94af26045baa0ffe1b63",
+      "templateVersion": "0.32.2",
+      "blob": "1eea59d2d570a138ffbdd8ba7f32e3c817427043"
+    },
+    "scripts/lib/managed-block-merge.ts": {
+      "hash": "26705aa60b90692591e87f2d11273b3478257d749f1bf160cfec868afe7a8e3f",
+      "templateVersion": "0.32.2",
+      "blob": "577aea6d994fec27275201db04b6146e395b5a05"
+    },
+    "scripts/lib/model-literal-patterns.ts": {
+      "hash": "746b9979027ee6451cf1f45dac628a54513b79c61c1fdc68f77421e50c183fa0",
+      "templateVersion": "0.32.2",
+      "blob": "9dc0596621dc13944bfb55a74b17fa367d9315c5"
+    },
+    "scripts/lib/skill-frontmatter-merge.ts": {
+      "hash": "4857a5baf9fa90ef20f2e3e1be0bf020afe8da1a8584599894ef9c36a61f0715",
+      "templateVersion": "0.32.2",
+      "blob": "b96e055069abe318ffcb7fa504de1e6df6854526"
+    },
+    "scripts/lib/upgrade-policy.ts": {
+      "hash": "309d382c667efbdfb457518e2438b9fe6f682bb235105d583fd36f2b00a6e63d",
+      "templateVersion": "0.32.2",
+      "blob": "6303fc33aad94d9c6e1d7a9ef558a8ee401fdbf8"
+    },
+    "scripts/lib/worktree-prep.ts": {
+      "hash": "8496f0b7b64a5412a0860d7006bca399e47c7587280187150015834ec3d7554a",
+      "templateVersion": "0.32.2",
+      "blob": "79883f6f5ab32ceb9ea162d7ee2a28861e187244"
+    },
+    "scripts/regenerate-agents-md.ts": {
+      "hash": "ea4ba637fd96dd86a5239e80a7e6e60eba2d50ac696e9db687cdb5d9e241e6a4",
+      "templateVersion": "0.32.2",
+      "blob": "a89aafdd5b49e5c63bd8aae48d5e9576abd16198"
+    },
+    "scripts/sync-agent-mirrors.ts": {
+      "hash": "45e9bf80172d411e1ceccbfff126a082429573ec39540fc5253d89b4636ab494",
+      "templateVersion": "0.32.2",
+      "blob": "7a5d0a9864cba352f555af3da87dfae9a7df845f"
+    },
+    "scripts/test-runner.ts": {
+      "hash": "bbf942b751b658ade6dc95441dcc03309f8c34e141d0af9a01900497356b4aa7",
+      "templateVersion": "0.32.2",
+      "blob": "57d811bfec6fc2451ab54c3fa6a40f5b21e7f449"
+    },
+    "scripts/validate-decisions.ts": {
+      "hash": "b261a561aad281fecf8cb4b160fe7a81ca75188cd3be543b7d77d6d47623906d",
+      "templateVersion": "0.32.2",
+      "blob": "a6adaa9f9aa77a1b9d848c024d96720c223cf55a"
+    },
+    "scripts/validate-templates.ts": {
+      "hash": "3f40c3fa377d78980bb3ee907fb0e6d10351c32bde9718ddbecb56370db188aa",
+      "templateVersion": "0.32.2",
+      "blob": "119e23a10e1535e37a585f425201639fb980c542"
+    },
+    "skills/explain-me/references/PLATFORM_HARNESS.md": {
+      "hash": "1435fd6284dde6c38ddc2940b505fe1348c17a328ea75b78a0134089235d793c",
+      "templateVersion": "0.32.2",
+      "blob": "7e73167adccb43cc84121f6bc38e24749afd02f5"
+    },
+    "skills/sync/SKILL.md": {
+      "hash": "81200ebb130b72e5091d3182d9d46d41347c4cb218e74b12ef46ac8295707281",
+      "templateVersion": "0.32.2",
+      "blob": "2a6cce3376c5b3cb262b4ea6e2941580c8ba1638"
     },
     "scripts/agent-lifecycle-audit.ts": {
       "hash": "63fbc3795a30d796b38614629cb2f7edd44316f302733a8a7fb6c510d852d10e",
       "templateVersion": "0.31.0",
       "blob": "99d9c45f7f67a7f3a04db634f507aa9522355a53"
-    },
-    "scripts/audit.ts": {
-      "hash": "882c47b93312744cab8cf3adda219f518a7d477e53e776c6525c11f901dcdbdb",
-      "templateVersion": "0.31.0",
-      "blob": "4a389dc30b6971c6b89db21bce7c4836a20dd8b6"
-    },
-    "scripts/dev-sync.ts": {
-      "hash": "ad613286fab1db8322db7b90105b65d7deddee385328ed0d2c8055c49bd1dba3",
-      "templateVersion": "0.31.0",
-      "blob": "3349d1212a9e5d90e5c1018edfb1ff44156eca00"
     },
     "scripts/generate-version-manifest.ts": {
       "hash": "af0219f27f782ae581cf9a58a487a1703dc67d1b8aac12c1bd19b12ac90a0e2d",
@@ -181,20 +248,10 @@
       "templateVersion": "0.31.0",
       "blob": "08d706c85c85fe017baf1cf5d04cc2c4d2fd3115"
     },
-    "scripts/test-runner.ts": {
-      "hash": "13db2fb3f2cdab8e1dc612d316b793f5e2381488479d7d5d10956f44e6c0467d",
-      "templateVersion": "0.31.0",
-      "blob": "d259918aeb181d5da7ae66bb00a4020adc47231d"
-    },
     "scripts/validate-md-language.ts": {
       "hash": "3b8e7c7683af37268ab7e6c74a644d3aab3a520340af0c1a0fc6168fe94386a4",
       "templateVersion": "0.31.0",
       "blob": "c98bc36fbc678e7b8d5750c8d80f29b9c1ac13f0"
-    },
-    "scripts/validate-templates.ts": {
-      "hash": "da973a6d509f8216fe790b366e00497a8fe19811afa625214d20befbd7d31959",
-      "templateVersion": "0.31.0",
-      "blob": "57c479aa327441221b65328f29e7ac6adb79e9bb"
     },
     "scripts/verify-scripts.ts": {
       "hash": "adf4768e6805a52036c27386a5d9b38e4ae843a01cbe55fec200dd308e859403",
@@ -235,11 +292,6 @@
       "hash": "e9a55b6433da4014ba0daa2dedc5002c4968d3a57f3f128dceb970b53ba64383",
       "templateVersion": "0.30.0",
       "blob": "8c750c418695dd76c1a6dd974230bd62636f8625"
-    },
-    "scripts/lib/upgrade-policy.ts": {
-      "hash": "4641baad470151b082876c93663a9cc4c3628ae3486f23778ca4568f3752316a",
-      "templateVersion": "0.30.0",
-      "blob": "fd232d04c0fc2acdf15607970905acade5e4f935"
     },
     "scripts/validate-doc-folder.ts": {
       "hash": "8862555b2f49d74c979f3741de345f58d0e5a70bc9ac09f530eaa3fffa77a4dd",
@@ -292,11 +344,6 @@
       "hash": "094a5ef3a615947685ab318f5af2fe2247e5269eebc6fb07e1a98d3b8da8a70c",
       "templateVersion": "0.30.0",
       "blob": "acbdf201f44807a5a9826dabf664d1e291643e78"
-    },
-    "docs/workspace-schema.json": {
-      "hash": "f4c31115993d56c96f73816209dad3a66bc75aa265920a573de28cb6faeb01f4",
-      "templateVersion": "0.30.0",
-      "blob": "aab93b58d77f03fe60544cc96950c71b3044ecad"
     },
     "scripts/dependency-audit.ts": {
       "hash": "932ff3e9c875dacfcd1555a2bfe0bf0c7b925d66ad017c193f2fb0b37c174e1a",
@@ -438,20 +485,10 @@
       "templateVersion": "0.30.0",
       "blob": "706a9062bb5b80cb81c18cf49731407c94349cfd"
     },
-    "scripts/sync-agent-mirrors.ts": {
-      "hash": "57a20647756efad430ed1815cfb4e282ac7e80e9e137e4131c474daa19f3f872",
-      "templateVersion": "0.30.0",
-      "blob": "274bcdcda9dad76a2bb42ed61d7b17931caeafb4"
-    },
     "scripts/validate-agents.ts": {
       "hash": "90e99e261ab3f9834540a3fee4dc2cfd220559f109b369bb846301be20bfdc4d",
       "templateVersion": "0.30.0",
       "blob": "983d4ea75eb8c02167ea609f662f44a91fcff18b"
-    },
-    "scripts/validate-decisions.ts": {
-      "hash": "28cd72aaf55e230465f6eb7ce1996aac8240f0f6f3b8d294f63a4ccdbb5d80fe",
-      "templateVersion": "0.30.0",
-      "blob": "2b34f26463d67fb964e4a6d0f9e4ed97d57fb0eb"
     },
     "scripts/validate-raci.ts": {
       "hash": "d6c1f86190e5b07e8a24e59c4ffe9c3aa7a93fec93fe08b01db4cd365e9e3606",
@@ -1325,11 +1362,6 @@
       "provenance": "vintage",
       "blob": "416748e684927ccb719f6e254abdfb9cb26c4fc9"
     },
-    "scripts/lib/country-scoped-agents.ts": {
-      "hash": "8a9fdeee64fc64f45de60f14534c9388e529118e4773a861c77f17aab642a9ef",
-      "templateVersion": "0.30.0",
-      "blob": "0f99643f966eb89893e7b8a6d2e0cf3c376ce172"
-    },
     "scripts/lib/dependency-guard.ts": {
       "hash": "65c7b2c1e27498ced338da73ca853d6fff2232cdbcb13cfb11cea2a395e1371b",
       "templateVersion": "0.30.0",
@@ -1391,21 +1423,11 @@
       "provenance": "vintage",
       "blob": "dd69f6c1434858716f38dff59a2022899f7706ee"
     },
-    "scripts/lib/managed-block-merge.ts": {
-      "hash": "90b36c0624f66e707a2c447d012fd8b62069f237d78727c68ab27251453026ad",
-      "templateVersion": "0.30.0",
-      "blob": "fe2db793e633e1b71d6954155e83a4dbc617280c"
-    },
     "scripts/lib/managed-block-parity.ts": {
       "hash": "3afe4783cf4d38abd7b270fd506782bda2f7f3578b7f1dc90f38aec1c7bf17d3",
       "templateVersion": "0.30.0",
       "provenance": "vintage",
       "blob": "c43735823c4b2af8370650140830a861867787ba"
-    },
-    "scripts/lib/model-literal-patterns.ts": {
-      "hash": "c8b861143ed16d86267ada551d3e0a58c311d6c1e796b98ce3db9aadfc559238",
-      "templateVersion": "0.30.0",
-      "blob": "d5a194411d24a1f2a3136609a7eacb7e07f7bfc7"
     },
     "scripts/lib/package-merge.ts": {
       "hash": "a5c7a6b9b30d0525cfbfc3e5e79370d6c9f6740167bf46c18ea3838f21023adc",
@@ -1531,11 +1553,6 @@
       "templateVersion": "0.30.0",
       "provenance": "vintage",
       "blob": "695f55254c403aa8c607536b983c95f36fecf109"
-    },
-    "scripts/regenerate-agents-md.ts": {
-      "hash": "6d4cbbd0cf678e359b9b8431dd7b0e12bd9f130e9ebfcab6ed75893886a19401",
-      "templateVersion": "0.30.0",
-      "blob": "1dcb72b300f61af36f369c1468bdc5b021e96d45"
     },
     "scripts/render-commands.ts": {
       "hash": "7201018be21402e5609977449a844bb0c8aac6b580066c087c4c36edef4afe01",
@@ -1709,11 +1726,6 @@
       "templateVersion": "0.30.0",
       "blob": "37a1bebc366dc4abeb53a4cb6da39dfed29dcd6d"
     },
-    "skills/explain-me/references/PLATFORM_HARNESS.md": {
-      "hash": "e6135a1d7e314743b9f4501a46ee41655f8a14a5de5b47eeb5b0cdbc53d2fbba",
-      "templateVersion": "0.30.0",
-      "blob": "514f0480399be1ebf1b00d0a1c3eb25be438705a"
-    },
     "skills/explain-me/scripts/validate_report.py": {
       "hash": "f0c15aa66f406d1e68617ed93f356e974e35400d455a90ec9e2b946be4a0ee7a",
       "templateVersion": "0.30.0",
@@ -1802,11 +1814,6 @@
       "templateVersion": "0.30.0",
       "provenance": "vintage",
       "blob": "f0748be2d543e10b18ee4514c2ac1a784f330f2d"
-    },
-    "skills/sync/SKILL.md": {
-      "hash": "01b9901834d71d0b98f2fbc968da4b3ea994c73368f8bf60e76d7c875f0d0d92",
-      "templateVersion": "0.30.0",
-      "blob": "df20772143fd19602da9e70bfaf99c008cc53449"
     },
     "skills/zod-contract-gate/SKILL.md": {
       "hash": "d2dabc6fb4f65c5e0f7c6dc278a9c9e114211e77c608f0cce77a505af195e91b",
@@ -2664,6 +2671,22 @@
       "path": "GEMINI.md",
       "policy": "MERGE_MANAGED",
       "pass": "MERGE",
+      "verdict": "TEMPLATE_DELTA",
+      "detail": "template-authoritative managed block restamped (template wins): COMMON-GEMINI — project block diverged from the template and was restamped (9 line(s) → 9 line(s))",
+      "severity": "INFO"
+    },
+    {
+      "path": "GEMINI.md",
+      "policy": "MERGE_MANAGED",
+      "pass": "MERGE",
+      "verdict": "TEMPLATE_DELTA",
+      "detail": "template-authoritative managed block restamped (template wins): COMMON-GEMINI — project block diverged from the template and was restamped (9 line(s) → 9 line(s))",
+      "severity": "INFO"
+    },
+    {
+      "path": "GEMINI.md",
+      "policy": "MERGE_MANAGED",
+      "pass": "MERGE",
       "verdict": "MERGE",
       "detail": "managed-zone merge delivered (non-destructive union/insert)",
       "severity": "INFO"
@@ -2792,6 +2815,14 @@
       "path": "CODEX.md",
       "policy": "MERGE_MANAGED",
       "pass": "MERGE",
+      "verdict": "TEMPLATE_DELTA",
+      "detail": "template-authoritative managed block restamped (template wins): COMMON-CODEX — project block diverged from the template and was restamped (90 line(s) → 90 line(s))",
+      "severity": "INFO"
+    },
+    {
+      "path": "CODEX.md",
+      "policy": "MERGE_MANAGED",
+      "pass": "MERGE",
       "verdict": "MERGE",
       "detail": "managed-zone merge delivered (non-destructive union/insert)",
       "severity": "INFO"
@@ -2865,7 +2896,7 @@
       "policy": "MERGE_MANAGED",
       "pass": "DOCS_MERGE",
       "verdict": "REGION_IN_SYNC",
-      "detail": "105 of 120 out-of-zone lines byte-equal — in-sync regions carry no write channel; 12 divergent block(s) below",
+      "detail": "104 of 120 out-of-zone lines byte-equal — in-sync regions carry no write channel; 13 divergent block(s) below",
       "severity": "INFO"
     },
     {
@@ -2890,6 +2921,14 @@
       "pass": "DOCS_MERGE",
       "verdict": "TEMPLATE_AHEAD_REGION",
       "detail": "template line-block (1 line(s)) absent from the project copy after '## §1: Agent Ecosystem Overview' — template content the project never received, or a deliberate project deletion (WARN — never silently reverted; ERROR only when a write channel targets the span)",
+      "severity": "WARN"
+    },
+    {
+      "path": "AGENTS.md",
+      "policy": "MERGE_MANAGED",
+      "pass": "DOCS_MERGE",
+      "verdict": "EVOLVED_REGION",
+      "detail": "project-authored line-block (1 line(s)) after '### Agent Roster' — preserved (WARN — port candidate: land it template-side inside a managed zone or skeleton-registry section per the adjudicated-port procedure (sync-overwrite-policy §6))",
       "severity": "WARN"
     },
     {
@@ -2968,6 +3007,14 @@
       "path": "AGENTS.md",
       "policy": "MERGE_MANAGED",
       "pass": "DOCS_MERGE",
+      "verdict": "TEMPLATE_DELTA",
+      "detail": "template-authoritative managed block restamped (template wins): WORKSPACE-MANAGED:tier-model-mapping — project block diverged from the template and was restamped (5 line(s) → 5 line(s))",
+      "severity": "INFO"
+    },
+    {
+      "path": "AGENTS.md",
+      "policy": "MERGE_MANAGED",
+      "pass": "DOCS_MERGE",
       "verdict": "MERGE",
       "detail": "managed-zone merge delivered (non-destructive union/insert)",
       "severity": "INFO"
@@ -2988,7 +3035,7 @@
       "detail": "project copy already matches the template (in sync)",
       "baseline": {
         "hash": "ecd583ddec96404898329ac4a94c95a5a31c125359a10bad22eff9d5920c4b51",
-        "templateVersion": "0.30.0",
+        "templateVersion": "0.31.0",
         "blob": "0f791d5381284d0a1f339496a68caf94cf54d8a5"
       },
       "severity": "INFO"
@@ -3018,28 +3065,15 @@
       "severity": "INFO"
     },
     {
-      "path": "scripts/agent-lifecycle-audit.ts",
-      "policy": "SYNC",
-      "pass": "SYNC_IF_NEWER: scripts/",
-      "verdict": "ADOPT",
-      "detail": "1.9.2 → 1.10.0 — version-gated delivery over the delivered baseline",
-      "baseline": {
-        "hash": "0994ed6845648cbcb308c8d969152b2d72f7d646255b235c16be197d29fdc461",
-        "templateVersion": "0.30.0",
-        "blob": "5e634bf2b4ea25af129ae6eb96b2852325d9254c"
-      },
-      "severity": "INFO"
-    },
-    {
       "path": "scripts/audit.ts",
       "policy": "SYNC",
       "pass": "SYNC_IF_NEWER: scripts/",
       "verdict": "ADOPT",
-      "detail": "2.71.0 → 2.72.0 — version-gated delivery over the delivered baseline",
+      "detail": "2.72.0 → 2.74.0 — version-gated delivery over the delivered baseline",
       "baseline": {
-        "hash": "0341c03a3fb013e44610cdcd3cbf560a9baf62ceb1f24c71b08c76fca37d7a58",
-        "templateVersion": "0.30.0",
-        "blob": "4f6e0fa8dd76bff453ea326ae84be78adcff69eb"
+        "hash": "882c47b93312744cab8cf3adda219f518a7d477e53e776c6525c11f901dcdbdb",
+        "templateVersion": "0.31.0",
+        "blob": "4a389dc30b6971c6b89db21bce7c4836a20dd8b6"
       },
       "severity": "INFO"
     },
@@ -3048,90 +3082,113 @@
       "policy": "SYNC",
       "pass": "SYNC_IF_NEWER: scripts/",
       "verdict": "ADOPT",
-      "detail": "1.53.0 → 1.54.0 — version-gated delivery over the delivered baseline",
+      "detail": "1.54.0 → 1.55.0 — version-gated delivery over the delivered baseline",
       "baseline": {
-        "hash": "0b9276b4e3d5aa5d71867123fa2217e849de0389e48550d960a6e797695c1938",
-        "templateVersion": "0.30.0",
-        "blob": "5ed2416bab3b775cfd9fc1bdb7cfef089d50be35"
+        "hash": "ad613286fab1db8322db7b90105b65d7deddee385328ed0d2c8055c49bd1dba3",
+        "templateVersion": "0.31.0",
+        "blob": "3349d1212a9e5d90e5c1018edfb1ff44156eca00"
       },
       "severity": "INFO"
     },
     {
-      "path": "scripts/generate-version-manifest.ts",
+      "path": "scripts/lib/country-scoped-agents.ts",
       "policy": "SYNC",
       "pass": "SYNC_IF_NEWER: scripts/",
       "verdict": "ADOPT",
-      "detail": "1.12.1 → 1.13.0 — version-gated delivery over the delivered baseline",
+      "detail": "1.1.0 → 1.2.0 — version-gated delivery over the delivered baseline",
       "baseline": {
-        "hash": "4010cdd534140b454c508c3280f9b1cd89f072e54d633ffe0bb472d0404c4206",
+        "hash": "8a9fdeee64fc64f45de60f14534c9388e529118e4773a861c77f17aab642a9ef",
         "templateVersion": "0.30.0",
-        "blob": "6a611f2ee1430e00804625dea298dd4d40a51697"
+        "blob": "0f99643f966eb89893e7b8a6d2e0cf3c376ce172"
       },
       "severity": "INFO"
     },
     {
-      "path": "scripts/helpers/local-patch-scan.ts",
+      "path": "scripts/lib/extends-resolution.ts",
+      "policy": "SYNC",
+      "pass": "SYNC_IF_NEWER: scripts/",
+      "verdict": "NEW",
+      "detail": "delivered (none) → 1.0.0",
+      "severity": "INFO"
+    },
+    {
+      "path": "scripts/lib/managed-block-merge.ts",
       "policy": "SYNC",
       "pass": "SYNC_IF_NEWER: scripts/",
       "verdict": "ADOPT",
-      "detail": "1.1.0 → 1.1.1 — version-gated delivery over the delivered baseline",
+      "detail": "1.7.0 → 1.8.0 — version-gated delivery over the delivered baseline",
       "baseline": {
-        "hash": "9483e8070bef78702e6c9aae2033b51febe1799df577e238987ea71816aa9c93",
+        "hash": "90b36c0624f66e707a2c447d012fd8b62069f237d78727c68ab27251453026ad",
         "templateVersion": "0.30.0",
-        "provenance": "vintage",
-        "blob": "e113bd0a33a09bd338f4d36bb094db836c905a9c"
+        "blob": "fe2db793e633e1b71d6954155e83a4dbc617280c"
       },
       "severity": "INFO"
     },
     {
-      "path": "scripts/helpers/ticket-drift.ts",
+      "path": "scripts/lib/model-literal-patterns.ts",
       "policy": "SYNC",
       "pass": "SYNC_IF_NEWER: scripts/",
       "verdict": "ADOPT",
-      "detail": "1.0.0 → 1.1.0 — version-gated delivery over the delivered baseline",
+      "detail": "1.1.0 → 1.2.0 — version-gated delivery over the delivered baseline",
       "baseline": {
-        "hash": "1c174bc6b41ce7cf6c016afd0b214bc928c4f8bd3395bd07af9c69f0afa063b1",
+        "hash": "c8b861143ed16d86267ada551d3e0a58c311d6c1e796b98ce3db9aadfc559238",
         "templateVersion": "0.30.0",
-        "blob": "3a72cd5b06cf5a282fdbc7ad8075022670645338"
+        "blob": "d5a194411d24a1f2a3136609a7eacb7e07f7bfc7"
       },
       "severity": "INFO"
     },
     {
-      "path": "scripts/hooks/pre-push.ts",
+      "path": "scripts/lib/skill-frontmatter-merge.ts",
+      "policy": "SYNC",
+      "pass": "SYNC_IF_NEWER: scripts/",
+      "verdict": "NEW",
+      "detail": "delivered (none) → 1.0.0",
+      "severity": "INFO"
+    },
+    {
+      "path": "scripts/lib/upgrade-policy.ts",
       "policy": "SYNC",
       "pass": "SYNC_IF_NEWER: scripts/",
       "verdict": "ADOPT",
-      "detail": "1.9.0 → 1.9.1 — version-gated delivery over the delivered baseline",
+      "detail": "1.56.0 → 1.57.0 — version-gated delivery over the delivered baseline",
       "baseline": {
-        "hash": "e18dbfb2ac9db4bed7be7b986e0f953290a45ab0c7d904aa0464e129de48a360",
+        "hash": "4641baad470151b082876c93663a9cc4c3628ae3486f23778ca4568f3752316a",
         "templateVersion": "0.30.0",
-        "blob": "27122c357e405beb9801cfa4d707057882d55305"
+        "blob": "fd232d04c0fc2acdf15607970905acade5e4f935"
       },
       "severity": "INFO"
     },
     {
-      "path": "scripts/lib/ssrf.ts",
+      "path": "scripts/lib/worktree-prep.ts",
+      "policy": "SYNC",
+      "pass": "SYNC_IF_NEWER: scripts/",
+      "verdict": "NEW",
+      "detail": "delivered (none) → 1.0.0",
+      "severity": "INFO"
+    },
+    {
+      "path": "scripts/regenerate-agents-md.ts",
       "policy": "SYNC",
       "pass": "SYNC_IF_NEWER: scripts/",
       "verdict": "ADOPT",
-      "detail": "1.1.1 → 1.2.0 — version-gated delivery over the delivered baseline",
+      "detail": "1.5.0 → 1.6.0 — version-gated delivery over the delivered baseline",
       "baseline": {
-        "hash": "fa048d19ed82a1125722f73c8e37c0781d82f7d680f087208b881b3b315f33fc",
+        "hash": "6d4cbbd0cf678e359b9b8431dd7b0e12bd9f130e9ebfcab6ed75893886a19401",
         "templateVersion": "0.30.0",
-        "blob": "284bb541182c5c14090e71094104f7aadbb22d18"
+        "blob": "1dcb72b300f61af36f369c1468bdc5b021e96d45"
       },
       "severity": "INFO"
     },
     {
-      "path": "scripts/lifecycle-sync-audit.ts",
+      "path": "scripts/sync-agent-mirrors.ts",
       "policy": "SYNC",
       "pass": "SYNC_IF_NEWER: scripts/",
       "verdict": "ADOPT",
-      "detail": "1.22.0 → 1.23.0 — version-gated delivery over the delivered baseline",
+      "detail": "1.3.1 → 1.4.0 — version-gated delivery over the delivered baseline",
       "baseline": {
-        "hash": "899b521ea8eeb6a741bd0f820e1edf65d1f7bed9c02edde472dc61fee21c8de7",
+        "hash": "57a20647756efad430ed1815cfb4e282ac7e80e9e137e4131c474daa19f3f872",
         "templateVersion": "0.30.0",
-        "blob": "4dd08ae7140ff72de1e3cae290e1306d3bdec79a"
+        "blob": "274bcdcda9dad76a2bb42ed61d7b17931caeafb4"
       },
       "severity": "INFO"
     },
@@ -3140,24 +3197,24 @@
       "policy": "SYNC",
       "pass": "SYNC_IF_NEWER: scripts/",
       "verdict": "ADOPT",
-      "detail": "1.19.0 → 1.23.0 — version-gated delivery over the delivered baseline",
+      "detail": "1.23.0 → 1.24.0 — version-gated delivery over the delivered baseline",
       "baseline": {
-        "hash": "153e2356fc50cfb62b4ac716bfd65d6e78abe429e4f779aeec53e291f0754c86",
-        "templateVersion": "0.30.0",
-        "blob": "16bc127113b2d674b7a4ea90ae76fa9ad7b6411c"
+        "hash": "13db2fb3f2cdab8e1dc612d316b793f5e2381488479d7d5d10956f44e6c0467d",
+        "templateVersion": "0.31.0",
+        "blob": "d259918aeb181d5da7ae66bb00a4020adc47231d"
       },
       "severity": "INFO"
     },
     {
-      "path": "scripts/validate-md-language.ts",
+      "path": "scripts/validate-decisions.ts",
       "policy": "SYNC",
       "pass": "SYNC_IF_NEWER: scripts/",
       "verdict": "ADOPT",
-      "detail": "1.16.2 → 1.17.0 — version-gated delivery over the delivered baseline",
+      "detail": "1.3.0 → 1.4.0 — version-gated delivery over the delivered baseline",
       "baseline": {
-        "hash": "6e7cf6d14ab1b327838c843dd95ca873b97a271dd43750ac0f98e240a3da3eac",
+        "hash": "28cd72aaf55e230465f6eb7ce1996aac8240f0f6f3b8d294f63a4ccdbb5d80fe",
         "templateVersion": "0.30.0",
-        "blob": "6ea62eb264e42d0d4408ab8c1311c72fd26e8b8e"
+        "blob": "2b34f26463d67fb964e4a6d0f9e4ed97d57fb0eb"
       },
       "severity": "INFO"
     },
@@ -3166,24 +3223,11 @@
       "policy": "SYNC",
       "pass": "SYNC_IF_NEWER: scripts/",
       "verdict": "ADOPT",
-      "detail": "1.87.0 → 1.88.0 — version-gated delivery over the delivered baseline",
+      "detail": "1.88.0 → 1.89.0 — version-gated delivery over the delivered baseline",
       "baseline": {
-        "hash": "597309c0fb220cee662d9aaec49e0a9e6e5172af53d86ec373d55f3808dfe963",
-        "templateVersion": "0.30.0",
-        "blob": "887e49f9d4d38c8a34d41ec36cdf45610b26dc7e"
-      },
-      "severity": "INFO"
-    },
-    {
-      "path": "scripts/verify-scripts.ts",
-      "policy": "SYNC",
-      "pass": "SYNC_IF_NEWER: scripts/",
-      "verdict": "ADOPT",
-      "detail": "1.15.0 → 1.16.0 — version-gated delivery over the delivered baseline",
-      "baseline": {
-        "hash": "830204f015cb7e241712f44c978cd701bd62d8f5156d27e3f20e3970bd922c42",
-        "templateVersion": "0.30.0",
-        "blob": "df795a1bfa8ffcb417322e153ff7596efb2cecf4"
+        "hash": "da973a6d509f8216fe790b366e00497a8fe19811afa625214d20befbd7d31959",
+        "templateVersion": "0.31.0",
+        "blob": "57c479aa327441221b65328f29e7ac6adb79e9bb"
       },
       "severity": "INFO"
     },
@@ -3204,26 +3248,25 @@
       "severity": "INFO"
     },
     {
+      "path": "skills/explain-me/references/PLATFORM_HARNESS.md",
+      "policy": "SYNC",
+      "pass": "SYNC_IF_NEWER: skills/",
+      "verdict": "SYNC_TEMPLATE_ADVANCE",
+      "detail": "same-version content drift attributed TEMPLATE-side — the project file still equals its delivered baseline (hash match), so the un-bumped template edit delivers verbatim; noteDelivered refreshes the manifest baseline row (the equal-version re-stamp)",
+      "baseline": {
+        "hash": "e6135a1d7e314743b9f4501a46ee41655f8a14a5de5b47eeb5b0cdbc53d2fbba",
+        "templateVersion": "0.30.0",
+        "blob": "514f0480399be1ebf1b00d0a1c3eb25be438705a"
+      },
+      "severity": "INFO"
+    },
+    {
       "path": "skills/team-builder/SKILL.md",
       "policy": "SYNC",
       "pass": "SYNC_IF_NEWER: skills/",
       "verdict": "DRIFT_PRESERVE",
       "detail": "same-version content drift — project copy PRESERVED (ADR-0085 D3)",
       "severity": "WARN"
-    },
-    {
-      "path": "skills/skill-lifecycle-manager/SKILL.md",
-      "policy": "SYNC",
-      "pass": "SYNC_IF_NEWER: skills/",
-      "verdict": "ADOPT",
-      "detail": "1.5.1 → 1.5.2 — version-gated whole-directory delivery over the delivered baseline",
-      "baseline": {
-        "hash": "28227ed856607dc84aa3b0057bb3722913d7bc987ecf86472ca5b2af10d0aec4",
-        "templateVersion": "0.30.0",
-        "provenance": "vintage",
-        "blob": "6d88ec8bdaa737341f53878e1c35bc1c82bc0d80"
-      },
-      "severity": "INFO"
     },
     {
       "path": "skills/translate/SKILL.md",
@@ -3282,28 +3325,6 @@
       "severity": "WARN"
     },
     {
-      "path": "skills/decision-record/SKILL.md",
-      "policy": "SYNC",
-      "pass": "SYNC_IF_NEWER: skills/",
-      "verdict": "ADOPT",
-      "detail": "1.1.1 → 1.2.0 — version-gated whole-directory delivery over the delivered baseline",
-      "baseline": {
-        "hash": "ef1b7360b276cb219e29c6ce9eb6e01f46173034a710df3f6a6e722f69b7d94e",
-        "templateVersion": "0.30.0",
-        "provenance": "vintage",
-        "blob": "7772329a76bdd4a4011bab734c2c8415301372c0"
-      },
-      "severity": "INFO"
-    },
-    {
-      "path": "docs/lifecycle/skills/decision-record.md",
-      "policy": "SYNC",
-      "pass": "SYNC_IF_NEWER: skills/",
-      "verdict": "RECORD_BUMP",
-      "detail": "hand-authored record metadata aligned to the delivered SKILL.md: Version 1.1.1 → 1.2.0",
-      "severity": "INFO"
-    },
-    {
       "path": "skills/platform-skill-lifecycle-manager/SKILL.md",
       "policy": "SYNC",
       "pass": "SYNC_IF_NEWER: skills/",
@@ -3320,17 +3341,24 @@
       "severity": "WARN"
     },
     {
-      "path": "skills/accessibility-audit/SKILL.md",
+      "path": "skills/sync/SKILL.md",
       "policy": "SYNC",
       "pass": "SYNC_IF_NEWER: skills/",
       "verdict": "ADOPT",
-      "detail": "1.1.1 → 1.1.2 — version-gated whole-directory delivery over the delivered baseline",
+      "detail": "1.10.0 → 1.11.0 — version-gated whole-directory delivery over the delivered baseline",
       "baseline": {
-        "hash": "481a3af3b63ebb6c66b412a415fbaf926753b3f00b60b59d68338aa18d10ccf4",
+        "hash": "01b9901834d71d0b98f2fbc968da4b3ea994c73368f8bf60e76d7c875f0d0d92",
         "templateVersion": "0.30.0",
-        "provenance": "vintage",
-        "blob": "46824d84caf9d45c0670da75ce3d157e7b361ac0"
+        "blob": "df20772143fd19602da9e70bfaf99c008cc53449"
       },
+      "severity": "INFO"
+    },
+    {
+      "path": "docs/lifecycle/skills/sync.md",
+      "policy": "SYNC",
+      "pass": "SYNC_IF_NEWER: skills/",
+      "verdict": "RECORD_BUMP",
+      "detail": "generated record refreshed to the current template projection (marker contract)",
       "severity": "INFO"
     },
     {
@@ -3340,28 +3368,6 @@
       "verdict": "DRIFT_PRESERVE",
       "detail": "same-version content drift — project copy PRESERVED (ADR-0085 D3)",
       "severity": "WARN"
-    },
-    {
-      "path": "skills/evidence-ledger/SKILL.md",
-      "policy": "SYNC",
-      "pass": "SYNC_IF_NEWER: skills/",
-      "verdict": "ADOPT",
-      "detail": "1.1.1 → 1.2.0 — version-gated whole-directory delivery over the delivered baseline",
-      "baseline": {
-        "hash": "34d6c373ef27a01ab1d162ea53c88cb8b7e943c56ac0fe5bcd0492d1baa6d4c9",
-        "templateVersion": "0.30.0",
-        "provenance": "vintage",
-        "blob": "2671fa9d60f77fb2d81299a7b0f9b7f9e38565c6"
-      },
-      "severity": "INFO"
-    },
-    {
-      "path": "docs/lifecycle/skills/evidence-ledger.md",
-      "policy": "SYNC",
-      "pass": "SYNC_IF_NEWER: skills/",
-      "verdict": "RECORD_BUMP",
-      "detail": "hand-authored record metadata aligned to the delivered SKILL.md: Version 1.1.1 → 1.2.0",
-      "severity": "INFO"
     },
     {
       "path": "skills/cost-shock-analysis/",
@@ -4095,11 +4101,11 @@
       "path": "docs/context.md",
       "policy": "SYNC",
       "pass": "TEMPLATE TREE SYNC",
-      "verdict": "SYNC_TEMPLATE_ADVANCE",
-      "detail": "same footer version, project file still equals its delivered baseline (hash match) — the un-bumped template edit delivers verbatim (noteDelivered refreshes the baseline row)",
+      "verdict": "ADOPT",
+      "detail": "v2.16 → v2.18 — version-gated delivery over the delivered baseline",
       "baseline": {
         "hash": "bd68430ca4ab03ce9c4cbcdba50817fbcb39bef29f454850c7f6c2e07eb2a062",
-        "templateVersion": "0.30.0",
+        "templateVersion": "0.31.0",
         "blob": "ec6350539cf063af84feaabd59fc60c6aff3644a"
       },
       "severity": "INFO"
@@ -4111,6 +4117,166 @@
       "verdict": "SEED_SKIP",
       "detail": "project workspace file exists — seed-only claim withheld (never overwritten, never pruned)",
       "severity": "INFO"
+    },
+    {
+      "path": "docs/workspace-schema.json",
+      "policy": "SCHEMA_MERGE",
+      "pass": "TEMPLATE TREE SYNC",
+      "verdict": "MERGE",
+      "detail": "schema merge — landed: —; preserved: —; landed template deltas: 9; template changes withheld (project-wins): 10",
+      "severity": "INFO"
+    },
+    {
+      "path": "docs/workspace-schema.json",
+      "policy": "SCHEMA_MERGE",
+      "pass": "TEMPLATE TREE SYNC",
+      "verdict": "TEMPLATE_DELTA",
+      "detail": "template-authoritative vocabulary landed (template wins): models.gemini.high — project \"gemini-3.1-pro\" vs template \"gemini-4-carbon\"",
+      "severity": "INFO"
+    },
+    {
+      "path": "docs/workspace-schema.json",
+      "policy": "SCHEMA_MERGE",
+      "pass": "TEMPLATE TREE SYNC",
+      "verdict": "TEMPLATE_DELTA",
+      "detail": "template-authoritative vocabulary landed (template wins): models.gemini.medium — project \"gemini-3.8-flash\" vs template \"gemini-4-hydrogen\"",
+      "severity": "INFO"
+    },
+    {
+      "path": "docs/workspace-schema.json",
+      "policy": "SCHEMA_MERGE",
+      "pass": "TEMPLATE TREE SYNC",
+      "verdict": "TEMPLATE_DELTA",
+      "detail": "template-authoritative vocabulary landed (template wins): models.antigravity.high — project \"gemini-3.1-pro\" vs template \"gemini-4-carbon\"",
+      "severity": "INFO"
+    },
+    {
+      "path": "docs/workspace-schema.json",
+      "policy": "SCHEMA_MERGE",
+      "pass": "TEMPLATE TREE SYNC",
+      "verdict": "TEMPLATE_DELTA",
+      "detail": "template-authoritative vocabulary landed (template wins): models.antigravity.medium — project \"gemini-3.8-flash\" vs template \"gemini-4-hydrogen\"",
+      "severity": "INFO"
+    },
+    {
+      "path": "docs/workspace-schema.json",
+      "policy": "SCHEMA_MERGE",
+      "pass": "TEMPLATE TREE SYNC",
+      "verdict": "TEMPLATE_DELTA",
+      "detail": "template-authoritative vocabulary landed (template wins): models.gemini-cli.high — project \"gemini-3.1-pro\" vs template \"gemini-4-carbon\"",
+      "severity": "INFO"
+    },
+    {
+      "path": "docs/workspace-schema.json",
+      "policy": "SCHEMA_MERGE",
+      "pass": "TEMPLATE TREE SYNC",
+      "verdict": "TEMPLATE_DELTA",
+      "detail": "template-authoritative vocabulary landed (template wins): models.gemini-cli.medium — project \"gemini-3.8-flash\" vs template \"gemini-4-hydrogen\"",
+      "severity": "INFO"
+    },
+    {
+      "path": "docs/workspace-schema.json",
+      "policy": "SCHEMA_MERGE",
+      "pass": "TEMPLATE TREE SYNC",
+      "verdict": "TEMPLATE_DELTA",
+      "detail": "template-authoritative vocabulary landed (template wins): models.codex.high — project \"gpt-6.1-sol\" vs template \"gpt-6.2-sol\"",
+      "severity": "INFO"
+    },
+    {
+      "path": "docs/workspace-schema.json",
+      "policy": "SCHEMA_MERGE",
+      "pass": "TEMPLATE TREE SYNC",
+      "verdict": "TEMPLATE_DELTA",
+      "detail": "template-authoritative vocabulary landed (template wins): models.zai.high — project \"glm-5.3\" vs template \"glm-5.4\"",
+      "severity": "INFO"
+    },
+    {
+      "path": "docs/workspace-schema.json",
+      "policy": "SCHEMA_MERGE",
+      "pass": "TEMPLATE TREE SYNC",
+      "verdict": "TEMPLATE_DELTA",
+      "detail": "template-authoritative vocabulary landed (template wins): models.zcode.high — project \"glm-5.3\" vs template \"glm-5.4\"",
+      "severity": "INFO"
+    },
+    {
+      "path": "docs/workspace-schema.json",
+      "policy": "SCHEMA_MERGE",
+      "pass": "TEMPLATE TREE SYNC",
+      "verdict": "TEMPLATE_DELTA",
+      "detail": "template change withheld (project-wins): rootAllowlist.files — project [\".git\",\"package.json\",\"bunfig.toml\",\"package-lock.json\",\"bun.lockb\",\"bun.lock\",\"tsconfig.json\",\".gitignore\",\".gitattri… (502 chars) vs template [\".git\",\"package.json\",\"bunfig.toml\",\"package-lock.json\",\"bun.lockb\",\"bun.lock\",\"tsconfig.json\",\"biome.json\",\".gitignor… (539 chars)",
+      "severity": "WARN"
+    },
+    {
+      "path": "docs/workspace-schema.json",
+      "policy": "SCHEMA_MERGE",
+      "pass": "TEMPLATE TREE SYNC",
+      "verdict": "TEMPLATE_DELTA",
+      "detail": "template change withheld (project-wins): rootAllowlist.dirs — project [\".git\",\"scripts\",\"tests\",\"agents\",\"skills\",\"docs\",\"memory\",\"templates\",\"tickets\",\"schemas\",\".claude\",\".gemini\",\".githo… (624 chars) vs template [\".git\",\"scripts\",\"tests\",\"agents\",\"skills\",\"docs\",\"memory\",\"templates\",\"tickets\",\"schemas\",\".claude\",\".gemini\",\".githo… (633 chars)",
+      "severity": "WARN"
+    },
+    {
+      "path": "docs/workspace-schema.json",
+      "policy": "SCHEMA_MERGE",
+      "pass": "TEMPLATE TREE SYNC",
+      "verdict": "TEMPLATE_DELTA",
+      "detail": "template change withheld (project-wins): variant_extensions.co-safety.script_manifest.optional_fields — project [\"hooks\"] vs template [\"hooks\",\"provision\"]",
+      "severity": "WARN"
+    },
+    {
+      "path": "docs/workspace-schema.json",
+      "policy": "SCHEMA_MERGE",
+      "pass": "TEMPLATE TREE SYNC",
+      "verdict": "TEMPLATE_DELTA",
+      "detail": "template change withheld (project-wins): variant_extensions.co-safety.script_manifest.notes — project \"local maps script names to script_manifest entries; every declared path must exist and carry an @version header\" vs template \"local maps script names to script_manifest entries; every declared path must exist and carry an @version header. provi… (522 chars)",
+      "severity": "WARN"
+    },
+    {
+      "path": "docs/workspace-schema.json",
+      "policy": "SCHEMA_MERGE",
+      "pass": "TEMPLATE TREE SYNC",
+      "verdict": "TEMPLATE_DELTA",
+      "detail": "template change withheld (project-wins): designLint.scanRoots — project [\"src\"] vs template [\"templates/co-design/playground/src\"]",
+      "severity": "WARN"
+    },
+    {
+      "path": "docs/workspace-schema.json",
+      "policy": "SCHEMA_MERGE",
+      "pass": "TEMPLATE TREE SYNC",
+      "verdict": "TEMPLATE_DELTA",
+      "detail": "template change withheld (project-wins): designLint.allowlist — project [\"#000\",\"#06b6d4\",\"#10b981\",\"#111111\",\"#1a1a1a\",\"#37d67a\",\"#383838\",\"#3b82f6\",\"#4b5563\",\"#60a5fa\",\"#666\",\"#6b7280\",\"#71… (1736 chars) vs template []",
+      "severity": "WARN"
+    },
+    {
+      "path": "docs/workspace-schema.json",
+      "policy": "SCHEMA_MERGE",
+      "pass": "TEMPLATE TREE SYNC",
+      "verdict": "TEMPLATE_DELTA",
+      "detail": "template change withheld (project-wins): designLint.description — project \"Design-lint gate config (audit.ts checkDesignLint): token SSOT compliance scan roots for UI source; allowlist entries … (147 chars) vs template \"Design-lint gate config (audit.ts checkDesignLint): token SSOT compliance scan roots for UI source; allowlist entries … (373 chars)",
+      "severity": "WARN"
+    },
+    {
+      "path": "docs/workspace-schema.json",
+      "policy": "SCHEMA_MERGE",
+      "pass": "TEMPLATE TREE SYNC",
+      "verdict": "TEMPLATE_DELTA",
+      "detail": "template change withheld (project-wins): hub_topology.version — project \"1.2.0\" vs template \"1.3.0\"",
+      "severity": "WARN"
+    },
+    {
+      "path": "docs/workspace-schema.json",
+      "policy": "SCHEMA_MERGE",
+      "pass": "TEMPLATE TREE SYNC",
+      "verdict": "TEMPLATE_DELTA",
+      "detail": "template change withheld (project-wins): hub_topology.hubs — project [] vs template [{\"name\":\"co-security\",\"domain\":\"co-security\",\"hub_remote\":\"https://github.com/5throck/co-security.git\",\"capabilities\":… (1920 chars)",
+      "severity": "WARN"
+    },
+    {
+      "path": "docs/workspace-schema.json",
+      "policy": "SCHEMA_MERGE",
+      "pass": "TEMPLATE TREE SYNC",
+      "verdict": "TEMPLATE_DELTA",
+      "detail": "template change withheld (project-wins): hub_topology.entries — project [{\"asset\":\"accessibility-audit\",\"domain\":\"co-design\",\"hub_variant\":\"co-design\",\"category\":\"hub-doctrine\",\"verticals\":[\"… (32502 chars) vs template [{\"asset\":\"accessibility-audit\",\"domain\":\"co-design\",\"hub_variant\":\"co-design\",\"category\":\"hub-doctrine\",\"verticals\":[\"… (35312 chars)",
+      "severity": "WARN"
     },
     {
       "path": "docs/lifecycle/agents/automation-engineer.md",
@@ -4560,7 +4726,7 @@
       "detail": "template copy delivered over the delivered baseline (version-gated)",
       "baseline": {
         "hash": "6424d80604638ae56523d66a6a3447b3bb14ec249afb20d2fe70f75bca30f87d",
-        "templateVersion": "0.30.0",
+        "templateVersion": "0.31.0",
         "blob": "dc6dd2e84dd1ad63b77bbdde06e6ff63eeb2151e"
       },
       "severity": "INFO"
@@ -4596,5 +4762,5 @@
     }
   ],
   "templateDirty": false,
-  "engineVersion": "1.125.0"
+  "engineVersion": "1.128.0"
 }
