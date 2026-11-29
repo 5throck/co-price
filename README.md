@@ -1,5 +1,5 @@
 ---
-content_hash: 0e7be1636307c52a44e3cce958946ab2b2453c77291caf1c8584ecb87328793c
+content_hash: 18ea8577fa0124052e51c40ea605e07e8256127361183ffd575c45436210fa2a
 ---
 # co-price
 
@@ -70,8 +70,10 @@ co-price is an integrated platform that supports the entire process from pricing
 ## Quick Start
 
 ```bash
-# Environment setup and database initialization
-bun run setup
+# Install dependencies and initialize the database
+bun install
+bunx prisma migrate dev      # fresh dev DB (migrate deploy for existing)
+bunx prisma db seed          # initial admin seed (see docs/operations-checklist.md)
 
 # Launch dev server (http://localhost:9981)
 bun run dev
@@ -83,17 +85,96 @@ bun run test
 bun run build
 ```
 
+## Skills and Capabilities
+
+Variant skills live in `skills/` (registry: [skills/SKILLS.md](skills/SKILLS.md)); fleet/common skills are inherited from `templates/common`.
+
+### Simulation and finance integrity
+
+| Skill | Purpose |
+|-------|---------|
+| **double-entry-reconciliation** | Double-entry bookkeeping integrity verification |
+| **financial-statement-prep** | Financial statement preparation and formatting |
+| **harness-verification** | Harness engineering protocol — spec requirements, documentation-to-test mapping, baseline-seed verification |
+| **sheet-model** | Cross-validates spreadsheet model outputs against simulation engine results (BEP verification, scenario parity) |
+| **excel-export** | Investor-grade Excel workbooks (styling, currency/percent formats, column sizing) |
+| **pdf-export** | Investor-grade PDF via the browser print pipeline — selectable text, zero runtime dependencies |
+| **scenario-comparison** | Multi-scenario pricing comparison and evaluation |
+| **prisma-7** | Prisma 7 ORM schema management and migration |
+
+### Pricing research and methodology
+
+| Skill | Purpose |
+|-------|---------|
+| **van-westendorp-psm** | Van Westendorp Price Sensitivity Meter survey analysis |
+| **gabor-granger** | Gabor-Granger direct pricing research methodology |
+| **cost-shock-analysis** | Raw-material cost shock sensitivity analysis |
+| **competitive-intelligence** | Diagnose-stage evidence pack from CompetitorPrice observations (segment pricing gaps, promotion patterns) |
+| **price-waterfall-analysis** | Pocket margin analysis and price waterfall diagnostics |
+| **pricing-playbook** | Standardized pricing methodology and process guide |
+| **pricing-governance** | Pricing governance framework and corridor management |
+| **map-channel-enforcement** | MAP policy setting and channel-conflict rules (3-strikes enforcement) |
+
+### Engagement delivery and platform
+
+| Skill | Purpose |
+|-------|---------|
+| **trade-promotion-roi** | Stage-8 evaluation — promotion analytics over baseline/policy snapshots, outcome classification |
+| **insight-synthesis** | Multi-specialist analysis integration into strategic insight from stage-8 artifacts |
+| **executive-presentation** | Figure-led C-level decision decks with ledger-cited evidence |
+| **math-function-plotter** | Interactive function graphs from biz_logic.md formulas |
+| **ui-component-design** | Onyx 2.0 component design patterns |
+| **i18n-audit** | co-price specialization of the common i18n-audit skill — 16-locale translation parity and glossary adherence |
+
+Fleet skills (lifecycle gates, i18n suite, design suite, documentation suite) are inherited from `templates/common` — see [skills/SKILLS.md](skills/SKILLS.md) for the full registry.
+
+## Automation and Scripts
+
+Registered TypeScript scripts run with Bun (`bun scripts/<name>.ts`); the authoritative registry is [scripts/SCRIPTS.md](scripts/SCRIPTS.md). Highlights:
+
+- `scripts/audit.ts` — the governance audit gate run by CI
+- `scripts/dev-sync.ts` — the `/sync` pipeline (`bun run git-sync`)
+- `scripts/test-runner.ts` — declared test suites (drives the CI unit-tests job)
+- `scripts/verify-readme-sync.ts` — README.md ↔ README_ko.md translation-hash parity gate
+- `scripts/dependency-audit.ts` — severity gate with the `.github/dependency-waivers.toml` waiver file
+
+## Testing and CI
+
+- **App suite**: Vitest + fast-check over `src/__tests__` — `bun run test` (watch: `bun run test:watch`)
+- **Suite runner**: `bun scripts/test-runner.ts all` over the declared suites (unit/integration/scenarios under `tests/`, plus the sequential `scripts` suite) — this is what the CI unit-tests job executes
+
+CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs on PRs and pushes to `main`, plus manual `workflow_dispatch`:
+
+| Job | What it runs |
+|-----|--------------|
+| Documentation Audit | `bun scripts/audit.ts` |
+| Dependency Audit | severity gate + external-dependency manifest gate (waivers in `.github/dependency-waivers.toml`) |
+| Secret Scan | gitleaks |
+| Unit Tests | `bun scripts/test-runner.ts all` (+ declared-only OS-matrix leg `unit-tests-os`) |
+| Migration Drift Gate | co-price-specific — makes `prisma/schema.prisma` drifting ahead of `prisma/migrations` unmergeable |
+
+## Deployment and Operations
+
+- **Dev server**: `bun run dev` (http://localhost:9981, bound to 0.0.0.0)
+- **Docker**: `docker-compose.yml` (service `pricing-app`, Dockerfile + `docker-entrypoint.sh`); auto-start on daemon launch is disabled — start manually with `docker compose up -d`. A local `docker-compose.override.yml` may carry LAN port overrides.
+- **AI copilot env contract** (app-level `CO_PRICE_LLM_*`, renamed from `PRICE_AI_*` per ADR-0091): `CO_PRICE_LLM_PROVIDER` + `CO_PRICE_LLM_API_KEY` required; `CO_PRICE_LLM_BASE_URL` / `CO_PRICE_LLM_MODEL` optional registry-default overrides. See `docs/operations-checklist.md` and `.env.sample`.
+
 ## Documentation
 
 | Document | Purpose |
 |---|---|
 | [AGENTS.md](./AGENTS.md) | Agent roster, dispatch protocol |
-| [co-price.context.md](./docs/co-price.context.md) | Governance & integrity rules (variant layer) |
-| [biz_logic.md](./docs/biz_logic.md) | Mathematical formulas and business rules |
-| [architecture.md](./docs/architecture.md) | Technical architecture and data flows |
-| [erd.md](./docs/erd.md) | Database schema |
-| [prd.md](./docs/prd.md) | Product requirements and roadmap |
-| [co-price.context.md](./docs/co-price.context.md) | Variant configuration: agents, skills, workflow |
+| [docs/co-price.context.md](./docs/co-price.context.md) | Governance & integrity rules (variant layer): agents, skills, workflow |
+| [docs/context.md](./docs/context.md) | Base template context (architecture, standards, workflow) |
+| [docs/biz_logic.md](./docs/biz_logic.md) | Mathematical formulas and business rules |
+| [docs/architecture.md](./docs/architecture.md) | Technical architecture and data flows |
+| [docs/erd.md](./docs/erd.md) | Database schema |
+| [docs/prd.md](./docs/prd.md) | Product requirements and roadmap |
+| [docs/commercial-operating-manual.md](./docs/commercial-operating-manual.md) | Commercial operating manual |
+| [docs/channel-pricing-promotion-policy.md](./docs/channel-pricing-promotion-policy.md) | Channel pricing & promotion policy |
+| [docs/pricing-governance-rules.md](./docs/pricing-governance-rules.md) | Pricing governance rules |
+| [docs/operations-checklist.md](./docs/operations-checklist.md) | Deployment and operations checklist |
+| [docs/CONTRIBUTING.md](./docs/CONTRIBUTING.md) | Contribution guide |
 
 ## Agent Framework
 
@@ -106,6 +187,14 @@ Operated by AIG (Agent Intelligence Group) with 15 agents.
 - **Quality & Infrastructure**: QA, DevOps, security monitoring
 
 See [AGENTS.md](./AGENTS.md) for details.
+
+## What's New (2026-11)
+
+- **Template sync v0.31.0** (2026-11-27) — 34 files delivered from the fleet template engine.
+- **Template sync v0.30.0** (2026-11-18) — 281-file delivery wave.
+- **Dependency-audit waiver cleanup** (2026-11-01) — 9 unwaived critical/high advisories cleared via in-range updates (next 16.4.3, undici 8.12.3, vite 8.3.5, zod 4.6.7); stale braces waiver removed from `.github/dependency-waivers.toml`. Decision: docs/decisions/DEC-20261101-02.md.
+- **Docker auto-start disabled** (2026-11-01) — `pricing-app` restart policy `always` → `"no"`; start manually with `docker compose up -d`. Decision: docs/decisions/DEC-20261101-01.md.
+- **Template sync v0.27.0** (2026-11-01) — 30 files.
 
 ## License
 
