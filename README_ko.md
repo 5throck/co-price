@@ -1,6 +1,6 @@
 ---
 sync_version: 1
-translated_from_hash: 83b2f5a67f1482acf2eb380b78ba9c14ad9e092f2ee092506bd107a8d84248d2
+translated_from_hash: 18ea8577fa0124052e51c40ea605e07e8256127361183ffd575c45436210fa2a
 lang: ko
 lang_reason: source-material
 ---
@@ -74,8 +74,10 @@ co-price는 제조/유통 기업의 가격 전략 수립부터 실행, 평가까
 ## 빠른 시작
 
 ```bash
-# 환경 설정 및 데이터베이스 초기화
-bun run setup
+# 의존성 설치 및 데이터베이스 초기화
+bun install
+bunx prisma migrate dev      # 신규 dev DB (기존 DB는 migrate deploy)
+bunx prisma db seed          # 초기 관리자 시드 (docs/operations-checklist.md 참조)
 
 # 개발 서버 실행 (http://localhost:9981)
 bun run dev
@@ -137,7 +139,6 @@ bun run build
 - `scripts/audit.ts` — CI가 돌리는 거버넌스 감사 게이트
 - `scripts/dev-sync.ts` — `/sync` 파이프라인 (`bun run git-sync`)
 - `scripts/test-runner.ts` — 선언된 테스트 스위트(CI unit-tests 잡 구동)
-- `scripts/setup.ts` — 환경 설정과 데이터베이스 초기화 (`bun run setup`)
 - `scripts/verify-readme-sync.ts` — README.md ↔ README_ko.md 번역 해시 패리티 게이트
 - `scripts/dependency-audit.ts` — 심각도 게이트(면제 목록은 `.github/dependency-waivers.toml`)
 

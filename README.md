@@ -1,5 +1,5 @@
 ---
-content_hash: 83b2f5a67f1482acf2eb380b78ba9c14ad9e092f2ee092506bd107a8d84248d2
+content_hash: 18ea8577fa0124052e51c40ea605e07e8256127361183ffd575c45436210fa2a
 ---
 # co-price
 
@@ -70,8 +70,10 @@ co-price is an integrated platform that supports the entire process from pricing
 ## Quick Start
 
 ```bash
-# Environment setup and database initialization
-bun run setup
+# Install dependencies and initialize the database
+bun install
+bunx prisma migrate dev      # fresh dev DB (migrate deploy for existing)
+bunx prisma db seed          # initial admin seed (see docs/operations-checklist.md)
 
 # Launch dev server (http://localhost:9981)
 bun run dev
@@ -133,7 +135,6 @@ Registered TypeScript scripts run with Bun (`bun scripts/<name>.ts`); the author
 - `scripts/audit.ts` — the governance audit gate run by CI
 - `scripts/dev-sync.ts` — the `/sync` pipeline (`bun run git-sync`)
 - `scripts/test-runner.ts` — declared test suites (drives the CI unit-tests job)
-- `scripts/setup.ts` — environment setup and database initialization (`bun run setup`)
 - `scripts/verify-readme-sync.ts` — README.md ↔ README_ko.md translation-hash parity gate
 - `scripts/dependency-audit.ts` — severity gate with the `.github/dependency-waivers.toml` waiver file
 
