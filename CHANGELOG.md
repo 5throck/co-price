@@ -8,6 +8,8 @@ Versions follow [Semantic Versioning](https://semver.org/).
 ---
 
 ## [Unreleased]
+
+- **[2026-11-30]**: chore(repo): lockfile settle + env sample completeness (fleet hygiene) — bun.lock/package.json settle to in-range minors (@prisma 7.10.1, @tailwindcss/postcss 4.3.5, js-yaml 5.5.0, lucide-react 1.84.0, mathjs 15.3.0, next 16.4.6, postcss 8.5.34, prisma 7.10.1, recharts 3.11.3, tailwindcss 4.3.5 + dev-deps); .env.sample documents NODE_ENV/PORT/NEXT_TELEMETRY_DISABLED and drops a duplicated project-specific header.
 - **[2026-11-27]**: chore(upgrade): template sync v0.31.0 (34 file(s) delivered; engine-scaffolded — edit or merge before commit; see templates/CHANGELOG.md v0.31.0)
 
 - **[2026-11-18]**: chore(upgrade): template sync v0.30.0 (281 file(s) delivered; engine-scaffolded — edit or merge before commit; see templates/CHANGELOG.md v0.30.0)
