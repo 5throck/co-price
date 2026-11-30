@@ -4,6 +4,7 @@
 
 | Date | Summary |
 |------|---------|
+| [2026-12-01](2026-12-01.md) | chore(scripts): workspace sync (5 files) |
 | [2026-11-30](2026-11-30.md) | chore(repo): lockfile settle + env sample completeness (fleet hygiene) |
 | [2026-11-29](2026-11-29.md) | upgrade template to 0.32.2 |
 | [2026-11-28](2026-11-28.md) | chore: upgrade template to 0.31.0 - nightly sync wave 2026-11-28 (core scripts + common skills mirrors) |
