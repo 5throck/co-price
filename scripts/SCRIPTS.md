@@ -60,6 +60,7 @@
 | `sync-skill-status.ts` | L0 | 1.1.0 | active | — | — | common | — |
 | `sync-skills.ts` | L0 | 1.11.0 | active | — | — | common | — |
 | `team-builder.ts` | L0 | 1.5.0 | active | — | — | common | — |
+| `toolchain-check.ts` | L0 | 2.0.1 | active | —| —| L0+L1 | —|
 | `test-runner.ts` | L0 | 1.24.0 | active | — | — | common | — |
 | `translate-readme.ts` | L0 | 1.0.0 | active | — | — | common | — |
 | `validate-agents.ts` | L0 | 1.4.2 | active | — | — | common | — |
