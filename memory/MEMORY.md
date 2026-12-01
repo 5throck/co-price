@@ -58,11 +58,6 @@
 | 2026-09-16 | chore: sync template content — managed-block fix, mirror catch-up, validator refresh (2026-09-16 fleet resync) |
 | 2026-09-15 | chore(upgrade): sync template infrastructure to v0.6.0 |
 | 2026-09-13 | chore: sync template governance updates (ADR-0078 LLM work routing policy) |
-| [2026-09-12](2026-09-12.md) | chore: upgrade template to v0.6.0 (project-resync) |
-| [2026-09-08](2026-09-08.md) | chore: add .claude launch config and ignore .openchrome runtime logs |
-| [2026-09-06](2026-09-06.md) | feat: master data admin module and evaluation tab; untrack build artifacts |
-| [2026-08-29](2026-08-29.md) | chore(deps): update in-range packages and sync bun.lock |
-| [2026-08-29](2026-08-29.md) | fix(skills): translate README_ko purpose sections and fix broken references - Translate 47 README_ko.md Purpose sections (22 had a corrupted empty purpose + stray trailing quote on the version line, 25 had truncated English-only text) - Fix harness-verification/SKILL.md relative path to docs/co-price.context.md (was one level short) - Fix swe-solve references to test-driven-development/systematic-debugging to point at the superpowers global plugin skills instead of nonexistent local files |
 
 This directory stores date-stamped development logs for the **Pricing Mgmt Simulation** project.
 

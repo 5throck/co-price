@@ -6,8 +6,8 @@
 
 ## Project Overview
 
-- **Description**: TODO(project-overview): [One-sentence description of what this project does and who it's for.]
-- **Type**: TODO(project-overview): [TBD] — web | cli | api | mcp
+- **Description**: Closed-loop platform for distribution, pricing, and promotion strategy and execution, with multi-product, multi-channel pricing management.
+- **Type**: cli
 - **Status**: Active development
 
 ---
