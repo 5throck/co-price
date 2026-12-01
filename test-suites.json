@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "include": [],
+  "suites": [
+    {
+      "name": "src-vitest",
+      "type": "command",
+      "command": ["bun", "run", "test"],
+      "timeout": 900000
+    }
+  ],
+  "quarantine": []
+}
