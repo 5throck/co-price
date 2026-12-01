@@ -8,6 +8,7 @@ Versions follow [Semantic Versioning](https://semver.org/).
 ---
 
 ## [Unreleased]
+- **[2026-12-02]**: **Fixed**: pruned five dead Sessions rows from `memory/MEMORY.md` so `verify-memory` passes (T-20261202-005); filled the `docs/project.md` Description/Type placeholders (T-20261202-006).
 - **[2026-12-02]**: **Fixed**: `validate-decisions` now passes on a standalone checkout — dropped two knowledge_refs to workspace-root (L0) ADRs not delivered to this repo (DEC-20261030-02; ADR-0074/0078 stay cited in prose) and reworded one changelog citation of a root-only decision record so it no longer reads as a missing local DEC.
 - **[2026-12-01]**: **Added**: `test-suites.json` — ADR-0106 project-owned test manifest (T-20261129-007 fleet adoption sweep; PM ruling: declared = discovered today, no behavior change). Declares `src-vitest` (command suite wrapping the project's `vitest run` over `src/**` — 151 jsdom tests), complementing the auto-run fleet baseline (`scripts/tests`).
 
