@@ -16,7 +16,7 @@ RUN bun install --frozen-lockfile
 # --- Stage 2: Builder ---
 # node:22-slim (glibc) keeps native modules (better-sqlite3) and Prisma
 # engines ABI-compatible with the deps stage.
-FROM node:22-slim AS builder
+FROM node:25-slim AS builder
 COPY --from=deps /usr/local/bin/bun /usr/local/bin/bun
 # bunx ships as a symlink in the bun image; recreate it (bun x <pkg>).
 RUN ln -sf /usr/local/bin/bun /usr/local/bin/bunx
@@ -41,7 +41,7 @@ ENV NEXT_TELEMETRY_DISABLED 1
 RUN bun run build
 
 # --- Stage 3: Runner ---
-FROM node:22-slim AS runner
+FROM node:25-slim AS runner
 WORKDIR /app
 
 ENV NODE_ENV production
