@@ -8,6 +8,12 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    ignore:
+      # The runtime image stays on node 22 under a dated toolchain-exempt marker in the
+      # Dockerfile (native modules better-sqlite3/Prisma need a rebuild check on a new node
+      # major; revisit 2027-01-31) and the SSOT pin is node 26 — a node 25 bump matches neither.
+      - dependency-name: "node"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
