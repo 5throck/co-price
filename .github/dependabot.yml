@@ -9,9 +9,9 @@ updates:
     schedule:
       interval: "weekly"
     ignore:
-      # The runtime image stays on node 22 under a dated toolchain-exempt marker in the
-      # Dockerfile (native modules better-sqlite3/Prisma need a rebuild check on a new node
-      # major; revisit 2027-01-31) and the SSOT pin is node 26 — a node 25 bump matches neither.
+      # The node image tag follows toolchain.json through the Dockerfile's global ARG
+      # NODE_VERSION, so Dependabot must not bump the tag by itself — move the pin in
+      # toolchain.json and run `bun scripts/toolchain-check.ts --sync`.
       - dependency-name: "node"
         update-types: ["version-update:semver-major"]
   - package-ecosystem: "github-actions"

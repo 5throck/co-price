@@ -3,6 +3,8 @@
 # into alpine stages (exit 127: no ELF interpreter). Keep every stage glibc.
 # BUN_VERSION mirrors toolchain.json `bun` (ADR-0109 Amendment 1); kept equal by `bun scripts/toolchain-check.ts --sync`.
 ARG BUN_VERSION=1.4.5
+# NODE_VERSION mirrors toolchain.json `node` (major); kept equal by `bun scripts/toolchain-check.ts --sync`.
+ARG NODE_VERSION=26
 
 FROM oven/bun:${BUN_VERSION} AS deps
 WORKDIR /app
@@ -17,10 +19,10 @@ COPY package.json bun.lock ./
 RUN bun install --frozen-lockfile
 
 # --- Stage 2: Builder ---
-# node:22-slim (glibc) keeps native modules (better-sqlite3) and Prisma
-# engines ABI-compatible with the deps stage.
-# toolchain-exempt: native modules (better-sqlite3, Prisma engines) need a rebuild check on node 26 (revisit 2027-01-31)
-FROM node:22-slim AS builder
+# node-slim (glibc) keeps native modules (better-sqlite3) and Prisma
+# engines ABI-compatible with the deps stage. Verified on node 26 (2026-12-03): image
+# builds, `prisma migrate deploy` applies, server answers /api/health and /login.
+FROM node:${NODE_VERSION}-slim AS builder
 COPY --from=deps /usr/local/bin/bun /usr/local/bin/bun
 # bunx ships as a symlink in the bun image; recreate it (bun x <pkg>).
 RUN ln -sf /usr/local/bin/bun /usr/local/bin/bunx
@@ -29,8 +31,8 @@ COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
 # bun's deps stage compiles better-sqlite3 against bun's newer glibc (trixie);
-# rebuild the native binding here so it matches node:22-slim (bookworm glibc,
-# NODE_MODULE_VERSION 127) at runtime. prebuild-install fetches a matching
+# rebuild the native binding here so it matches the node-slim image (Debian glibc,
+# the node ABI of the pinned major) at runtime. prebuild-install fetches a matching
 # prebuilt when available, node-gyp compiles otherwise.
 RUN apt-get update \
   && apt-get install -y --no-install-recommends python3 make g++ \
@@ -45,8 +47,7 @@ ENV NEXT_TELEMETRY_DISABLED 1
 RUN bun run build
 
 # --- Stage 3: Runner ---
-# toolchain-exempt: native modules (better-sqlite3, Prisma engines) need a rebuild check on node 26 (revisit 2027-01-31)
-FROM node:22-slim AS runner
+FROM node:${NODE_VERSION}-slim AS runner
 WORKDIR /app
 
 ENV NODE_ENV production
