@@ -328,6 +328,11 @@
       "layer": "L3"
     },
     {
+      "id": "dec:DEC-20261204-03",
+      "type": "decision",
+      "layer": "L3"
+    },
+    {
       "id": "doc:AGENTS.md",
       "type": "doc",
       "layer": "L3"
@@ -2663,6 +2668,24 @@
       "type": "cites_skill",
       "from": "dec:DEC-20261204-02",
       "to": "skill:root/skill-lifecycle-manager",
+      "source": "skills_used"
+    },
+    {
+      "type": "cites_skill",
+      "from": "dec:DEC-20261204-03",
+      "to": "skill:root/decision-record",
+      "source": "skills_used"
+    },
+    {
+      "type": "cites_skill",
+      "from": "dec:DEC-20261204-03",
+      "to": "skill:root/sync",
+      "source": "skills_used"
+    },
+    {
+      "type": "cites_skill",
+      "from": "dec:DEC-20261204-03",
+      "to": "skill:root/update-bun-packages",
       "source": "skills_used"
     },
     {
