@@ -1,6 +1,6 @@
 # VERSION_MANIFEST.md
 
-**Generated**: 2026-12-04T14:29:00.926Z
+**Generated**: 2026-12-04T14:55:03.207Z
 **Manifest Version**: 1.0
 **Location**: docs/VERSION_MANIFEST.md
 
@@ -25,14 +25,14 @@
 | cost-asset-mgmt | agents/cost-asset-mgmt.md | high | claude-opus-5-5 | 2026-10-31 |
 | cpa-auditor | agents/cpa-auditor.md | high | claude-opus-5-5 | 2026-10-31 |
 | design-system-lead | agents/design-system-lead.md | medium | claude-sonnet-5-5 | 2026-11-18 |
-| devops-admin | agents/devops-admin.md | high | claude-opus-5-5 | 2026-10-31 |
+| devops-admin | agents/devops-admin.md | high | claude-opus-5-5 | 2026-12-04 |
 | engagement-director | agents/engagement-director.md | high | claude-opus-5-5 | 2026-10-31 |
 | finance-strategy-lead | agents/finance-strategy-lead.md | high | claude-opus-5-5 | 2026-10-31 |
 | i18n-specialist | agents/i18n-specialist.md | medium | claude-sonnet-5-5 | 2026-11-10 |
 | l10n-auditor | agents/l10n-auditor.md | medium | claude-sonnet-5-5 | 2026-10-31 |
 | lead-architect | agents/lead-architect.md | high | claude-opus-5-5 | 2026-10-31 |
 | market-intelligence-analyst | agents/market-intelligence-analyst.md | high | claude-opus-5-5 | 2026-10-31 |
-| pm | agents/pm.md | medium | claude-sonnet-5-5 | 2026-11-26 |
+| pm | agents/pm.md | medium | claude-sonnet-5-5 | 2026-12-04 |
 | pricing-strategist | agents/pricing-strategist.md | high | claude-opus-5-5 | 2026-10-31 |
 | public-data-analyst | agents/public-data-analyst.md | medium | claude-sonnet-5-5 | 2026-11-18 |
 | qa-tester | agents/qa-tester.md | high | claude-opus-5-5 | 2026-10-31 |

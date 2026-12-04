@@ -323,6 +323,11 @@
       "layer": "L3"
     },
     {
+      "id": "dec:DEC-20261204-03",
+      "type": "decision",
+      "layer": "L3"
+    },
+    {
       "id": "doc:AGENTS.md",
       "type": "doc",
       "layer": "L3"
@@ -1456,7 +1461,11 @@
         ".agents/skills/sync/SKILL.md",
         ".codex/skills/sync/SKILL.md",
         ".hermes/skills/sync/SKILL.md"
-      ]
+      ],
+      "usage": {
+        "sessions": 1,
+        "last_used": "2026-12-04"
+      }
     },
     {
       "id": "skill:root/team-builder",
@@ -2646,6 +2655,24 @@
       "type": "cites_skill",
       "from": "dec:DEC-20261204-01",
       "to": "skill:root/decision-record",
+      "source": "skills_used"
+    },
+    {
+      "type": "cites_skill",
+      "from": "dec:DEC-20261204-03",
+      "to": "skill:root/decision-record",
+      "source": "skills_used"
+    },
+    {
+      "type": "cites_skill",
+      "from": "dec:DEC-20261204-03",
+      "to": "skill:root/sync",
+      "source": "skills_used"
+    },
+    {
+      "type": "cites_skill",
+      "from": "dec:DEC-20261204-03",
+      "to": "skill:root/update-bun-packages",
       "source": "skills_used"
     },
     {
