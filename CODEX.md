@@ -73,13 +73,15 @@ Codex consumes slash-style workflows as **custom prompts** mirrored from the com
 
 ### 4. MCP Configurations
 
-Codex registers MCP servers in **TOML**: project scope at `.codex/config.toml`, machine-global fallback at `~/.codex/config.toml` (ADR-0076 per-host matrix). The workspace registers the graft context-graph server:
+Codex registers MCP servers in **TOML**: project scope at `.codex/config.toml`, machine-global fallback at `~/.codex/config.toml` (ADR-0076 per-host matrix). The workspace context-graph server is **Trail**, registered in `.agents/mcp.json` as `{command: "trail", args: ["mcp"]}`; `.codex/config.toml` carries the matching project-scope registration:
 
 ```toml
-[mcp_servers.graft]
-command = "bunx"
-args = ["@nanonets/graft", "mcp"]
+[mcp_servers.trail]
+command = "trail"
+args = ["mcp"]
 ```
+
+The former graft context-graph server was retired 2026-12-04 (DEC-20261204-02) — superseded by Trail per the migration design `2026-10-31-graft-trail-migration`; its dead `[mcp_servers.graft]` entry was removed from `.agents/mcp.json` in the same change.
 
 Keep command executable paths relative to the project directory for portable cross-platform runs; Codex resolves them against the project root. Per-project MCP servers (e.g. co-abap's `vsp`) live in the project's own `config.toml` and are never overwritten by template upgrades (ADD_IF_MISSING).
 

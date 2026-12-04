@@ -1,28 +1,34 @@
 ---
 name: graft
 description: >
-  This repo is indexed by graft/. For ANY task here, whether understanding how
-  something works, finding where code lives, tracing what calls a symbol or what
-  a change breaks, or scoping an edit, get your context from graft before
-  grepping or reading source files.
-version: 1.0.0
-last_reviewed: 2026-10-01
-status: active
+  DEPRECATED (2026-12-04): superseded by the Trail repo-context tooling
+  (trail ask/grep/skeleton/callers/map and the trail MCP server; migration
+  design 2026-10-31-graft-trail-migration). Trail is tooling, not a skill,
+  so superseded_by is `none` and the successor is named here. Use when: any
+  repo-context task — understanding how something works, finding where code
+  lives, tracing what calls a symbol or what a change breaks, or scoping an
+  edit — route it to Trail instead of graft.
+version: 1.0.1
+last_reviewed: 2026-12-04
+status: deprecated
+superseded_by: none
 scope: common
 l2_propagate: true
 owner: pm
 prerequisites: graft CLI
 metadata:
   type: process
-  triggers:
-    - graft
-    - repo context graph
-    - find where code lives
-    - what calls this symbol
-    - blast radius
+  triggers: []
 ---
 
 # graft
+
+> **DEPRECATED (2026-12-04)** — superseded by the Trail repo-context tooling
+> (`trail ask` / `grep` / `skeleton` / `callers` / `map` and the `trail` MCP
+> server; migration design `2026-10-31-graft-trail-migration`,
+> DEC-20261204-02). Do not follow the instructions below; route all
+> repo-context work to Trail. Removal review scheduled by 2027-01-03.
+> The remainder of this file is kept as historical reference only.
 
 `graft/` holds a graph of this repo: small markdown nodes that each explain one
 part in prose and name the exact `file:line` spans they cover, plus a wiring

@@ -1,6 +1,6 @@
 # VERSION_MANIFEST.md
 
-**Generated**: 2026-12-04T14:29:00.926Z
+**Generated**: 2026-12-04T14:44:51.338Z
 **Manifest Version**: 1.0
 **Location**: docs/VERSION_MANIFEST.md
 
@@ -25,14 +25,14 @@
 | cost-asset-mgmt | agents/cost-asset-mgmt.md | high | claude-opus-5-5 | 2026-10-31 |
 | cpa-auditor | agents/cpa-auditor.md | high | claude-opus-5-5 | 2026-10-31 |
 | design-system-lead | agents/design-system-lead.md | medium | claude-sonnet-5-5 | 2026-11-18 |
-| devops-admin | agents/devops-admin.md | high | claude-opus-5-5 | 2026-10-31 |
+| devops-admin | agents/devops-admin.md | high | claude-opus-5-5 | 2026-12-04 |
 | engagement-director | agents/engagement-director.md | high | claude-opus-5-5 | 2026-10-31 |
 | finance-strategy-lead | agents/finance-strategy-lead.md | high | claude-opus-5-5 | 2026-10-31 |
 | i18n-specialist | agents/i18n-specialist.md | medium | claude-sonnet-5-5 | 2026-11-10 |
 | l10n-auditor | agents/l10n-auditor.md | medium | claude-sonnet-5-5 | 2026-10-31 |
 | lead-architect | agents/lead-architect.md | high | claude-opus-5-5 | 2026-10-31 |
 | market-intelligence-analyst | agents/market-intelligence-analyst.md | high | claude-opus-5-5 | 2026-10-31 |
-| pm | agents/pm.md | medium | claude-sonnet-5-5 | 2026-11-26 |
+| pm | agents/pm.md | medium | claude-sonnet-5-5 | 2026-12-04 |
 | pricing-strategist | agents/pricing-strategist.md | high | claude-opus-5-5 | 2026-10-31 |
 | public-data-analyst | agents/public-data-analyst.md | medium | claude-sonnet-5-5 | 2026-11-18 |
 | qa-tester | agents/qa-tester.md | high | claude-opus-5-5 | 2026-10-31 |
@@ -65,7 +65,7 @@
 | financial-statement-prep | 2.0.0 | active | skills/financial-statement-prep/SKILL.md | workspace | N/A | finance-strategy-lead |
 | gabor-granger | 1.0.0 | active | skills/gabor-granger/SKILL.md | workspace | N/A | market-intelligence-analyst |
 | gateguard | 1.0.2 | active | skills/gateguard/SKILL.md | workspace | gateguard, /gateguard, investigate file, check before edit, pre-edit check | pm |
-| graft | 1.0.0 | active | skills/graft/SKILL.md | workspace | graft, repo context graph, find where code lives, what calls this symbol, blast radius | pm |
+| graft | 1.0.1 | deprecated | skills/graft/SKILL.md | workspace | N/A | pm |
 | handbook | 0.6.2 | active | skills/handbook/SKILL.md | workspace | make handbook, create handbook, build course site, companion handbook, update handbook, handbook sync, handbook maintenance | pm |
 | handbook-sync-audit | 1.0.5 | active | skills/handbook-sync-audit/SKILL.md | workspace | audit handbook, handbook parity check, handbook sync audit, textbook drift check | pm |
 | harness-verification | 2.1.0 | active | skills/harness-verification/SKILL.md | workspace | verify engine, harness pass, run verification protocol | cpa-auditor |
@@ -269,6 +269,7 @@
 - [WARNING] Skill executive-presentation has no triggers defined
 - [WARNING] Skill financial-statement-prep has no triggers defined
 - [WARNING] Skill gabor-granger has no triggers defined
+- [WARNING] Skill graft has no triggers defined
 - [WARNING] Skill i18n-audit has no triggers defined
 - [WARNING] Skill insight-synthesis has no triggers defined
 - [WARNING] Skill price-waterfall-analysis has no triggers defined
