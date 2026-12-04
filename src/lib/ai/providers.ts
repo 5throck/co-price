@@ -250,7 +250,7 @@ export async function chatWithFallback(
         const retryAfterMs = Number(res.headers.get('retry-after')) * 1000 || undefined;
         if (!(err instanceof ConfigError)) breaker.onFailure(provider, retryAfterMs);
         lastErr = err;
-        if (err instanceof ConfigError || err instanceof ContractError) break;
+        if (err instanceof ConfigError || (err as Error) instanceof ContractError) break;
         if (attemptNo === 0) {
           const waitMs = Math.min(retryAfterMs ?? 750, 2_000) + Math.floor(Math.random() * 250);
           await new Promise((r) => setTimeout(r, waitMs));
