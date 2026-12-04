@@ -323,6 +323,11 @@
       "layer": "L3"
     },
     {
+      "id": "dec:DEC-20261204-02",
+      "type": "decision",
+      "layer": "L3"
+    },
+    {
       "id": "doc:AGENTS.md",
       "type": "doc",
       "layer": "L3"
@@ -831,8 +836,8 @@
       "name": "graft",
       "scope": "root",
       "capability": "graft",
-      "content_hash": "7b0e3c17d08aedae",
-      "version": "1.0.0",
+      "content_hash": "5f4939624199581d",
+      "version": "1.0.1",
       "mirrors": [
         "skills/graft/SKILL.md",
         ".claude/skills/graft/SKILL.md",
@@ -2646,6 +2651,18 @@
       "type": "cites_skill",
       "from": "dec:DEC-20261204-01",
       "to": "skill:root/decision-record",
+      "source": "skills_used"
+    },
+    {
+      "type": "cites_skill",
+      "from": "dec:DEC-20261204-02",
+      "to": "skill:root/decision-record",
+      "source": "skills_used"
+    },
+    {
+      "type": "cites_skill",
+      "from": "dec:DEC-20261204-02",
+      "to": "skill:root/skill-lifecycle-manager",
       "source": "skills_used"
     },
     {

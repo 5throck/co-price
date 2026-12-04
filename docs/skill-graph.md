@@ -28,7 +28,7 @@
 | `root/financial-statement-prep` | L3 | 2.0.0 | — | — | root/harness-verification (composes_with), root/harness-verification (follows), root/i18n-audit (composes_with), root/pricing-playbook (follows), root/prisma-7 (composes_with), root/scenario-comparison (composes_with) | — | — |
 | `root/gabor-granger` | L3 | 1.0.0 | — | — | root/price-waterfall-analysis (follows), root/pricing-playbook (enables), root/van-westendorp-psm (composes_with) | survey-responses-gg | demand-curve, optimal-price, elasticity-reading |
 | `root/gateguard` | L3 | 1.0.2 | root/automation-engineer | — | — | — | — |
-| `root/graft` | L3 | 1.0.0 | — | — | — | — | — |
+| `root/graft` | L3 | 1.0.1 | — | — | — | — | — |
 | `root/handbook` | L3 | 0.6.2 | — | — | — | — | — |
 | `root/handbook-sync-audit` | L3 | 1.0.5 | — | — | — | — | — |
 | `root/harness-verification` | L3 | 2.1.0 | — | — | root/double-entry-reconciliation (follows), root/i18n-audit (composes_with), root/pricing-playbook (composes_with), root/prisma-7 (composes_with), root/scenario-comparison (composes_with), root/ui-component-design (composes_with) | — | — |
@@ -118,6 +118,7 @@ Catalog table above — not skill references and not yet resolved as graph edges
 | `dec:DEC-20261101-02` | decision | `root/decision-record`, `root/sync` | — | — |
 | `dec:DEC-20261126-01` | decision | `root/decision-record`, `root/sync` | — | — |
 | `dec:DEC-20261204-01` | decision | `root/decision-record` | — | — |
+| `dec:DEC-20261204-02` | decision | `root/decision-record`, `root/skill-lifecycle-manager` | — | — |
 | `doc:AGENTS.md` | doc | `root/agent-lifecycle-manager`, `root/harness-verification`, `root/i18n-audit`, `root/map-channel-enforcement`, `root/meeting-facilitation`, `root/price-waterfall-analysis`, `root/pricing-governance`, `root/skill-lifecycle-manager` | — | — |
 | `doc:CLAUDE.md` | doc | `root/meeting-facilitation` | — | — |
 | `doc:CODEX.md` | doc | `root/meeting-facilitation` | — | — |

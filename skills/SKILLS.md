@@ -129,6 +129,7 @@ This document defines the specialized skill sets used by **AIG Agents** and prov
 | `financial-statement-prep` | 2.0.0 | active | finance-strategy-lead | 2026-08-25 | — | Added by fleet resync reconcile backfill (2026-09-22) |
 | `gabor-granger` | 1.0.0 | active | market-intelligence-analyst | 2026-08-25 | — | Added by fleet resync reconcile backfill (2026-09-22) |
 | `gateguard` | 1.0.2 | active | pm | 2026-08-01 | — | Pre-edit fact-forcing quality gate — investigate importers, schemas, scope constraints before editing (Hook-Prompt-Skill 3-layer enforcement) |
+| `graft` | 1.0.1 | deprecated | pm | 2026-12-04 | 2027-01-03 | Deprecated 2026-12-04 — superseded by Trail repo-context tooling (DEC-20261204-02); removal review 2027-01-03 |
 | `handbook` | 0.6.2 | active | pm | 2026-09-20 | — | Added by fleet resync reconcile backfill (2026-09-22) |
 | `handbook-sync-audit` | 1.0.5 | active | pm | 2026-08-29 | — | Added by fleet resync reconcile backfill (2026-09-22) |
 | `harness-verification` | 2.1.0 | active | cpa-auditor | 2026-08-25 | — | Added by fleet resync reconcile backfill (2026-09-22) |
