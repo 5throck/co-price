@@ -4,6 +4,7 @@
 
 | Date | Summary |
 |------|---------|
+| [2026-12-04](2026-12-04.md) | chore(upgrade): template upgrade wave 2026-12-04 |
 | [2026-12-03](2026-12-03.md) | chore(docker): pin bun image to toolchain.json via ARG; dated node 22 exemption |
 | [2026-12-02](2026-12-02.md) | fix(decisions): make validate-decisions pass on standalone checkout |
 | [2026-12-01](2026-12-01.md) | chore(scripts): workspace sync (5 files) |
@@ -11,10 +12,10 @@
 | [2026-11-29](2026-11-29.md) | upgrade template to 0.32.2 |
 | [2026-11-28](2026-11-28.md) | chore: upgrade template to 0.31.0 - nightly sync wave 2026-11-28 (core scripts + common skills mirrors) |
 | [2026-11-27](2026-11-27.md) | chore(skills): workspace sync — delivery wave 3 (8 adjudicated skill rows + script bumps) |
-| [2026-11-26](2026-11-26.md) | chore(deps): in-range bumps vitest ^5.1.2 + typescript-eslint ^8.74.0 — advisories 4 -> 1 (effect high pinned by @prisma/config) |
+| 2026-11-26 | chore(deps): in-range bumps vitest ^5.1.2 + typescript-eslint ^8.74.0 — advisories 4 -> 1 (effect high pinned by @prisma/config) |
 | 2026-11-25 | fix(deps): upgrade next within range, clearing seven moderate advisories (T-20261124-015) |
 | 2026-11-24 | fix(agents): regenerate .claude/agents/pm.md mirror to registry-resolved projection v1.3.0 (T-20261124-002) |
-| [2026-11-26](2026-11-26.md) | chore(upgrade): deliver template 0.30.0 machinery batch + owner-approved effect waiver (DEC-20261126-01) |
+| 2026-11-26 | chore(upgrade): deliver template 0.30.0 machinery batch + owner-approved effect waiver (DEC-20261126-01) |
 | 2026-11-19 | chore(upgrade): template 0.30.0 wave delivery (STEP I, dry-run clean) |
 | 2026-11-18 | chore(sync): land 2026-11-10 sweep residue — settings/configs and helpers deletion per provenance audit |
 | 2026-11-17 | chore(sync): land 2026-11-10 sweep residue - settings/configs and helpers deletion per provenance audit |
