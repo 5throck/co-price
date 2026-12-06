@@ -32,8 +32,7 @@
       "WebSearch(*)",
       "Bash(trail:*)",
       "Bash(curl -sI *)",
-      "WebFetch(*)",
-      "Bash(node dist/cli.js:*)"
+      "WebFetch(*)"
     ],
     "deny": [
       "Bash(git push --force*)",
