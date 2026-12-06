@@ -51,7 +51,7 @@
 | `root/pricing-governance` | L3 | 1.0.0 | — | — | root/price-waterfall-analysis (follows), root/ui-component-design (composes_with) | approval-record | exception-log, guardrail-status |
 | `root/pricing-playbook` | L3 | 1.0.0 | — | — | root/scenario-comparison (enables) | elasticity-reading, price-corridor | pricing-policy-set, scenario-snapshots |
 | `root/prisma-7` | L3 | 2.0.0 | — | — | root/pricing-governance (follows), root/ui-component-design (composes_with) | — | — |
-| `root/project-review` | L3 | 1.3.3 | — | — | — | — | — |
+| `root/project-review` | L3 | 1.3.4 | — | — | — | — | — |
 | `root/research-analysis` | L3 | 1.0.2 | — | — | root/documentation-writing (enables) | — | — |
 | `root/scenario-comparison` | L3 | 1.0.0 | — | — | root/pricing-governance (enables), root/prisma-7 (follows), root/ui-component-design (composes_with) | scenario-snapshots | tri-view-comparison, approval-record |
 | `root/script-lifecycle-manager` | L3 | 1.2.3 | root/automation-engineer | — | — | — | — |
@@ -320,7 +320,7 @@ Inferred from procedure steps that cite the skill and are owned via `step_by_age
 
 ## Skill Usage (E3)
 
-Joined from memory `## Skills Used` sections (names resolve via capability); reference date = newest memory log (2026-12-05), window 90 days. Skill nodes with usage: 0.
+Joined from memory `## Skills Used` sections (names resolve via capability); reference date = newest memory log (2026-12-06), window 90 days. Skill nodes with usage: 0.
 
 - **used-but-unlinked** (usage > 0, no `used_by`) (0): —
 - **unused** (0 sessions in 90 days) (61): root/accessibility-audit, root/agent-lifecycle-manager, root/api-documentation, root/ci-triage, root/competitive-intelligence, root/cost-shock-analysis, root/decision-record, root/delegate-to-hub, root/design-foundation, root/documentation-writing, root/double-entry-reconciliation, root/evidence-ledger, root/excel-export, root/executive-presentation, root/explain-me, root/financial-statement-prep, root/gabor-granger, root/gateguard, root/graft, root/handbook, root/handbook-sync-audit, root/harness-verification, root/i18n-audit, root/i18n-formatting, root/i18n-layout, root/i18n-locale-config, root/insight-synthesis, root/k-dart, root/k-ecos, root/k-kosis, root/k-krx, root/k-law, root/k-opendata, root/map-channel-enforcement, root/math-function-plotter, root/meeting-facilitation, root/pdf-export, root/price-waterfall-analysis, root/pricing-governance, root/pricing-playbook … and 21 more
