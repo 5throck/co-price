@@ -51,7 +51,7 @@
 | `root/pricing-governance` | L3 | 1.0.0 | — | — | root/price-waterfall-analysis (follows), root/ui-component-design (composes_with) | approval-record | exception-log, guardrail-status |
 | `root/pricing-playbook` | L3 | 1.0.0 | — | — | root/scenario-comparison (enables) | elasticity-reading, price-corridor | pricing-policy-set, scenario-snapshots |
 | `root/prisma-7` | L3 | 2.0.0 | — | — | root/pricing-governance (follows), root/ui-component-design (composes_with) | — | — |
-| `root/project-review` | L3 | 1.3.3 | — | — | — | — | — |
+| `root/project-review` | L3 | 1.3.4 | — | — | — | — | — |
 | `root/research-analysis` | L3 | 1.0.2 | — | — | root/documentation-writing (enables) | — | — |
 | `root/scenario-comparison` | L3 | 1.0.0 | — | — | root/pricing-governance (enables), root/prisma-7 (follows), root/ui-component-design (composes_with) | scenario-snapshots | tri-view-comparison, approval-record |
 | `root/script-lifecycle-manager` | L3 | 1.2.3 | root/automation-engineer | — | — | — | — |

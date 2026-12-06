@@ -8,6 +8,8 @@ Versions follow [Semantic Versioning](https://semver.org/).
 ---
 
 ## [Unreleased]
+- **[2026-12-06]**: chore(upgrade): template sync v0.33.0 (45 file(s) delivered; engine-scaffolded — edit or merge before commit; see templates/CHANGELOG.md v0.33.0)
+
 - **[2026-12-06]**: chore(trail): adopt the trail Learnings workflow — `AGENTS.md` gains the Learnings section, `.trail/hook.cjs` handles `cursor-session-start`, and `.claude/settings.json` drops the stale `Bash(trail:*)` / `Bash(node dist/cli.js:*)` allow entries.
 - **[2026-12-02]**: chore(ci): enable Dependabot version updates via `.github/dependabot.yml` (weekly; one entry per real ecosystem/directory, mirroring the co-export/co-security fleet convention).
 - **[2026-12-02]**: **Fixed**: pruned five dead Sessions rows from `memory/MEMORY.md` so `verify-memory` passes (T-20261202-005); filled the `docs/project.md` Description/Type placeholders (T-20261202-006).
