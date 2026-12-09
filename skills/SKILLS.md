@@ -118,6 +118,7 @@ This document defines the specialized skill sets used by **AIG Agents** and prov
 | `api-documentation` | 1.0.2 | active | pm | 2026-07-19 | — | Promoted from co-work/co-safety duplicate copies — generic REST/GraphQL/SDK documentation generation, not domain-specific |
 | `ci-triage` | 0.2.1 | active | pm | 2026-11-26 | — | CI failure triage and owner routing for scheduled health-check issues |
 | `competitive-intelligence` | 1.0.1 | active | market-intelligence-analyst | 2026-10-08 | — | co-consult only |
+| `copilot-onrails-audit` | 1.0.0 | active | cpa-auditor | 2026-12-09 | — | ADR-0003 verification skill — ledger trace-rate, injection fencing, failover, circuit breaker, critic-gate refusal drills |
 | `cost-shock-analysis` | 1.0.0 | active | cost-asset-mgmt | 2026-08-25 | — | Added by fleet resync reconcile backfill (2026-09-22) |
 | `decision-record` | 1.2.0 | active | pm | 2026-11-27 | — | Added by fleet resync reconcile backfill (2026-09-22) |
 | `documentation-writing` | 1.0.3 | active | pm | 2026-07-19 | — | Promoted from co-work/co-safety duplicate copies — generic guide/manual/tutorial writing, not domain-specific |

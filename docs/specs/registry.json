@@ -135,6 +135,15 @@
       "source": "manual",
       "created": "2026-12-04",
       "last_updated": "2026-12-04"
+    },
+    {
+      "id": "2026-12-09-copilot-critic-gate-closure-design",
+      "title": "copilot critic gate closure design",
+      "file": "docs/designs/2026-12-09-copilot-critic-gate-closure-design.md",
+      "status": "implemented",
+      "source": "manual",
+      "created": "2026-12-09",
+      "last_updated": "2026-12-09"
     }
   ]
 }

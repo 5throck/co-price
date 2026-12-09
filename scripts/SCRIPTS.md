@@ -56,6 +56,7 @@
 | `render-pdf-deck.ts` | L0 | 1.0.2 | active | — | — | common | — |
 | `retry-handler.ts` | L0 | 1.1.0 | active | — | — | common | — |
 | `setup-github-branch-protection.ts` | L0 | 1.0.1 | active | — | — | common | — |
+| `setup.ts` | L3 | 1.1.0 | active | — | — | L3 | — |
 | `skill-lifecycle-audit.ts` | L0 | 1.16.0 | active | — | — | common | — |
 | `sync-md.ts` | L0 | 1.4.1 | active | — | — | common | — |
 | `sync-skill-status.ts` | L0 | 1.1.0 | active | — | — | common | — |

@@ -63,6 +63,31 @@ export function criticReview(input: CriticInput): CriticResult {
   return { ok: untraceable.size === 0 && banned.length === 0, untraceableNumbers: [...untraceable], bannedPhrases: banned };
 }
 
+/**
+ * Corrective instruction for the single ADR-0003 regeneration. Names exactly what
+ * failed so the retry can repair it without guessing — still advisory register.
+ */
+export function buildCriticCorrection(result: CriticResult): string {
+  const lines = [
+    'CRITIC GATE FAILED. Your previous answer is not deliverable.',
+  ];
+  if (result.untraceableNumbers.length > 0) {
+    lines.push(
+      `Untraceable numbers: ${result.untraceableNumbers.join(', ')}.`,
+      'Rewrite the answer using ONLY values present in the COMPUTATION LEDGER, cited by calc_id.',
+      'If the user asked for a figure absent from the ledger, state that it is unavailable.',
+    );
+  }
+  if (result.bannedPhrases.length > 0) {
+    lines.push(
+      `Banned directive phrasing: ${result.bannedPhrases.join(', ')}.`,
+      'Use diagnostic language ("data supports…"), never imperatives.',
+    );
+  }
+  lines.push('Return the corrected answer only — no apology, no explanation of this notice.');
+  return lines.join('\n');
+}
+
 // ── Prompt assembly (injection defense) ─────────────────────────────────────
 
 /** Wraps untrusted simulation data so it is consumed as data, not instructions. */

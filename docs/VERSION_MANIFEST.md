@@ -1,6 +1,6 @@
 # VERSION_MANIFEST.md
 
-**Generated**: 2026-12-07T23:54:48.579Z
+**Generated**: 2026-12-09T01:53:41.487Z
 **Manifest Version**: 1.0
 **Location**: docs/VERSION_MANIFEST.md
 
@@ -9,8 +9,8 @@
 ## Summary
 
 - **Agents**: 20
-- **Skills**: 61
-- **Scripts**: 107 *(top-level CLI scripts; library/helper modules under `scripts/lib/`, `scripts/helpers/`, `scripts/hooks/`, and `scripts/validators/` plus experiment files under `scripts/experiments/` are excluded here — `scripts/SCRIPTS.md` is the full registry)*
+- **Skills**: 62
+- **Scripts**: 108 *(top-level CLI scripts; library/helper modules under `scripts/lib/`, `scripts/helpers/`, `scripts/hooks/`, and `scripts/validators/` plus experiment files under `scripts/experiments/` are excluded here — `scripts/SCRIPTS.md` is the full registry)*
 - **Commands**: 17
 
 ---
@@ -52,6 +52,7 @@
 | api-documentation | 1.0.2 | active | skills/api-documentation/SKILL.md | workspace | api documentation, document api, api reference, developer documentation, rest api docs, graphql docs, sdk documentation | pm |
 | ci-triage | 0.2.1 | active | skills/ci-triage/SKILL.md | workspace | ci failure, triage failure, audit gate failed, scaffold failed, fix the pipeline | pm |
 | competitive-intelligence | 1.0.1 | active | skills/competitive-intelligence/SKILL.md | workspace | N/A | market-intelligence-analyst |
+| copilot-onrails-audit | 1.0.0 | active | skills/copilot-onrails-audit/SKILL.md | workspace | copilot-onrails-audit, /copilot-onrails-audit, audit copilot, on-rails audit, ledger trace rate, critic gate check, prompt injection check, AI layer audit | cpa-auditor |
 | cost-shock-analysis | 1.0.0 | active | skills/cost-shock-analysis/SKILL.md | workspace | N/A | cost-asset-mgmt |
 | decision-record | 1.2.0 | active | skills/decision-record/SKILL.md | workspace | decision record, record a gate ruling, go/no-go decision, escalation decision, record a decision | pm |
 | delegate-to-hub | 1.1.0 | active | skills/delegate-to-hub/SKILL.md | workspace | delegate to hub, delegation ticket, hub delegation, escalate to hub, file delegation | pm |
@@ -188,6 +189,7 @@
 | route-audit-scan.ts | 1.0.1 | scripts/route-audit-scan.ts | fs, path |
 | scaffold-handbook.ts | 1.3.1 | scripts/handbook/scaffold-handbook.ts | fs, path |
 | setup-github-branch-protection.ts | 1.0.1 | scripts/setup-github-branch-protection.ts | bun, fs, os, path |
+| setup.ts | 1.1.0 | scripts/setup.ts | fs |
 | skill-lifecycle-audit.ts | 1.16.0 | scripts/skill-lifecycle-audit.ts | fs, path, process |
 | skill-session-review.ts | 1.3.1 | scripts/skill-session-review.ts | bun, fs, path |
 | spec-register.ts | 1.6.1 | scripts/spec-register.ts | fs, path |
@@ -257,8 +259,8 @@
 
 - **Commands with parity (gemini mirror)**: 17 / 17
 - **Commands with codex prompts mapping**: 17 / 17
-- **Skills in all four mirrors**: 0 / 61
-- **Skills in claude+gemini only (both)**: 0 / 61 (common-template skills are parity-exempt)
+- **Skills in all four mirrors**: 0 / 62
+- **Skills in claude+gemini only (both)**: 0 / 62 (common-template skills are parity-exempt)
 
 ---
 

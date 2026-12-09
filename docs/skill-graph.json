@@ -593,6 +593,24 @@
       ]
     },
     {
+      "id": "skill:root/copilot-onrails-audit",
+      "type": "skill",
+      "layer": "L3",
+      "name": "copilot-onrails-audit",
+      "scope": "root",
+      "capability": "copilot-onrails-audit",
+      "content_hash": "ebdfb1b2053b3abd",
+      "version": "1.0.0",
+      "mirrors": [
+        "skills/copilot-onrails-audit/SKILL.md",
+        ".claude/skills/copilot-onrails-audit/SKILL.md",
+        ".gemini/skills/copilot-onrails-audit/SKILL.md",
+        ".agents/skills/copilot-onrails-audit/SKILL.md",
+        ".codex/skills/copilot-onrails-audit/SKILL.md",
+        ".hermes/skills/copilot-onrails-audit/SKILL.md"
+      ]
+    },
+    {
       "id": "skill:root/cost-shock-analysis",
       "type": "skill",
       "layer": "L3",
@@ -2400,6 +2418,12 @@
   "edges": [
     {
       "type": "references",
+      "from": "adr:0003",
+      "to": "skill:root/copilot-onrails-audit",
+      "source": "prose"
+    },
+    {
+      "type": "references",
       "from": "agent:root/automation-engineer",
       "to": "skill:root/meeting-facilitation",
       "source": "prose"
@@ -2420,6 +2444,12 @@
       "type": "references",
       "from": "agent:root/contract-gate-engineer",
       "to": "skill:root/zod-contract-gate",
+      "source": "prose"
+    },
+    {
+      "type": "references",
+      "from": "agent:root/cpa-auditor",
+      "to": "skill:root/copilot-onrails-audit",
       "source": "prose"
     },
     {
@@ -3288,6 +3318,41 @@
       "from": "skill:root/competitive-intelligence",
       "to": "skill:root/van-westendorp-psm",
       "source": "prose"
+    },
+    {
+      "type": "composes_with",
+      "from": "skill:root/copilot-onrails-audit",
+      "to": "skill:root/evidence-ledger",
+      "source": "relates_to",
+      "symmetric": true,
+      "provenance": {
+        "file": "skills/copilot-onrails-audit/SKILL.md",
+        "field": "relates_to",
+        "index": 1
+      }
+    },
+    {
+      "type": "composes_with",
+      "from": "skill:root/copilot-onrails-audit",
+      "to": "skill:root/harness-verification",
+      "source": "relates_to",
+      "symmetric": true,
+      "provenance": {
+        "file": "skills/copilot-onrails-audit/SKILL.md",
+        "field": "relates_to",
+        "index": 0
+      }
+    },
+    {
+      "type": "follows",
+      "from": "skill:root/copilot-onrails-audit",
+      "to": "skill:root/security-scan",
+      "source": "relates_to",
+      "provenance": {
+        "file": "skills/copilot-onrails-audit/SKILL.md",
+        "field": "relates_to",
+        "index": 2
+      }
     },
     {
       "type": "produces",
