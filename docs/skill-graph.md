@@ -13,12 +13,12 @@
 | `root/accessibility-audit` | L3 | 1.1.2 | — | — | — | — | — |
 | `root/agent-lifecycle-manager` | L3 | 1.4.0 | — | — | root/skill-lifecycle-manager (composes_with) | — | — |
 | `root/api-documentation` | L3 | 1.0.2 | — | — | — | — | — |
-| `root/ci-triage` | L3 | 0.2.1 | root/automation-engineer | — | — | — | — |
+| `root/ci-triage` | L3 | 0.2.2 | root/automation-engineer | — | — | — | — |
 | `root/competitive-intelligence` | L3 | 1.0.1 | — | — | root/gabor-granger (composes_with), root/price-waterfall-analysis (composes_with), root/van-westendorp-psm (follows) | — | — |
 | `root/copilot-onrails-audit` | L3 | 1.0.0 | — | — | root/evidence-ledger (composes_with), root/harness-verification (composes_with), root/security-scan (follows) | — | — |
 | `root/cost-shock-analysis` | L3 | 1.0.0 | — | — | root/double-entry-reconciliation (composes_with), root/financial-statement-prep (composes_with), root/harness-verification (composes_with), root/harness-verification (follows), root/price-waterfall-analysis (composes_with), root/pricing-governance (composes_with), root/pricing-playbook (composes_with), root/prisma-7 (composes_with) | — | — |
 | `root/decision-record` | L3 | 1.2.0 | — | — | root/documentation-writing (composes_with), root/evidence-ledger (composes_with) | — | — |
-| `root/delegate-to-hub` | L3 | 1.1.0 | — | — | — | — | — |
+| `root/delegate-to-hub` | L3 | 1.2.0 | — | — | — | — | — |
 | `root/design-foundation` | L3 | 1.1.1 | root/design-system-lead | — | root/accessibility-audit (composes_with), root/token-usage-lint (composes_with), root/ui-ux-design-intelligence (enables) | — | — |
 | `root/documentation-writing` | L3 | 1.0.3 | — | — | root/team-builder (composes_with) | — | — |
 | `root/double-entry-reconciliation` | L3 | 2.0.0 | — | — | root/financial-statement-prep (composes_with), root/harness-verification (composes_with), root/i18n-audit (follows), root/pricing-playbook (composes_with) | — | — |
@@ -52,7 +52,7 @@
 | `root/pricing-governance` | L3 | 1.0.0 | — | — | root/price-waterfall-analysis (follows), root/ui-component-design (composes_with) | approval-record | exception-log, guardrail-status |
 | `root/pricing-playbook` | L3 | 1.0.0 | — | — | root/scenario-comparison (enables) | elasticity-reading, price-corridor | pricing-policy-set, scenario-snapshots |
 | `root/prisma-7` | L3 | 2.0.0 | — | — | root/pricing-governance (follows), root/ui-component-design (composes_with) | — | — |
-| `root/project-review` | L3 | 1.3.4 | — | — | — | — | — |
+| `root/project-review` | L3 | 1.3.5 | — | — | — | — | — |
 | `root/research-analysis` | L3 | 1.0.2 | — | — | root/documentation-writing (enables) | — | — |
 | `root/scenario-comparison` | L3 | 1.0.0 | — | — | root/pricing-governance (enables), root/prisma-7 (follows), root/ui-component-design (composes_with) | scenario-snapshots | tri-view-comparison, approval-record |
 | `root/script-lifecycle-manager` | L3 | 1.2.3 | root/automation-engineer | — | — | — | — |
@@ -62,7 +62,7 @@
 | `root/skill-lifecycle-manager` | L3 | 1.5.2 | — | — | root/script-lifecycle-manager (composes_with) | — | — |
 | `root/source-command-commit-push-pr` | L3 | 1.0.3 | — | — | — | — | — |
 | `root/standup-synthesizer` | L3 | 1.1.0 | — | — | — | — | — |
-| `root/sync` | L3 | 1.11.1 | root/automation-engineer | — | — | — | — |
+| `root/sync` | L3 | 1.12.0 | root/automation-engineer | — | — | — | — |
 | `root/team-builder` | L3 | 1.2.0 | — | — | — | — | — |
 | `root/token-usage-lint` | L3 | 1.1.0 | — | — | root/ui-ux-design-intelligence (follows) | — | — |
 | `root/trade-promotion-roi` | L3 | 1.0.0 | — | — | — | — | — |
@@ -121,7 +121,7 @@ Catalog table above — not skill references and not yet resolved as graph edges
 | `dec:DEC-20261204-01` | decision | `root/decision-record` | — | — |
 | `dec:DEC-20261204-02` | decision | `root/decision-record`, `root/skill-lifecycle-manager` | — | — |
 | `dec:DEC-20261204-03` | decision | `root/decision-record`, `root/sync`, `root/update-bun-packages` | — | — |
-| `doc:AGENTS.md` | doc | `root/agent-lifecycle-manager`, `root/harness-verification`, `root/i18n-audit`, `root/map-channel-enforcement`, `root/meeting-facilitation`, `root/price-waterfall-analysis`, `root/pricing-governance`, `root/skill-lifecycle-manager` | — | — |
+| `doc:AGENTS.md` | doc | `root/agent-lifecycle-manager`, `root/delegate-to-hub`, `root/harness-verification`, `root/i18n-audit`, `root/map-channel-enforcement`, `root/meeting-facilitation`, `root/price-waterfall-analysis`, `root/pricing-governance`, `root/skill-lifecycle-manager` | — | — |
 | `doc:CLAUDE.md` | doc | `root/meeting-facilitation` | — | — |
 | `doc:CODEX.md` | doc | `root/meeting-facilitation` | — | — |
 

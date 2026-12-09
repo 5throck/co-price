@@ -208,7 +208,7 @@
       "name": "pm",
       "scope": "root",
       "capability": "pm",
-      "content_hash": "816911eac0b13af4",
+      "content_hash": "0dffaea2e13af287",
       "version": "2.1.2",
       "mirrors": [
         "agents/pm.md"
@@ -563,8 +563,8 @@
       "name": "ci-triage",
       "scope": "root",
       "capability": "ci-triage",
-      "content_hash": "cbe9a9ebb62132b3",
-      "version": "0.2.1",
+      "content_hash": "442976b935e8aa3a",
+      "version": "0.2.2",
       "mirrors": [
         "skills/ci-triage/SKILL.md",
         ".claude/skills/ci-triage/SKILL.md",
@@ -653,8 +653,8 @@
       "name": "delegate-to-hub",
       "scope": "root",
       "capability": "delegate-to-hub",
-      "content_hash": "39a0624ebb24f063",
-      "version": "1.1.0",
+      "content_hash": "712e11b4d77f300e",
+      "version": "1.2.0",
       "mirrors": [
         "skills/delegate-to-hub/SKILL.md",
         ".claude/skills/delegate-to-hub/SKILL.md",
@@ -1288,8 +1288,8 @@
       "name": "project-review",
       "scope": "root",
       "capability": "project-review",
-      "content_hash": "9a22a7e4e56d11c4",
-      "version": "1.3.4",
+      "content_hash": "a4b3cd519cf034f1",
+      "version": "1.3.5",
       "mirrors": [
         "skills/project-review/SKILL.md",
         ".claude/skills/project-review/SKILL.md",
@@ -1475,8 +1475,8 @@
       "name": "sync",
       "scope": "root",
       "capability": "sync",
-      "content_hash": "8cef0e2b3a8257e1",
-      "version": "1.11.1",
+      "content_hash": "05a1b558411ddf0f",
+      "version": "1.12.0",
       "mirrors": [
         "skills/sync/SKILL.md",
         ".claude/skills/sync/SKILL.md",
@@ -2726,6 +2726,12 @@
       "type": "cites_skill",
       "from": "doc:AGENTS.md",
       "to": "skill:root/agent-lifecycle-manager",
+      "source": "workflow-doc"
+    },
+    {
+      "type": "cites_skill",
+      "from": "doc:AGENTS.md",
+      "to": "skill:root/delegate-to-hub",
       "source": "workflow-doc"
     },
     {
