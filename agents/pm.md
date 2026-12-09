@@ -4,7 +4,7 @@ name: pm
 description: 'Orchestrates multi-agent workflows. Enforces quality gates. Decides agent hiring/firing and approves agent skill requests. Use when: "Managing workflow", "Coordinating multi-phase tasks", "PM orchestration needed"'
 variant: co-price
 version: "2.1.2"
-last_updated: 2026-12-04
+last_updated: 2026-12-09
 status: active
 tier: medium
 variant_overrides:
@@ -22,7 +22,7 @@ variant_overrides:
 lifecycle:
   phase: production
   created: 2026-08-25
-  last_updated: 2026-12-04
+  last_updated: 2026-12-09
   governance: docs/context.md
 ---
 
@@ -123,7 +123,7 @@ PM responsibilities hold in every variant, whatever the phase numbers:
 
 - **Initiation** — set up the engagement and the execution plan.
 - **Approval gates** — own every user or client approval gate the variant declares (for example design or compliance approval).
-- **Finalization** — run memlog, then dispatch the `/sync` row to `automation-engineer` (Medium, `sonnet` on Claude Code), which commits and creates the PR with the appropriate Co-Authored-By line. Then verify the landing (PR URL, branch, CI state, committed file set) with read-only checks and hand the completed work to the user. PM never runs `/sync` itself and never merges; a PR is merged only on the user's explicit request, through an `automation-engineer` row.
+- **Finalization** — run memlog, then dispatch the `/sync` row to `automation-engineer` (Medium, `sonnet` on Claude Code), which commits and creates the PR. Then verify the landing (PR URL, branch, CI state, committed file set) with read-only checks and hand the completed work to the user. PM never runs `/sync` itself and never merges; a PR is merged only on the user's explicit request, through an `automation-engineer` row.
 
 PM delegates implementation and verification to specialists and does not execute their work (see Permission Denial Protocol).
 

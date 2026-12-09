@@ -156,8 +156,10 @@ The High/Medium/Low tier concept and its usage rules are the Single Source of Tr
 #### Cost Optimization (3-Tier Model Strategy)
 The High/Medium/Low tier concept and its usage rules are the Single Source of Truth in [AGENTS.md §3.6 3-Tier Strategy](AGENTS.md#36-3-tier-strategy). Gemini/Antigravity's model-ID mapping (overridden per subagent invocation when appropriate):
 - **High-tier** → `gemini-4-carbon`
-- **Medium-tier** → `gemini-4-hydrogen` (no thinking parameter)
-- **Low-tier** → `gemini-3.8-flash` (no thinking parameter)
+- **Medium-tier** → `gemini-4-neon` (thinking levels: low, medium, high, xhigh)
+- **Low-tier** → `gemini-4-hydrogen` (thinking levels: low, medium, high, xhigh)
+
+Orca dispatch: tier-pinned launches go through `bun scripts/orca-dispatch.ts <agent> --platform <platform>`; the route table, flags and evidence log are in [`docs/guides/orca-platform-integration.md`](docs/guides/orca-platform-integration.md).
 <!-- COMMON-GEMINI:END -->
 
 <!-- COMMON-GEMINI:START -->
@@ -366,7 +368,7 @@ Per-PR verification chain: `cpa-auditor` · `security-auditor` · `security-moni
 | `locales/*.json` | run `i18n-audit` skill |
 | UI components | `qa-tester` mounting checks; update user guides if flows changed |
 
-*Last Updated: 2026-11-29 — resynced Gemini-Specific & Antigravity Workflows (§1-6) with the
+*Last Updated: 2026-12-09 — resynced Gemini-Specific & Antigravity Workflows (§1-6) with the
 current templates/common/GEMINI.md baseline; restored Co Price Context tail section to match
 the established GEMINI.md/CLAUDE.md structure used across co-safety, co-hr, and other co-*
 projects (companion fix to the CLAUDE.md correction — see PR #67).*
