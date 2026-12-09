@@ -12,7 +12,7 @@ import { prisma } from '@/lib/prisma';
 import { migrateStateFromDb } from '@/lib/utils/stateMigration';
 import { parseCoPriceLlmEnv, type AiMessage, type LedgerItem } from '@/lib/ai/types';
 import { createLedger } from '@/lib/ai/ledger';
-import { buildCopilotSystemPrompt, wrapDataBlock } from '@/lib/ai/critic';
+import { buildCopilotSystemPrompt, buildCriticCorrection, criticReview, wrapDataBlock } from '@/lib/ai/critic';
 import { chatWithFallback } from '@/lib/ai/providers';
 import {
   runBenchmarkDiagnostics,
@@ -170,6 +170,10 @@ export async function POST(req: Request) {
 
     const aiMessages: AiMessage[] = [{ role: 'system', content: system }, ...messages];
 
+    // Context numbers the model may use freely without a ledger citation
+    // (horizon year, month indexes, small counts). Anything else must trace.
+    const allowedNumbers = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, year];
+
     const encoder = new TextEncoder();
     const stream = new ReadableStream<Uint8Array>({
       async start(controller) {
@@ -180,10 +184,45 @@ export async function POST(req: Request) {
             signal: req.signal,
             deadlineMs: 60_000,
           });
+          // servedBy is emitted up-front so the client badge reflects the
+          // provider that actually served the answer (failover visibility).
           send('meta', { servedBy: result.meta.servedBy, model: result.meta.model });
-          for await (const d of result.deltas) {
-            send('delta', { t: d });
+
+          // Buffer — the critic gate must run BEFORE the first answer byte.
+          // Forwarding deltas here would hand a fabricated figure to the client.
+          let text = '';
+          for await (const d of result.deltas) text += d;
+
+          const verdict = criticReview({ text, ledger, allowedNumbers });
+
+          if (!verdict.ok) {
+            // ADR-0003: exactly one regeneration with a corrective system message.
+            const retryMessages: AiMessage[] = [
+              ...aiMessages,
+              { role: 'assistant', content: text },
+              { role: 'system', content: buildCriticCorrection(verdict) },
+            ];
+            const retry = await chatWithFallback(env, retryMessages, {
+              signal: req.signal,
+              deadlineMs: 45_000,
+            });
+            if (retry.meta.servedBy !== result.meta.servedBy) {
+              send('meta', { servedBy: retry.meta.servedBy, model: retry.meta.model });
+            }
+            let retryText = '';
+            for await (const d of retry.deltas) retryText += d;
+            const retryVerdict = criticReview({ text: retryText, ledger, allowedNumbers });
+            if (!retryVerdict.ok) {
+              // Never deliver an unverified answer as a normal completion.
+              send('error', {
+                message: 'Copilot withheld this answer: it cited figures outside the computation ledger.',
+              });
+              return;
+            }
+            text = retryText;
           }
+
+          send('delta', { t: text });
           send('done', {});
         } catch (err) {
           send('error', { message: 'Copilot stream failed' }); // generic — no internals leaked

@@ -15,6 +15,7 @@
 | `root/api-documentation` | L3 | 1.0.2 | — | — | — | — | — |
 | `root/ci-triage` | L3 | 0.2.1 | root/automation-engineer | — | — | — | — |
 | `root/competitive-intelligence` | L3 | 1.0.1 | — | — | root/gabor-granger (composes_with), root/price-waterfall-analysis (composes_with), root/van-westendorp-psm (follows) | — | — |
+| `root/copilot-onrails-audit` | L3 | 1.0.0 | — | — | root/evidence-ledger (composes_with), root/harness-verification (composes_with), root/security-scan (follows) | — | — |
 | `root/cost-shock-analysis` | L3 | 1.0.0 | — | — | root/double-entry-reconciliation (composes_with), root/financial-statement-prep (composes_with), root/harness-verification (composes_with), root/harness-verification (follows), root/price-waterfall-analysis (composes_with), root/pricing-governance (composes_with), root/pricing-playbook (composes_with), root/prisma-7 (composes_with) | — | — |
 | `root/decision-record` | L3 | 1.2.0 | — | — | root/documentation-writing (composes_with), root/evidence-ledger (composes_with) | — | — |
 | `root/delegate-to-hub` | L3 | 1.1.0 | — | — | — | — | — |
@@ -108,7 +109,7 @@ Catalog table above — not skill references and not yet resolved as graph edges
 |----------|------|--------------|------------|------------|
 | `adr:0001` | adr | — | — | — |
 | `adr:0002` | adr | — | — | — |
-| `adr:0003` | adr | — | — | — |
+| `adr:0003` | adr | — | root/copilot-onrails-audit | — |
 | `adr:0004` | adr | — | — | — |
 | `adr:0005` | adr | — | — | — |
 | `adr:0006` | adr | — | — | — |
@@ -290,12 +291,12 @@ None — every capability has a single content hash.
 
 | Type | Count | Nodes |
 |------|-------|-------|
-| adr | 6 | (expected until docs `references` edges are mined) |
+| adr | 5 | (expected until docs `references` edges are mined) |
 | skill | 8 | root/api-documentation, root/excel-export, root/explain-me, root/graft, root/math-function-plotter, root/sheet-model, root/source-command-commit-push-pr, root/standup-synthesizer |
 
 ## Skills Without `used_by` (G6)
 
-45 skill nodes have no `used_by` edge (no agent `required_skills` / manifest `used_by_agents` entry).
+46 skill nodes have no `used_by` edge (no agent `required_skills` / manifest `used_by_agents` entry).
 
 ### Suggested `required_by` agents (E4, report-only)
 
@@ -320,7 +321,7 @@ Inferred from procedure steps that cite the skill and are owned via `step_by_age
 
 ## Skill Usage (E3)
 
-Joined from memory `## Skills Used` sections (names resolve via capability); reference date = newest memory log (2026-12-08), window 90 days. Skill nodes with usage: 1.
+Joined from memory `## Skills Used` sections (names resolve via capability); reference date = newest memory log (2026-12-09), window 90 days. Skill nodes with usage: 1.
 
 - **used-but-unlinked** (usage > 0, no `used_by`) (0): —
-- **unused** (0 sessions in 90 days) (60): root/accessibility-audit, root/agent-lifecycle-manager, root/api-documentation, root/ci-triage, root/competitive-intelligence, root/cost-shock-analysis, root/decision-record, root/delegate-to-hub, root/design-foundation, root/documentation-writing, root/double-entry-reconciliation, root/evidence-ledger, root/excel-export, root/executive-presentation, root/explain-me, root/financial-statement-prep, root/gabor-granger, root/gateguard, root/graft, root/handbook, root/handbook-sync-audit, root/harness-verification, root/i18n-audit, root/i18n-formatting, root/i18n-layout, root/i18n-locale-config, root/insight-synthesis, root/k-dart, root/k-ecos, root/k-kosis, root/k-krx, root/k-law, root/k-opendata, root/map-channel-enforcement, root/math-function-plotter, root/meeting-facilitation, root/pdf-export, root/price-waterfall-analysis, root/pricing-governance, root/pricing-playbook … and 20 more
+- **unused** (0 sessions in 90 days) (61): root/accessibility-audit, root/agent-lifecycle-manager, root/api-documentation, root/ci-triage, root/competitive-intelligence, root/copilot-onrails-audit, root/cost-shock-analysis, root/decision-record, root/delegate-to-hub, root/design-foundation, root/documentation-writing, root/double-entry-reconciliation, root/evidence-ledger, root/excel-export, root/executive-presentation, root/explain-me, root/financial-statement-prep, root/gabor-granger, root/gateguard, root/graft, root/handbook, root/handbook-sync-audit, root/harness-verification, root/i18n-audit, root/i18n-formatting, root/i18n-layout, root/i18n-locale-config, root/insight-synthesis, root/k-dart, root/k-ecos, root/k-kosis, root/k-krx, root/k-law, root/k-opendata, root/map-channel-enforcement, root/math-function-plotter, root/meeting-facilitation, root/pdf-export, root/price-waterfall-analysis, root/pricing-governance … and 21 more

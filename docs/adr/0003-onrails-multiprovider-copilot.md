@@ -76,3 +76,28 @@ single active provider (chain length 1). Registry defaults
 (`PROVIDER_REGISTRY`) cover base URL and model, so only the provider and its
 API key are required. Re-expanding the env surface (e.g. fallback provider
 keys) can reuse the existing contract without transport changes.
+
+## Amendment (2026-12-09): critic gate wired at the route
+
+The Decision's critic gate ("post-generation check blocks any response citing
+untraceable numbers; one regeneration, then fail") was stated but not executed:
+`criticReview` had no production caller and `POST /api/copilot/chat` forwarded
+provider deltas directly to the client, so an untraceable figure could reach the
+user as a normal answer.
+
+As built, the route now buffers the provider stream and runs `criticReview`
+before emitting any answer byte:
+
+1. `meta` (`servedBy`, `model`) is emitted first; the answer is held.
+2. On `!ok`, exactly one regeneration runs with the `buildCriticCorrection`
+   system message appended to the conversation.
+3. If the second verdict still fails, an `error` frame is sent and neither
+   `delta` nor `done` is emitted — the unverified answer is never delivered.
+4. A verified answer is emitted as a single `delta` followed by `done`.
+
+Context numbers (horizon year, month indexes, small counts 0–12) are passed as
+`allowedNumbers`; every other number must resolve to a ledger entry. The
+`copilot-onrails-audit` skill (Decision Consequences) owns the drills, including
+the route-level refusal proof in `src/__tests__/ai/copilot_critic_gate.test.ts`.
+Design: `docs/designs/2026-12-09-copilot-critic-gate-closure-design.md`.
+

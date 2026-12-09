@@ -286,11 +286,14 @@
       {
         "name": "map-channel-enforcement",
         "file": "skills/map-channel-enforcement/SKILL.md"
+      },
+      {
+        "name": "copilot-onrails-audit",
+        "file": "skills/copilot-onrails-audit/SKILL.md"
       }
     ],
     "planned_v10_1": [
-      "pricing-diagnostic",
-      "copilot-onrails-audit"
+      "pricing-diagnostic"
     ]
   },
   "agent_manifest": {
