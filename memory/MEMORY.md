@@ -4,14 +4,15 @@
 
 | Date | Summary |
 |------|---------|
+| [2026-12-14](2026-12-14.md) | docs(trail): record December CI billing diagnosis and required-check gate |
 | [2026-12-09](2026-12-09.md) | docs(docs): workspace sync (24 files) |
 | [2026-12-08](2026-12-08.md) | docs(docs): workspace sync (1 file) |
 | [2026-12-07](2026-12-07.md) | chore(delivery): add scripts/battery.ts v1.2.0 and its SCRIPTS.md row (T-20261206-008) |
-| [2026-12-06](2026-12-06.md) | chore(trail): adopt trail learnings workflow |
-| [2026-12-05](2026-12-05.md) | docs(decisions): record DEC-20261204-03 — lint toolchain escalation |
-| [2026-12-04](2026-12-04.md) | chore(upgrade): template upgrade wave 2026-12-04 |
-| [2026-12-03](2026-12-03.md) | chore(docker): pin bun image to toolchain.json via ARG; dated node 22 exemption |
-| [2026-12-02](2026-12-02.md) | fix(decisions): make validate-decisions pass on standalone checkout |
+| 2026-12-06 | chore(trail): adopt trail learnings workflow |
+| 2026-12-05 | docs(decisions): record DEC-20261204-03 — lint toolchain escalation |
+| 2026-12-04 | chore(upgrade): template upgrade wave 2026-12-04 |
+| 2026-12-03 | chore(docker): pin bun image to toolchain.json via ARG; dated node 22 exemption |
+| 2026-12-02 | fix(decisions): make validate-decisions pass on standalone checkout |
 | 2026-12-01 | chore(scripts): workspace sync (5 files) |
 | 2026-11-30 | chore(repo): lockfile settle + env sample completeness (fleet hygiene) |
 | 2026-11-29 | upgrade template to 0.32.2 |
