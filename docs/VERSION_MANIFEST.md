@@ -1,6 +1,6 @@
 # VERSION_MANIFEST.md
 
-**Generated**: 2026-12-09T07:01:44.172Z
+**Generated**: 2026-12-14T04:23:16.863Z
 **Manifest Version**: 1.0
 **Location**: docs/VERSION_MANIFEST.md
 
@@ -32,7 +32,7 @@
 | l10n-auditor | agents/l10n-auditor.md | medium | claude-sonnet-5-5 | 2026-10-31 |
 | lead-architect | agents/lead-architect.md | high | claude-opus-5-5 | 2026-10-31 |
 | market-intelligence-analyst | agents/market-intelligence-analyst.md | high | claude-opus-5-5 | 2026-10-31 |
-| pm | agents/pm.md | medium | claude-sonnet-5-5 | 2026-12-04 |
+| pm | agents/pm.md | medium | claude-sonnet-5-5 | 2026-12-09 |
 | pricing-strategist | agents/pricing-strategist.md | high | claude-opus-5-5 | 2026-10-31 |
 | public-data-analyst | agents/public-data-analyst.md | medium | claude-sonnet-5-5 | 2026-11-18 |
 | qa-tester | agents/qa-tester.md | high | claude-opus-5-5 | 2026-10-31 |
