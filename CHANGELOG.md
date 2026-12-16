@@ -8,6 +8,7 @@ Versions follow [Semantic Versioning](https://semver.org/).
 ---
 
 ## [Unreleased]
+- **[2026-12-17]**: fix(hooks): dedupe Claude/Gemini hook registrations and resolve every hook script command through `${CLAUDE_PROJECT_DIR:-.}` (T-20261215-002).
 - **[2026-12-16]**: chore(upgrade): template sync v0.34.0 (23 file(s) delivered; engine-scaffolded — edit or merge before commit; see templates/CHANGELOG.md v0.34.0)
 
 - **[2026-12-14]**: chore(ci): **pointed CI gating at the real failure.** Every one of the 79 December Actions failures was an account-level GitHub Actions billing block — the failing jobs executed zero steps and ended in 2-7s, with no log to read — so no test, build, or security failure existed; making the repository public cleared it, and the 23 failed `main` runs were re-run green. `main` now requires six checks (Documentation Audit, Dependency Audit, Secret Scan, Unit Tests, App Build, Migration Drift Gate) via `scripts/setup-github-branch-protection.ts`; `auto-merge.yml` had assumed that gate all along, and without it 19 December pull requests merged with red checks. `Unit Tests (os)` is deliberately not required (conditional job — requiring it would leave every PR waiting). Merge policy stays CI-gated with no human approval step (single collaborator: a required review would block every agent PR). Diagnosis: `.trail/learnings/2026-12-14-december-ci-was-red-from-github-sunghyuk.md` (learning `l-6b03dd60`, delivered by PR #243).
