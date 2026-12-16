@@ -4,6 +4,7 @@
 
 | Date | Summary |
 |------|---------|
+| [2026-12-17](2026-12-17.md) | fix(hooks): dedupe settings hooks and resolve commands through project dir |
 | [2026-12-16](2026-12-16.md) | chore(scripts): workspace sync (15 files) |
 | [2026-12-15](2026-12-15.md) | chore(upgrade): deliver deterministic VERSION_MANIFEST generator |
 | [2026-12-14](2026-12-14.md) | docs(trail): record December CI billing diagnosis and required-check gate |
