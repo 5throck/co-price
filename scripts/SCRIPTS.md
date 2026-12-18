@@ -21,7 +21,7 @@
 | `clear-pm-approval.ts` | L0 | 1.0.0 | active | — | — | common | — |
 | `compile-tokens.ts` | L0 | 1.3.0 | active | — | — | common | — |
 | `dependency-audit.ts` | L0 | 1.4.1 | active | — | — | common | — |
-| `dev-sync.ts` | L0 | 1.67.1 | active | — | — | common | — |
+| `dev-sync.ts` | L0 | 1.67.2 | active | — | — | common | — |
 | `dispatch-parallel.ts` | L0 | 1.1.2 | active | — | — | common | — |
 | `dispatch-serial.ts` | L0 | 1.2.0 | active | — | — | common | — |
 | `dispatch.ts` | L0 | 1.2.0 | active | — | — | common | — |
@@ -49,7 +49,7 @@
 | `lib/platform-context.ts` | L0 | 1.0.1 | active | — | — | common | — |
 | `lib/repo.ts` | L3 | 1.0.0 | active | — | — | L3 | — |
 | `lib/ssrf.ts` | L0 | 1.2.0 | active | — | — | common | — |
-| `lifecycle-sync-audit.ts` | L0 | 1.27.1 | active | — | — | common | — |
+| `lifecycle-sync-audit.ts` | L0 | 1.27.2 | active | — | — | common | — |
 | `md-to-ooxml.ts` | L0 | 1.2.0 | active | — | — | common | — |
 | `qa-gate.ts` | L0 | 1.3.0 | active | — | — | common | — |
 | `readme-lifecycle-audit.ts` | L0 | 1.1.1 | active | — | — | common | — |
@@ -121,7 +121,7 @@
 | `helpers/l0-ref-policy.ts` | L0 | 1.3.1 | active | —| —| L0+L1 | —|
 | `helpers/markers.ts` | L0 | 1.3.0 | active | —| —| L0+L1 | —|
 | `helpers/layer-filter.ts` | L0 | 1.5.0 | active | —| —| L0+L1 | —|
-| `generate-version-manifest.ts` | L0 | 1.15.0 | active | emits `validate-md-language:allowlist` markers around the generated Skills table (T-20260912-015) | —| L0+L1 | —|
+| `generate-version-manifest.ts` | L0 | 1.16.0 | active | emits `validate-md-language:allowlist` markers around the generated Skills table (T-20260912-015) | —| L0+L1 | —|
 | `lib/platform-delivery.ts` | L0 | 1.0.0 | active | —| —| L0+L1 | —|
 | `lib/managed-block-parity.ts` | L0 | 1.2.0 | active | —| —| L0+L1 | —|
 | `lib/variant-overlay-guard.ts` | L0 | 1.0.0 | active | —| —| L0+L1 | —|

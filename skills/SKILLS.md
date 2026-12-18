@@ -142,7 +142,7 @@ This document defines the specialized skill sets used by **AIG Agents** and prov
 | `k-dart` | 2.1.3 | active | public-data-analyst | 2026-08-09 | — | Added by fleet resync reconcile backfill (2026-09-22) |
 | `k-ecos` | 1.0.1 | active | public-data-analyst | 2026-09-11 | — | Added by fleet resync reconcile backfill (2026-09-22) |
 | `k-kosis` | 1.0.3 | active | public-data-analyst | 2026-08-23 | — | Added by fleet resync reconcile backfill (2026-09-22) |
-| `k-krx` | 1.0.3 | active | public-data-analyst | 2026-09-11 | — | Added by fleet resync reconcile backfill (2026-09-22) |
+| `k-krx` | 1.0.4 | active | public-data-analyst | 2026-12-18 | — | Added by fleet resync reconcile backfill (2026-09-22) |
 | `k-law` | 1.0.3 | active | public-data-analyst | 2026-08-09 | — | Added by fleet resync reconcile backfill (2026-09-22) |
 | `k-opendata` | 1.2.3 | active | public-data-analyst | 2026-09-03 | — | Added by fleet resync reconcile backfill (2026-09-22) |
 | `map-channel-enforcement` | 1.0.0 | active | pricing-strategist | 2026-08-27 | — | Added by fleet resync reconcile backfill (2026-09-22) |
@@ -172,6 +172,6 @@ This document defines the specialized skill sets used by **AIG Agents** and prov
 | `update-bun-packages` | 1.3.1 | active | pm | 2026-09-09 | — | Owns Bun dependency updates and root/common/variant alignment via sync-template-deps.ts --apply |
 | `van-westendorp-psm` | 1.0.0 | active | market-intelligence-analyst | 2026-08-25 | — | Added by fleet resync reconcile backfill (2026-09-22) |
 | `zod-contract-gate` | 1.0.3 | active | contract-gate-engineer | 2026-11-12 | — | Defines Zod runtime schema validation patterns and contract safety rules |
-| `design-foundation` | 1.1.1 | active | design-system-lead | 2026-11-12 | — | — |
+| `design-foundation` | 1.2.0 | active | design-system-lead | 2026-12-16 | — | — |
 | `service-design` | 1.1.0 | active | pm | 2026-09-27 | — | — |
 | `delegate-to-hub` | 1.2.0 | active | pm | 2026-12-06 | — | — |
