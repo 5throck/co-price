@@ -8,6 +8,8 @@ Versions follow [Semantic Versioning](https://semver.org/).
 ---
 
 ## [Unreleased]
+- **[2026-12-18]**: chore(upgrade): template sync v0.35.1 (23 file(s) delivered; engine-scaffolded — edit or merge before commit; see templates/CHANGELOG.md v0.35.1)
+
 - **[2026-12-17]**: fix(hooks): dedupe Claude/Gemini hook registrations and resolve every hook script command through `${CLAUDE_PROJECT_DIR:-.}` (T-20261215-002).
 - **[2026-12-16]**: chore(upgrade): template sync v0.34.0 (23 file(s) delivered; engine-scaffolded — edit or merge before commit; see templates/CHANGELOG.md v0.34.0)
 

@@ -1,24 +1,147 @@
 {
   "schemaVersion": 2,
-  "timestamp": "2026-12-16T02:17:20.370Z",
+  "timestamp": "2026-12-18T04:30:52.495Z",
   "project": "co-price",
-  "templateVersion": "0.34.0",
-  "templateSha": "e14acdd673d9d2ec1037070ade5aa9059a0f675e",
-  "baseSha": "fcaf53bdd83746f65c82c2f1a922cc43b6b91bf3",
+  "templateVersion": "0.35.1",
+  "templateSha": "d211eb1153a98c1749ea6a80e768d8b40180a5e2",
+  "baseSha": "828f8e3fbb8dacceba0d73620bc3a0b8bf9d19f6",
   "files": [
-    ".claude/settings.json",
-    ".gemini/settings.json",
-    ".gitignore",
+    ".agents/skills/design-foundation/SKILL.md",
+    ".agents/skills/k-krx/SKILL.md",
+    ".claude/skills/design-foundation/SKILL.md",
+    ".claude/skills/k-krx/SKILL.md",
+    ".codex/skills/design-foundation/SKILL.md",
+    ".codex/skills/k-krx/SKILL.md",
+    ".gemini/skills/design-foundation/SKILL.md",
+    ".gemini/skills/k-krx/SKILL.md",
+    ".hermes/skills/design-foundation/SKILL.md",
+    ".hermes/skills/k-krx/SKILL.md",
     "CHANGELOG.md",
-    "docs/context.md",
     "scripts/SCRIPTS.md",
-    "scripts/generate-skill-lifecycle-records.ts",
-    "scripts/handbook/check-external-links.ts",
-    "scripts/tests/check-structure.test.ts",
-    "scripts/tests/handbook-mobile-drawer.test.ts",
+    "scripts/dev-sync.ts",
+    "scripts/generate-version-manifest.ts",
+    "scripts/lifecycle-sync-audit.ts",
+    "skills/SKILLS.md",
+    "skills/design-foundation/SKILL.md",
+    "skills/k-krx/SKILL.md",
     "template-version.txt"
   ],
   "baselines": {
+    ".githooks/commit-msg": {
+      "hash": "6375ca75a1fa6cf1547835b64f2b36c549b4faf4aa4aab0fccc4e88e06451f54",
+      "templateVersion": "0.35.1",
+      "blob": "50cb2456de764a433cc931410e07cbd3266f5515"
+    },
+    ".githooks/post-checkout": {
+      "hash": "53c0cb9125f5d772e128f49cd4d8f21a4ea196d1ec5af6557ff49a3a5484db96",
+      "templateVersion": "0.35.1",
+      "blob": "ebb3da65a2b5ab1a0b24934dafde7be54a953aed"
+    },
+    ".githooks/pre-commit": {
+      "hash": "737e7f7e55f1c3498308aa7f8c88313e21d6a4b7c54f64e6d82b54a96c7490a0",
+      "templateVersion": "0.35.1",
+      "blob": "c7a35399ef1e0d2ab43e42d703e17feef5279923"
+    },
+    ".githooks/pre-push": {
+      "hash": "1d30c52e9bc760e38fbb699c60f8aa1daed7f456a540356c7112a4932098cb95",
+      "templateVersion": "0.35.1",
+      "blob": "f140bd06c005fe4db9cfb9b8f9b9c666875e525f"
+    },
+    ".githooks/pre-rebase": {
+      "hash": "654ed0472185851cdc45d0d6e5062425a8ecd51b8ee13d00165004939ac34973",
+      "templateVersion": "0.35.1",
+      "blob": "33e6efac6aef611705b461350bf07d2713d0609e"
+    },
+    ".github/gitleaks-full.toml": {
+      "hash": "ed3a172c5348de67c5420c7b480b6eb037aea86a9ed0bacabc3f88ae73891ac3",
+      "templateVersion": "0.35.1",
+      "blob": "2867262aca9a54f9468f8efc25430931960e32b6"
+    },
+    ".gitignore": {
+      "hash": "9eda753b346d8bde17ee9a09cb94f2414ece4c3504be111c6fd8b1af5dc547cf",
+      "templateVersion": "0.35.1",
+      "blob": "6192a0f7d1916375b5b7c5da33cc2000dd19c6f7"
+    },
+    "AGENTS.md": {
+      "hash": "ce06a0d6d78e992039fb3154eb10bc413fbbf1aa0c7ad202ee0a030839f9f2bd",
+      "templateVersion": "0.35.1",
+      "blob": "ded0956d89ac3b7adc984df29a5d9ca143d714a8"
+    },
+    "CLAUDE.md": {
+      "hash": "788bdb2b9628934d3d0dc0befa037fb3b828917b8ef4d7305902b84bd2890e7c",
+      "templateVersion": "0.35.1",
+      "blob": "bd530360c97da43fd90dae2d30fa904f50bf42fa"
+    },
+    "CODEX.md": {
+      "hash": "af1cf3a9de595a7d13298e1b02f8b32419f5777236c660450dca3e835f693726",
+      "templateVersion": "0.35.1",
+      "blob": "3c4b05c3f4838da58e76b6a82a1d395f69eb1fdc"
+    },
+    "GEMINI.md": {
+      "hash": "832429804f991f9c2ff52296bb8109a2f644bbf5246356920b64d4dfd48d6337",
+      "templateVersion": "0.35.1",
+      "blob": "6268787a2194830e91f8fe233104900dd34bb4df"
+    },
+    "HERMES.md": {
+      "hash": "110a870b7583a7574195b19661357e2f980d205c95a01b5542bc465ace1e9279",
+      "templateVersion": "0.35.1",
+      "blob": "186132941cc4c42a8b929fb2c954c3c72ab36ecc"
+    },
+    "agents/pm.md": {
+      "hash": "1bc11b5c30dfb7446ec4ed5cc602ed709ed169f40ac610e304a8f8b40a693e61",
+      "templateVersion": "0.35.1",
+      "blob": "9b16322c5151a157047666293551881b2c8fecf4"
+    },
+    "docs/co-price.context.md": {
+      "hash": "6240ae2f5ea57b8ccd55e74afad01f2a8dd8be58afa0d708594c99859052d94e",
+      "templateVersion": "0.35.1",
+      "blob": "fb1eda3b7d23cd388eccba5b2b05a3397b565efe"
+    },
+    "docs/context.md": {
+      "hash": "8df94cba05c6b0f1a1053cdbcaa7f3a9c60d3a0060eb2a6778b0ca5df008d4c9",
+      "templateVersion": "0.35.1",
+      "blob": "fe412272b8f93fa1661811a8a68c649c40154e49"
+    },
+    "docs/phase-definitions.md": {
+      "hash": "ecd583ddec96404898329ac4a94c95a5a31c125359a10bad22eff9d5920c4b51",
+      "templateVersion": "0.35.1",
+      "blob": "0f791d5381284d0a1f339496a68caf94cf54d8a5"
+    },
+    "docs/security.md": {
+      "hash": "f9ea13c1a5e458fc4db88f227da9982fa889f342a11be3d8a77cc5282d3d97e1",
+      "templateVersion": "0.35.1",
+      "blob": "9faba3c5bb16197509b7b11ea72ae249c7405a85"
+    },
+    "scripts/dev-sync.ts": {
+      "hash": "11ed395c699bf9a72cd3d75ab71be1d810afc80c0f40f7a9aa09a1f6e1321a9a",
+      "templateVersion": "0.35.1",
+      "blob": "f9a77a42f476f56963dc45aaf868756877455df1"
+    },
+    "scripts/generate-version-manifest.ts": {
+      "hash": "b607a64f10e907258de9a6eabfdafdd98600dc894c543986036d84eb13e83693",
+      "templateVersion": "0.35.1",
+      "blob": "fc8ac6f7141e9923ab134fa10f12500665971923"
+    },
+    "scripts/lifecycle-sync-audit.ts": {
+      "hash": "933515517c16ec277783608da40bb0e4ac96c736f7559e136eb1e22cb2e2ced1",
+      "templateVersion": "0.35.1",
+      "blob": "59c2933a7ec5ed4150d3e05ab8ee194e25f14d19"
+    },
+    "skills/design-foundation/SKILL.md": {
+      "hash": "cc290763667626c980a125c687c33ffaaa59b1e0c8e94f1f646fa0a3c676ec7e",
+      "templateVersion": "0.35.1",
+      "blob": "599dedc9fc58e15a793001a31898511490c09081"
+    },
+    "skills/k-krx/references/terms-ko.json": {
+      "hash": "197d41ae6336a50f0397d366746c51875cb890b4aef148eda3cbe1f091945e5c",
+      "templateVersion": "0.35.1",
+      "blob": "6fdabf28335dfe341df313a2bcf7c0053ec23e77"
+    },
+    "skills/k-krx/SKILL.md": {
+      "hash": "a13ec62ce69ab4975d0cceae37c7eb3e47fa40202b503bddc5e9d2dd6bc9d7b2",
+      "templateVersion": "0.35.1",
+      "blob": "ef5a27088f6f49cd1c2b161e6dc5142ca51ea486"
+    },
     ".claude/settings.json": {
       "hash": "8e533dc0deb062608847462fef0b35566f994ab38c4835cd0fd7122b63eebd1d",
       "templateVersion": "0.34.0",
@@ -28,91 +151,6 @@
       "hash": "30a58a5808e9c7fdd8971ae71e2eb4ece8e7b6cdcc63f414f844b6bed388b40d",
       "templateVersion": "0.34.0",
       "blob": "1a971e5fc3f4bb30d79e67802d44dd17d96d7d26"
-    },
-    ".githooks/commit-msg": {
-      "hash": "6375ca75a1fa6cf1547835b64f2b36c549b4faf4aa4aab0fccc4e88e06451f54",
-      "templateVersion": "0.34.0",
-      "blob": "50cb2456de764a433cc931410e07cbd3266f5515"
-    },
-    ".githooks/post-checkout": {
-      "hash": "53c0cb9125f5d772e128f49cd4d8f21a4ea196d1ec5af6557ff49a3a5484db96",
-      "templateVersion": "0.34.0",
-      "blob": "ebb3da65a2b5ab1a0b24934dafde7be54a953aed"
-    },
-    ".githooks/pre-commit": {
-      "hash": "737e7f7e55f1c3498308aa7f8c88313e21d6a4b7c54f64e6d82b54a96c7490a0",
-      "templateVersion": "0.34.0",
-      "blob": "c7a35399ef1e0d2ab43e42d703e17feef5279923"
-    },
-    ".githooks/pre-push": {
-      "hash": "1d30c52e9bc760e38fbb699c60f8aa1daed7f456a540356c7112a4932098cb95",
-      "templateVersion": "0.34.0",
-      "blob": "f140bd06c005fe4db9cfb9b8f9b9c666875e525f"
-    },
-    ".githooks/pre-rebase": {
-      "hash": "654ed0472185851cdc45d0d6e5062425a8ecd51b8ee13d00165004939ac34973",
-      "templateVersion": "0.34.0",
-      "blob": "33e6efac6aef611705b461350bf07d2713d0609e"
-    },
-    ".github/gitleaks-full.toml": {
-      "hash": "ed3a172c5348de67c5420c7b480b6eb037aea86a9ed0bacabc3f88ae73891ac3",
-      "templateVersion": "0.34.0",
-      "blob": "2867262aca9a54f9468f8efc25430931960e32b6"
-    },
-    ".gitignore": {
-      "hash": "9eda753b346d8bde17ee9a09cb94f2414ece4c3504be111c6fd8b1af5dc547cf",
-      "templateVersion": "0.34.0",
-      "blob": "6192a0f7d1916375b5b7c5da33cc2000dd19c6f7"
-    },
-    "AGENTS.md": {
-      "hash": "ce06a0d6d78e992039fb3154eb10bc413fbbf1aa0c7ad202ee0a030839f9f2bd",
-      "templateVersion": "0.34.0",
-      "blob": "ded0956d89ac3b7adc984df29a5d9ca143d714a8"
-    },
-    "CLAUDE.md": {
-      "hash": "788bdb2b9628934d3d0dc0befa037fb3b828917b8ef4d7305902b84bd2890e7c",
-      "templateVersion": "0.34.0",
-      "blob": "bd530360c97da43fd90dae2d30fa904f50bf42fa"
-    },
-    "CODEX.md": {
-      "hash": "af1cf3a9de595a7d13298e1b02f8b32419f5777236c660450dca3e835f693726",
-      "templateVersion": "0.34.0",
-      "blob": "3c4b05c3f4838da58e76b6a82a1d395f69eb1fdc"
-    },
-    "GEMINI.md": {
-      "hash": "832429804f991f9c2ff52296bb8109a2f644bbf5246356920b64d4dfd48d6337",
-      "templateVersion": "0.34.0",
-      "blob": "6268787a2194830e91f8fe233104900dd34bb4df"
-    },
-    "HERMES.md": {
-      "hash": "110a870b7583a7574195b19661357e2f980d205c95a01b5542bc465ace1e9279",
-      "templateVersion": "0.34.0",
-      "blob": "186132941cc4c42a8b929fb2c954c3c72ab36ecc"
-    },
-    "agents/pm.md": {
-      "hash": "1bc11b5c30dfb7446ec4ed5cc602ed709ed169f40ac610e304a8f8b40a693e61",
-      "templateVersion": "0.34.0",
-      "blob": "9b16322c5151a157047666293551881b2c8fecf4"
-    },
-    "docs/co-price.context.md": {
-      "hash": "6240ae2f5ea57b8ccd55e74afad01f2a8dd8be58afa0d708594c99859052d94e",
-      "templateVersion": "0.34.0",
-      "blob": "fb1eda3b7d23cd388eccba5b2b05a3397b565efe"
-    },
-    "docs/context.md": {
-      "hash": "8df94cba05c6b0f1a1053cdbcaa7f3a9c60d3a0060eb2a6778b0ca5df008d4c9",
-      "templateVersion": "0.34.0",
-      "blob": "fe412272b8f93fa1661811a8a68c649c40154e49"
-    },
-    "docs/phase-definitions.md": {
-      "hash": "ecd583ddec96404898329ac4a94c95a5a31c125359a10bad22eff9d5920c4b51",
-      "templateVersion": "0.34.0",
-      "blob": "0f791d5381284d0a1f339496a68caf94cf54d8a5"
-    },
-    "docs/security.md": {
-      "hash": "f9ea13c1a5e458fc4db88f227da9982fa889f342a11be3d8a77cc5282d3d97e1",
-      "templateVersion": "0.34.0",
-      "blob": "9faba3c5bb16197509b7b11ea72ae249c7405a85"
     },
     "scripts/generate-skill-lifecycle-records.ts": {
       "hash": "a41327f30749b3b5f81c45a9eeaa099de9da305e250cb0ce8587d3467d50dfa9",
@@ -148,16 +186,6 @@
       "hash": "9c4de4054364a86def7aaee2d39546763c1f4ae1ef26f5409fe39aa116205a6e",
       "templateVersion": "0.34.0",
       "blob": "22a2682a532397d4ecc24df358ddcf92a2399724"
-    },
-    "scripts/dev-sync.ts": {
-      "hash": "9b48437f63a95310e1dd5003fabf4ca26fd63a66ccef692171b2a2488853ca60",
-      "templateVersion": "0.34.0",
-      "blob": "719578448bf7dda0e6dfade1386b2163ae6f6e6b"
-    },
-    "scripts/generate-version-manifest.ts": {
-      "hash": "e6dc19988de72272832dd7f5ad37e4522e28c1ba977139ca387a0e55a7c3fc7b",
-      "templateVersion": "0.34.0",
-      "blob": "0eb172a2d565fc758fbbf3531f6796a8a3722a0e"
     },
     "scripts/handbook/apply-handbook-theme.ts": {
       "hash": "9cca6cbcbff357a01586450113be504ea5dd3ee2cff5fea28f54c892f169109a",
@@ -203,11 +231,6 @@
       "hash": "be5fa5e5ed9e6e1fc7893e8bacea3df95d460dda60b15ef4bbf507a921c811f7",
       "templateVersion": "0.34.0",
       "blob": "45a6897ef2b283db12ddaa54d86a5820aeee21dc"
-    },
-    "scripts/lifecycle-sync-audit.ts": {
-      "hash": "f6c5b62d8b719ae9a103b896729cf40230e74924051dfde7d1a2d5de2ac724eb",
-      "templateVersion": "0.34.0",
-      "blob": "142473290e17230f0c1dd6353e209896262aac34"
     },
     "scripts/merge-gate.ts": {
       "hash": "39ad95d0fd3582bd40f63a0df184f37f056fa9340f979e43e177361612b3090e",
@@ -998,11 +1021,6 @@
       "hash": "92c5cfe53fbe50e6b7be17147008c6cf54db2a2d9ca9a825185feb9106f8360e",
       "templateVersion": "0.30.0",
       "blob": "77b2fe1b6738a6ed8ec39a7fd38a1988168d024c"
-    },
-    "skills/k-krx/references/terms-ko.json": {
-      "hash": "197d41ae6336a50f0397d366746c51875cb890b4aef148eda3cbe1f091945e5c",
-      "templateVersion": "0.30.0",
-      "blob": "6fdabf28335dfe341df313a2bcf7c0053ec23e77"
     },
     "skills/k-law/references/terms-ko.json": {
       "hash": "efe5da0caf48be79010c79918ac4b24c0393448d43b49ec0ddf02ab010525d94",
@@ -1811,12 +1829,6 @@
       "provenance": "vintage",
       "blob": "517daee35be6df8dd0be5b068df29e8e4a9968bb"
     },
-    "skills/design-foundation/SKILL.md": {
-      "hash": "ab31d7ae8572cd76afeb101750f679ee0c643d8ca07f2fe60b266e198b0314f5",
-      "templateVersion": "0.30.0",
-      "provenance": "vintage",
-      "blob": "14128b9e028b573598cf3bf5ec757b70f70af08a"
-    },
     "skills/explain-me/references/loanword-refinements.json": {
       "hash": "b4c6041c1b9ac60714d764d85a83ec5b6250491adb2717068b1ebf9605edef02",
       "templateVersion": "0.30.0",
@@ -1897,12 +1909,6 @@
       "templateVersion": "0.30.0",
       "provenance": "vintage",
       "blob": "83d81f4d032187b65a359b16a469dddf9f241798"
-    },
-    "skills/k-krx/SKILL.md": {
-      "hash": "d471ca27aad3d78ad49f90b9200437df2805365ef049d8adbf3900cc3010b90c",
-      "templateVersion": "0.30.0",
-      "provenance": "vintage",
-      "blob": "b9899d7ba7425d58f461f55cb027e905dad4f413"
     },
     "skills/k-law/SKILL.md": {
       "hash": "62cfc2a632b2e8293ef991fcf4504feff405a100f0c4e8979566988756f41485",
@@ -2906,14 +2912,6 @@
       "path": ".gitignore",
       "policy": "MERGE_MANAGED",
       "pass": "MERGE",
-      "verdict": "TEMPLATE_DELTA",
-      "detail": "template-authoritative managed block restamped (template wins): WORKSPACE-MANAGED:Git ignore patterns. Content outside this block is preserved during project upgrades. — project block diverged from the template and was restamped (98 line(s) → 103 line(s))",
-      "severity": "INFO"
-    },
-    {
-      "path": ".gitignore",
-      "policy": "MERGE_MANAGED",
-      "pass": "MERGE",
       "verdict": "MERGE",
       "detail": "managed-zone merge delivered (non-destructive union/insert)",
       "severity": "INFO"
@@ -3100,54 +3098,41 @@
       "severity": "INFO"
     },
     {
-      "path": "scripts/generate-skill-lifecycle-records.ts",
+      "path": "scripts/dev-sync.ts",
       "policy": "SYNC",
       "pass": "SYNC_IF_NEWER: scripts/",
       "verdict": "ADOPT",
-      "detail": "1.4.0 → 1.5.0 — version-gated delivery over the delivered baseline",
+      "detail": "1.67.1 → 1.67.2 — version-gated delivery over the delivered baseline",
       "baseline": {
-        "hash": "f96a95a15df8ee4dc022a56c1579e846c18ddb5e2192ff815c370689055ab382",
-        "templateVersion": "0.30.0",
-        "blob": "81f24cae480b67d6d1ffd44f7738c4d3c06958c6"
+        "hash": "9b48437f63a95310e1dd5003fabf4ca26fd63a66ccef692171b2a2488853ca60",
+        "templateVersion": "0.34.0",
+        "blob": "719578448bf7dda0e6dfade1386b2163ae6f6e6b"
       },
       "severity": "INFO"
     },
     {
-      "path": "scripts/handbook/check-external-links.ts",
+      "path": "scripts/generate-version-manifest.ts",
       "policy": "SYNC",
       "pass": "SYNC_IF_NEWER: scripts/",
       "verdict": "ADOPT",
-      "detail": "1.3.3 → 1.3.4 — version-gated delivery over the delivered baseline",
+      "detail": "1.15.0 → 1.16.0 — version-gated delivery over the delivered baseline",
       "baseline": {
-        "hash": "0dcad4b7b862858e3fc1fc3c0c74b8df1c5de7f6039e98ecba54e53dda96f98b",
+        "hash": "e6dc19988de72272832dd7f5ad37e4522e28c1ba977139ca387a0e55a7c3fc7b",
         "templateVersion": "0.34.0",
-        "blob": "f7b408c7abd05b42b25128052086e56f93f7f43c"
+        "blob": "0eb172a2d565fc758fbbf3531f6796a8a3722a0e"
       },
       "severity": "INFO"
     },
     {
-      "path": "scripts/tests/check-structure.test.ts",
+      "path": "scripts/lifecycle-sync-audit.ts",
       "policy": "SYNC",
       "pass": "SYNC_IF_NEWER: scripts/",
       "verdict": "ADOPT",
-      "detail": "1.1.0 → 1.1.1 — version-gated delivery over the delivered baseline",
+      "detail": "1.27.1 → 1.27.2 — version-gated delivery over the delivered baseline",
       "baseline": {
-        "hash": "3b79cfd4894044a82df39cab4b7b6427343aa8eaca62a56c89db8121092ed348",
+        "hash": "f6c5b62d8b719ae9a103b896729cf40230e74924051dfde7d1a2d5de2ac724eb",
         "templateVersion": "0.34.0",
-        "blob": "ba37bd0dc97c93a0fe4d11eb51e4c2d73397b817"
-      },
-      "severity": "INFO"
-    },
-    {
-      "path": "scripts/tests/handbook-mobile-drawer.test.ts",
-      "policy": "SYNC",
-      "pass": "SYNC_IF_NEWER: scripts/",
-      "verdict": "ADOPT",
-      "detail": "1.2.0 → 1.2.1 — version-gated delivery over the delivered baseline",
-      "baseline": {
-        "hash": "60a4ef1f399b5127007e34f1c15c42566243f30f4c937a5b3d80b4f10206ea31",
-        "templateVersion": "0.34.0",
-        "blob": "1be9e6b3788f9cfacb9e6aef0d5aea34f41d59db"
+        "blob": "142473290e17230f0c1dd6353e209896262aac34"
       },
       "severity": "INFO"
     },
@@ -3194,6 +3179,20 @@
       "verdict": "DRIFT_PRESERVE",
       "detail": "same-version content drift — project copy PRESERVED (ADR-0085 D3)",
       "severity": "WARN"
+    },
+    {
+      "path": "skills/k-krx/SKILL.md",
+      "policy": "SYNC",
+      "pass": "SYNC_IF_NEWER: skills/",
+      "verdict": "ADOPT",
+      "detail": "1.0.3 → 1.0.4 — version-gated whole-directory delivery over the delivered baseline",
+      "baseline": {
+        "hash": "d471ca27aad3d78ad49f90b9200437df2805365ef049d8adbf3900cc3010b90c",
+        "templateVersion": "0.30.0",
+        "provenance": "vintage",
+        "blob": "b9899d7ba7425d58f461f55cb027e905dad4f413"
+      },
+      "severity": "INFO"
     },
     {
       "path": "skills/platform-command-lifecycle-manager/SKILL.md",
@@ -3258,6 +3257,20 @@
       "verdict": "DRIFT_PRESERVE",
       "detail": "same-version content drift — project copy PRESERVED (ADR-0085 D3)",
       "severity": "WARN"
+    },
+    {
+      "path": "skills/design-foundation/SKILL.md",
+      "policy": "SYNC",
+      "pass": "SYNC_IF_NEWER: skills/",
+      "verdict": "ADOPT",
+      "detail": "1.1.1 → 1.2.0 — version-gated whole-directory delivery over the delivered baseline",
+      "baseline": {
+        "hash": "ab31d7ae8572cd76afeb101750f679ee0c643d8ca07f2fe60b266e198b0314f5",
+        "templateVersion": "0.30.0",
+        "provenance": "vintage",
+        "blob": "14128b9e028b573598cf3bf5ec757b70f70af08a"
+      },
+      "severity": "INFO"
     },
     {
       "path": "skills/documentation-writing/SKILL.md",
@@ -3711,16 +3724,16 @@
       "path": ".gemini/settings.json",
       "policy": "JSON_MERGE",
       "pass": "TEMPLATE TREE SYNC",
-      "verdict": "MERGE",
-      "detail": "settings deep-merged — project-only entries preserved: mcpServers.codegraph, hooks.BeforeTool[], hooks.BeforeTool[], hooks.BeforeTool[], hooks.SessionStart[], hooks.AfterTool[]",
+      "verdict": "JSON_IN_SYNC",
+      "detail": "in sync — deep merge is a no-op; 1 project-only entry preserved: mcpServers.codegraph",
       "severity": "INFO"
     },
     {
       "path": ".claude/settings.json",
       "policy": "JSON_MERGE",
       "pass": "TEMPLATE TREE SYNC",
-      "verdict": "MERGE",
-      "detail": "settings deep-merged — project-only entries preserved: mcpServers.codegraph, permissions.allow[], permissions.allow[], hooks.PreToolUse[], hooks.PreToolUse[], hooks.PreToolUse[], hooks.PreToolUse[], hooks.PreToolUse[], hooks.PreToolUse[], hooks.PreToolUse[], hooks.PostToolUse[], hooks.SessionStart[], hooks.TeammateIdle[]",
+      "verdict": "JSON_IN_SYNC",
+      "detail": "in sync — deep merge is a no-op; 2 project-only entries preserved: mcpServers.codegraph, permissions.allow[]",
       "severity": "INFO"
     },
     {
@@ -4055,12 +4068,12 @@
       "path": "docs/context.md",
       "policy": "SYNC",
       "pass": "TEMPLATE TREE SYNC",
-      "verdict": "ADOPT",
-      "detail": "v2.31 → v2.33 — version-gated delivery over the delivered baseline",
+      "verdict": "SYNC_TEMPLATE_ADVANCE",
+      "detail": "same footer version, project file still equals its delivered baseline (hash match) — the un-bumped template edit delivers verbatim (noteDelivered refreshes the baseline row)",
       "baseline": {
-        "hash": "86f23dba9759204bc1b386f1bb8c87d0f0622dc6e29119fddb0825a51ce61c37",
+        "hash": "8df94cba05c6b0f1a1053cdbcaa7f3a9c60d3a0060eb2a6778b0ca5df008d4c9",
         "templateVersion": "0.34.0",
-        "blob": "11798dab037d529b22edef26d668cd82a58d1b6b"
+        "blob": "fe412272b8f93fa1661811a8a68c649c40154e49"
       },
       "severity": "INFO"
     },
