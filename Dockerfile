@@ -2,7 +2,7 @@
 # Debian-based bun image: bun is glibc-linked, so the binary cannot be copied
 # into alpine stages (exit 127: no ELF interpreter). Keep every stage glibc.
 # BUN_VERSION mirrors toolchain.json `bun` (ADR-0109 Amendment 1); kept equal by `bun scripts/toolchain-check.ts --sync`.
-ARG BUN_VERSION=1.4.5
+ARG BUN_VERSION=1.5.0
 # NODE_VERSION mirrors toolchain.json `node` (major); kept equal by `bun scripts/toolchain-check.ts --sync`.
 ARG NODE_VERSION=26
 
