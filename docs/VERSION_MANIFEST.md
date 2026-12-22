@@ -32,7 +32,7 @@
 | l10n-auditor | agents/l10n-auditor.md | medium | claude-sonnet-5-5 | 2026-10-31 |
 | lead-architect | agents/lead-architect.md | high | claude-opus-5-5 | 2026-10-31 |
 | market-intelligence-analyst | agents/market-intelligence-analyst.md | high | claude-opus-5-5 | 2026-10-31 |
-| pm | agents/pm.md | medium | claude-sonnet-5-5 | 2026-12-09 |
+| pm | agents/pm.md | medium | claude-sonnet-5-5 | 2026-12-21 |
 | pricing-strategist | agents/pricing-strategist.md | high | claude-opus-5-5 | 2026-10-31 |
 | public-data-analyst | agents/public-data-analyst.md | medium | claude-sonnet-5-5 | 2026-11-18 |
 | qa-tester | agents/qa-tester.md | high | claude-opus-5-5 | 2026-10-31 |
@@ -155,7 +155,7 @@
 | deploy-readme-patch.test.ts | 1.0.2 | scripts/tests/deploy-readme-patch.test.ts | bun:test, fs, os, path |
 | design-lint.ts | 2.6.1 | scripts/design-lint.ts | fs, path |
 | detect-backport.ts | 1.0.1 | scripts/detect-backport.ts | child_process, crypto, fs, path |
-| dev-sync.ts | 1.67.5 | scripts/dev-sync.ts | bun, crypto, fs, path |
+| dev-sync.ts | 1.67.6 | scripts/dev-sync.ts | bun, crypto, fs, path |
 | dispatch-parallel.ts | 1.1.2 | scripts/dispatch-parallel.ts | N/A |
 | dispatch-serial.ts | 1.2.0 | scripts/dispatch-serial.ts | fs, path, url |
 | dispatch.ts | 1.2.0 | scripts/dispatch.ts | fs, path |
@@ -166,7 +166,7 @@
 | generate-ide-rules.ts | 1.0.1 | scripts/generate-ide-rules.ts | fs, path |
 | generate-raci.ts | 1.2.1 | scripts/generate-raci.ts | fs, js-yaml, path |
 | generate-skill-graph.ts | 2.3.2 | scripts/generate-skill-graph.ts | child_process, fs, path, url |
-| generate-skill-lifecycle-records.ts | 1.5.1 | scripts/generate-skill-lifecycle-records.ts | fs, js-yaml, path, url |
+| generate-skill-lifecycle-records.ts | 1.5.2 | scripts/generate-skill-lifecycle-records.ts | fs, js-yaml, path, url |
 | generate-version-manifest.ts | 1.16.0 | scripts/generate-version-manifest.ts | bun, child_process, fs, module, path |
 | graph-delta-log.ts | 1.1.1 | scripts/graph-delta-log.ts | child_process, fs, path, url |
 | handbook-doctor.ts | 1.1.0 | scripts/handbook/handbook-doctor.ts | fs, path |
@@ -193,7 +193,7 @@
 | setup-github-branch-protection.ts | 1.1.1 | scripts/setup-github-branch-protection.ts | bun, fs, os, path |
 | setup.ts | 1.1.0 | scripts/setup.ts | fs |
 | skill-lifecycle-audit.ts | 1.16.0 | scripts/skill-lifecycle-audit.ts | fs, path, process |
-| skill-session-review.ts | 1.5.1 | scripts/skill-session-review.ts | bun, fs, path |
+| skill-session-review.ts | 1.5.2 | scripts/skill-session-review.ts | bun, fs, path |
 | spec-register.ts | 1.7.0 | scripts/spec-register.ts | fs, path |
 | sync-agent-mirrors.ts | 1.4.1 | scripts/sync-agent-mirrors.ts | fs, path, url |
 | sync-md.ts | 1.4.1 | scripts/sync-md.ts | N/A |
