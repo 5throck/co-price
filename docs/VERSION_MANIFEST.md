@@ -19,26 +19,26 @@
 
 | Name | File | Tier | Model | Last Modified |
 |------|------|------|-------|---------------|
-| automation-engineer | agents/automation-engineer.md | medium | claude-sonnet-5-5 | 2026-11-18 |
-| contract-gate-engineer | agents/contract-gate-engineer.md | medium | claude-sonnet-5-5 | 2026-11-18 |
-| core-engine-dev | agents/core-engine-dev.md | high | claude-opus-5-5 | 2026-10-31 |
-| cost-asset-mgmt | agents/cost-asset-mgmt.md | high | claude-opus-5-5 | 2026-10-31 |
-| cpa-auditor | agents/cpa-auditor.md | high | claude-opus-5-5 | 2026-10-31 |
-| design-system-lead | agents/design-system-lead.md | medium | claude-sonnet-5-5 | 2026-11-18 |
-| devops-admin | agents/devops-admin.md | high | claude-opus-5-5 | 2026-12-04 |
-| engagement-director | agents/engagement-director.md | high | claude-opus-5-5 | 2026-10-31 |
-| finance-strategy-lead | agents/finance-strategy-lead.md | high | claude-opus-5-5 | 2026-10-31 |
-| i18n-specialist | agents/i18n-specialist.md | medium | claude-sonnet-5-5 | 2026-11-10 |
-| l10n-auditor | agents/l10n-auditor.md | medium | claude-sonnet-5-5 | 2026-10-31 |
-| lead-architect | agents/lead-architect.md | high | claude-opus-5-5 | 2026-10-31 |
-| market-intelligence-analyst | agents/market-intelligence-analyst.md | high | claude-opus-5-5 | 2026-10-31 |
-| pm | agents/pm.md | medium | claude-sonnet-5-5 | 2026-12-21 |
-| pricing-strategist | agents/pricing-strategist.md | high | claude-opus-5-5 | 2026-10-31 |
-| public-data-analyst | agents/public-data-analyst.md | medium | claude-sonnet-5-5 | 2026-11-18 |
-| qa-tester | agents/qa-tester.md | high | claude-opus-5-5 | 2026-10-31 |
-| security-auditor | agents/security-auditor.md | high | claude-opus-5-5 | 2026-10-31 |
-| security-monitor | agents/security-monitor.md | medium | claude-sonnet-5-5 | 2026-10-31 |
-| ux-specialist | agents/ux-specialist.md | high | claude-opus-5-5 | 2026-10-31 |
+| automation-engineer | agents/automation-engineer.md | medium | claude-sonnet-5-6 | 2026-11-18 |
+| contract-gate-engineer | agents/contract-gate-engineer.md | medium | claude-sonnet-5-6 | 2026-11-18 |
+| core-engine-dev | agents/core-engine-dev.md | high | claude-opus-5-6 | 2026-10-31 |
+| cost-asset-mgmt | agents/cost-asset-mgmt.md | high | claude-opus-5-6 | 2026-10-31 |
+| cpa-auditor | agents/cpa-auditor.md | high | claude-opus-5-6 | 2026-10-31 |
+| design-system-lead | agents/design-system-lead.md | medium | claude-sonnet-5-6 | 2026-11-18 |
+| devops-admin | agents/devops-admin.md | high | claude-opus-5-6 | 2026-12-04 |
+| engagement-director | agents/engagement-director.md | high | claude-opus-5-6 | 2026-10-31 |
+| finance-strategy-lead | agents/finance-strategy-lead.md | high | claude-opus-5-6 | 2026-10-31 |
+| i18n-specialist | agents/i18n-specialist.md | medium | claude-sonnet-5-6 | 2026-11-10 |
+| l10n-auditor | agents/l10n-auditor.md | medium | claude-sonnet-5-6 | 2026-10-31 |
+| lead-architect | agents/lead-architect.md | high | claude-opus-5-6 | 2026-10-31 |
+| market-intelligence-analyst | agents/market-intelligence-analyst.md | high | claude-opus-5-6 | 2026-10-31 |
+| pm | agents/pm.md | medium | claude-sonnet-5-6 | 2026-12-21 |
+| pricing-strategist | agents/pricing-strategist.md | high | claude-opus-5-6 | 2026-10-31 |
+| public-data-analyst | agents/public-data-analyst.md | medium | claude-sonnet-5-6 | 2026-11-18 |
+| qa-tester | agents/qa-tester.md | high | claude-opus-5-6 | 2026-10-31 |
+| security-auditor | agents/security-auditor.md | high | claude-opus-5-6 | 2026-10-31 |
+| security-monitor | agents/security-monitor.md | medium | claude-sonnet-5-6 | 2026-10-31 |
+| ux-specialist | agents/ux-specialist.md | high | claude-opus-5-6 | 2026-10-31 |
 
 ---
 
