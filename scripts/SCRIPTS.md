@@ -40,7 +40,7 @@
 | `hooks/post-write-lifecycle-check.ts` | L0 | 1.3.0 | active | — | — | common | — |
 | `hooks/pre-commit.ts` | L0 | 1.16.0 | active | — | — | common | — |
 | `hooks/pre-push.ts` | L0 | 1.10.0 | active | v1.6.1 (2026-10-31, LOCAL-PATCH upstream U-20261028-018): backport of the v1.7.0 explicit-config guard to the 0.22.1 tree — gitleaks args array built as ['detect','--redact'] with ['--config','.gitleaks.toml'] appended under an existsSync guard; the validated --log-opts token is preserved and the LOCAL-PATCH marker is retired by the template upgrade that delivers v1.7.0 | — | common | — |
-| `lib/auth.ts` | L0 | 1.0.0 | active | — | — | common | — |
+| `lib/auth.ts` | L0 | 1.1.0 | active | — | — | common | — |
 | `lib/context-md-schema.ts` | L0 | 1.0.1 | active | — | — | common | — |
 | `lib/encoding-utils.ts` | L0 | 1.6.1 | active | — | — | common | — |
 | `lib/error-handling.ts` | L0 | 1.4.0 | active | — | — | common | — |
@@ -48,7 +48,7 @@
 | `lib/pipeline-state.ts` | L0 | 1.2.1 | active | — | — | common | — |
 | `lib/platform-context.ts` | L0 | 1.0.1 | active | — | — | common | — |
 | `lib/repo.ts` | L3 | 1.0.0 | active | — | — | L3 | — |
-| `lib/ssrf.ts` | L0 | 1.2.0 | active | — | — | common | — |
+| `lib/ssrf.ts` | L0 | 1.3.0 | active | — | — | common | — |
 | `lifecycle-sync-audit.ts` | L0 | 1.27.2 | active | — | — | common | — |
 | `md-to-ooxml.ts` | L0 | 1.2.0 | active | — | — | common | — |
 | `qa-gate.ts` | L0 | 1.3.0 | active | — | — | common | — |
