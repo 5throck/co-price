@@ -26,15 +26,8 @@
 # braces remains at 3.0.3 in the lockfile; if the advisory is reinstated the
 # gate will re-flag it without a waiver.
 #
-# 2026-11-26 (DEC-20261126-01): owner-approved waiver for the effect ReDoS
-# advisory — no fix path exists today (@prisma/config 7.10.0–7.10.1 pins effect
-# exactly 3.20.0; fixed in effect 3.22.1; migration path is prisma 8).
-
-[[waiver]]
-advisory = "GHSA-7589-6fvf-x4pw"
-package = "effect"
-version = "3.20.0"
-scope = "production"
-reason = "No fix path exists today: @prisma/config 7.10.0-7.10.1 pins effect exactly 3.20.0, the advisory is fixed in effect 3.22.1, and the migration path is prisma 8."
-decided_by = "DEC-20261126-01 (owner instruction 2026-11-26)"
-revisit_by = "2027-02-26"
+# 2026-12-24: the effect/GHSA-7589-6fvf-x4pw waiver was removed after review —
+# package.json overrides now force effect ^3.22.1 (resolved 3.22.6), the
+# advisory no longer appears in `bun audit` output, and the stale-waiver guard
+# fail-closed on the old entry. `bun scripts/dependency-audit.ts` passes with
+# the waiver removed.
