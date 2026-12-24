@@ -4,7 +4,7 @@
  * Properties over the pure engine core only (no I/O — PBT-appropriate).
  */
 import { describe, it, expect } from 'vitest';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { fAdd, fMul, fSub } from '../lib/engine/precision';
 import { isChannelMixValid } from '../lib/schemas';
 import { REBATE_STACK_CAP, stackWholesale, type WholesaleConfig } from '../lib/engine/trade-terms';
@@ -18,8 +18,8 @@ fc.configureGlobal({ seed: SEED, numRuns: 200 });
 const money = fc.integer({ min: 0, max: 100_000_000 }).map((n) => n / 100);
 
 describe('[PBT] mathjs precision wrappers', () => {
-  it('fAdd is commutative and associative on clean decimals', () => {
-    fc.assert(
+  it('fAdd is commutative and associative on clean decimals', async () => {
+    await fc.assert(
       fc.property(money, money, money, (a, b, c) => {
         const ab = fAdd(a, b);
         expect(String(fAdd(ab, c))).toBe(String(fAdd(c, ab)));
@@ -31,16 +31,16 @@ describe('[PBT] mathjs precision wrappers', () => {
     );
   });
 
-  it('fMul is commutative', () => {
-    fc.assert(
+  it('fMul is commutative', async () => {
+    await fc.assert(
       fc.property(money, money, (a, b) => {
         expect(String(fMul(a, b))).toBe(String(fMul(b, a)));
       }),
     );
   });
 
-  it('fSub(a, a) is exactly zero', () => {
-    fc.assert(
+  it('fSub(a, a) is exactly zero', async () => {
+    await fc.assert(
       fc.property(money, (a) => {
         expect(String(fSub(a, a))).toBe('0');
       }),
@@ -49,9 +49,9 @@ describe('[PBT] mathjs precision wrappers', () => {
 });
 
 describe('[PBT] GUA-03 channel mix normalization', () => {
-  it('any positive weight vector normalizes to a valid mix list', () => {
+  it('any positive weight vector normalizes to a valid mix list', async () => {
     const weights = fc.array(fc.integer({ min: 1, max: 10_000 }), { minLength: 1, maxLength: 6 });
-    fc.assert(
+    await fc.assert(
       fc.property(weights, (w) => {
         const sum = w.reduce((s, x) => s + x, 0);
         const mix = w.map((x) => ({ mixRatio: x / sum }));
@@ -67,8 +67,8 @@ describe('[PBT] wholesale stack cap (GUA-PW2)', () => {
     (pct): WholesaleConfig => ({ kind: 'revenue_rebate', minRevenueYTD: 0, pct }),
   );
 
-  it('stacked rebate never exceeds the 40% cap regardless of policy count', () => {
-    fc.assert(
+  it('stacked rebate never exceeds the 40% cap regardless of policy count', async () => {
+    await fc.assert(
       fc.property(fc.array(cfgArb, { maxLength: 8 }), fc.integer({ min: 1, max: 60 }), (cfgs, month) => {
         const r = stackWholesale(cfgs, { month, monthlyQty: 0, ytdRevenue: 0 });
         return r.totalRebate <= REBATE_STACK_CAP + 1e-9;
@@ -78,9 +78,9 @@ describe('[PBT] wholesale stack cap (GUA-PW2)', () => {
 });
 
 describe('[PBT] ledger number formatting', () => {
-  it('formatNumber is idempotent on scaled decimals', () => {
+  it('formatNumber is idempotent on scaled decimals', async () => {
     const scaled = fc.integer({ min: -100_000_000, max: 100_000_000 }).map((n) => n / 100);
-    fc.assert(
+    await fc.assert(
       fc.property(scaled, (x) => {
         const once = formatNumber(x);
         expect(formatNumber(Number(once))).toBe(once);

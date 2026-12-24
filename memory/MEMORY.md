@@ -4,7 +4,7 @@
 
 | Date | Summary |
 |------|---------|
-| [2026-12-24](2026-12-24.md) | fix(deps): override effect to ^3.22.1 to clear GHSA-7589-6fvf-x4pw ReDoS |
+| [2026-12-24](2026-12-24.md) | fix(deps): upgrade fast-check from 4.11.1 to 5.0.1 |
 | [2026-12-23](2026-12-23.md) | chore: workspace sync (3 files) |
 | [2026-12-22](2026-12-22.md) | chore: upgrade template to 0.35.1 (scaffold invariants) |
 | [2026-12-21](2026-12-21.md) | chore(scripts): workspace sync (26 files) |
