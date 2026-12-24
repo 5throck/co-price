@@ -4,6 +4,7 @@
 
 | Date | Summary |
 |------|---------|
+| [2026-12-25](2026-12-25.md) | chore(scripts): workspace sync (24 files) |
 | [2026-12-24](2026-12-24.md) | fix(deps): upgrade fast-check from 4.11.1 to 5.0.1 |
 | [2026-12-23](2026-12-23.md) | chore: workspace sync (3 files) |
 | [2026-12-22](2026-12-22.md) | chore: upgrade template to 0.35.1 (scaffold invariants) |
