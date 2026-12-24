@@ -4,6 +4,7 @@
 
 | Date | Summary |
 |------|---------|
+| [2026-12-24](2026-12-24.md) | fix(deps): update lucide-react from 1.95.0 to 1.96.0 |
 | [2026-12-23](2026-12-23.md) | chore: workspace sync (3 files) |
 | [2026-12-22](2026-12-22.md) | chore: upgrade template to 0.35.1 (scaffold invariants) |
 | [2026-12-21](2026-12-21.md) | chore(scripts): workspace sync (26 files) |
