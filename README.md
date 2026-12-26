@@ -1,5 +1,5 @@
 ---
-content_hash: 18ea8577fa0124052e51c40ea605e07e8256127361183ffd575c45436210fa2a
+content_hash: fbafa233f0602873bd51c6aa0b87fa816c85b388af5db05c2e5ad3011b9f84a9
 ---
 # co-price
 
@@ -203,3 +203,19 @@ GNU AGPL v3.0 with custom commercial clauses
 ---
 
 © 2026 co-price — AIG Platform
+
+<!-- COMMON-DISCLAIMER:START sha256=e6f3ca246d9f -->
+### Responsibility and Disclaimer
+
+The workspace template used here is a tool. Its outputs support decisions. They are not professional advice.
+
+The individual or company that adopts the template is responsible for:
+
+- how the template and its outputs are used
+- how data is collected, stored, processed and shared
+- compliance with applicable laws and regulations
+- the permits and licenses that its activities need
+- every decision made with or without its outputs
+
+Warranty and liability terms are in the LICENSE file.
+<!-- COMMON-DISCLAIMER:END -->

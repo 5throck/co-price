@@ -47,6 +47,7 @@
 | `root/map-channel-enforcement` | L3 | 1.0.0 | — | — | — | — | — |
 | `root/math-function-plotter` | L3 | 2.0.0 | — | — | — | — | — |
 | `root/meeting-facilitation` | L3 | 1.6.0 | — | — | — | — | — |
+| `root/org-readiness-assessment` | L3 | 2.0.0 | — | — | — | — | readiness-scores, capability-gap-analysis, change-mgmt-cost-estimates |
 | `root/pdf-export` | L3 | 1.1.0 | — | — | — | — | — |
 | `root/price-waterfall-analysis` | L3 | 1.0.0 | — | — | root/prisma-7 (composes_with), root/ui-component-design (follows), root/van-westendorp-psm (composes_with) | — | — |
 | `root/pricing-governance` | L3 | 1.0.0 | — | — | root/price-waterfall-analysis (follows), root/ui-component-design (composes_with) | approval-record | exception-log, guardrail-status |
@@ -296,7 +297,7 @@ None — every capability has a single content hash.
 
 ## Skills Without `used_by` (G6)
 
-46 skill nodes have no `used_by` edge (no agent `required_skills` / manifest `used_by_agents` entry).
+47 skill nodes have no `used_by` edge (no agent `required_skills` / manifest `used_by_agents` entry).
 
 ### Suggested `required_by` agents (E4, report-only)
 
@@ -324,4 +325,4 @@ Inferred from procedure steps that cite the skill and are owned via `step_by_age
 Joined from memory `## Skills Used` sections (names resolve via capability); reference date = newest memory log (2026-12-26), window 90 days. Skill nodes with usage: 1.
 
 - **used-but-unlinked** (usage > 0, no `used_by`) (0): —
-- **unused** (0 sessions in 90 days) (61): root/accessibility-audit, root/agent-lifecycle-manager, root/api-documentation, root/ci-triage, root/competitive-intelligence, root/copilot-onrails-audit, root/cost-shock-analysis, root/decision-record, root/delegate-to-hub, root/design-foundation, root/documentation-writing, root/double-entry-reconciliation, root/evidence-ledger, root/excel-export, root/executive-presentation, root/explain-me, root/financial-statement-prep, root/gabor-granger, root/gateguard, root/graft, root/handbook, root/handbook-sync-audit, root/harness-verification, root/i18n-audit, root/i18n-formatting, root/i18n-layout, root/i18n-locale-config, root/insight-synthesis, root/k-dart, root/k-ecos, root/k-kosis, root/k-krx, root/k-law, root/k-opendata, root/map-channel-enforcement, root/math-function-plotter, root/meeting-facilitation, root/pdf-export, root/price-waterfall-analysis, root/pricing-governance … and 21 more
+- **unused** (0 sessions in 90 days) (62): root/accessibility-audit, root/agent-lifecycle-manager, root/api-documentation, root/ci-triage, root/competitive-intelligence, root/copilot-onrails-audit, root/cost-shock-analysis, root/decision-record, root/delegate-to-hub, root/design-foundation, root/documentation-writing, root/double-entry-reconciliation, root/evidence-ledger, root/excel-export, root/executive-presentation, root/explain-me, root/financial-statement-prep, root/gabor-granger, root/gateguard, root/graft, root/handbook, root/handbook-sync-audit, root/harness-verification, root/i18n-audit, root/i18n-formatting, root/i18n-layout, root/i18n-locale-config, root/insight-synthesis, root/k-dart, root/k-ecos, root/k-kosis, root/k-krx, root/k-law, root/k-opendata, root/map-channel-enforcement, root/math-function-plotter, root/meeting-facilitation, root/org-readiness-assessment, root/pdf-export, root/price-waterfall-analysis … and 22 more

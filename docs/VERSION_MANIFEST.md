@@ -9,8 +9,8 @@
 ## Summary
 
 - **Agents**: 20
-- **Skills**: 62
-- **Scripts**: 110 *(top-level CLI scripts; library/helper modules under `scripts/lib/`, `scripts/helpers/`, `scripts/hooks/`, and `scripts/validators/` plus experiment files under `scripts/experiments/` are excluded here — `scripts/SCRIPTS.md` is the full registry)*
+- **Skills**: 63
+- **Scripts**: 111 *(top-level CLI scripts; library/helper modules under `scripts/lib/`, `scripts/helpers/`, `scripts/hooks/`, and `scripts/validators/` plus experiment files under `scripts/experiments/` are excluded here — `scripts/SCRIPTS.md` is the full registry)*
 - **Commands**: 17
 
 ---
@@ -32,7 +32,7 @@
 | l10n-auditor | agents/l10n-auditor.md | medium | claude-sonnet-5-6 | 2026-10-31 |
 | lead-architect | agents/lead-architect.md | high | claude-opus-5-6 | 2026-10-31 |
 | market-intelligence-analyst | agents/market-intelligence-analyst.md | high | claude-opus-5-6 | 2026-10-31 |
-| pm | agents/pm.md | medium | claude-sonnet-5-6 | 2026-12-21 |
+| pm | agents/pm.md | medium | claude-sonnet-5-6 | 2026-12-25 |
 | pricing-strategist | agents/pricing-strategist.md | high | claude-opus-5-6 | 2026-10-31 |
 | public-data-analyst | agents/public-data-analyst.md | medium | claude-sonnet-5-6 | 2026-11-18 |
 | qa-tester | agents/qa-tester.md | high | claude-opus-5-6 | 2026-10-31 |
@@ -84,6 +84,7 @@
 | map-channel-enforcement | 1.0.0 | active | skills/map-channel-enforcement/SKILL.md | workspace | MAP policy, channel conflict, 3-strikes enforcement | pricing-strategist |
 | math-function-plotter | 2.0.0 | active | skills/math-function-plotter/SKILL.md | workspace | plot formula, visualize BIZ_LOGIC, function graph | core-engine-dev |
 | meeting-facilitation | 1.6.0 | active | skills/meeting-facilitation/SKILL.md | workspace | meeting, agent discussion, collaborative decision, multi-agent coordination, facilitate meeting | pm |
+| org-readiness-assessment | 2.0.0 | active | skills/org-readiness-assessment/SKILL.md | workspace | organizational readiness, change readiness, change capacity, readiness assessment, transformation readiness | pm |
 | pdf-export | 1.1.0 | active | skills/pdf-export/SKILL.md | workspace | Export to PDF, Generate PDF report, Create printable financial report | core-engine-dev |
 | price-waterfall-analysis | 1.0.0 | active | skills/price-waterfall-analysis/SKILL.md | workspace | N/A | finance-strategy-lead |
 | pricing-governance | 1.0.0 | active | skills/pricing-governance/SKILL.md | workspace | N/A | pricing-strategist |
@@ -160,7 +161,7 @@
 | dispatch-serial.ts | 1.2.0 | scripts/dispatch-serial.ts | fs, path, url |
 | dispatch.ts | 1.2.0 | scripts/dispatch.ts | fs, path |
 | evidence-backport-scan.ts | 1.4.0 | scripts/evidence-backport-scan.ts | child_process, fs, path |
-| external-deps.ts | 1.3.0 | scripts/external-deps.ts | child_process, fs, path |
+| external-deps.ts | 1.3.1 | scripts/external-deps.ts | child_process, fs, path |
 | extract-copycode.ts | 1.0.0 | scripts/handbook/extract-copycode.ts | fs, path |
 | gen-pr-body.ts | 1.2.1 | scripts/gen-pr-body.ts | bun, fs |
 | generate-ide-rules.ts | 1.0.1 | scripts/generate-ide-rules.ts | fs, path |
@@ -196,6 +197,7 @@
 | skill-session-review.ts | 1.5.2 | scripts/skill-session-review.ts | bun, fs, path |
 | spec-register.ts | 1.7.0 | scripts/spec-register.ts | fs, path |
 | sync-agent-mirrors.ts | 1.4.1 | scripts/sync-agent-mirrors.ts | fs, path, url |
+| sync-disclaimer.ts | 1.0.0 | scripts/sync-disclaimer.ts | crypto, fs, path |
 | sync-md.ts | 1.4.1 | scripts/sync-md.ts | N/A |
 | sync-skill-status.ts | 1.1.0 | scripts/sync-skill-status.ts | child_process, fs, path, process |
 | sync-skills.ts | 1.12.0 | scripts/sync-skills.ts | fs, path |
@@ -219,8 +221,8 @@
 | validate-raci.ts | 1.2.1 | scripts/validate-raci.ts | fs, js-yaml, path |
 | validate-skills.ts | 1.5.2 | scripts/validate-skills.ts | fs, path, process |
 | validate-surface-registry.ts | 1.1.3 | scripts/validate-surface-registry.ts | fs, path |
-| validate-templates.ts | 1.102.1 | scripts/validate-templates.ts | child_process, crypto, fs, js-yaml, path, url |
-| validate-variant-readiness.ts | 3.1.0 | scripts/validate-variant-readiness.ts | child_process, fs, path |
+| validate-templates.ts | 1.103.0 | scripts/validate-templates.ts | child_process, crypto, fs, js-yaml, path, url |
+| validate-variant-readiness.ts | 3.2.0 | scripts/validate-variant-readiness.ts | child_process, fs, path |
 | verify-agent-deliverables.ts | 1.0.1 | scripts/verify-agent-deliverables.ts | fs |
 | verify-memory.ts | 1.5.0 | scripts/verify-memory.ts | fs, path |
 | verify-platform-lifecycle.ts | 1.6.2 | scripts/verify-platform-lifecycle.ts | fs, path |
@@ -261,8 +263,8 @@
 
 - **Commands with parity (gemini mirror)**: 17 / 17
 - **Commands with codex prompts mapping**: 17 / 17
-- **Skills in all four mirrors**: 61 / 62
-- **Skills in claude+gemini only (both)**: 0 / 62 (common-template skills are parity-exempt)
+- **Skills in all four mirrors**: 62 / 63
+- **Skills in claude+gemini only (both)**: 0 / 63 (common-template skills are parity-exempt)
 
 ---
 

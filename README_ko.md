@@ -1,6 +1,6 @@
 ---
 sync_version: 1
-translated_from_hash: 18ea8577fa0124052e51c40ea605e07e8256127361183ffd575c45436210fa2a
+translated_from_hash: fbafa233f0602873bd51c6aa0b87fa816c85b388af5db05c2e5ad3011b9f84a9
 lang: ko
 lang_reason: source-material
 ---
@@ -207,3 +207,19 @@ GNU AGPL v3.0 with custom commercial clauses
 ---
 
 © 2026 co-price — AIG Platform
+
+<!-- COMMON-DISCLAIMER:START sha256=f8cbf02cb27e -->
+### 책임과 면책 안내
+
+여기에서 사용하는 워크스페이스 템플릿은 도구입니다. 결과물은 의사 결정을 돕는 자료이며, 전문 자문이 아닙니다.
+
+다음 사항의 책임은 템플릿을 도입한 개인이나 회사에 있습니다.
+
+- 템플릿과 결과물을 사용하는 방식
+- 데이터의 수집, 보관, 처리, 공유
+- 적용되는 법령과 규정의 준수
+- 활동에 필요한 인허가
+- 결과물을 참고했는지와 관계없이 내리는 모든 결정
+
+보증과 책임 조건은 LICENSE 파일에 있습니다.
+<!-- COMMON-DISCLAIMER:END -->
