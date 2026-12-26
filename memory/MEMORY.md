@@ -4,6 +4,7 @@
 
 | Date | Summary |
 |------|---------|
+| [2026-12-27](2026-12-27.md) | docs(skills): workspace sync (15 files) |
 | [2026-12-26](2026-12-26.md) | docs(skills): workspace sync (34 files) |
 | [2026-12-25](2026-12-25.md) | chore(scripts): workspace sync (24 files) |
 | [2026-12-24](2026-12-24.md) | fix(deps): upgrade fast-check from 4.11.1 to 5.0.1 |
