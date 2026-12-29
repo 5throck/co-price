@@ -73,7 +73,7 @@ COPY --chown=nextjs:nodejs docker-entrypoint.sh ./docker-entrypoint.sh
 RUN apt-get update \
   && apt-get install -y --no-install-recommends openssl \
   && rm -rf /var/lib/apt/lists/* \
-  && npm install -g prisma@7.10.0 \
+  && npm install -g prisma@7.10.1 \
   && mkdir -p node_modules \
   && ln -sf /usr/local/lib/node_modules/prisma node_modules/prisma
 
