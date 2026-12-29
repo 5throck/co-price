@@ -8,6 +8,7 @@ Versions follow [Semantic Versioning](https://semver.org/).
 ---
 
 ## [Unreleased]
+- **[2026-12-29]**: chore(deps): apply the owner-approved safe in-range dependency refresh — js-yaml 5.6.1 → 5.6.2 (direct patch) plus 22 transitive minor/patch lockfile updates (`bun update`, no `--latest`; prisma stays 7.10.1), and align the Dockerfile global prisma pin 7.10.0 → 7.10.1 with the repo's 7.10.1 line. No major updates; prisma 8.0.1 remains deferred. Audit report: 2026-12-29 dependency audit.
 - **[2026-12-26]**: chore(upgrade): template sync v0.37.0 (19 file(s) delivered; engine-scaffolded — edit or merge before commit; see templates/CHANGELOG.md v0.37.0)
 
 - **[2026-12-18]**: chore(upgrade): template sync v0.35.1 (23 file(s) delivered; engine-scaffolded — edit or merge before commit; see templates/CHANGELOG.md v0.35.1)
